@@ -2,18 +2,16 @@
 
 [ext_resource type="Script" path="res://scripts/guns/gun.gd" id="1_gun"]
 [ext_resource type="Resource" path="res://data/guns/brass_pistol.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/guns/brass_pistol.png" id="3_tex"]
 
 [node name="Gun" type="Node2D"]
 script = ExtResource("1_gun")
 data = ExtResource("2_data")
 
-[node name="Barrel" type="Polygon2D" parent="."]
-color = Color(0.55, 0.37, 0.16, 1)
-polygon = PackedVector2Array(5, -2, 15, -2, 15, 2, 5, 2)
-
-[node name="Grip" type="Polygon2D" parent="."]
-color = Color(0.29, 0.19, 0.09, 1)
-polygon = PackedVector2Array(5, 0, 9, 0, 8, 5, 5, 5)
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+centered = false
+offset = Vector2(0, -4)
 
 [node name="Muzzle" type="Marker2D" parent="."]
 position = Vector2(16, 0)

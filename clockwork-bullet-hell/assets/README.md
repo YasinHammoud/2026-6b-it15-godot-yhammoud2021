@@ -1,0 +1,39 @@
+# Art assets
+
+All art in the game is plain PNG files in this folder. The current files are
+placeholders. To swap in your own art, **overwrite the PNG with the same name**
+and Godot will pick it up. No code or scene changes are needed.
+
+- Pixel art, nearest filtering is already on (project setting). Base resolution 640x360.
+- Transparent background (PNG with alpha).
+- Sizes below are what the placeholders use. You can change a size. Sprites are
+  centred on their pivot unless the table says otherwise, so keep the pivot where it says.
+- Collision shapes are separate from the art. If you make something much bigger or smaller,
+  resize its `CollisionShape2D` in the scene too.
+
+## Sprites (`assets/sprites/`)
+
+| File | Size | Pivot | Used by | Notes |
+|---|---|---|---|---|
+| `player/player.png` | 16x16 | centre | `scenes/player/player.tscn` (Body) | Top-down, does not rotate. |
+| `guns/brass_pistol.png` | 16x10 | left edge, 4 px from top | `scenes/guns/gun.tscn` | Draw it pointing **right**. The pivot is the hand; the muzzle is at x=16. The game flips it when aiming left. |
+| `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Slowly spins in game. |
+| `bullets/player_bullet.png` | 6x6 | centre | `scenes/bullets/player_bullet.tscn` | Rotated to face its flight direction (right = forward). |
+| `bullets/enemy_bullet.png` | 8x8 | centre | `scenes/bullets/enemy_bullet.tscn` | Same as above. |
+| `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |
+| `rooms/floor_tile.png` | 64x64 | top-left | `scenes/rooms/test_room.tscn` (Floor) | Tiled across the floor, so it must tile seamlessly. |
+| `rooms/wall_tile.png` | 16x16 | top-left | `scenes/rooms/test_room.tscn` (Walls) | Tiled along all four walls (walls are 16 px thick). |
+
+## Wristwatch HUD (`assets/ui/wristwatch/`)
+
+| File | Size | Pivot | Notes |
+|---|---|---|---|
+| `face.png` | 64x64 | centre | Strap, case, bezel and dial. Leave the dial area plain: ticks and hands sit on top. |
+| `tick_lit.png` | 3x6 | bottom centre | One full HP pip. Draw it pointing **up**; the game rotates it into place around the dial. |
+| `tick_dim.png` | 3x3 | bottom centre | One empty HP pip. Same rules as `tick_lit.png`. |
+| `hand_hour.png` | 2x14 | bottom centre | Points at the current HP. Draw it pointing **up**. |
+| `hand_second.png` | 2x20 | bottom centre | Decorative ticking hand. Draw it pointing **up**. |
+| `hub.png` | 5x5 | centre | Cap over the centre of the hands. |
+
+The outer end of each tick sits 22 px from the dial centre (`tick_radius` on the
+Wristwatch node in `ui/hud/hud.tscn`). Change that number if your dial is a different size.

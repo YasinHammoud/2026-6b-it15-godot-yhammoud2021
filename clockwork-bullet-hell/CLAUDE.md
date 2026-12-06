@@ -9,6 +9,11 @@ Godot 4.7 project. Design lives in `docs/GDD.md`; read it before adding features
 - `ui/` HUD (wristwatch health) and menus.
 - `assets/` sprites, audio, fonts. Pixel art, nearest filter, 640x360 base resolution.
 
+## Art
+- Yasin draws all final art. Every visual must be a `Sprite2D` / `AnimatedSprite2D` / `TextureRect` showing a PNG from `assets/`, so art is swapped by overwriting a file.
+- Never draw game art in code (`_draw`, `Polygon2D`). One predictable path per entity, e.g. `assets/sprites/enemies/<enemy>.png`.
+- When adding or changing an art file, update the table in `assets/README.md` (size, pivot, which way it should face).
+
 ## Code rules
 - Scene per entity, composed in the editor; avoid building whole levels in code.
 - Data driven: a new boss or watch should mostly be a new `.tres` plus a small script, not edits to core code.

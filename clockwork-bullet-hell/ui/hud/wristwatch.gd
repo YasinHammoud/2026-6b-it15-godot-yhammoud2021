@@ -2,17 +2,27 @@ class_name Wristwatch
 extends Control
 ## HUD health bar: a wristwatch whose 12 hour ticks are HP pips.
 ## Pip 1 sits at one o'clock, pip 12 at twelve; the hour hand points at current HP.
+## All art is PNGs in assets/ui/wristwatch/ (see assets/README.md).
 
-@export var radius: float = 24.0
-@export var case_color: Color = Color("8a5f2a")
-@export var bezel_color: Color = Color("d1a24a")
-@export var face_color: Color = Color("efe3c4")
-@export var lit_color: Color = Color("d9632b")
-@export var dim_color: Color = Color("bfae8a")
-@export var hand_color: Color = Color("2a1d12")
+@export var tick_lit: Texture2D
+@export var tick_dim: Texture2D
+## Distance from the watch centre to the outer end of each tick.
+@export var tick_radius: float = 22.0
 
 var _hp: int = 12
 var _max_hp: int = 12
+var _ticks: Array[Sprite2D] = []
+
+@onready var _tick_root: Node2D = $Ticks
+@onready var _hour_hand: Sprite2D = $HourHand
+@onready var _second_hand: Sprite2D = $SecondHand
+
+
+func _ready() -> void:
+	# Hands point up with the pivot at their bottom centre, whatever the PNG size.
+	for hand: Sprite2D in [_hour_hand, _second_hand]:
+		hand.centered = false
+		hand.offset = Vector2(-hand.texture.get_width() / 2.0, -hand.texture.get_height())
 
 
 func bind(health: Health) -> void:
@@ -21,28 +31,30 @@ func bind(health: Health) -> void:
 
 
 func _process(_delta: float) -> void:
-	queue_redraw()  # the second hand keeps ticking
+	var seconds: float = floorf(Time.get_ticks_msec() / 1000.0)
+	_second_hand.rotation = TAU * seconds / 60.0
 
 
 func _on_health_changed(hp: int, max_hp: int) -> void:
 	_hp = hp
 	_max_hp = maxi(max_hp, 1)
-	queue_redraw()
+	_rebuild_ticks()
+	_hour_hand.rotation = TAU * _hp / _max_hp
 
 
-func _draw() -> void:
-	var c: Vector2 = size / 2.0
-	draw_rect(Rect2(c.x - 9.0, 0.0, 18.0, size.y), Color("4a3018"))  # strap
-	draw_circle(c, radius + 4.0, case_color)
-	draw_circle(c, radius + 2.0, bezel_color)
-	draw_circle(c, radius, face_color)
-	for i in _max_hp:
-		var dir := Vector2.UP.rotated(TAU * (i + 1) / _max_hp)
-		var lit: bool = i < _hp
-		var inner: float = radius - (8.0 if lit else 5.0)
-		draw_line(c + dir * inner, c + dir * (radius - 2.0), lit_color if lit else dim_color, 3.0)
-	var hour := Vector2.UP.rotated(TAU * _hp / _max_hp)
-	draw_line(c, c + hour * (radius - 10.0), hand_color, 2.0)
-	var seconds: float = floorf(Time.get_ticks_msec() / 1000.0)
-	draw_line(c, c + Vector2.UP.rotated(TAU * seconds / 60.0) * (radius - 4.0), lit_color, 1.0)
-	draw_circle(c, 2.0, hand_color)
+## Tick images point up, pivot at the bottom centre (their inner end).
+func _rebuild_ticks() -> void:
+	while _ticks.size() < _max_hp:
+		var tick := Sprite2D.new()
+		tick.centered = false
+		_tick_root.add_child(tick)
+		_ticks.append(tick)
+	for i in _ticks.size():
+		var tick: Sprite2D = _ticks[i]
+		tick.visible = i < _max_hp
+		tick.texture = tick_lit if i < _hp else tick_dim
+		var angle: float = TAU * (i + 1) / _max_hp
+		var length: float = tick.texture.get_height()
+		tick.offset = Vector2(-tick.texture.get_width() / 2.0, -length)
+		tick.rotation = angle
+		tick.position = Vector2.UP.rotated(angle) * (tick_radius - length)

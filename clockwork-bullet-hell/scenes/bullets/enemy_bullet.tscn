@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/bullets/bullet.gd" id="1_bullet"]
-[ext_resource type="Script" path="res://scripts/visuals/orb_visual.gd" id="2_orb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bullets/enemy_bullet.png" id="2_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
 radius = 2.5
@@ -16,8 +16,5 @@ lifetime = 6.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_bullet")
 
-[node name="Visual" type="Node2D" parent="."]
-script = ExtResource("2_orb")
-radius = 3.5
-color = Color(0.85, 0.35, 0.17, 1)
-core_color = Color(1, 0.85, 0.54, 1)
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
