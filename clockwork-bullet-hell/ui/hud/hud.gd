@@ -10,16 +10,40 @@ extends CanvasLayer
 @onready var _boss_name: Label = $BossBar/Name
 @onready var _boss_hp: TextureProgressBar = $BossBar/Bar
 
+@onready var _watch_icon: TextureRect = $WatchIcon
+
 var _message_tween: Tween
+var _watch: WatchData
+var _charged_shots: int = 0
 
 
 func bind(player: Player) -> void:
 	_wristwatch.bind(player.health)
-	var watch: WatchData = player.watch_slot.watch
-	if watch:
-		_watch_label.text = "[Q] %s  -%d tick\n%s" % [watch.display_name, watch.tick_cost, watch.description]
 	player.watch_slot.failed.connect(_on_watch_failed)
+	player.watch_slot.watch_changed.connect(_on_watch_changed)
+	player.gun.charged_shots_changed.connect(_on_charged_shots_changed)
+	_on_watch_changed(player.watch_slot.watch)
 	_message.hide()
+
+
+func _on_watch_changed(watch: WatchData) -> void:
+	_watch = watch
+	_update_watch_label()
+
+
+func _on_charged_shots_changed(count: int) -> void:
+	_charged_shots = count
+	_update_watch_label()
+
+
+func _update_watch_label() -> void:
+	if _watch == null:
+		return
+	_watch_icon.texture = _watch.icon
+	var text := "[Q] %s  -%d tick\n%s" % [_watch.display_name, _watch.tick_cost, _watch.description]
+	if _charged_shots > 0:
+		text += "\nCharged shots: %d" % _charged_shots
+	_watch_label.text = text
 
 
 func set_room_label(text: String) -> void:

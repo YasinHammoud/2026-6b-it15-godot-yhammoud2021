@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/gearheart.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/gearheart_burst.png" id="2_burst"]
+
+[node name="Gearheart" type="Node2D"]
+z_index = 5
+script = ExtResource("1_script")
+
+[node name="Burst" type="Sprite2D" parent="."]
+texture = ExtResource("2_burst")

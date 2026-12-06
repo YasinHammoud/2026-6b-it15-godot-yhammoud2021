@@ -21,8 +21,11 @@ and Godot will pick it up. No code or scene changes are needed.
 | `enemies/spring_hopper.png` | 16x16 | centre | `scenes/enemies/spring_hopper.tscn` (Body) | Small fast chaser. Does not spin. Hitbox radius is 7 px. |
 | `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Slow and tanky. Spins very slowly. Hitbox radius is 13 px. |
 | `bullets/player_bullet.png` | 6x6 | centre | `scenes/bullets/player_bullet.tscn` | Rotated to face its flight direction (right = forward). |
-| `bullets/enemy_bullet.png` | 8x8 | centre | `scenes/bullets/enemy_bullet.tscn` | Same as above. |
+| `bullets/player_bullet_charged.png` | 8x8 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Used for Gearheart shots, which pierce and deal double damage. |
+| `bullets/enemy_bullet.png` | 8x8 | centre | `scenes/bullets/enemy_bullet.tscn` | Same as above. Tinted blue while time is slowed. |
 | `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |
+| `watches/tempo_regulator_pulse.png` | 64x64 | centre | `scenes/watches/tempo_regulator.tscn` | Pulses once per second around the player while time is slowed. |
+| `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Short burst on the player when Gearheart is used. |
 | `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Spins, faster in later phases. Hitbox is a 26 px radius circle. |
 | `rooms/floor_tile.png` | 64x64 | top-left | `scenes/rooms/room_base.tscn` (Floor) | Tiled across the floor, so it must tile seamlessly. |
 | `rooms/wall_tile.png` | 16x16 | top-left | `scenes/rooms/room_base.tscn` (Walls) | Tiled along all four walls (walls are 16 px thick). |
@@ -43,6 +46,14 @@ and Godot will pick it up. No code or scene changes are needed.
 
 The outer end of each tick sits 22 px from the dial centre. If your dial is a different size,
 move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
+
+## Watch icons (`assets/ui/watches/`)
+
+| File | Size | Pivot | Notes |
+|---|---|---|---|
+| `pocket_bellows.png` | 16x16 | top-left | Shown in the HUD next to the active watch's name. |
+| `tempo_regulator.png` | 16x16 | top-left | Same. |
+| `gearheart.png` | 16x16 | top-left | Same. |
 
 ## Boss health bar (`assets/ui/boss_bar/`)
 

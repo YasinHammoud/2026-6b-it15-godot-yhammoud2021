@@ -9,7 +9,7 @@ var _time: float = 0.0
 @onready var _sprite: Sprite2D = $Sprite2D
 
 
-func activate(data: WatchData) -> void:
+func activate(data: WatchData, _user: Node2D) -> void:
 	_max_radius = data.radius
 	_duration = maxf(data.duration, 0.05)
 

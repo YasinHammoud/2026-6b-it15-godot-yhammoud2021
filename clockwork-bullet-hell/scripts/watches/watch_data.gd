@@ -10,6 +10,11 @@ extends Resource
 @export var cooldown: float = 1.0
 ## Scene whose root extends WatchAbility; spawned at the player on use.
 @export var ability_scene: PackedScene
+## Small icon for the HUD (see assets/README.md).
+@export var icon: Texture2D
 @export_group("Effect")
+## What these mean depends on the ability; see each ability script.
 @export var radius: float = 0.0
 @export var duration: float = 0.0
+@export var strength: float = 1.0
+@export var charges: int = 0

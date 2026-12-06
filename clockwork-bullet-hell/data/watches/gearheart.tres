@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WatchData" format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="PackedScene" path="res://scenes/watches/gearheart.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://assets/ui/watches/gearheart.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_watch")
+display_name = "Gearheart"
+description = "Next 5 shots pierce and deal double damage"
+tick_cost = 3
+cooldown = 1.0
+ability_scene = ExtResource("2_scene")
+icon = ExtResource("3_icon")
+strength = 2.0
+charges = 5
