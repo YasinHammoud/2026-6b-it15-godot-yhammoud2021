@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="2_turret"]
+
+[node name="Room01" instance=ExtResource("1_base")]
+
+[node name="CogTurret" parent="Enemies" instance=ExtResource("2_turret")]
+position = Vector2(320, 110)

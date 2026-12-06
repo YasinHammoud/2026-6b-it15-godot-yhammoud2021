@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="2_turret"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_pillar"]
+
+[node name="Room02" instance=ExtResource("1_base")]
+
+[node name="Pillar" parent="Obstacles" instance=ExtResource("3_pillar")]
+position = Vector2(220, 200)
+
+[node name="Pillar2" parent="Obstacles" instance=ExtResource("3_pillar")]
+position = Vector2(420, 200)
+
+[node name="CogTurret" parent="Enemies" instance=ExtResource("2_turret")]
+position = Vector2(200, 100)
+
+[node name="CogTurret2" parent="Enemies" instance=ExtResource("2_turret")]
+position = Vector2(440, 100)

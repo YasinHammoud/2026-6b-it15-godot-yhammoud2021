@@ -21,8 +21,12 @@ and Godot will pick it up. No code or scene changes are needed.
 | `bullets/player_bullet.png` | 6x6 | centre | `scenes/bullets/player_bullet.tscn` | Rotated to face its flight direction (right = forward). |
 | `bullets/enemy_bullet.png` | 8x8 | centre | `scenes/bullets/enemy_bullet.tscn` | Same as above. |
 | `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |
-| `rooms/floor_tile.png` | 64x64 | top-left | `scenes/rooms/test_room.tscn` (Floor) | Tiled across the floor, so it must tile seamlessly. |
-| `rooms/wall_tile.png` | 16x16 | top-left | `scenes/rooms/test_room.tscn` (Walls) | Tiled along all four walls (walls are 16 px thick). |
+| `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Spins, faster in later phases. Hitbox is a 26 px radius circle. |
+| `rooms/floor_tile.png` | 64x64 | top-left | `scenes/rooms/room_base.tscn` (Floor) | Tiled across the floor, so it must tile seamlessly. |
+| `rooms/wall_tile.png` | 16x16 | top-left | `scenes/rooms/room_base.tscn` (Walls) | Tiled along all four walls (walls are 16 px thick). |
+| `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Exit door in the top wall while enemies are alive. |
+| `rooms/door_open.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Same door once the room is cleared. The player walks up through it. |
+| `rooms/pillar.png` | 24x24 | centre | `scenes/rooms/pillar.tscn` | Solid cover; blocks bullets. |
 
 ## Wristwatch HUD (`assets/ui/wristwatch/`)
 
@@ -37,3 +41,10 @@ and Godot will pick it up. No code or scene changes are needed.
 
 The outer end of each tick sits 22 px from the dial centre (`tick_radius` on the
 Wristwatch node in `ui/hud/hud.tscn`). Change that number if your dial is a different size.
+
+## Boss health bar (`assets/ui/boss_bar/`)
+
+| File | Size | Pivot | Notes |
+|---|---|---|---|
+| `under.png` | 200x8 | top-left | Empty bar / frame, always shown. |
+| `fill.png` | 200x8 | top-left | Full bar. It gets cropped from the right as the boss loses HP. |

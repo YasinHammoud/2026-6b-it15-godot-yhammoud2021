@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://scripts/stages/stage_data.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/start_room.tscn" id="2_start"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_01.tscn" id="3_r1"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_02.tscn" id="4_r2"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_03.tscn" id="5_r3"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/boss_room.tscn" id="6_boss"]
+
+[resource]
+script = ExtResource("1_stage")
+display_name = "Stage 1"
+start_room = ExtResource("2_start")
+rooms = Array[PackedScene]([ExtResource("3_r1"), ExtResource("4_r2"), ExtResource("5_r3")])
+boss_room = ExtResource("6_boss")
+clear_refill_ticks = 1
