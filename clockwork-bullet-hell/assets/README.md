@@ -67,6 +67,6 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `fill.png` | 200x8 | top-left | Full bar. It gets cropped from the right as the boss loses HP. |
 
 ## Main menu (`assets/ui/menu/`)
-| File | Size | Pivot | Used in | Notes |
+| File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background. The title is a Label for now and the buttons use the default theme. |
