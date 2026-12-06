@@ -12,14 +12,20 @@ The design is in `docs/GDD.md` and the art spec is in `assets/README.md`.
 - Input: WASD/arrows move, mouse aims, LMB shoots, Space/RMB dashes, Q uses the watch, R restarts.
 
 ## How a stage plays
-`scenes/stages/stage.tscn` is the main scene. It plays `data/stages/stage_1.tres` in this order: the start room, then the combat rooms in order, then the boss room.
-The player and HUD belong to the stage, so HP carries over between rooms. Each room has a locked exit door in the top wall. It opens when every node under `Enemies` has died, and walking through it fades to the next room. Clearing a room refills 1 tick. Beating the boss room shows "Stage clear".
+Everything is a real scene placed in the editor, so you can see the whole stage in the 2D view.
+`scenes/stages/stage.tscn` is the main scene, and every room is placed in it as an instance:
+- `Rooms/StartRoom` is where every run begins.
+- `Rooms/Pool` holds all the combat rooms. Each run picks `rooms_per_run` (3) of them at random and plays them in shuffled order.
+- `Rooms/BossRooms` holds one room per boss. Each run picks one of them at random.
+- Set `run_seed` on the Stage node to replay the same order. 0 means a new random order every run.
+
+Only the current room runs, and the camera jumps to it. The player and HUD belong to the stage, so HP carries over between rooms. Each room has a locked exit door in the top wall. It opens when every node under `Enemies` has died, and walking through it fades to the next room. Clearing a room refills 1 tick. Beating the boss room shows "Stage clear".
 
 ## Where things are
 | Path | What |
 |---|---|
-| `scenes/stages/`, `scripts/stages/` | `Stage` (loads rooms, fades, refills) and `StageData` (room list). |
-| `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`), `start_room`, `room_01..03`, `boss_room`, plus `door.tscn` and `pillar.tscn`. |
+| `scenes/stages/`, `scripts/stages/` | `Stage`: all rooms placed in it, `build_run()` picks the order, plus fades and refills. |
+| `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`), `start_room`, `room_01..04`, `boss_room`, plus `door.tscn` and `pillar.tscn`. |
 | `scripts/rooms/` | `Room` (counts enemies, opens the door) and `Door`. |
 | `scenes/bosses/`, `scripts/bosses/` | `Boss` (multi-phase), `BossData` and `BossPhase`. First boss: The Mainspring. |
 | `scenes/enemies/`, `scripts/enemies/` | `Enemy` (Cog Turret), `EnemyData`, `AttackData`, and `BulletEmitter` (ring, spiral, fan). |
@@ -29,15 +35,15 @@ The player and HUD belong to the stage, so HP carries over between rooms. Each r
 | `scenes/watches/`, `scripts/watches/` | `WatchData`, the `WatchAbility` base, and the Pocket Bellows blast. |
 | `scripts/components/health.gd` | `Health`: HP in ticks, i-frames, and `spend()`, which never takes the last tick. |
 | `ui/hud/` | HUD: wristwatch health, room counter, boss bar, messages (scenes and scripts together). |
-| `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `bosses/`, `watches/`, `stages/`. |
+| `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs plus `README.md` (sizes, pivots). |
 
 ## Adding things
-- **Room:** in the editor, create a New Inherited Scene from `scenes/rooms/room_base.tscn`. Add enemies under `Enemies` and pillars under `Obstacles`, then add the room to `rooms` in `data/stages/stage_1.tres`.
+- **Room:** in the editor, create a New Inherited Scene from `scenes/rooms/room_base.tscn`. Add enemies under `Enemies` and pillars under `Obstacles`. Then drag the room scene into `stage.tscn` under `Rooms/Pool` and place it next to the others. A new boss room goes under `Rooms/BossRooms`.
 - **Enemy:** a new `EnemyData` `.tres` with its `AttackData`, a scene in `scenes/enemies/`, and art at `assets/sprites/enemies/<name>.png`.
 - **Boss:** a new `BossData` `.tres` with one `BossPhase` per phase. Each phase has its own `AttackData` and a `start_fraction` saying at what share of HP it begins. Also add a scene in `scenes/bosses/` and art at `assets/sprites/bosses/<name>.png`.
 - **Watch:** a new `WatchData` `.tres` in `data/watches/`, plus an ability scene whose root extends `WatchAbility`.
 
 ## Status (Dec 2026)
-- Done: player movement, shooting and dash, the wristwatch HP bar, the Pocket Bellows watch, the Cog Turret enemy, room flow with locked doors (start room, 3 combat rooms, boss room), and the first boss, The Mainspring, with 3 phases that get faster.
-- Next: the second and third watches, then the run loop (death screen, boss picked at random from a roster), then a second enemy type.
+- Done: player movement, shooting and dash, the wristwatch HP bar, the Pocket Bellows watch, the Cog Turret enemy, room flow with locked doors (start room, 3 random rooms out of 4, then a boss room), and the first boss, The Mainspring, with 3 phases that get faster.
+- Next: the second and third watches, then the run loop (death screen, more bosses in the roster), then a second enemy type.

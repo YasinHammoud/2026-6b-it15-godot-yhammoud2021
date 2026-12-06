@@ -1,19 +1,48 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/stages/stage.gd" id="1_stage"]
-[ext_resource type="Resource" path="res://data/stages/stage_1.tres" id="2_data"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
-[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/start_room.tscn" id="2_start"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_01.tscn" id="3_r1"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_02.tscn" id="4_r2"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_03.tscn" id="5_r3"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_04.tscn" id="9_r4"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/boss_room.tscn" id="6_boss"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_hud"]
 
 [node name="Stage" type="Node2D"]
 script = ExtResource("1_stage")
-data = ExtResource("2_data")
 
-[node name="RoomSlot" type="Node2D" parent="."]
+[node name="Rooms" type="Node2D" parent="."]
 
-[node name="Player" parent="." instance=ExtResource("3_player")]
+[node name="StartRoom" parent="Rooms" instance=ExtResource("2_start")]
 
-[node name="Hud" parent="." instance=ExtResource("4_hud")]
+[node name="Pool" type="Node2D" parent="Rooms"]
+position = Vector2(0, -400)
+
+[node name="Room01" parent="Rooms/Pool" instance=ExtResource("3_r1")]
+
+[node name="Room02" parent="Rooms/Pool" instance=ExtResource("4_r2")]
+position = Vector2(680, 0)
+
+[node name="Room03" parent="Rooms/Pool" instance=ExtResource("5_r3")]
+position = Vector2(1360, 0)
+
+[node name="Room04" parent="Rooms/Pool" instance=ExtResource("9_r4")]
+position = Vector2(2040, 0)
+
+[node name="BossRooms" type="Node2D" parent="Rooms"]
+position = Vector2(0, -800)
+
+[node name="MainspringRoom" parent="Rooms/BossRooms" instance=ExtResource("6_boss")]
+
+[node name="Player" parent="." instance=ExtResource("7_player")]
+position = Vector2(320, 316)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Hud" parent="." instance=ExtResource("8_hud")]
 
 [node name="Fade" type="CanvasLayer" parent="."]
 layer = 10

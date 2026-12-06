@@ -16,6 +16,7 @@ var enemies_left: int = 0
 
 
 func _ready() -> void:
+	add_to_group(&"rooms")
 	_door.entered.connect(exited.emit)
 	for child in _enemies.get_children():
 		if child.has_signal("died"):
@@ -23,6 +24,16 @@ func _ready() -> void:
 			child.died.connect(_on_enemy_died)
 	if enemies_left == 0:
 		_door.open()
+
+
+## Only the current room runs; the others are paused (but still visible in the editor).
+func set_active(active: bool) -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+
+
+## Centre of the room in world space (rooms are 640x360, origin top-left).
+func get_center() -> Vector2:
+	return global_position + Vector2(320, 180)
 
 
 ## Enemies (and bosses) in this room, for the HUD.

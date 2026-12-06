@@ -1,25 +1,38 @@
 class_name Stage
 extends Node2D
-## Plays a StageData: loads one room at a time, keeps the player (and HP)
-## between rooms, and fades between them when the player takes the exit door.
+## A stage is one scene with every room placed in it (see stage.tscn), so all
+## rooms are visible in the editor. Each run plays: Rooms/StartRoom, then
+## `rooms_per_run` rooms picked at random from Rooms/Pool, then one boss room
+## picked at random from Rooms/BossRooms. Only the current room runs; the exit
+## door fades to the next room and moves the camera there.
 
-@export var data: StageData
+@export var display_name: String = "Stage 1"
+@export var rooms_per_run: int = 3
+## 0 = a new random order every run; any other number replays the same run.
+@export var run_seed: int = 0
+## Ticks given back each time a room is cleared (see GDD).
+@export var clear_refill_ticks: int = 1
 @export var fade_time: float = 0.25
 
 var room: Room
 var room_index: int = -1
+var _rooms: Array[Room] = []
 var _busy: bool = false
 
 @onready var _player: Player = $Player
+@onready var _camera: Camera2D = $Camera2D
 @onready var _hud: Hud = $Hud
-@onready var _room_slot: Node2D = $RoomSlot
 @onready var _fade: ColorRect = $Fade/ColorRect
 
 
 func _ready() -> void:
+	_rooms = build_run()
+	for r in _rooms:
+		r.cleared.connect(_on_room_cleared)
+		r.exited.connect(_on_room_exited)
 	_hud.bind(_player)
 	_player.died.connect(_on_player_died)
-	_load_room(0)
+	_enter_room(0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -27,17 +40,44 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 
-func _load_room(index: int) -> void:
-	if room:
-		room.queue_free()
+## Picks this run's room order: start room, shuffled pool rooms, one boss room.
+func build_run() -> Array[Room]:
+	var rng := RandomNumberGenerator.new()
+	if run_seed != 0:
+		rng.seed = run_seed
+	else:
+		rng.randomize()
+	var pool := _rooms_under($Rooms/Pool)
+	for i in range(pool.size() - 1, 0, -1):  # Fisher-Yates shuffle
+		var j: int = rng.randi_range(0, i)
+		var swap: Room = pool[i]
+		pool[i] = pool[j]
+		pool[j] = swap
+	var bosses := _rooms_under($Rooms/BossRooms)
+	var run: Array[Room] = [$Rooms/StartRoom as Room]
+	run.append_array(pool.slice(0, mini(rooms_per_run, pool.size())))
+	run.append(bosses[rng.randi_range(0, bosses.size() - 1)])
+	return run
+
+
+func _rooms_under(parent: Node) -> Array[Room]:
+	var found: Array[Room] = []
+	for child in parent.get_children():
+		if child is Room:
+			found.append(child)
+	return found
+
+
+func _enter_room(index: int) -> void:
 	_clear_bullets()
 	room_index = index
-	room = data.room_at(index).instantiate()
-	_room_slot.add_child(room)
+	room = _rooms[index]
+	for r: Room in get_tree().get_nodes_in_group(&"rooms"):
+		r.set_active(r == room)
 	_player.global_position = room.spawn.global_position
-	room.cleared.connect(_on_room_cleared)
-	room.exited.connect(_on_room_exited)
-	_hud.set_room_label("%s  -  room %d / %d" % [data.display_name, index + 1, data.room_count()])
+	_camera.global_position = room.get_center()
+	_camera.reset_smoothing()
+	_hud.set_room_label("%s  -  room %d / %d" % [display_name, index + 1, _rooms.size()])
 	for enemy in room.get_enemies():
 		if enemy is Boss:
 			_hud.show_boss(enemy)
@@ -46,21 +86,21 @@ func _load_room(index: int) -> void:
 func _on_room_exited() -> void:
 	if _busy:
 		return
-	if data.room_at(room_index + 1) == null:
+	if room_index + 1 >= _rooms.size():
 		_hud.show_message("STAGE CLEAR\nPress R to play again")
 		return
 	_busy = true
 	var tween := create_tween()
 	tween.tween_property(_fade, "color:a", 1.0, fade_time)
-	tween.tween_callback(_load_room.bind(room_index + 1))
+	tween.tween_callback(_enter_room.bind(room_index + 1))
 	tween.tween_property(_fade, "color:a", 0.0, fade_time)
 	tween.tween_callback(func() -> void: _busy = false)
 
 
 func _on_room_cleared() -> void:
 	_clear_bullets()
-	_player.health.heal(data.clear_refill_ticks)
-	_hud.flash_message("ROOM CLEARED  +%d tick" % data.clear_refill_ticks)
+	_player.health.heal(clear_refill_ticks)
+	_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
 
 
 func _on_player_died() -> void:
