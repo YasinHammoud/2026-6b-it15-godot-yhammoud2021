@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WatchData" format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="PackedScene" path="res://scenes/watches/pocket_bellows_blast.tscn" id="2_blast"]
+
+[resource]
+script = ExtResource("1_watch")
+display_name = "Pocket Bellows"
+description = "Steam blast clears nearby bullets"
+tick_cost = 1
+cooldown = 0.6
+ability_scene = ExtResource("2_blast")
+radius = 90.0
+duration = 0.3

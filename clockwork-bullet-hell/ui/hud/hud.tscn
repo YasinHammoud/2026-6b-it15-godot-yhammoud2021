@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://ui/hud/wristwatch.gd" id="2_watch"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Wristwatch" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 64.0
+offset_bottom = 62.0
+mouse_filter = 2
+script = ExtResource("2_watch")
+
+[node name="WatchLabel" type="Label" parent="."]
+offset_left = 68.0
+offset_top = 18.0
+offset_right = 340.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[Q] Watch"
+
+[node name="Controls" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 340.0
+offset_right = 620.0
+offset_bottom = 356.0
+theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 0.7)
+theme_override_font_sizes/font_size = 8
+text = "WASD move   Mouse aim + shoot   Space / Right click dash   Q watch   R restart"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="."]
+visible = false
+offset_top = 150.0
+offset_right = 640.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
