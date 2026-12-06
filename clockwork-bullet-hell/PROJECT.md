@@ -9,22 +9,30 @@ The design is in `docs/GDD.md` and the art spec is in `assets/README.md`.
 - Gameplay numbers live in `.tres` files under `data/`, not in scripts.
 - All art is PNGs in `assets/` (see `assets/README.md`). Nothing is drawn in code.
 - Collision layers: 1 world, 2 player, 3 enemies, 4 player bullets, 5 enemy bullets.
-- Input: WASD/arrows move, mouse aims, LMB shoots, Space/RMB dashes, Q uses the watch, R restarts.
+- Input: WASD/arrows move, mouse aims, LMB shoots, Space/RMB dashes, Q uses the watch, Esc/P pauses, R restarts.
+
+## Game state
+`scenes/main.tscn` is the Main Scene. It holds the stage, and its `main.gd` calls `GameState.start_game()`.
+`scripts/game_state.gd` is the autoload `GameState`: `State` (MENU, PLAYING, PAUSED, GAME_OVER, WON), score, and health (`START_HEALTH` = the 12 wristwatch ticks). It emits `state_changed`, `score_changed` and `health_changed`, and handles the pause and restart keys (it runs while paused).
+- The player's `Health` reports every change to `GameState.set_health()` and follows `health_changed` back, so `damage_player()` moves the wristwatch too. 0 ticks calls `game_over()`.
+- Every kill adds its `score` from `EnemyData`/`BossData` (rooms emit `enemy_killed`). Killing a boss calls `win()`.
+- The HUD shows the score and a PAUSED / GAME OVER / YOU WIN label from `state_changed`. R reloads the scene, which starts a new run.
 
 ## How a stage plays
 Everything is a real scene placed in the editor, so you can see the whole stage in the 2D view.
-`scenes/stages/stage.tscn` is the main scene, and every room is placed in it as an instance:
+`scenes/stages/stage.tscn` is placed in `main.tscn`, and every room is placed in it as an instance:
 - `Rooms/StartRoom` is where every run begins.
 - `Rooms/Pool` holds all the combat rooms. Each run picks `rooms_per_run` (3) of them at random and plays them in shuffled order.
 - `Rooms/BossRooms` holds one room per boss. Each run picks one of them at random.
 - Enemies change every run too. Each combat room has `EnemySlot` nodes under `Enemies`, and each slot holds the enemy scenes that may appear there, all placed and visible in the editor. Every run the room fills a random number of slots, between its `min_enemies` and `max_enemies`, and keeps one enemy in each filled slot. The enemy is picked by its `spawn_weight` in its `EnemyData`. Enemies placed directly under `Enemies` (like the boss) always appear.
 - Set `run_seed` on the Stage node to replay the same rooms and enemies. 0 means a new random run every time.
 
-Only the current room runs, and the camera jumps to it. The player and HUD belong to the stage, so HP carries over between rooms. Each room has a locked exit door in the top wall. It opens when every node under `Enemies` has died, and walking through it fades to the next room. Clearing a room refills 1 tick. Beating the boss room shows "Stage clear".
+Only the current room runs, and the camera jumps to it. The player and HUD belong to the stage, so HP carries over between rooms. Each room has a locked exit door in the top wall. It opens when every node under `Enemies` has died, and walking through it fades to the next room. Clearing a room refills 1 tick. Beating the boss wins the run.
 
 ## Where things are
 | Path | What |
 |---|---|
+| `scenes/main.tscn`, `scripts/main.gd`, `scripts/game_state.gd` | Main Scene and the `GameState` autoload (state, score, health). |
 | `scenes/stages/`, `scripts/stages/` | `Stage`: all rooms placed in it, `build_run()` picks the order, plus fades and refills. |
 | `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`), `start_room`, `room_01..04`, `boss_room`, plus `door.tscn` and `pillar.tscn`. |
 | `scripts/rooms/` | `Room` (rolls its enemies, counts them, opens the door), `EnemySlot`, and `Door`. |
@@ -35,7 +43,8 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 | `scenes/bullets/`, `scripts/bullets/` | `Bullet`. Bullets are in group `enemy_bullets` or `player_bullets`. |
 | `scenes/watches/`, `scripts/watches/` | `WatchData`, the `WatchAbility` base, and the Pocket Bellows blast. |
 | `scripts/components/` | `Health` (HP in ticks, i-frames, and `spend()`, which never takes the last tick) and `RngUtil` (seeded shuffle). |
-| `ui/hud/` | HUD: wristwatch health, room counter, boss bar, messages (scenes and scripts together). |
+| `ui/hud/` | HUD: wristwatch health, room counter, score, boss bar, messages, state label (scenes and scripts together). |
+| `docs/` | `GDD.md` (design) and `PLAYTEST.md` (playtest notes for task 15.11). |
 | `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs plus `README.md` (sizes, pivots). |
 
@@ -46,5 +55,5 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 - **Watch:** a new `WatchData` `.tres` in `data/watches/`, plus an ability scene whose root extends `WatchAbility`.
 
 ## Status (Dec 2026)
-- Done: player movement, shooting and dash, the wristwatch HP bar, the Pocket Bellows watch, 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 4, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster.
-- Next: the second and third watches, then the run loop (death screen, more bosses in the roster).
+- Done: player movement, shooting and dash, the wristwatch HP bar, the Pocket Bellows watch, 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 4, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster. Prototype loop (task 15.11): GameState with score, pause, game over, win and restart.
+- Next: the second and third watches, then a main menu and more bosses in the roster.
