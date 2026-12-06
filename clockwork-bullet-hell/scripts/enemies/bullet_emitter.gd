@@ -1,59 +1,84 @@
 class_name BulletEmitter
 extends Node2D
-## Spawns bullet patterns: ring, aimed fan, and a timed two-armed spiral.
+## Fires the patterns of an AttackData in a loop while `active`.
+## Patterns: RING (all around), SPIRAL (timed, rotating arms), FAN (aimed at the player).
 
-var bullet_scene: PackedScene
-var speed: float = 90.0
-var damage: int = 1
+enum Pattern { RING, SPIRAL, FAN }
 
+var attack: AttackData
+var active: bool = false
+
+var _fire_timer: float = 1.0
+var _next: int = 0
 var _spiral_left: int = 0
 var _spiral_angle: float = 0.0
-var _spiral_step: float = 0.0
-var _spiral_interval: float = 0.07
 var _spiral_timer: float = 0.0
 
 
-func configure(data: EnemyData) -> void:
-	bullet_scene = data.bullet_scene
-	speed = data.bullet_speed
-	damage = data.bullet_damage
+## Switch attack. first_delay < 0 keeps the current timer.
+func set_attack(new_attack: AttackData, first_delay: float = -1.0) -> void:
+	attack = new_attack
+	_next = 0
+	if first_delay >= 0.0:
+		_fire_timer = first_delay
+
+
+func _process(delta: float) -> void:
+	_update_spiral(delta)
+	if not active or attack == null or attack.patterns.is_empty():
+		return
+	_fire_timer -= delta
+	if _fire_timer > 0.0:
+		return
+	_fire_timer = attack.fire_interval
+	_perform(attack.patterns[_next % attack.patterns.size()])
+	_next += 1
+
+
+func _perform(pattern: Pattern) -> void:
+	match pattern:
+		Pattern.RING:
+			var offset: float = randf() * TAU
+			for i in attack.ring_count:
+				fire(offset + TAU * i / attack.ring_count)
+		Pattern.SPIRAL:
+			_spiral_left = attack.spiral_shots
+			_spiral_angle = randf() * TAU
+			_spiral_timer = 0.0
+		Pattern.FAN:
+			_fan(_aim_angle())
 
 
 func fire(angle: float) -> void:
-	var bullet: Bullet = bullet_scene.instantiate()
-	bullet.setup(global_position, Vector2.RIGHT.rotated(angle) * speed, damage)
+	var bullet: Bullet = attack.bullet_scene.instantiate()
+	bullet.setup(global_position, Vector2.RIGHT.rotated(angle) * attack.bullet_speed, attack.bullet_damage)
 	get_tree().current_scene.add_child(bullet)
 
 
-func ring(count: int, offset: float = 0.0) -> void:
-	for i in count:
-		fire(offset + TAU * i / count)
-
-
-func fan(center: float, count: int, spread_degrees: float) -> void:
+func _fan(center: float) -> void:
+	var count: int = attack.fan_count
 	if count <= 1:
 		fire(center)
 		return
-	var spread: float = deg_to_rad(spread_degrees)
+	var spread: float = deg_to_rad(attack.fan_spread_degrees)
 	for i in count:
 		fire(center - spread / 2.0 + spread * i / (count - 1))
 
 
-func start_spiral(shots: int, step_degrees: float, interval: float) -> void:
-	_spiral_left = shots
-	_spiral_angle = randf() * TAU
-	_spiral_step = deg_to_rad(step_degrees)
-	_spiral_interval = interval
-	_spiral_timer = 0.0
-
-
-func _process(delta: float) -> void:
-	if _spiral_left <= 0:
+func _update_spiral(delta: float) -> void:
+	if _spiral_left <= 0 or attack == null:
 		return
 	_spiral_timer -= delta
 	while _spiral_timer <= 0.0 and _spiral_left > 0:
-		_spiral_timer += _spiral_interval
-		fire(_spiral_angle)
-		fire(_spiral_angle + PI)
-		_spiral_angle += _spiral_step
+		_spiral_timer += attack.spiral_interval
+		for arm in attack.spiral_arms:
+			fire(_spiral_angle + TAU * arm / attack.spiral_arms)
+		_spiral_angle += deg_to_rad(attack.spiral_step_degrees)
 		_spiral_left -= 1
+
+
+func _aim_angle() -> float:
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player == null:
+		return PI / 2.0
+	return global_position.angle_to_point(player.global_position)
