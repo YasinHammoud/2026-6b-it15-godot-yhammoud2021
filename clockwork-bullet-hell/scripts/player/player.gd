@@ -1,0 +1,82 @@
+class_name Player
+extends CharacterBody2D
+## Top-down player: WASD move, mouse aim/shoot, dash with i-frames, watch ability.
+
+signal died
+
+@export var stats: PlayerStats
+
+var _dash_left: float = 0.0
+var _dash_cooldown: float = 0.0
+var _dash_dir: Vector2 = Vector2.ZERO
+
+@onready var health: Health = $Health
+@onready var gun: Gun = $Gun
+@onready var watch_slot: WatchSlot = $WatchSlot
+@onready var _body: Node2D = $Body
+
+
+func _ready() -> void:
+	add_to_group("player")
+	health.max_hp = stats.max_hp
+	health.hit_invuln_time = stats.hit_invuln_time
+	health.reset()
+	health.died.connect(_on_died)
+
+
+func _physics_process(delta: float) -> void:
+	_dash_cooldown = maxf(_dash_cooldown - delta, 0.0)
+	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if is_dashing():
+		_dash_left -= delta
+		velocity = _dash_dir * stats.dash_speed
+		if _dash_left <= 0.0:
+			health.invincible = false
+	else:
+		velocity = input * stats.move_speed
+		if Input.is_action_just_pressed("dash") and _dash_cooldown <= 0.0:
+			_start_dash(input)
+	move_and_slide()
+
+
+func _process(_delta: float) -> void:
+	gun.aim_at(get_global_mouse_position())
+	if Input.is_action_pressed("shoot") and not is_dashing():
+		gun.try_fire()
+	if Input.is_action_just_pressed("watch_ability"):
+		watch_slot.use()
+	_update_look()
+
+
+func is_dashing() -> bool:
+	return _dash_left > 0.0
+
+
+## Called by enemy bullets. Returns false if the hit was ignored.
+func take_hit(amount: int) -> bool:
+	return health.take_damage(amount)
+
+
+func _start_dash(input: Vector2) -> void:
+	_dash_dir = input if input != Vector2.ZERO else global_position.direction_to(get_global_mouse_position())
+	_dash_left = stats.dash_time
+	_dash_cooldown = stats.dash_time + stats.dash_cooldown
+	health.invincible = true
+
+
+func _update_look() -> void:
+	if is_dashing():
+		_body.modulate = Color(0.6, 1.0, 1.0, 0.6)
+	elif health.is_invulnerable():
+		var blink: bool = int(Time.get_ticks_msec() / 80.0) % 2 == 0
+		_body.modulate = Color(1, 1, 1, 0.3 if blink else 1.0)
+	else:
+		_body.modulate = Color.WHITE
+
+
+func _on_died() -> void:
+	set_physics_process(false)
+	set_process(false)
+	collision_layer = 0
+	hide()
+	died.emit()

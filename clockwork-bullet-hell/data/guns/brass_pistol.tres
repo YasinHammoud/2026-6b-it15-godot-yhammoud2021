@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GunData" format=3]
+
+[ext_resource type="Script" path="res://scripts/guns/gun_data.gd" id="1_gun"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/player_bullet.tscn" id="2_bullet"]
+
+[resource]
+script = ExtResource("1_gun")
+display_name = "Brass Pistol"
+bullet_scene = ExtResource("2_bullet")
+fire_interval = 0.18
+bullet_speed = 300.0
+damage = 1
+spread_degrees = 4.0

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://data/player/player_stats.tres" id="2_stats"]
+[ext_resource type="Script" path="res://scripts/visuals/player_visual.gd" id="3_visual"]
+[ext_resource type="PackedScene" path="res://scenes/guns/gun.tscn" id="4_gun"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="5_health"]
+[ext_resource type="Script" path="res://scripts/player/watch_slot.gd" id="6_slot"]
+[ext_resource type="Resource" path="res://data/watches/pocket_bellows.tres" id="7_watch"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 6.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_player")
+stats = ExtResource("2_stats")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Body" type="Node2D" parent="."]
+script = ExtResource("3_visual")
+
+[node name="Gun" parent="." instance=ExtResource("4_gun")]
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("5_health")
+
+[node name="WatchSlot" type="Node" parent="." node_paths=PackedStringArray("health", "user")]
+script = ExtResource("6_slot")
+watch = ExtResource("7_watch")
+health = NodePath("../Health")
+user = NodePath("..")
