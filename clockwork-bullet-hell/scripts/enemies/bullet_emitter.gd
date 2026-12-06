@@ -24,6 +24,7 @@ func set_attack(new_attack: AttackData, first_delay: float = -1.0) -> void:
 
 
 func _process(delta: float) -> void:
+	delta *= TimeWarp.enemy_scale()
 	_update_spiral(delta)
 	if not active or attack == null or attack.patterns.is_empty():
 		return
@@ -45,6 +46,7 @@ func _perform(pattern: Pattern) -> void:
 			_spiral_left = attack.spiral_shots
 			_spiral_angle = randf() * TAU
 			_spiral_timer = 0.0
+			_fire_timer += attack.spiral_cooldown
 		Pattern.FAN:
 			_fan(_aim_angle())
 

@@ -1,0 +1,26 @@
+class_name TimeWarp
+extends RefCounted
+## Enemy-side time scale for slow-time watches. Enemies, bosses, their emitters
+## and enemy bullets multiply their delta by TimeWarp.enemy_scale(); the player
+## is never affected. Uses wall-clock time so it can't get stuck.
+
+static var _factor: float = 1.0
+static var _until_msec: int = 0
+
+
+## Slow enemies to `factor` (e.g. 0.35) for `seconds` real seconds.
+static func slow(factor: float, seconds: float) -> void:
+	_factor = clampf(factor, 0.0, 1.0)
+	_until_msec = Time.get_ticks_msec() + int(seconds * 1000.0)
+
+
+static func enemy_scale() -> float:
+	return _factor if is_slowed() else 1.0
+
+
+static func is_slowed() -> bool:
+	return Time.get_ticks_msec() < _until_msec
+
+
+static func reset() -> void:
+	_until_msec = 0

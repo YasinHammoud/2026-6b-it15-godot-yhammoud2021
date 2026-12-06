@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WatchData" format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="PackedScene" path="res://scenes/watches/tempo_regulator.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://assets/ui/watches/tempo_regulator.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_watch")
+display_name = "Tempo Regulator"
+description = "Slows enemies and their bullets for 4 s"
+tick_cost = 2
+cooldown = 5.0
+ability_scene = ExtResource("2_scene")
+icon = ExtResource("3_icon")
+duration = 4.0
+strength = 0.35

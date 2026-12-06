@@ -29,13 +29,14 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	emitter.active = player != null and player.visible
-	_time += delta
-	velocity = Vector2(cos(_time * 0.7) * current_phase().move_speed, 0.0)
+	var time_scale: float = TimeWarp.enemy_scale()
+	_time += delta * time_scale
+	velocity = Vector2(cos(_time * 0.7) * current_phase().move_speed * time_scale, 0.0)
 	move_and_slide()
 
 
 func _process(delta: float) -> void:
-	_body.rotation += delta * current_phase().spin_speed
+	_body.rotation += delta * current_phase().spin_speed * TimeWarp.enemy_scale()
 	_flash = maxf(_flash - delta, 0.0)
 	if _pause_left > 0.0:
 		_pause_left -= delta

@@ -2,8 +2,13 @@ class_name Gun
 extends Node2D
 ## Points at a target and spawns bullets described by GunData.
 
+## Emitted when the number of charged shots left changes (for the HUD).
+signal charged_shots_changed(count: int)
+
 @export var data: GunData
 
+var charged_shots: int = 0
+var _charge_multiplier: float = 2.0
 var _cooldown: float = 0.0
 
 @onready var _muzzle: Marker2D = $Muzzle
@@ -19,6 +24,13 @@ func aim_at(target: Vector2) -> void:
 	scale.y = -1.0 if absf(wrapf(rotation, -PI, PI)) > PI / 2.0 else 1.0
 
 
+## The next `count` shots pierce and deal `multiplier` times damage.
+func charge_shots(count: int, multiplier: float) -> void:
+	charged_shots = count
+	_charge_multiplier = multiplier
+	charged_shots_changed.emit(charged_shots)
+
+
 func try_fire() -> void:
 	if data == null or _cooldown > 0.0:
 		return
@@ -27,4 +39,8 @@ func try_fire() -> void:
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
 	var bullet: Bullet = data.bullet_scene.instantiate()
 	bullet.setup(_muzzle.global_position, direction * data.bullet_speed, data.damage)
+	if charged_shots > 0:
+		bullet.charge(_charge_multiplier)
+		charged_shots -= 1
+		charged_shots_changed.emit(charged_shots)
 	get_tree().current_scene.add_child(bullet)

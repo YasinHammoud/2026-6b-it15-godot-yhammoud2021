@@ -45,6 +45,9 @@ func _process(_delta: float) -> void:
 		gun.try_fire()
 	if Input.is_action_just_pressed("watch_ability"):
 		watch_slot.use()
+	for i in 3:
+		if Input.is_action_just_pressed("watch_%d" % (i + 1)):
+			watch_slot.select(i)
 	_update_look()
 
 

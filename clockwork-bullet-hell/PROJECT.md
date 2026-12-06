@@ -9,7 +9,7 @@ The design is in `docs/GDD.md` and the art spec is in `assets/README.md`.
 - Gameplay numbers live in `.tres` files under `data/`, not in scripts.
 - All art is PNGs in `assets/` (see `assets/README.md`). Nothing is drawn in code.
 - Collision layers: 1 world, 2 player, 3 enemies, 4 player bullets, 5 enemy bullets.
-- Input: WASD/arrows move, mouse aims, LMB shoots, Space/RMB dashes, Q uses the watch, R restarts.
+- Input: WASD/arrows move, mouse aims, LMB shoots, Space/RMB dashes, Q uses the active watch, 1-3 switch watches, R restarts.
 
 ## How a stage plays
 Everything is a real scene placed in the editor, so you can see the whole stage in the 2D view.
@@ -30,11 +30,11 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 | `scripts/rooms/` | `Room` (rolls its enemies, counts them, opens the door), `EnemySlot`, and `Door`. |
 | `scenes/bosses/`, `scripts/bosses/` | `Boss` (multi-phase), `BossData` and `BossPhase`. First boss: The Mainspring. |
 | `scenes/enemies/`, `scripts/enemies/` | `Enemy`, used by the Cog Turret (turret), Spring Hopper (fast chaser) and Steam Mortar (slow and tanky), plus `EnemyData`, `AttackData`, and `BulletEmitter` (ring, spiral, fan). |
-| `scenes/player/`, `scripts/player/` | Player (move, aim, dash), `PlayerStats`, `WatchSlot` (spends ticks on the watch). |
+| `scenes/player/`, `scripts/player/` | Player (move, aim, dash), `PlayerStats`, `WatchSlot` (holds the watches list and spends ticks on the active one). |
 | `scenes/guns/`, `scripts/guns/` | `Gun` node and `GunData` resource. |
-| `scenes/bullets/`, `scripts/bullets/` | `Bullet`. Bullets are in group `enemy_bullets` or `player_bullets`. |
-| `scenes/watches/`, `scripts/watches/` | `WatchData`, the `WatchAbility` base, and the Pocket Bellows blast. |
-| `scripts/components/` | `Health` (HP in ticks, i-frames, and `spend()`, which never takes the last tick) and `RngUtil` (seeded shuffle). |
+| `scenes/bullets/`, `scripts/bullets/` | `Bullet`. Bullets are in group `enemy_bullets` or `player_bullets`. Walls and pillars are found with a ray along each frame's motion, because the Area2D does not report static bodies. |
+| `scenes/watches/`, `scripts/watches/` | `WatchData`, the `WatchAbility` base, and the 3 watches: Pocket Bellows (1 tick, clears nearby bullets), Tempo Regulator (2 ticks, slows enemies and their bullets to 35% for 4 s), and Gearheart (3 ticks, the next 5 shots pierce and deal double damage). |
+| `scripts/components/` | `Health` (HP in ticks, i-frames, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
 | `ui/hud/` | HUD: wristwatch health, room counter, boss bar, messages (scenes and scripts together). |
 | `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs plus `README.md` (sizes, pivots). |
@@ -43,8 +43,8 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 - **Room:** in the editor, create a New Inherited Scene from `scenes/rooms/room_base.tscn`. Add pillars under `Obstacles`. Under `Enemies`, add `Node2D`s with the `enemy_slot.gd` script and drop one or more enemy scenes into each, then set `min_enemies` and `max_enemies` on the room. Then drag the room scene into `stage.tscn` under `Rooms/Pool` and place it next to the others. A new boss room goes under `Rooms/BossRooms`.
 - **Enemy:** a new `EnemyData` `.tres` with its `AttackData`, a scene in `scenes/enemies/`, and art at `assets/sprites/enemies/<name>.png`.
 - **Boss:** a new `BossData` `.tres` with one `BossPhase` per phase. Each phase has its own `AttackData` and a `start_fraction` saying at what share of HP it begins. Also add a scene in `scenes/bosses/` and art at `assets/sprites/bosses/<name>.png`.
-- **Watch:** a new `WatchData` `.tres` in `data/watches/`, plus an ability scene whose root extends `WatchAbility`.
+- **Watch:** a new `WatchData` `.tres` in `data/watches/`, an ability scene whose root extends `WatchAbility` (`activate(data, user)`), and an icon in `assets/ui/watches/`. Then add the `.tres` to `watches` on the Player's `WatchSlot`.
 
 ## Status (Dec 2026)
-- Done: player movement, shooting and dash, the wristwatch HP bar, the Pocket Bellows watch, 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 4, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster.
-- Next: the second and third watches, then the run loop (death screen, more bosses in the roster).
+- Done: player movement, shooting and dash, the wristwatch HP bar, 3 watches (Pocket Bellows, Tempo Regulator, Gearheart), 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 4, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster.
+- Next: pickups and the run loop (death screen, more bosses in the roster), then finding or choosing watches during a run instead of switching with 1-3.

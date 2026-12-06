@@ -26,6 +26,7 @@ var _busy: bool = false
 
 
 func _ready() -> void:
+	TimeWarp.reset()  # a restart never inherits a running slow-time
 	var rng := make_rng()
 	_rooms = build_run(rng)
 	for r in _rooms:
