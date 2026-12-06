@@ -18,6 +18,8 @@ and Godot will pick it up. No code or scene changes are needed.
 | `player/player.png` | 16x16 | centre | `scenes/player/player.tscn` (Body) | Top-down, does not rotate. |
 | `guns/brass_pistol.png` | 16x10 | left edge, 4 px from top | `scenes/guns/gun.tscn` | Draw it pointing **right**. The pivot is the hand; the muzzle is at x=16. The game flips it when aiming left. |
 | `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Slowly spins in game. |
+| `enemies/spring_hopper.png` | 16x16 | centre | `scenes/enemies/spring_hopper.tscn` (Body) | Small fast chaser. Does not spin. Hitbox radius is 7 px. |
+| `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Slow and tanky. Spins very slowly. Hitbox radius is 13 px. |
 | `bullets/player_bullet.png` | 6x6 | centre | `scenes/bullets/player_bullet.tscn` | Rotated to face its flight direction (right = forward). |
 | `bullets/enemy_bullet.png` | 8x8 | centre | `scenes/bullets/enemy_bullet.tscn` | Same as above. |
 | `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |

@@ -26,8 +26,10 @@ var _busy: bool = false
 
 
 func _ready() -> void:
-	_rooms = build_run()
+	var rng := make_rng()
+	_rooms = build_run(rng)
 	for r in _rooms:
+		r.prepare(rng)  # roll this run's enemies
 		r.cleared.connect(_on_room_cleared)
 		r.exited.connect(_on_room_exited)
 	_hud.bind(_player)
@@ -40,19 +42,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 
-## Picks this run's room order: start room, shuffled pool rooms, one boss room.
-func build_run() -> Array[Room]:
+## One RNG for the whole run, so `run_seed` replays rooms and enemies exactly.
+func make_rng() -> RandomNumberGenerator:
 	var rng := RandomNumberGenerator.new()
 	if run_seed != 0:
 		rng.seed = run_seed
 	else:
 		rng.randomize()
+	return rng
+
+
+## Picks this run's room order: start room, shuffled pool rooms, one boss room.
+func build_run(rng: RandomNumberGenerator) -> Array[Room]:
 	var pool := _rooms_under($Rooms/Pool)
-	for i in range(pool.size() - 1, 0, -1):  # Fisher-Yates shuffle
-		var j: int = rng.randi_range(0, i)
-		var swap: Room = pool[i]
-		pool[i] = pool[j]
-		pool[j] = swap
+	RngUtil.shuffle(pool, rng)
 	var bosses := _rooms_under($Rooms/BossRooms)
 	var run: Array[Room] = [$Rooms/StartRoom as Room]
 	run.append_array(pool.slice(0, mini(rooms_per_run, pool.size())))
