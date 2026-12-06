@@ -9,11 +9,11 @@ The design is in `docs/GDD.md` and the art spec is in `assets/README.md`.
 - Gameplay numbers live in `.tres` files under `data/`, not in scripts.
 - All art is PNGs in `assets/` (see `assets/README.md`). Nothing is drawn in code.
 - Collision layers: 1 world, 2 player, 3 enemies, 4 player bullets, 5 enemy bullets.
-- Input: WASD/arrows move, mouse aims, LMB shoots, Space/RMB dashes, Q uses the active watch, 1-3 switch watches, Esc/P pauses, R restarts.
+- Input: WASD/arrows move, mouse aims, LMB shoots, Space/RMB dashes, Q uses the active watch, 1-3 switch watches, Esc/P pauses, R restarts, M goes to the menu (when paused or after a run).
 
 ## Game state
-`scenes/main.tscn` is the Main Scene. It holds the stage, and its `main.gd` calls `GameState.start_game()`.
-`scripts/game_state.gd` is the autoload `GameState`: `State` (MENU, PLAYING, PAUSED, GAME_OVER, WON), score, and health (`START_HEALTH` = the 12 wristwatch ticks). It emits `state_changed`, `score_changed` and `health_changed`, and handles the pause and restart keys (it runs while paused).
+`ui/menu/main_menu.tscn` is the Main Scene: title, Play, Settings and Collectibles (both only show "coming soon" for now) and Quit. Play loads `scenes/main.tscn`, which holds the stage; its `main.gd` calls `GameState.start_game()`.
+`scripts/game_state.gd` is the autoload `GameState`: `State` (MENU, PLAYING, PAUSED, GAME_OVER, WON), score, and health (`START_HEALTH` = the 12 wristwatch ticks). It emits `state_changed`, `score_changed` and `health_changed`, and handles the pause, restart and menu keys (it runs while paused). `play()` and `go_to_menu()` switch scenes; the menu calls `enter_menu()`.
 - The player's `Health` reports every change to `GameState.set_health()` and follows `health_changed` back, so `damage_player()` moves the wristwatch too. 0 ticks calls `game_over()`.
 - Every kill adds its `score` from `EnemyData`/`BossData` (rooms emit `enemy_killed`). Killing a boss calls `win()`.
 - The HUD shows the score and a PAUSED / GAME OVER / YOU WIN label from `state_changed`. R reloads the scene, which starts a new run.
@@ -24,19 +24,21 @@ Everything is a real scene placed in the editor, so you can see the whole stage 
 - `Rooms/StartRoom` is where every run begins.
 - `Rooms/Pool` holds all the combat rooms. Each run picks `rooms_per_run` (3) of them at random and plays them in shuffled order.
 - `Rooms/BossRooms` holds one room per boss. Each run picks one of them at random.
-- Enemies change every run too. Each combat room has `EnemySlot` nodes under `Enemies`, and each slot holds the enemy scenes that may appear there, all placed and visible in the editor. Every run the room fills a random number of slots, between its `min_enemies` and `max_enemies`, and keeps one enemy in each filled slot. The enemy is picked by its `spawn_weight` in its `EnemyData`. Enemies placed directly under `Enemies` (like the boss) always appear.
+- Enemies are rolled when you enter a room. Each combat room has `SpawnArea` nodes (Area2D rectangles you can see and resize in the editor) under `SpawnAreas`, and a `spawns` resource (`data/rooms/room_XX_spawns.tres`, a `RoomSpawns`): enemies per wave (`min_enemies`..`max_enemies`), `waves`, `wave_delay`, `min_player_distance`, and one `SpawnRule` per enemy type with its `weight` and `max_per_wave` for that room. Spots are random inside the areas, never inside or next to obstacles, never near the player's entry, and not on top of each other. Rooms with several waves show "WAVE n / m". Enemies placed directly under `Enemies` (like the boss) always appear.
+- Room rules now: 01 small (1-2), 02 hopper den (hoppers x3, 1 mortar max), 03 2 waves, 04 turret-heavy, 05 lanes with 2 waves, 06 arena swarm (3-5 per wave, 2 waves, hoppers x4), 07 mortars behind pillars, 08 bunker with 2 waves, 09 three waves.
 - Pickups: each enemy has a `drop_chance` in its `EnemyData`; what drops is picked from `data/pickups/drop_table.tres` (set on the Stage). Pickups: Tick Refill (+1 tick, stays on the floor at full health), Power Spring (x2 bullet damage for 8 s) and Brass Shield (blocks the next hit). They vanish after 12 s and when you leave the room.
 - Set `run_seed` on the Stage node to replay the same rooms and enemies. 0 means a new random run every time.
 
-Only the current room runs, and the camera jumps to it. The player and HUD belong to the stage, so HP carries over between rooms. Each room has a locked exit door in the top wall. It opens when every node under `Enemies` has died, and walking through it fades to the next room. Clearing a room refills 1 tick and has a 50% chance (`clear_drop_chance`) to drop a pickup in its centre. Beating the boss wins the run.
+Only the current room runs, and the camera jumps to it. The player and HUD belong to the stage, so HP carries over between rooms. Each room has a locked exit door in the top wall. It opens when every enemy of every wave has died, and walking through it fades to the next room. Clearing a room refills 1 tick and has a 50% chance (`clear_drop_chance`) to drop a pickup in its centre. Beating the boss wins the run.
 
 ## Where things are
 | Path | What |
 |---|---|
-| `scenes/main.tscn`, `scripts/main.gd`, `scripts/game_state.gd` | Main Scene and the `GameState` autoload (state, score, health). |
+| `ui/menu/` | Main menu (Main Scene). |
+| `scenes/main.tscn`, `scripts/main.gd`, `scripts/game_state.gd` | Game scene and the `GameState` autoload (state, score, health, scene switching). |
 | `scenes/stages/`, `scripts/stages/` | `Stage`: all rooms placed in it, `build_run()` picks the order, plus fades and refills. |
-| `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`), `start_room`, `room_01..09` (05 lanes, 06 open arena, 07 pillar field, 08 bunker, 09 cross), `boss_room`, plus `door.tscn`, `pillar.tscn` and the `low_wall_h`/`low_wall_v` cover walls (96x16). |
-| `scripts/rooms/` | `Room` (rolls its enemies, counts them, opens the door), `EnemySlot`, and `Door`. |
+| `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`, `SpawnAreas`), `start_room`, `room_01..09` (05 lanes, 06 open arena, 07 pillar field, 08 bunker, 09 cross), `boss_room`, plus `door.tscn`, `pillar.tscn` and the `low_wall_h`/`low_wall_v` cover walls (96x16). |
+| `scripts/rooms/` | `Room` (spawns its waves, counts enemies, opens the door), `RoomSpawns` + `SpawnRule` (the rules), `SpawnArea`, and `Door`. |
 | `scenes/bosses/`, `scripts/bosses/` | `Boss` (multi-phase), `BossData` and `BossPhase`. First boss: The Mainspring. |
 | `scenes/enemies/`, `scripts/enemies/` | `Enemy`, used by the Cog Turret (turret), Spring Hopper (fast chaser) and Steam Mortar (slow and tanky), plus `EnemyData`, `AttackData`, and `BulletEmitter` (ring, spiral, fan). |
 | `scenes/player/`, `scripts/player/` | Player (move, aim, dash), `PlayerStats`, `WatchSlot` (holds the watches list and spends ticks on the active one). |
@@ -47,11 +49,11 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 | `scripts/components/` | `Health` (HP in ticks, i-frames, `shield` hits, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
 | `ui/hud/` | HUD: wristwatch health, room counter, score, boss bar, messages, state label (scenes and scripts together). |
 | `docs/` | `GDD.md` (design) and `PLAYTEST.md` (playtest notes for task 15.11). |
-| `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `pickups/`, `bosses/`, `watches/`. |
+| `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `pickups/`, `rooms/` (spawn rules), `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs plus `README.md` (sizes, pivots). |
 
 ## Adding things
-- **Room:** in the editor, create a New Inherited Scene from `scenes/rooms/room_base.tscn`. Add pillars under `Obstacles`. Under `Enemies`, add `Node2D`s with the `enemy_slot.gd` script and drop one or more enemy scenes into each, then set `min_enemies` and `max_enemies` on the room. Then drag the room scene into `stage.tscn` under `Rooms/Pool` and place it next to the others. A new boss room goes under `Rooms/BossRooms`.
+- **Room:** in the editor, create a New Inherited Scene from `scenes/rooms/room_base.tscn`. Add pillars or cover walls under `Obstacles`. Under `SpawnAreas`, add `Area2D`s with the `spawn_area.gd` script and a `RectangleShape2D` where enemies may appear. Make a `RoomSpawns` `.tres` in `data/rooms/` (count, waves, one `SpawnRule` per enemy type) and set it as the room's `spawns`. Then drag the room scene into `stage.tscn` under `Rooms/Pool` and place it next to the others. A new boss room goes under `Rooms/BossRooms` with the boss placed under `Enemies`.
 - **Enemy:** a new `EnemyData` `.tres` with its `AttackData`, a scene in `scenes/enemies/`, and art at `assets/sprites/enemies/<name>.png`.
 - **Boss:** a new `BossData` `.tres` with one `BossPhase` per phase. Each phase has its own `AttackData` and a `start_fraction` saying at what share of HP it begins. Also add a scene in `scenes/bosses/` and art at `assets/sprites/bosses/<name>.png`.
 - **Pickup:** a new `PickupData` `.tres` in `data/pickups/`, a scene inherited from `scenes/pickups/pickup.tscn` with its PNG, then add it to `drop_table.tres`. A new kind also needs a case in `Player.apply_pickup()`.
@@ -60,4 +62,5 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 ## Status (Dec 2026)
 - Done: player movement, shooting and dash, the wristwatch HP bar, 3 watches (Pocket Bellows, Tempo Regulator, Gearheart), 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 9, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster. Game loop (task 15.11): GameState with score, pause, game over, win and restart.
 - Pickups (tick refill, damage boost, shield) and 9 combat room layouts.
-- Next: a main menu and more bosses in the roster, then finding or choosing watches during a run instead of switching with 1-3.
+- Also done: main menu (Settings and Collectibles are placeholders), random enemy spawns with per-room rules and waves.
+- Next: Settings and Collectibles screens, the clockwork/Renaissance theme pass (Da Vinci tank enemy), more bosses, then finding or choosing watches during a run instead of switching with 1-3.
