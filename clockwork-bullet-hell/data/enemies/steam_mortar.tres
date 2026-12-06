@@ -21,7 +21,6 @@ spiral_arms = 3
 script = ExtResource("1_enemy")
 display_name = "Steam Mortar"
 max_hp = 25
-spawn_weight = 0.6
 spin_speed = 0.3
 move_speed = 15.0
 keep_distance = 200.0

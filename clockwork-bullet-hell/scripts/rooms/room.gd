@@ -1,27 +1,37 @@
 class_name Room
 extends Node2D
-## One room of a stage. Under `Enemies` you can place enemies directly (always
-## there) or EnemySlot nodes (random per run, see prepare()). The exit door
-## stays locked until every enemy has died; rooms with no enemies open at once.
+## One room of a stage. Enemies come from two places:
+## - placed directly under `Enemies` (always there, e.g. the boss), and
+## - `spawns` (a RoomSpawns .tres): random count, type and position inside the
+##   placed `SpawnAreas`, in one or more waves, rolled from the run's seed.
+## The exit door stays locked until every wave has died.
 
-## Emitted once when the last enemy dies (not for empty rooms).
+## Emitted once when the last enemy of the last wave dies (not for empty rooms).
 signal cleared
 ## Emitted when the player walks through the open exit door.
 signal exited
 ## Emitted for every enemy (or boss) that dies here.
 signal enemy_killed(enemy: Node)
+## Emitted when a wave appears (only for rooms with more than one wave).
+signal wave_started(number: int, total: int)
 
-## How many EnemySlots get an enemy each run (capped by the number of slots).
-@export var min_enemies: int = 1
-@export var max_enemies: int = 3
+## Keeps spawned enemies this far from pillars and cover walls.
+const OBSTACLE_MARGIN: float = 14.0
+## Keeps spawned enemies this far from each other.
+const ENEMY_SPACING: float = 28.0
+
+@export var spawns: RoomSpawns
 
 var enemies_left: int = 0
+var wave: int = 0
 var _enemies_list: Array[Node] = []
-var _prepared: bool = false
+var _rng: RandomNumberGenerator
 var _started: bool = false
 
 @onready var spawn: Marker2D = $PlayerSpawn
 @onready var _enemies: Node2D = $Enemies
+@onready var _obstacles: Node2D = $Obstacles
+@onready var _spawn_areas: Node2D = $SpawnAreas
 @onready var _door: Door = $Door
 
 
@@ -30,18 +40,10 @@ func _ready() -> void:
 	_door.entered.connect(exited.emit)
 
 
-## Rolls this run's enemies: fills a random number of slots, each with one of
-## its alternatives, and empties the other slots.
+## Gives the room its own RNG from the run's, so a run_seed replays it.
 func prepare(rng: RandomNumberGenerator) -> void:
-	_prepared = true
-	var slots: Array = _enemies.get_children().filter(func(c: Node) -> bool: return c is EnemySlot)
-	RngUtil.shuffle(slots, rng)
-	var count: int = clampi(rng.randi_range(min_enemies, max_enemies), 0, slots.size())
-	for i in slots.size():
-		if i < count:
-			slots[i].keep_one(rng)
-		else:
-			slots[i].empty()
+	_rng = RandomNumberGenerator.new()
+	_rng.seed = rng.randi()
 
 
 ## Only the current room runs; the others are paused (but still visible in the editor).
@@ -56,7 +58,7 @@ func get_center() -> Vector2:
 	return global_position + Vector2(320, 180)
 
 
-## Enemies (and bosses) fighting in this room this run.
+## Enemies (and bosses) fighting in this room right now.
 func get_enemies() -> Array[Node]:
 	var alive: Array[Node] = []
 	for enemy in _enemies_list:
@@ -65,26 +67,107 @@ func get_enemies() -> Array[Node]:
 	return alive
 
 
+func total_waves() -> int:
+	return spawns.waves if spawns else 0
+
+
 func _start() -> void:
 	_started = true
-	if not _prepared:
+	if _rng == null:
 		var rng := RandomNumberGenerator.new()
 		rng.randomize()
 		prepare(rng)
 	for child in _enemies.get_children():
-		var group: Array = child.get_children() if child is EnemySlot else [child]
-		for enemy in group:
-			if enemy.has_signal("died"):
-				_enemies_list.append(enemy)
-				enemy.died.connect(_on_enemy_died)
-	enemies_left = _enemies_list.size()
-	if enemies_left == 0:
-		_door.open()
+		_track(child)
+	_next_wave()
+
+
+## Spawns the next wave, or opens the door when there is none left.
+func _next_wave() -> void:
+	if spawns and wave < spawns.waves:
+		wave += 1
+		_spawn_wave()
+		if spawns.waves > 1:
+			wave_started.emit(wave, spawns.waves)
+	if enemies_left > 0:
+		return
+	if spawns and wave < spawns.waves:
+		_next_wave()  # nothing fitted this wave; go on
+		return
+	_door.open()
+	if not _enemies_list.is_empty():
+		cleared.emit()
+
+
+func _spawn_wave() -> void:
+	var taken: Array[Vector2] = []
+	for scene in spawns.roll_wave(_rng):
+		var at: Variant = _find_spot(taken)
+		if at == null:
+			continue  # no free spot; skip rather than spawn inside cover
+		taken.append(at)
+		var enemy: Node2D = scene.instantiate()
+		enemy.position = (at as Vector2) - _enemies.global_position
+		_enemies.add_child(enemy)
+		_track(enemy)
+
+
+## A random free point in the spawn areas (bigger areas more often), or null.
+func _find_spot(taken: Array[Vector2]) -> Variant:
+	var areas: Array[SpawnArea] = []
+	var total: float = 0.0
+	for child in _spawn_areas.get_children():
+		if child is SpawnArea:
+			areas.append(child)
+			total += child.area()
+	if areas.is_empty():
+		return null
+	for attempt in 40:
+		var roll: float = _rng.randf() * total
+		var area: SpawnArea = areas.back()
+		for a in areas:
+			roll -= a.area()
+			if roll <= 0.0:
+				area = a
+				break
+		var point: Vector2 = area.random_point(_rng)
+		if _is_free(point, taken):
+			return point
+	return null
+
+
+func _is_free(point: Vector2, taken: Array[Vector2]) -> bool:
+	if point.distance_to(spawn.global_position) < spawns.min_player_distance:
+		return false
+	for other in taken:
+		if point.distance_to(other) < ENEMY_SPACING:
+			return false
+	for node in _obstacles.find_children("*", "CollisionShape2D", true, false):
+		var shape := node as CollisionShape2D
+		var rect_shape := shape.shape as RectangleShape2D
+		if rect_shape == null:
+			continue
+		var size: Vector2 = rect_shape.size
+		if Rect2(shape.global_position - size / 2.0, size).grow(OBSTACLE_MARGIN).has_point(point):
+			return false
+	return true
+
+
+func _track(enemy: Node) -> void:
+	if not enemy.has_signal("died"):
+		return
+	_enemies_list.append(enemy)
+	enemies_left += 1
+	enemy.died.connect(_on_enemy_died)
 
 
 func _on_enemy_died(enemy: Node) -> void:
 	enemy_killed.emit(enemy)
 	enemies_left -= 1
-	if enemies_left == 0:
-		_door.open()
-		cleared.emit()
+	if enemies_left > 0:
+		return
+	if spawns and wave < spawns.waves:
+		# Short breather; the timer stops while paused and is dropped if the room is freed.
+		get_tree().create_timer(spawns.wave_delay, false).timeout.connect(_next_wave)
+	else:
+		_next_wave()

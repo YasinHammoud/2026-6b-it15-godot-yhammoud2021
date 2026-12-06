@@ -1,17 +1,29 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="2_turret"]
+[ext_resource type="Resource" path="res://data/rooms/room_08_spawns.tres" id="20_spawns"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="21_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_pillar"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/spring_hopper.tscn" id="4_hopper"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="5_mortar"]
-[ext_resource type="Script" path="res://scripts/rooms/enemy_slot.gd" id="6_slot"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_h.tscn" id="7_wallh"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_v.tscn" id="8_wallv"]
 
+[sub_resource type="RectangleShape2D" id="Rect_area1"]
+size = Vector2(80, 70)
+
+[sub_resource type="RectangleShape2D" id="Rect_area2"]
+size = Vector2(120, 100)
+
+[sub_resource type="RectangleShape2D" id="Rect_area3"]
+size = Vector2(120, 100)
+
+[sub_resource type="RectangleShape2D" id="Rect_area4"]
+size = Vector2(120, 80)
+
+[sub_resource type="RectangleShape2D" id="Rect_area5"]
+size = Vector2(120, 80)
+
 [node name="Room08" instance=ExtResource("1_base")]
-min_enemies = 3
-max_enemies = 5
+spawns = ExtResource("20_spawns")
 
 [node name="WallH1" parent="Obstacles" instance=ExtResource("7_wallh")]
 position = Vector2(320, 232)
@@ -22,42 +34,57 @@ position = Vector2(264, 176)
 [node name="WallV2" parent="Obstacles" instance=ExtResource("8_wallv")]
 position = Vector2(376, 176)
 
-[node name="Slot1" type="Node2D" parent="Enemies"]
-position = Vector2(320, 190)
-script = ExtResource("6_slot")
+[node name="Area1" type="Area2D" parent="SpawnAreas"]
+position = Vector2(320, 180)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("21_area")
 
-[node name="CogTurret" parent="Enemies/Slot1" instance=ExtResource("2_turret")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
+shape = SubResource("Rect_area1")
 
-[node name="SteamMortar" parent="Enemies/Slot1" instance=ExtResource("5_mortar")]
+[node name="Area2" type="Area2D" parent="SpawnAreas"]
+position = Vector2(100, 90)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("21_area")
 
-[node name="Slot2" type="Node2D" parent="Enemies"]
-position = Vector2(90, 90)
-script = ExtResource("6_slot")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area2"]
+shape = SubResource("Rect_area2")
 
-[node name="SpringHopper" parent="Enemies/Slot2" instance=ExtResource("4_hopper")]
+[node name="Area3" type="Area2D" parent="SpawnAreas"]
+position = Vector2(540, 90)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("21_area")
 
-[node name="SteamMortar" parent="Enemies/Slot2" instance=ExtResource("5_mortar")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area3"]
+shape = SubResource("Rect_area3")
 
-[node name="Slot3" type="Node2D" parent="Enemies"]
-position = Vector2(550, 90)
-script = ExtResource("6_slot")
+[node name="Area4" type="Area2D" parent="SpawnAreas"]
+position = Vector2(100, 260)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("21_area")
 
-[node name="SpringHopper" parent="Enemies/Slot3" instance=ExtResource("4_hopper")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area4"]
+shape = SubResource("Rect_area4")
 
-[node name="SteamMortar" parent="Enemies/Slot3" instance=ExtResource("5_mortar")]
+[node name="Area5" type="Area2D" parent="SpawnAreas"]
+position = Vector2(540, 260)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("21_area")
 
-[node name="Slot4" type="Node2D" parent="Enemies"]
-position = Vector2(90, 280)
-script = ExtResource("6_slot")
-
-[node name="SpringHopper" parent="Enemies/Slot4" instance=ExtResource("4_hopper")]
-
-[node name="CogTurret" parent="Enemies/Slot4" instance=ExtResource("2_turret")]
-
-[node name="Slot5" type="Node2D" parent="Enemies"]
-position = Vector2(550, 280)
-script = ExtResource("6_slot")
-
-[node name="SpringHopper" parent="Enemies/Slot5" instance=ExtResource("4_hopper")]
-
-[node name="CogTurret" parent="Enemies/Slot5" instance=ExtResource("2_turret")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area5"]
+shape = SubResource("Rect_area5")

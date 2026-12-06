@@ -37,10 +37,11 @@ func _ready() -> void:
 	var rng := make_rng()
 	_rooms = build_run(rng)
 	for r in _rooms:
-		r.prepare(rng)  # roll this run's enemies
+		r.prepare(rng)  # each room gets its own seed for its spawns
 		r.cleared.connect(_on_room_cleared)
 		r.exited.connect(_on_room_exited)
 		r.enemy_killed.connect(_on_enemy_killed)
+		r.wave_started.connect(func(n: int, total: int) -> void: _hud.flash_message("WAVE %d / %d" % [n, total], 1.0))
 	_hud.bind(_player)
 	_enter_room(0)
 

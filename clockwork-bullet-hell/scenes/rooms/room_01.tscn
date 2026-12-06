@@ -1,36 +1,23 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="2_turret"]
+[ext_resource type="Resource" path="res://data/rooms/room_01_spawns.tres" id="20_spawns"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="21_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_pillar"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/spring_hopper.tscn" id="4_hopper"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="5_mortar"]
-[ext_resource type="Script" path="res://scripts/rooms/enemy_slot.gd" id="6_slot"]
+[sub_resource type="RectangleShape2D" id="Rect_area1"]
+size = Vector2(520, 140)
+
 
 [node name="Room01" instance=ExtResource("1_base")]
-min_enemies = 1
-max_enemies = 2
+spawns = ExtResource("20_spawns")
 
-[node name="Slot1" type="Node2D" parent="Enemies"]
+[node name="Area1" type="Area2D" parent="SpawnAreas"]
 position = Vector2(320, 110)
-script = ExtResource("6_slot")
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("21_area")
 
-[node name="CogTurret" parent="Enemies/Slot1" instance=ExtResource("2_turret")]
-
-[node name="SpringHopper" parent="Enemies/Slot1" instance=ExtResource("4_hopper")]
-
-[node name="Slot2" type="Node2D" parent="Enemies"]
-position = Vector2(180, 150)
-script = ExtResource("6_slot")
-
-[node name="CogTurret" parent="Enemies/Slot2" instance=ExtResource("2_turret")]
-
-[node name="SpringHopper" parent="Enemies/Slot2" instance=ExtResource("4_hopper")]
-
-[node name="Slot3" type="Node2D" parent="Enemies"]
-position = Vector2(460, 150)
-script = ExtResource("6_slot")
-
-[node name="CogTurret" parent="Enemies/Slot3" instance=ExtResource("2_turret")]
-
-[node name="SteamMortar" parent="Enemies/Slot3" instance=ExtResource("5_mortar")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
+shape = SubResource("Rect_area1")
