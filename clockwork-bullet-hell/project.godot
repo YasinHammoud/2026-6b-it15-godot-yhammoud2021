@@ -5,7 +5,7 @@ config_version=5
 
 [application]
 
-config/name="Clockwork Gungeon"
+config/name="Clockwork Bullet Hell"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]

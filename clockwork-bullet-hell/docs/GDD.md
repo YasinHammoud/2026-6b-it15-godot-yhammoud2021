@@ -1,4 +1,4 @@
-# Clockwork Gungeon: Game Design Doc (one page)
+# Clockwork Bullet Hell: Game Design Doc (one page)
 
 **Genre:** top-down bullet hell roguelite, room by room, boss focused.
 **Engine:** Godot 4. **Art:** pixel art, clockpunk (brass, gears, steam). **Deadline:** June 2027.

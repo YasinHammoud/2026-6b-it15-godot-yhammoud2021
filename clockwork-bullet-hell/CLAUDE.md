@@ -1,4 +1,4 @@
-# Clockwork Gungeon: conventions
+# Clockwork Bullet Hell: conventions
 
 Godot 4.7 project. Design lives in `docs/GDD.md`; read it before adding features. Keep replies and diffs small.
 
