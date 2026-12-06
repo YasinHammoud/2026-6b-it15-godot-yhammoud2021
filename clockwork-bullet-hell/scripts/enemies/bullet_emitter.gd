@@ -45,6 +45,7 @@ func _perform(pattern: Pattern) -> void:
 			_spiral_left = attack.spiral_shots
 			_spiral_angle = randf() * TAU
 			_spiral_timer = 0.0
+			_fire_timer += attack.spiral_cooldown
 		Pattern.FAN:
 			_fan(_aim_angle())
 

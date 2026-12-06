@@ -19,6 +19,8 @@ extends Resource
 @export var spiral_interval: float = 0.07
 ## Number of spiral arms, evenly spaced.
 @export var spiral_arms: int = 2
+## Extra cooldown after a spiral, added to fire_interval.
+@export var spiral_cooldown: float = 0.0
 @export_group("Fan")
 @export var fan_count: int = 5
 @export var fan_spread_degrees: float = 40.0

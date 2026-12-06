@@ -8,15 +8,16 @@
 script = ExtResource("2_attack")
 bullet_scene = ExtResource("3_bullet")
 patterns = Array[int]([0, 1, 2])
-fire_interval = 1.6
-bullet_speed = 90.0
+fire_interval = 2.0
+bullet_speed = 75.0
 bullet_damage = 1
-ring_count = 12
-spiral_shots = 18
+ring_count = 10
+spiral_shots = 12
 spiral_step_degrees = 23.0
-spiral_interval = 0.07
+spiral_interval = 0.08
 spiral_arms = 2
-fan_count = 5
+spiral_cooldown = 2.5
+fan_count = 3
 fan_spread_degrees = 40.0
 
 [resource]
