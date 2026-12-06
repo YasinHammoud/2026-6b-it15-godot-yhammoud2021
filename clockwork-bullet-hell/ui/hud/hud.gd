@@ -13,6 +13,8 @@ extends CanvasLayer
 @onready var _score_label: Label = $ScoreLabel
 @onready var _state_label: Label = $StateLabel
 @onready var _buff_label: Label = $BuffLabel
+@onready var _pause_menu: Control = $PauseMenu
+@onready var _settings_panel: Control = $SettingsPanel
 
 @onready var _watch_icon: TextureRect = $WatchIcon
 
@@ -28,6 +30,12 @@ func _ready() -> void:
 	GameState.score_changed.connect(_on_score_changed)
 	GameState.state_changed.connect(_on_state_changed)
 	_on_score_changed(GameState.score)
+	$PauseMenu/Resume.pressed.connect(GameState.toggle_pause)
+	$PauseMenu/Settings.pressed.connect(_open_settings)
+	$PauseMenu/MainMenu.pressed.connect(GameState.go_to_menu)
+	_settings_panel.closed.connect(_on_settings_closed)
+	Settings.changed.connect(_update_controls_hint)
+	_update_controls_hint()
 
 
 func bind(player: Player) -> void:
@@ -114,10 +122,34 @@ func _on_score_changed(new_score: int) -> void:
 	_score_label.text = "SCORE %d" % new_score
 
 
+## The hint at the bottom follows the player's key bindings.
+func _update_controls_hint() -> void:
+	var k := func(action: StringName) -> String: return Settings.event_label(Settings.primary_event(action))
+	$Controls.text = "%s%s%s%s move   %s shoot   %s dash   %s watch   %s/%s/%s switch   %s pause   %s restart" % [
+		k.call(&"move_up"), k.call(&"move_left"), k.call(&"move_down"), k.call(&"move_right"), k.call(&"shoot"), k.call(&"dash"),
+		k.call(&"watch_ability"), k.call(&"watch_1"), k.call(&"watch_2"), k.call(&"watch_3"), k.call(&"pause"), k.call(&"restart")]
+
+
+func _open_settings() -> void:
+	_pause_menu.hide()
+	_state_label.hide()
+	_settings_panel.open()
+
+
+func _on_settings_closed() -> void:
+	if GameState.state == GameState.State.PAUSED:
+		_state_label.show()
+		_pause_menu.show()
+		$PauseMenu/Resume.grab_focus()
+
+
 func _on_state_changed(new_state: int) -> void:
+	_pause_menu.visible = new_state == GameState.State.PAUSED
+	if _pause_menu.visible:
+		$PauseMenu/Resume.grab_focus()
 	match new_state:
 		GameState.State.PAUSED:
-			_state_label.text = "PAUSED\nEsc to resume   M for menu"
+			_state_label.text = "PAUSED"
 		GameState.State.GAME_OVER:
 			_state_label.text = "GAME OVER\nYour watch stopped.  Score %d\nR to restart   M for menu" % GameState.score
 		GameState.State.WON:

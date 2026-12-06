@@ -72,6 +72,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 ## Main menu (`assets/ui/menu/`)
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
+| `panel.png` | 24x24 | 9-slice, 6 px margins | `ui/menu/settings_panel.tscn` (Frame) | Frame behind the settings screen; stretched, so keep the border within 6 px. |
 | `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background. The title is a Label for now and the buttons use the default theme. |
 
 ## Effects (`assets/sprites/effects/`)

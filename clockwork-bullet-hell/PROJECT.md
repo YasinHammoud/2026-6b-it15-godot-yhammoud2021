@@ -12,15 +12,18 @@ The design is in `docs/GDD.md` and the art spec is in `assets/README.md`.
 - Input: WASD/arrows move, mouse aims, LMB shoots, Space/RMB dashes, Q uses the active watch, 1-3 switch watches, Esc/P pauses, R restarts, M goes to the menu (when paused or after a run).
 
 ## Game state
-`ui/menu/main_menu.tscn` is the Main Scene: title, Play, Settings and Collectibles (both only show "coming soon" for now) and Quit. Play loads `scenes/main.tscn`, which holds the stage; its `main.gd` calls `GameState.start_game()`.
+`ui/menu/main_menu.tscn` is the Main Scene: title, Play, Settings, Collectibles (only shows "coming soon" for now) and Quit. Play loads `scenes/main.tscn`, which holds the stage; its `main.gd` calls `GameState.start_game()`.
 `scripts/game_state.gd` is the autoload `GameState`: `State` (MENU, PLAYING, PAUSED, GAME_OVER, WON), score, and health (`START_HEALTH` = the 12 wristwatch ticks). It emits `state_changed`, `score_changed` and `health_changed`, and handles the pause, restart and menu keys (it runs while paused). `play()` and `go_to_menu()` switch scenes; the menu calls `enter_menu()`.
 - The player's `Health` reports every change to `GameState.set_health()` and follows `health_changed` back, so `damage_player()` moves the wristwatch too. 0 ticks calls `game_over()`.
 - Every kill adds its `score` from `EnemyData`/`BossData` (rooms emit `enemy_killed`). Killing a boss calls `win()`.
 - The HUD shows the score and a PAUSED / GAME OVER / YOU WIN label from `state_changed`. R reloads the scene, which starts a new run.
 
+## Settings
+`scripts/settings.gd` is the autoload `Settings`: master/music/effects volume and mute, fullscreen, window size (x1-x4 of 640x360, limited to the screen), VSync, show FPS (`ui/fps_counter.tscn`), screenshake strength, reduce flashes, and key bindings (`REBINDABLE`; rebinding replaces an action's first input, the rest stay). Saved to `user://settings.cfg` and applied on startup. The screen is `ui/menu/settings_panel.tscn` (tabs Audio, Video, Accessibility, Controls with reset), placed hidden in the main menu and in the HUD; the HUD's pause menu (Resume, Settings, Main menu) opens it. Esc or Back saves and closes. The HUD's controls hint follows the bindings.
+
 ## Game feel
-- `AudioManager` autoload (`scripts/audio/audio_manager.gd`): `AudioManager.play(&"name")` plays `assets/audio/sfx/<name>` on the `Sfx` bus (12 voices, small pitch jitter, the same sound at most every 35 ms); `music/theme` loops on the `Music` bus. `set_bus_volume()` is ready for the Settings screen. Win and game over sounds come from `GameState.state_changed`.
-- `ShakeCamera` (the stage's Camera2D): `Fx.shake(self, &"player_hit")` shakes by a named strength exported on the camera (player_hit, enemy_death, boss_hit, boss_phase, boss_death, ram_stun, volley, watch_ability). `ShakeCamera.shake_enabled` switches it off for the Settings screen.
+- `AudioManager` autoload (`scripts/audio/audio_manager.gd`): `AudioManager.play(&"name")` plays `assets/audio/sfx/<name>` on the `Sfx` bus (12 voices, small pitch jitter, the same sound at most every 35 ms); `music/theme` loops on the `Music` bus. Win and game over sounds come from `GameState.state_changed`.
+- `ShakeCamera` (the stage's Camera2D): `Fx.shake(self, &"player_hit")` shakes by a named strength exported on the camera (player_hit, enemy_death, boss_hit, boss_phase, boss_death, ram_stun, volley, watch_ability). `ShakeCamera.shake_scale` (set by Settings) scales every shake.
 - Flashes: enemies and bosses flash white when hit, the player flashes red, and `Fx.spawn()` adds the death puff and pickup flash scenes from `scenes/effects/` (`burst.gd`: grow and fade).
 
 ## How a stage plays
@@ -39,7 +42,7 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 ## Where things are
 | Path | What |
 |---|---|
-| `ui/menu/` | Main menu (Main Scene). |
+| `ui/menu/` | Main menu (Main Scene) and the settings panel. `ui/fps_counter.tscn` is the FPS overlay. |
 | `scenes/main.tscn`, `scripts/main.gd`, `scripts/game_state.gd` | Game scene and the `GameState` autoload (state, score, health, scene switching). |
 | `scenes/stages/`, `scripts/stages/` | `Stage`: all rooms placed in it, `build_run()` picks the order, plus fades and refills. |
 | `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`, `SpawnAreas`), `start_room`, `room_01..09` (05 lanes, 06 open arena, 07 pillar field, 08 bunker, 09 cross), `boss_room`, plus `door.tscn`, `pillar.tscn` and the `low_wall_h`/`low_wall_v` cover walls (96x16). |
@@ -68,5 +71,5 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 ## Status (Dec 2026)
 - Done: player movement, shooting and dash, the wristwatch HP bar, 3 watches (Pocket Bellows, Tempo Regulator, Gearheart), 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 9, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster. Game loop (task 15.11): GameState with score, pause, game over, win and restart.
 - Pickups (tick refill, damage boost, shield) and 9 combat room layouts.
-- Also done: main menu (Settings and Collectibles are placeholders), random enemy spawns with per-room rules and waves, second boss The Da Vinci Tank, polish (screenshake, hit flashes, placeholder sounds and music).
-- Next: Settings and Collectibles screens, the clockwork/Renaissance theme pass for the other enemies, more bosses, then finding or choosing watches during a run instead of switching with 1-3.
+- Also done: main menu (Settings and Collectibles are placeholders), random enemy spawns with per-room rules and waves, second boss The Da Vinci Tank, polish (screenshake, hit flashes, placeholder sounds and music), settings screen with saved options and key rebinding.
+- Next: Collectibles screen, the clockwork/Renaissance theme pass for the other enemies, more bosses, then finding or choosing watches during a run instead of switching with 1-3.
