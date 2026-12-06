@@ -23,7 +23,7 @@ Everything is a real scene placed in the editor, so you can see the whole stage 
 `scenes/stages/stage.tscn` is placed in `main.tscn`, and every room is placed in it as an instance:
 - `Rooms/StartRoom` is where every run begins.
 - `Rooms/Pool` holds all the combat rooms. Each run picks `rooms_per_run` (3) of them at random and plays them in shuffled order.
-- `Rooms/BossRooms` holds one room per boss. Each run picks one of them at random.
+- `Rooms/BossRooms` holds one room per boss: `MainspringRoom` and `DaVinciRoom`. Each run picks one of them at random (seeded by `run_seed`).
 - Enemies are rolled when you enter a room. Each combat room has `SpawnArea` nodes (Area2D rectangles you can see and resize in the editor) under `SpawnAreas`, and a `spawns` resource (`data/rooms/room_XX_spawns.tres`, a `RoomSpawns`): enemies per wave (`min_enemies`..`max_enemies`), `waves`, `wave_delay`, `min_player_distance`, and one `SpawnRule` per enemy type with its `weight` and `max_per_wave` for that room. Spots are random inside the areas, never inside or next to obstacles, never near the player's entry, and not on top of each other. Rooms with several waves show "WAVE n / m". Enemies placed directly under `Enemies` (like the boss) always appear.
 - Room rules now: 01 small (1-2), 02 hopper den (hoppers x3, 1 mortar max), 03 2 waves, 04 turret-heavy, 05 lanes with 2 waves, 06 arena swarm (3-5 per wave, 2 waves, hoppers x4), 07 mortars behind pillars, 08 bunker with 2 waves, 09 three waves.
 - Pickups: each enemy has a `drop_chance` in its `EnemyData`; what drops is picked from `data/pickups/drop_table.tres` (set on the Stage). Pickups: Tick Refill (+1 tick, stays on the floor at full health), Power Spring (x2 bullet damage for 8 s) and Brass Shield (blocks the next hit). They vanish after 12 s and when you leave the room.
@@ -39,8 +39,8 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 | `scenes/stages/`, `scripts/stages/` | `Stage`: all rooms placed in it, `build_run()` picks the order, plus fades and refills. |
 | `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`, `SpawnAreas`), `start_room`, `room_01..09` (05 lanes, 06 open arena, 07 pillar field, 08 bunker, 09 cross), `boss_room`, plus `door.tscn`, `pillar.tscn` and the `low_wall_h`/`low_wall_v` cover walls (96x16). |
 | `scripts/rooms/` | `Room` (spawns its waves, counts enemies, opens the door), `RoomSpawns` + `SpawnRule` (the rules), `SpawnArea`, and `Door`. |
-| `scenes/bosses/`, `scripts/bosses/` | `Boss` (multi-phase), `BossData` and `BossPhase`. First boss: The Mainspring. |
-| `scenes/enemies/`, `scripts/enemies/` | `Enemy`, used by the Cog Turret (turret), Spring Hopper (fast chaser) and Steam Mortar (slow and tanky), plus `EnemyData`, `AttackData`, and `BulletEmitter` (ring, spiral, fan). |
+| `scenes/bosses/`, `scripts/bosses/` | `Boss` (multi-phase; a `Turret` child spins instead of the body if present), `BossData` and `BossPhase`. Bosses: The Mainspring (sways and spins, rings and spirals) and The Da Vinci Tank (`DaVinciTank`: rolls towards you, its cannon turret fires `CANNON_VOLLEY` and aimed `SALVO`s, and every `ram_interval` s it stops, shows a red arrow and rams; hitting a wall stuns it. Phase 3 turns the turret the other way with longer volleys). |
+| `scenes/enemies/`, `scripts/enemies/` | `Enemy`, used by the Cog Turret (turret), Spring Hopper (fast chaser) and Steam Mortar (slow and tanky), plus `EnemyData`, `AttackData`, and `BulletEmitter` (ring, spiral, fan, cannon volley, salvo). |
 | `scenes/player/`, `scripts/player/` | Player (move, aim, dash), `PlayerStats`, `WatchSlot` (holds the watches list and spends ticks on the active one). |
 | `scenes/guns/`, `scripts/guns/` | `Gun` node and `GunData` resource. |
 | `scenes/bullets/`, `scripts/bullets/` | `Bullet`. Bullets are in group `enemy_bullets` or `player_bullets`. Walls and pillars are found with a ray along each frame's motion, because the Area2D does not report static bodies. |
@@ -62,5 +62,5 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 ## Status (Dec 2026)
 - Done: player movement, shooting and dash, the wristwatch HP bar, 3 watches (Pocket Bellows, Tempo Regulator, Gearheart), 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 9, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster. Game loop (task 15.11): GameState with score, pause, game over, win and restart.
 - Pickups (tick refill, damage boost, shield) and 9 combat room layouts.
-- Also done: main menu (Settings and Collectibles are placeholders), random enemy spawns with per-room rules and waves.
-- Next: Settings and Collectibles screens, the clockwork/Renaissance theme pass (Da Vinci tank enemy), more bosses, then finding or choosing watches during a run instead of switching with 1-3.
+- Also done: main menu (Settings and Collectibles are placeholders), random enemy spawns with per-room rules and waves, second boss The Da Vinci Tank.
+- Next: Settings and Collectibles screens, the clockwork/Renaissance theme pass for the other enemies, more bosses, then finding or choosing watches during a run instead of switching with 1-3.
