@@ -11,26 +11,40 @@ The design is in `docs/GDD.md` and the art spec is in `assets/README.md`.
 - Collision layers: 1 world, 2 player, 3 enemies, 4 player bullets, 5 enemy bullets.
 - Input: WASD/arrows move, mouse aims, LMB shoots, Space/RMB dashes, Q uses the watch, R restarts.
 
+## How a stage plays
+Everything is a real scene placed in the editor, so you can see the whole stage in the 2D view.
+`scenes/stages/stage.tscn` is the main scene, and every room is placed in it as an instance:
+- `Rooms/StartRoom` is where every run begins.
+- `Rooms/Pool` holds all the combat rooms. Each run picks `rooms_per_run` (3) of them at random and plays them in shuffled order.
+- `Rooms/BossRooms` holds one room per boss. Each run picks one of them at random.
+- Enemies change every run too. Each combat room has `EnemySlot` nodes under `Enemies`, and each slot holds the enemy scenes that may appear there, all placed and visible in the editor. Every run the room fills a random number of slots, between its `min_enemies` and `max_enemies`, and keeps one enemy in each filled slot. The enemy is picked by its `spawn_weight` in its `EnemyData`. Enemies placed directly under `Enemies` (like the boss) always appear.
+- Set `run_seed` on the Stage node to replay the same rooms and enemies. 0 means a new random run every time.
+
+Only the current room runs, and the camera jumps to it. The player and HUD belong to the stage, so HP carries over between rooms. Each room has a locked exit door in the top wall. It opens when every node under `Enemies` has died, and walking through it fades to the next room. Clearing a room refills 1 tick. Beating the boss room shows "Stage clear".
+
 ## Where things are
 | Path | What |
 |---|---|
-| `scenes/rooms/test_room.tscn` | Main scene: the test arena (walls, player, 2 enemies, HUD). |
+| `scenes/stages/`, `scripts/stages/` | `Stage`: all rooms placed in it, `build_run()` picks the order, plus fades and refills. |
+| `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`), `start_room`, `room_01..04`, `boss_room`, plus `door.tscn` and `pillar.tscn`. |
+| `scripts/rooms/` | `Room` (rolls its enemies, counts them, opens the door), `EnemySlot`, and `Door`. |
+| `scenes/bosses/`, `scripts/bosses/` | `Boss` (multi-phase), `BossData` and `BossPhase`. First boss: The Mainspring. |
+| `scenes/enemies/`, `scripts/enemies/` | `Enemy`, used by the Cog Turret (turret), Spring Hopper (fast chaser) and Steam Mortar (slow and tanky), plus `EnemyData`, `AttackData`, and `BulletEmitter` (ring, spiral, fan). |
 | `scenes/player/`, `scripts/player/` | Player (move, aim, dash), `PlayerStats`, `WatchSlot` (spends ticks on the watch). |
 | `scenes/guns/`, `scripts/guns/` | `Gun` node and `GunData` resource. |
-| `scenes/enemies/`, `scripts/enemies/` | `Enemy` (Cog Turret), `EnemyData`, `BulletEmitter` (ring, spiral, fan). |
-| `scenes/bullets/`, `scripts/bullets/` | `Bullet`. Enemy bullets are in group `enemy_bullets`. |
-| `scenes/watches/`, `scripts/watches/` | `WatchData`, `WatchAbility` base, Pocket Bellows blast. |
-| `scripts/components/health.gd` | `Health`: HP in ticks, i-frames, `spend()` never takes the last tick. |
-| `scripts/rooms/` | Room logic: counts enemies, refills 1 tick on clear. |
-| `ui/hud/` | HUD and wristwatch health bar (scenes and scripts together). |
-| `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `watches/`. |
+| `scenes/bullets/`, `scripts/bullets/` | `Bullet`. Bullets are in group `enemy_bullets` or `player_bullets`. |
+| `scenes/watches/`, `scripts/watches/` | `WatchData`, the `WatchAbility` base, and the Pocket Bellows blast. |
+| `scripts/components/` | `Health` (HP in ticks, i-frames, and `spend()`, which never takes the last tick) and `RngUtil` (seeded shuffle). |
+| `ui/hud/` | HUD: wristwatch health, room counter, boss bar, messages (scenes and scripts together). |
+| `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs plus `README.md` (sizes, pivots). |
 
 ## Adding things
+- **Room:** in the editor, create a New Inherited Scene from `scenes/rooms/room_base.tscn`. Add pillars under `Obstacles`. Under `Enemies`, add `Node2D`s with the `enemy_slot.gd` script and drop one or more enemy scenes into each, then set `min_enemies` and `max_enemies` on the room. Then drag the room scene into `stage.tscn` under `Rooms/Pool` and place it next to the others. A new boss room goes under `Rooms/BossRooms`.
+- **Enemy:** a new `EnemyData` `.tres` with its `AttackData`, a scene in `scenes/enemies/`, and art at `assets/sprites/enemies/<name>.png`.
+- **Boss:** a new `BossData` `.tres` with one `BossPhase` per phase. Each phase has its own `AttackData` and a `start_fraction` saying at what share of HP it begins. Also add a scene in `scenes/bosses/` and art at `assets/sprites/bosses/<name>.png`.
 - **Watch:** a new `WatchData` `.tres` in `data/watches/`, plus an ability scene whose root extends `WatchAbility`.
-- **Enemy:** a new `EnemyData` `.tres` and a scene in `scenes/enemies/`, with art at `assets/sprites/enemies/<name>.png`.
-- **Room:** a new scene in `scenes/rooms/`. Put enemies under its `Enemies` node.
 
 ## Status (Dec 2026)
-- Done: the January milestone base. That is player movement, shooting and dash, the wristwatch HP bar, one test room, the Cog Turret enemy and the Pocket Bellows watch.
-- Next (Feb): a chain of rooms with door locking, a second enemy type, more watches.
+- Done: player movement, shooting and dash, the wristwatch HP bar, the Pocket Bellows watch, 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 4, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster.
+- Next: the second and third watches, then the run loop (death screen, more bosses in the roster).

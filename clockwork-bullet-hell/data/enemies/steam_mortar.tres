@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+
+[sub_resource type="Resource" id="Attack_mortar"]
+script = ExtResource("2_attack")
+bullet_scene = ExtResource("3_bullet")
+patterns = Array[int]([0, 1])
+fire_interval = 2.2
+bullet_speed = 60.0
+bullet_damage = 1
+ring_count = 22
+spiral_shots = 14
+spiral_step_degrees = 30.0
+spiral_interval = 0.09
+spiral_arms = 3
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Steam Mortar"
+max_hp = 25
+spawn_weight = 0.6
+spin_speed = 0.3
+move_speed = 15.0
+keep_distance = 200.0
+attack = SubResource("Attack_mortar")

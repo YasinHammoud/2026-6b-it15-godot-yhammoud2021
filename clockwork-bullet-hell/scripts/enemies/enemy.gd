@@ -1,13 +1,11 @@
 class_name Enemy
 extends CharacterBody2D
-## Basic clockwork enemy: keeps its distance and cycles bullet patterns.
+## Basic clockwork enemy: keeps its distance and fires its AttackData.
 
-signal died(enemy: Enemy)
+signal died(enemy: Node)
 
 @export var data: EnemyData
 
-var _fire_timer: float = 1.0
-var _pattern: int = 0
 var _flash: float = 0.0
 
 @onready var health: Health = $Health
@@ -19,23 +17,19 @@ func _ready() -> void:
 	health.max_hp = data.max_hp
 	health.reset()
 	health.died.connect(_on_died)
-	emitter.configure(data)
-	_fire_timer = randf_range(0.8, 1.6)  # stagger enemies
+	emitter.set_attack(data.attack, randf_range(0.8, 1.6))  # stagger enemies
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	var active: bool = player != null and player.visible
+	emitter.active = active
 	velocity = _steer(player) if active else Vector2.ZERO
 	move_and_slide()
-	_fire_timer -= delta
-	if active and _fire_timer <= 0.0:
-		_fire_timer = data.fire_interval
-		_fire_pattern(player)
 
 
 func _process(delta: float) -> void:
-	_body.rotation += delta * 1.2
+	_body.rotation += delta * data.spin_speed
 	_flash = maxf(_flash - delta, 0.0)
 	_body.modulate = Color(2.5, 2.5, 2.5) if _flash > 0.0 else Color.WHITE
 
@@ -56,18 +50,6 @@ func _steer(player: Node2D) -> Vector2:
 	if distance < data.keep_distance - 20.0:
 		return -offset.normalized() * data.move_speed
 	return Vector2.ZERO
-
-
-func _fire_pattern(player: Node2D) -> void:
-	match _pattern % 3:
-		0:
-			emitter.ring(data.ring_count, randf() * TAU)
-		1:
-			emitter.start_spiral(data.spiral_shots, data.spiral_step_degrees, data.spiral_interval)
-		2:
-			var aim: float = global_position.angle_to_point(player.global_position)
-			emitter.fan(aim, data.fan_count, data.fan_spread_degrees)
-	_pattern += 1
 
 
 func _on_died() -> void:

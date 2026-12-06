@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/room.gd" id="1_room"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/floor_tile.png" id="2_floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/wall_tile.png" id="3_wall"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="4_door"]
+
+[sub_resource type="RectangleShape2D" id="Rect_top_half"]
+size = Vector2(304, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_horizontal"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_vertical"]
+size = Vector2(16, 360)
+
+[node name="RoomBase" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+texture = ExtResource("2_floor")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 360)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="TopLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(152, 8)
+shape = SubResource("Rect_top_half")
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/TopLeft"]
+texture_repeat = 2
+texture = ExtResource("3_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 304, 16)
+
+[node name="TopRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(488, 8)
+shape = SubResource("Rect_top_half")
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/TopRight"]
+texture_repeat = 2
+texture = ExtResource("3_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 304, 16)
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 352)
+shape = SubResource("Rect_horizontal")
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/Bottom"]
+texture_repeat = 2
+texture = ExtResource("3_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 16)
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 180)
+shape = SubResource("Rect_vertical")
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/Left"]
+texture_repeat = 2
+texture = ExtResource("3_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 360)
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(632, 180)
+shape = SubResource("Rect_vertical")
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/Right"]
+texture_repeat = 2
+texture = ExtResource("3_wall")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 360)
+
+[node name="Door" parent="." instance=ExtResource("4_door")]
+position = Vector2(320, 8)
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(320, 316)
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]

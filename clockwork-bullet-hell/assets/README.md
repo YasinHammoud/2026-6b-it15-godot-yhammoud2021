@@ -18,22 +18,35 @@ and Godot will pick it up. No code or scene changes are needed.
 | `player/player.png` | 16x16 | centre | `scenes/player/player.tscn` (Body) | Top-down, does not rotate. |
 | `guns/brass_pistol.png` | 16x10 | left edge, 4 px from top | `scenes/guns/gun.tscn` | Draw it pointing **right**. The pivot is the hand; the muzzle is at x=16. The game flips it when aiming left. |
 | `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Slowly spins in game. |
+| `enemies/spring_hopper.png` | 16x16 | centre | `scenes/enemies/spring_hopper.tscn` (Body) | Small fast chaser. Does not spin. Hitbox radius is 7 px. |
+| `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Slow and tanky. Spins very slowly. Hitbox radius is 13 px. |
 | `bullets/player_bullet.png` | 6x6 | centre | `scenes/bullets/player_bullet.tscn` | Rotated to face its flight direction (right = forward). |
 | `bullets/enemy_bullet.png` | 8x8 | centre | `scenes/bullets/enemy_bullet.tscn` | Same as above. |
 | `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |
-| `rooms/floor_tile.png` | 64x64 | top-left | `scenes/rooms/test_room.tscn` (Floor) | Tiled across the floor, so it must tile seamlessly. |
-| `rooms/wall_tile.png` | 16x16 | top-left | `scenes/rooms/test_room.tscn` (Walls) | Tiled along all four walls (walls are 16 px thick). |
+| `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Spins, faster in later phases. Hitbox is a 26 px radius circle. |
+| `rooms/floor_tile.png` | 64x64 | top-left | `scenes/rooms/room_base.tscn` (Floor) | Tiled across the floor, so it must tile seamlessly. |
+| `rooms/wall_tile.png` | 16x16 | top-left | `scenes/rooms/room_base.tscn` (Walls) | Tiled along all four walls (walls are 16 px thick). |
+| `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Exit door in the top wall while enemies are alive. |
+| `rooms/door_open.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Same door once the room is cleared. The player walks up through it. |
+| `rooms/pillar.png` | 24x24 | centre | `scenes/rooms/pillar.tscn` | Solid cover; blocks bullets. |
 
 ## Wristwatch HUD (`assets/ui/wristwatch/`)
 
 | File | Size | Pivot | Notes |
 |---|---|---|---|
 | `face.png` | 64x64 | centre | Strap, case, bezel and dial. Leave the dial area plain: ticks and hands sit on top. |
-| `tick_lit.png` | 3x6 | bottom centre | One full HP pip. Draw it pointing **up**; the game rotates it into place around the dial. |
-| `tick_dim.png` | 3x3 | bottom centre | One empty HP pip. Same rules as `tick_lit.png`. |
+| `tick_lit.png` | 3x6 | top centre | One full HP pip. Draw it as the 12 o'clock tick: the top edge is the outer rim and it reaches down toward the centre. The 12 tick sprites are placed and rotated in `ui/hud/hud.tscn`. |
+| `tick_dim.png` | 3x3 | top centre | One empty HP pip. Same rules as `tick_lit.png`. |
 | `hand_hour.png` | 2x14 | bottom centre | Points at the current HP. Draw it pointing **up**. |
 | `hand_second.png` | 2x20 | bottom centre | Decorative ticking hand. Draw it pointing **up**. |
 | `hub.png` | 5x5 | centre | Cap over the centre of the hands. |
 
-The outer end of each tick sits 22 px from the dial centre (`tick_radius` on the
-Wristwatch node in `ui/hud/hud.tscn`). Change that number if your dial is a different size.
+The outer end of each tick sits 22 px from the dial centre. If your dial is a different size,
+move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
+
+## Boss health bar (`assets/ui/boss_bar/`)
+
+| File | Size | Pivot | Notes |
+|---|---|---|---|
+| `under.png` | 200x8 | top-left | Empty bar / frame, always shown. |
+| `fill.png` | 200x8 | top-left | Full bar. It gets cropped from the right as the boss loses HP. |

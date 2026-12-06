@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/door.gd" id="1_door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/door_open.png" id="2_open"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/door_locked.png" id="3_locked"]
+
+[sub_resource type="RectangleShape2D" id="Rect_door"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_trigger"]
+size = Vector2(32, 20)
+
+[node name="Door" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_door")
+open_texture = ExtResource("2_open")
+locked_texture = ExtResource("3_locked")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_locked")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_door")
+
+[node name="Trigger" type="Area2D" parent="."]
+position = Vector2(0, -2)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
+shape = SubResource("Rect_trigger")
