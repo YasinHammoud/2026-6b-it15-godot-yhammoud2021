@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/pickups/pickup.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/pickups/brass_shield.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_shield.png" id="3_tex"]
+
+[node name="BrassShield" instance=ExtResource("1_base")]
+data = ExtResource("2_data")
+
+[node name="Sprite2D" parent="."]
+texture = ExtResource("3_tex")

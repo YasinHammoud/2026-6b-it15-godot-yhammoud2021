@@ -4,6 +4,8 @@ extends Node
 
 signal changed(hp: int, max_hp: int)
 signal died
+## Emitted when blocked hits are gained or used up.
+signal shield_changed(shield: int)
 
 @export var max_hp: int = 12
 ## Seconds of invulnerability after taking a hit (0 = none).
@@ -12,6 +14,8 @@ signal died
 var hp: int = 0
 ## Set by e.g. the dash; while true no damage is taken.
 var invincible: bool = false
+## Hits that are blocked before HP is lost (e.g. from a Brass Shield pickup).
+var shield: int = 0
 var _invuln_left: float = 0.0
 
 
@@ -43,6 +47,9 @@ func take_damage(amount: int) -> bool:
 	if is_invulnerable() or not is_alive():
 		return false
 	_invuln_left = hit_invuln_time
+	if shield > 0:
+		add_shield(-1)
+		return true
 	_set_hp(hp - amount)
 	return true
 
@@ -53,6 +60,11 @@ func spend(amount: int) -> bool:
 		return false
 	_set_hp(hp - amount)
 	return true
+
+
+func add_shield(amount: int) -> void:
+	shield = maxi(shield + amount, 0)
+	shield_changed.emit(shield)
 
 
 func heal(amount: int) -> void:

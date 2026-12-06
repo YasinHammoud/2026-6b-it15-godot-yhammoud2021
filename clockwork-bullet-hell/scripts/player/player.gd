@@ -3,6 +3,8 @@ extends CharacterBody2D
 ## Top-down player: WASD move, mouse aim/shoot, dash with i-frames, watch ability.
 
 signal died
+## Emitted after a pickup was collected (for the HUD).
+signal picked_up(pickup: PickupData)
 
 @export var stats: PlayerStats
 
@@ -14,6 +16,7 @@ var _dash_dir: Vector2 = Vector2.ZERO
 @onready var gun: Gun = $Gun
 @onready var watch_slot: WatchSlot = $WatchSlot
 @onready var _body: Node2D = $Body
+@onready var _shield: Sprite2D = $Shield
 
 
 func _ready() -> void:
@@ -25,6 +28,7 @@ func _ready() -> void:
 	# Health and GameState mirror each other: report changes up, follow changes down.
 	health.changed.connect(func(hp: int, _max_hp: int) -> void: GameState.set_health(hp))
 	GameState.health_changed.connect(health.set_hp)
+	health.shield_changed.connect(func(shield: int) -> void: _shield.visible = shield > 0)
 
 
 func _physics_process(delta: float) -> void:
@@ -61,6 +65,21 @@ func is_dashing() -> bool:
 ## Called by enemy bullets. Returns false if the hit was ignored.
 func take_hit(amount: int) -> bool:
 	return health.take_damage(amount)
+
+
+## Called by pickups. Returns false if the pickup is no use right now (it stays).
+func apply_pickup(pickup: PickupData) -> bool:
+	match pickup.kind:
+		PickupData.Kind.HEAL:
+			if health.hp >= health.max_hp:
+				return false
+			health.heal(pickup.amount)
+		PickupData.Kind.DAMAGE_BOOST:
+			gun.boost(pickup.multiplier, pickup.duration)
+		PickupData.Kind.SHIELD:
+			health.add_shield(pickup.amount)
+	picked_up.emit(pickup)
+	return true
 
 
 func _start_dash(input: Vector2) -> void:

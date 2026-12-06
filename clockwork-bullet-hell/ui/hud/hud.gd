@@ -12,12 +12,15 @@ extends CanvasLayer
 @onready var _boss_hp: TextureProgressBar = $BossBar/Bar
 @onready var _score_label: Label = $ScoreLabel
 @onready var _state_label: Label = $StateLabel
+@onready var _buff_label: Label = $BuffLabel
 
 @onready var _watch_icon: TextureRect = $WatchIcon
 
 var _message_tween: Tween
 var _watch: WatchData
 var _charged_shots: int = 0
+var _shield: int = 0
+var _boost: float = 1.0
 
 
 func _ready() -> void:
@@ -32,6 +35,10 @@ func bind(player: Player) -> void:
 	player.watch_slot.failed.connect(_on_watch_failed)
 	player.watch_slot.watch_changed.connect(_on_watch_changed)
 	player.gun.charged_shots_changed.connect(_on_charged_shots_changed)
+	player.gun.boost_changed.connect(func(m: float) -> void: _boost = m; _update_buffs())
+	player.health.shield_changed.connect(func(s: int) -> void: _shield = s; _update_buffs())
+	player.picked_up.connect(func(p: PickupData) -> void: flash_message(p.display_name.to_upper(), 0.8))
+	_update_buffs()
 	_on_watch_changed(player.watch_slot.watch)
 	_message.hide()
 
@@ -91,6 +98,16 @@ func _on_watch_failed() -> void:
 	var tween := create_tween()
 	_watch_label.modulate = Color(1.0, 0.3, 0.2)
 	tween.tween_property(_watch_label, "modulate", Color.WHITE, 0.4)
+
+
+## Active pickup effects under the watch label.
+func _update_buffs() -> void:
+	var parts: PackedStringArray = []
+	if _shield > 0:
+		parts.append("Shield x%d" % _shield)
+	if _boost > 1.0:
+		parts.append("Damage x%s" % _boost)
+	_buff_label.text = "   ".join(parts)
 
 
 func _on_score_changed(new_score: int) -> void:

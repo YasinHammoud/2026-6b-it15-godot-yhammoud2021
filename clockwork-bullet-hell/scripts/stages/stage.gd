@@ -13,6 +13,12 @@ extends Node2D
 ## Ticks given back each time a room is cleared (see GDD).
 @export var clear_refill_ticks: int = 1
 @export var fade_time: float = 0.25
+## Pickups that enemies may drop (each enemy's `drop_chance` is in its EnemyData).
+@export var drop_table: DropTable
+## Chance (0-1) that clearing a room drops one more pickup in its centre.
+@export var clear_drop_chance: float = 0.5
+
+var _drop_rng := RandomNumberGenerator.new()
 
 var room: Room
 var room_index: int = -1
@@ -26,6 +32,7 @@ var _busy: bool = false
 
 
 func _ready() -> void:
+	_drop_rng.randomize()
 	TimeWarp.reset()  # a restart never inherits a running slow-time
 	var rng := make_rng()
 	_rooms = build_run(rng)
@@ -68,7 +75,7 @@ func _rooms_under(parent: Node) -> Array[Room]:
 
 
 func _enter_room(index: int) -> void:
-	_clear_bullets()
+	_clear_bullets(true)
 	room_index = index
 	room = _rooms[index]
 	for r: Room in get_tree().get_nodes_in_group(&"rooms"):
@@ -99,6 +106,8 @@ func _on_room_cleared() -> void:
 	_clear_bullets()
 	_player.health.heal(clear_refill_ticks)
 	_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
+	if _drop_rng.randf() < clear_drop_chance:
+		_drop_pickup(room.get_center())
 
 
 ## Score for every kill; beating a boss wins the run.
@@ -107,10 +116,28 @@ func _on_enemy_killed(enemy: Node) -> void:
 		GameState.add_score((enemy as Boss).data.score)
 		GameState.win()
 	elif enemy is Enemy:
-		GameState.add_score((enemy as Enemy).data.score)
+		var data: EnemyData = (enemy as Enemy).data
+		GameState.add_score(data.score)
+		if _drop_rng.randf() < data.drop_chance:
+			_drop_pickup((enemy as Enemy).global_position)
 
 
-func _clear_bullets() -> void:
-	for group: StringName in [&"enemy_bullets", &"player_bullets"]:
+## Spawns a random pickup from `drop_table` in the current room.
+func _drop_pickup(at: Vector2) -> void:
+	if drop_table == null:
+		return
+	var scene: PackedScene = drop_table.pick(_drop_rng)
+	if scene == null:
+		return
+	var pickup: Node2D = scene.instantiate()
+	pickup.position = at - room.global_position
+	room.add_child.call_deferred(pickup)
+
+
+func _clear_bullets(and_pickups: bool = false) -> void:
+	var groups: Array[StringName] = [&"enemy_bullets", &"player_bullets"]
+	if and_pickups:
+		groups.append(&"pickups")
+	for group: StringName in groups:
 		for bullet in get_tree().get_nodes_in_group(group):
 			bullet.queue_free()

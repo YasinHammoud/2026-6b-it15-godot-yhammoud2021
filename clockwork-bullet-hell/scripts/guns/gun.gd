@@ -4,24 +4,44 @@ extends Node2D
 
 ## Emitted when the number of charged shots left changes (for the HUD).
 signal charged_shots_changed(count: int)
+## Emitted when a damage boost starts or ends (multiplier 1.0 = none).
+signal boost_changed(multiplier: float)
 
 @export var data: GunData
 
 var charged_shots: int = 0
 var _charge_multiplier: float = 2.0
 var _cooldown: float = 0.0
+var _boost: float = 1.0
+var _boost_left: float = 0.0
 
 @onready var _muzzle: Marker2D = $Muzzle
 
 
 func _process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
+	if _boost_left > 0.0:
+		_boost_left -= delta
+		if _boost_left <= 0.0:
+			_boost = 1.0
+			boost_changed.emit(_boost)
 
 
 func aim_at(target: Vector2) -> void:
 	look_at(target)
 	# Flip the sprite so the gun is never upside down when aiming left.
 	scale.y = -1.0 if absf(wrapf(rotation, -PI, PI)) > PI / 2.0 else 1.0
+
+
+## Bullets deal `multiplier` times damage for `seconds`.
+func boost(multiplier: float, seconds: float) -> void:
+	_boost = multiplier
+	_boost_left = seconds
+	boost_changed.emit(_boost)
+
+
+func boost_time_left() -> float:
+	return maxf(_boost_left, 0.0)
 
 
 ## The next `count` shots pierce and deal `multiplier` times damage.
@@ -38,7 +58,7 @@ func try_fire() -> void:
 	var spread: float = deg_to_rad(randf_range(-data.spread_degrees, data.spread_degrees))
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
 	var bullet: Bullet = data.bullet_scene.instantiate()
-	bullet.setup(_muzzle.global_position, direction * data.bullet_speed, data.damage)
+	bullet.setup(_muzzle.global_position, direction * data.bullet_speed, roundi(data.damage * _boost))
 	if charged_shots > 0:
 		bullet.charge(_charge_multiplier)
 		charged_shots -= 1

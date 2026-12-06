@@ -6,6 +6,8 @@ extends Resource
 @export var max_hp: int = 15
 ## Points added to the score when it dies.
 @export var score: int = 100
+## Chance (0-1) to drop a pickup from the stage's drop table when it dies.
+@export var drop_chance: float = 0.2
 ## How likely this enemy is picked when it shares an EnemySlot with others.
 @export var spawn_weight: float = 1.0
 ## Sprite spin in radians per second (0 = no spin).

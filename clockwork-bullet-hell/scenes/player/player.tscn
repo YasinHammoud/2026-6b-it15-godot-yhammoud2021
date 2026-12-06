@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="6_slot_data"]
 [ext_resource type="Resource" path="res://data/watches/gearheart.tres" id="9_gearheart"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/player/shield.png" id="10_shield"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 6.0
 
@@ -26,6 +28,10 @@ shape = SubResource("CircleShape2D_player")
 
 [node name="Body" type="Sprite2D" parent="."]
 texture = ExtResource("3_tex")
+
+[node name="Shield" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("10_shield")
 
 [node name="Gun" parent="." instance=ExtResource("4_gun")]
 
