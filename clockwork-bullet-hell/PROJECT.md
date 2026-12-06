@@ -25,16 +25,17 @@ Everything is a real scene placed in the editor, so you can see the whole stage 
 - `Rooms/Pool` holds all the combat rooms. Each run picks `rooms_per_run` (3) of them at random and plays them in shuffled order.
 - `Rooms/BossRooms` holds one room per boss. Each run picks one of them at random.
 - Enemies change every run too. Each combat room has `EnemySlot` nodes under `Enemies`, and each slot holds the enemy scenes that may appear there, all placed and visible in the editor. Every run the room fills a random number of slots, between its `min_enemies` and `max_enemies`, and keeps one enemy in each filled slot. The enemy is picked by its `spawn_weight` in its `EnemyData`. Enemies placed directly under `Enemies` (like the boss) always appear.
+- Pickups: each enemy has a `drop_chance` in its `EnemyData`; what drops is picked from `data/pickups/drop_table.tres` (set on the Stage). Pickups: Tick Refill (+1 tick, stays on the floor at full health), Power Spring (x2 bullet damage for 8 s) and Brass Shield (blocks the next hit). They vanish after 12 s and when you leave the room.
 - Set `run_seed` on the Stage node to replay the same rooms and enemies. 0 means a new random run every time.
 
-Only the current room runs, and the camera jumps to it. The player and HUD belong to the stage, so HP carries over between rooms. Each room has a locked exit door in the top wall. It opens when every node under `Enemies` has died, and walking through it fades to the next room. Clearing a room refills 1 tick. Beating the boss wins the run.
+Only the current room runs, and the camera jumps to it. The player and HUD belong to the stage, so HP carries over between rooms. Each room has a locked exit door in the top wall. It opens when every node under `Enemies` has died, and walking through it fades to the next room. Clearing a room refills 1 tick and has a 50% chance (`clear_drop_chance`) to drop a pickup in its centre. Beating the boss wins the run.
 
 ## Where things are
 | Path | What |
 |---|---|
 | `scenes/main.tscn`, `scripts/main.gd`, `scripts/game_state.gd` | Main Scene and the `GameState` autoload (state, score, health). |
 | `scenes/stages/`, `scripts/stages/` | `Stage`: all rooms placed in it, `build_run()` picks the order, plus fades and refills. |
-| `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`), `start_room`, `room_01..04`, `boss_room`, plus `door.tscn` and `pillar.tscn`. |
+| `scenes/rooms/` | `room_base.tscn` (floor, walls, `Door`, `PlayerSpawn`, `Obstacles`, `Enemies`), `start_room`, `room_01..09` (05 lanes, 06 open arena, 07 pillar field, 08 bunker, 09 cross), `boss_room`, plus `door.tscn`, `pillar.tscn` and the `low_wall_h`/`low_wall_v` cover walls (96x16). |
 | `scripts/rooms/` | `Room` (rolls its enemies, counts them, opens the door), `EnemySlot`, and `Door`. |
 | `scenes/bosses/`, `scripts/bosses/` | `Boss` (multi-phase), `BossData` and `BossPhase`. First boss: The Mainspring. |
 | `scenes/enemies/`, `scripts/enemies/` | `Enemy`, used by the Cog Turret (turret), Spring Hopper (fast chaser) and Steam Mortar (slow and tanky), plus `EnemyData`, `AttackData`, and `BulletEmitter` (ring, spiral, fan). |
@@ -42,18 +43,21 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 | `scenes/guns/`, `scripts/guns/` | `Gun` node and `GunData` resource. |
 | `scenes/bullets/`, `scripts/bullets/` | `Bullet`. Bullets are in group `enemy_bullets` or `player_bullets`. Walls and pillars are found with a ray along each frame's motion, because the Area2D does not report static bodies. |
 | `scenes/watches/`, `scripts/watches/` | `WatchData`, the `WatchAbility` base, and the 3 watches: Pocket Bellows (1 tick, clears nearby bullets), Tempo Regulator (2 ticks, slows enemies and their bullets to 35% for 4 s), and Gearheart (3 ticks, the next 5 shots pierce and deal double damage). |
-| `scripts/components/` | `Health` (HP in ticks, i-frames, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
+| `scenes/pickups/`, `scripts/pickups/` | `Pickup` base scene (inherited per pickup), `PickupData` (kind, amount, multiplier, duration) and `DropTable`. The player applies them in `apply_pickup()`. |
+| `scripts/components/` | `Health` (HP in ticks, i-frames, `shield` hits, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
 | `ui/hud/` | HUD: wristwatch health, room counter, score, boss bar, messages, state label (scenes and scripts together). |
 | `docs/` | `GDD.md` (design) and `PLAYTEST.md` (playtest notes for task 15.11). |
-| `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `bosses/`, `watches/`. |
+| `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `pickups/`, `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs plus `README.md` (sizes, pivots). |
 
 ## Adding things
 - **Room:** in the editor, create a New Inherited Scene from `scenes/rooms/room_base.tscn`. Add pillars under `Obstacles`. Under `Enemies`, add `Node2D`s with the `enemy_slot.gd` script and drop one or more enemy scenes into each, then set `min_enemies` and `max_enemies` on the room. Then drag the room scene into `stage.tscn` under `Rooms/Pool` and place it next to the others. A new boss room goes under `Rooms/BossRooms`.
 - **Enemy:** a new `EnemyData` `.tres` with its `AttackData`, a scene in `scenes/enemies/`, and art at `assets/sprites/enemies/<name>.png`.
 - **Boss:** a new `BossData` `.tres` with one `BossPhase` per phase. Each phase has its own `AttackData` and a `start_fraction` saying at what share of HP it begins. Also add a scene in `scenes/bosses/` and art at `assets/sprites/bosses/<name>.png`.
+- **Pickup:** a new `PickupData` `.tres` in `data/pickups/`, a scene inherited from `scenes/pickups/pickup.tscn` with its PNG, then add it to `drop_table.tres`. A new kind also needs a case in `Player.apply_pickup()`.
 - **Watch:** a new `WatchData` `.tres` in `data/watches/`, an ability scene whose root extends `WatchAbility` (`activate(data, user)`), and an icon in `assets/ui/watches/`. Then add the `.tres` to `watches` on the Player's `WatchSlot`.
 
 ## Status (Dec 2026)
-- Done: player movement, shooting and dash, the wristwatch HP bar, 3 watches (Pocket Bellows, Tempo Regulator, Gearheart), 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 4, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster. Game loop (task 15.11): GameState with score, pause, game over, win and restart.
-- Next: pickups, a main menu and more bosses in the roster, then finding or choosing watches during a run instead of switching with 1-3.
+- Done: player movement, shooting and dash, the wristwatch HP bar, 3 watches (Pocket Bellows, Tempo Regulator, Gearheart), 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 9, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster. Game loop (task 15.11): GameState with score, pause, game over, win and restart.
+- Pickups (tick refill, damage boost, shield) and 9 combat room layouts.
+- Next: a main menu and more bosses in the roster, then finding or choosing watches during a run instead of switching with 1-3.
