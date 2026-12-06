@@ -157,6 +157,14 @@ text = "VSync"
 layout_mode = 2
 text = "Show FPS"
 
+[node name="EmbedNote" type="Label" parent="Tabs/Video"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+text = "The game is running inside the Godot editor, which ignores fullscreen and window size. To test them, in the editor's Game tab open the 3-dot menu, untick \"Embed Game on Next Play\", then press Play again."
+autowrap_mode = 3
+
 [node name="Accessibility" type="VBoxContainer" parent="Tabs"]
 visible = false
 layout_mode = 2

@@ -90,7 +90,9 @@ func _refresh() -> void:
 	for i in _scale.item_count:
 		_scale.set_item_disabled(i, _scale.get_item_id(i) > max_scale)
 	_scale.select(_scale.get_item_index(Settings.window_scale))
-	_scale.disabled = Settings.fullscreen
+	_scale.disabled = Settings.fullscreen or Settings.is_embedded()
+	_fullscreen.disabled = Settings.is_embedded()
+	$Tabs/Video/EmbedNote.visible = Settings.is_embedded()
 	_refresh_bindings()
 
 
@@ -124,7 +126,7 @@ func _connect_slider(slider: HSlider, key: String) -> void:
 func _connect_toggle(box: CheckBox, key: String) -> void:
 	box.toggled.connect(func(on: bool) -> void:
 		_set_value(key, on)
-		_scale.disabled = Settings.fullscreen)
+		_scale.disabled = Settings.fullscreen or Settings.is_embedded())
 
 
 func _set_value(key: String, value: Variant) -> void:

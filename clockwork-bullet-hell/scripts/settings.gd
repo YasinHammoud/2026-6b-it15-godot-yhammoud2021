@@ -155,10 +155,18 @@ func _default_db(bus: StringName) -> float:
 	return 0.0
 
 
+## True when the game runs inside the editor's Game tab, which ignores
+## window mode and size changes.
+func is_embedded() -> bool:
+	return Engine.is_embedded_in_editor()
+
+
 func _apply_video() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+	if is_embedded():
+		return
 	if fullscreen:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		return
