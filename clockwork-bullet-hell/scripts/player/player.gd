@@ -22,6 +22,9 @@ func _ready() -> void:
 	health.hit_invuln_time = stats.hit_invuln_time
 	health.reset()
 	health.died.connect(_on_died)
+	# Health and GameState mirror each other: report changes up, follow changes down.
+	health.changed.connect(func(hp: int, _max_hp: int) -> void: GameState.set_health(hp))
+	GameState.health_changed.connect(health.set_hp)
 
 
 func _physics_process(delta: float) -> void:

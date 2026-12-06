@@ -4,6 +4,8 @@ extends Resource
 
 @export var display_name: String = "Cog Turret"
 @export var max_hp: int = 15
+## Points added to the score when it dies.
+@export var score: int = 100
 ## How likely this enemy is picked when it shares an EnemySlot with others.
 @export var spawn_weight: float = 1.0
 ## Sprite spin in radians per second (0 = no spin).

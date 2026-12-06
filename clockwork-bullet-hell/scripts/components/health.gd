@@ -60,8 +60,14 @@ func heal(amount: int) -> void:
 		_set_hp(mini(hp + amount, max_hp))
 
 
+## Sets HP directly (e.g. to follow GameState). Does nothing if unchanged.
+func set_hp(value: int) -> void:
+	if clampi(value, 0, max_hp) != hp:
+		_set_hp(value)
+
+
 func _set_hp(value: int) -> void:
-	hp = maxi(value, 0)
+	hp = clampi(value, 0, max_hp)
 	changed.emit(hp, max_hp)
 	if hp == 0:
 		died.emit()
