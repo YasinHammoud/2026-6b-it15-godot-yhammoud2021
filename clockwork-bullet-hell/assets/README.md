@@ -29,7 +29,7 @@ and Godot will pick it up. No code or scene changes are needed.
 | `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Short burst on the player when Gearheart is used. |
 | `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Spins, faster in later phases. Hitbox is a 26 px radius circle. |
 | `rooms/floor_tile.png` | 64x64 | top-left | `scenes/rooms/room_base.tscn` (Floor) | Tiled across the floor, so it must tile seamlessly. |
-| `rooms/wall_tile.png` | 16x16 | top-left | `scenes/rooms/room_base.tscn` (Walls) | Tiled along all four walls (walls are 16 px thick). |
+| `rooms/wall_tile.png` | 16x16 | top-left | `scenes/rooms/room_base.tscn` (Walls), `low_wall_h.tscn`, `low_wall_v.tscn` | Tiled along all four walls (walls are 16 px thick) and the 96x16 cover walls inside rooms. |
 | `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Exit door in the top wall while enemies are alive. |
 | `rooms/door_open.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Same door once the room is cleared. The player walks up through it. |
 | `rooms/pillar.png` | 24x24 | centre | `scenes/rooms/pillar.tscn` | Solid cover; blocks bullets. |

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/wall_tile.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="Rect_wall"]
+size = Vector2(96, 16)
+
+[node name="LowWallH" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("1_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_wall")

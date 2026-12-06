@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="2_turret"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_pillar"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spring_hopper.tscn" id="4_hopper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="5_mortar"]
+[ext_resource type="Script" path="res://scripts/rooms/enemy_slot.gd" id="6_slot"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_h.tscn" id="7_wallh"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_v.tscn" id="8_wallv"]
+
+[node name="Room09" instance=ExtResource("1_base")]
+min_enemies = 2
+max_enemies = 4
+
+[node name="WallH1" parent="Obstacles" instance=ExtResource("7_wallh")]
+position = Vector2(150, 180)
+
+[node name="WallH2" parent="Obstacles" instance=ExtResource("7_wallh")]
+position = Vector2(490, 180)
+
+[node name="WallV1" parent="Obstacles" instance=ExtResource("8_wallv")]
+position = Vector2(320, 120)
+
+[node name="Pillar1" parent="Obstacles" instance=ExtResource("3_pillar")]
+position = Vector2(250, 270)
+
+[node name="Pillar2" parent="Obstacles" instance=ExtResource("3_pillar")]
+position = Vector2(390, 270)
+
+[node name="Slot1" type="Node2D" parent="Enemies"]
+position = Vector2(150, 90)
+script = ExtResource("6_slot")
+
+[node name="CogTurret" parent="Enemies/Slot1" instance=ExtResource("2_turret")]
+
+[node name="SteamMortar" parent="Enemies/Slot1" instance=ExtResource("5_mortar")]
+
+[node name="Slot2" type="Node2D" parent="Enemies"]
+position = Vector2(490, 90)
+script = ExtResource("6_slot")
+
+[node name="CogTurret" parent="Enemies/Slot2" instance=ExtResource("2_turret")]
+
+[node name="SteamMortar" parent="Enemies/Slot2" instance=ExtResource("5_mortar")]
+
+[node name="Slot3" type="Node2D" parent="Enemies"]
+position = Vector2(150, 270)
+script = ExtResource("6_slot")
+
+[node name="SpringHopper" parent="Enemies/Slot3" instance=ExtResource("4_hopper")]
+
+[node name="SteamMortar" parent="Enemies/Slot3" instance=ExtResource("5_mortar")]
+
+[node name="Slot4" type="Node2D" parent="Enemies"]
+position = Vector2(490, 270)
+script = ExtResource("6_slot")
+
+[node name="SpringHopper" parent="Enemies/Slot4" instance=ExtResource("4_hopper")]
+
+[node name="SteamMortar" parent="Enemies/Slot4" instance=ExtResource("5_mortar")]
