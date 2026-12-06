@@ -4,6 +4,10 @@ extends Resource
 
 @export var display_name: String = "Cog Turret"
 @export var max_hp: int = 15
+## How likely this enemy is picked when it shares an EnemySlot with others.
+@export var spawn_weight: float = 1.0
+## Sprite spin in radians per second (0 = no spin).
+@export var spin_speed: float = 1.2
 @export_group("Movement")
 @export var move_speed: float = 30.0
 ## The enemy drifts to stay roughly this far from the player.

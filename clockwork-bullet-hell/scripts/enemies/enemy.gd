@@ -29,7 +29,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	_body.rotation += delta * 1.2
+	_body.rotation += delta * data.spin_speed
 	_flash = maxf(_flash - delta, 0.0)
 	_body.modulate = Color(2.5, 2.5, 2.5) if _flash > 0.0 else Color.WHITE
 
