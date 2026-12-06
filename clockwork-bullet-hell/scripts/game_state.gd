@@ -1,0 +1,87 @@
+extends Node
+## Autoload "GameState": the run's state, score and health (in watch ticks).
+## Gameplay nodes report to it and listen to its signals (signal up, call down).
+## Runs while the tree is paused, so pause and restart always work.
+
+enum State { MENU, PLAYING, PAUSED, GAME_OVER, WON }
+
+signal state_changed(new_state: State)
+signal score_changed(new_score: int)
+signal health_changed(new_health: int)
+
+## The 12 ticks of the wristwatch.
+const START_HEALTH: int = 12
+
+var state: State = State.MENU
+var score: int = 0
+var health: int = START_HEALTH
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		toggle_pause()
+	elif event.is_action_pressed("restart"):
+		restart()
+
+
+func start_game() -> void:
+	get_tree().paused = false
+	score = 0
+	health = START_HEALTH
+	score_changed.emit(score)
+	health_changed.emit(health)
+	_set_state(State.PLAYING)
+
+
+func add_score(points: int) -> void:
+	if state != State.PLAYING:
+		return
+	score += points
+	score_changed.emit(score)
+
+
+func damage_player(amount: int = 1) -> void:
+	set_health(health - amount)
+
+
+## The player's Health node reports every change here; 0 ends the run.
+func set_health(value: int) -> void:
+	if value == health:
+		return
+	health = maxi(value, 0)
+	health_changed.emit(health)
+	if health == 0:
+		game_over()
+
+
+func game_over() -> void:
+	if state == State.PLAYING:
+		_set_state(State.GAME_OVER)
+
+
+func win() -> void:
+	if state == State.PLAYING:
+		_set_state(State.WON)
+
+
+func toggle_pause() -> void:
+	if state == State.PLAYING:
+		_set_state(State.PAUSED)
+	elif state == State.PAUSED:
+		_set_state(State.PLAYING)
+
+
+## Reloads the main scene; its _ready calls start_game() again.
+func restart() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func _set_state(new_state: State) -> void:
+	state = new_state
+	get_tree().paused = state == State.PAUSED
+	state_changed.emit(state)

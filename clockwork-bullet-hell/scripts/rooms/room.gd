@@ -8,6 +8,8 @@ extends Node2D
 signal cleared
 ## Emitted when the player walks through the open exit door.
 signal exited
+## Emitted for every enemy (or boss) that dies here.
+signal enemy_killed(enemy: Node)
 
 ## How many EnemySlots get an enemy each run (capped by the number of slots).
 @export var min_enemies: int = 1
@@ -80,7 +82,8 @@ func _start() -> void:
 		_door.open()
 
 
-func _on_enemy_died(_enemy: Node) -> void:
+func _on_enemy_died(enemy: Node) -> void:
+	enemy_killed.emit(enemy)
 	enemies_left -= 1
 	if enemies_left == 0:
 		_door.open()

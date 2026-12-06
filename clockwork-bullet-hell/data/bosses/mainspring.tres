@@ -68,5 +68,6 @@ attack = SubResource("Attack_3")
 script = ExtResource("1_boss")
 display_name = "The Mainspring"
 max_hp = 120
+score = 1000
 phase_change_pause = 0.8
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

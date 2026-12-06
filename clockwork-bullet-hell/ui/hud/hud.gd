@@ -1,6 +1,7 @@
 class_name Hud
 extends CanvasLayer
-## In-game HUD: wristwatch health, equipped watch, room counter, boss bar, messages.
+## In-game HUD: wristwatch health, equipped watch, room counter, score,
+## boss bar, messages, and the PAUSED / GAME OVER / YOU WIN label.
 
 @onready var _wristwatch: Wristwatch = $Wristwatch
 @onready var _watch_label: Label = $WatchLabel
@@ -9,12 +10,21 @@ extends CanvasLayer
 @onready var _boss_bar: Control = $BossBar
 @onready var _boss_name: Label = $BossBar/Name
 @onready var _boss_hp: TextureProgressBar = $BossBar/Bar
+@onready var _score_label: Label = $ScoreLabel
+@onready var _state_label: Label = $StateLabel
 
 @onready var _watch_icon: TextureRect = $WatchIcon
 
 var _message_tween: Tween
 var _watch: WatchData
 var _charged_shots: int = 0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # stays readable while paused
+	GameState.score_changed.connect(_on_score_changed)
+	GameState.state_changed.connect(_on_state_changed)
+	_on_score_changed(GameState.score)
 
 
 func bind(player: Player) -> void:
@@ -81,3 +91,22 @@ func _on_watch_failed() -> void:
 	var tween := create_tween()
 	_watch_label.modulate = Color(1.0, 0.3, 0.2)
 	tween.tween_property(_watch_label, "modulate", Color.WHITE, 0.4)
+
+
+func _on_score_changed(new_score: int) -> void:
+	_score_label.text = "SCORE %d" % new_score
+
+
+func _on_state_changed(new_state: int) -> void:
+	match new_state:
+		GameState.State.PAUSED:
+			_state_label.text = "PAUSED\nEsc to resume"
+		GameState.State.GAME_OVER:
+			_state_label.text = "GAME OVER\nYour watch stopped.  Score %d\nPress R to restart" % GameState.score
+		GameState.State.WON:
+			_state_label.text = "YOU WIN\nBoss defeated!  Score %d\nPress R to play again" % GameState.score
+		_:
+			_state_label.hide()
+			return
+	_message.hide()
+	_state_label.show()

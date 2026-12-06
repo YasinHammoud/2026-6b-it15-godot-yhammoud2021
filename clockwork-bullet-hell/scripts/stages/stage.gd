@@ -33,14 +33,9 @@ func _ready() -> void:
 		r.prepare(rng)  # roll this run's enemies
 		r.cleared.connect(_on_room_cleared)
 		r.exited.connect(_on_room_exited)
+		r.enemy_killed.connect(_on_enemy_killed)
 	_hud.bind(_player)
-	_player.died.connect(_on_player_died)
 	_enter_room(0)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("restart"):
-		get_tree().reload_current_scene()
 
 
 ## One RNG for the whole run, so `run_seed` replays rooms and enemies exactly.
@@ -91,8 +86,7 @@ func _on_room_exited() -> void:
 	if _busy:
 		return
 	if room_index + 1 >= _rooms.size():
-		_hud.show_message("STAGE CLEAR\nPress R to play again")
-		return
+		return  # the boss room: GameState.win() already ended the run
 	_busy = true
 	var tween := create_tween()
 	tween.tween_property(_fade, "color:a", 1.0, fade_time)
@@ -107,8 +101,13 @@ func _on_room_cleared() -> void:
 	_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
 
 
-func _on_player_died() -> void:
-	_hud.show_message("YOUR WATCH STOPPED\nPress R to restart")
+## Score for every kill; beating a boss wins the run.
+func _on_enemy_killed(enemy: Node) -> void:
+	if enemy is Boss:
+		GameState.add_score((enemy as Boss).data.score)
+		GameState.win()
+	elif enemy is Enemy:
+		GameState.add_score((enemy as Enemy).data.score)
 
 
 func _clear_bullets() -> void:
