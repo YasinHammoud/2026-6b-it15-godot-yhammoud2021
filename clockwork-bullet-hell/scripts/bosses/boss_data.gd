@@ -1,0 +1,10 @@
+class_name BossData
+extends Resource
+## A boss: HP and its phases. New bosses = new .tres in data/bosses/ + a scene.
+
+@export var display_name: String = "Boss"
+@export var max_hp: int = 200
+## Seconds of invulnerability (and a flash) when a new phase starts.
+@export var phase_change_pause: float = 0.8
+## Ordered from first to last; each starts at its start_fraction.
+@export var phases: Array[BossPhase] = []

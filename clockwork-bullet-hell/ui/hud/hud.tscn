@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/hand_hour.png" id="6_hour"]
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/hand_second.png" id="7_second"]
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/hub.png" id="8_hub"]
+[ext_resource type="Texture2D" path="res://assets/ui/boss_bar/under.png" id="9_bar_under"]
+[ext_resource type="Texture2D" path="res://assets/ui/boss_bar/fill.png" id="10_bar_fill"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -78,3 +80,38 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="RoomLabel" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 2.0
+offset_right = 620.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 0.8)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 2
+
+[node name="BossBar" type="VBoxContainer" parent="."]
+visible = false
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 450.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Name" type="Label" parent="BossBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Bar" type="TextureProgressBar" parent="BossBar"]
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+texture_under = ExtResource("9_bar_under")
+texture_progress = ExtResource("10_bar_fill")

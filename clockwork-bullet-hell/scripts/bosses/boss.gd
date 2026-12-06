@@ -1,0 +1,79 @@
+class_name Boss
+extends CharacterBody2D
+## Multi-phase boss. Phases come from BossData; each phase swaps the attack,
+## the sway speed and the spin. Emits `died` like normal enemies so rooms count it.
+
+signal died(boss: Node)
+signal phase_changed(index: int)
+
+@export var data: BossData
+
+var phase_index: int = -1
+var _time: float = 0.0
+var _flash: float = 0.0
+var _pause_left: float = 0.0
+
+@onready var health: Health = $Health
+@onready var emitter: BulletEmitter = $BulletEmitter
+@onready var _body: Node2D = $Body
+
+
+func _ready() -> void:
+	health.max_hp = data.max_hp
+	health.reset()
+	health.died.connect(_on_died)
+	health.changed.connect(_on_health_changed)
+	_enter_phase(0, 1.5)
+
+
+func _physics_process(delta: float) -> void:
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	emitter.active = player != null and player.visible
+	_time += delta
+	velocity = Vector2(cos(_time * 0.7) * current_phase().move_speed, 0.0)
+	move_and_slide()
+
+
+func _process(delta: float) -> void:
+	_body.rotation += delta * current_phase().spin_speed
+	_flash = maxf(_flash - delta, 0.0)
+	if _pause_left > 0.0:
+		_pause_left -= delta
+		health.invincible = _pause_left > 0.0
+	_body.modulate = Color(2.5, 2.5, 2.5) if fmod(_flash, 0.1) > 0.05 else Color.WHITE
+
+
+func current_phase() -> BossPhase:
+	return data.phases[phase_index]
+
+
+## Called by player bullets. Returns false if the hit was ignored.
+func take_hit(amount: int) -> bool:
+	var landed: bool = health.take_damage(amount)
+	if landed and _flash <= 0.0:
+		_flash = 0.06
+	return landed
+
+
+func _on_health_changed(hp: int, max_hp: int) -> void:
+	var fraction: float = float(hp) / max_hp
+	var next: int = phase_index
+	while next + 1 < data.phases.size() and fraction <= data.phases[next + 1].start_fraction:
+		next += 1
+	if next != phase_index and hp > 0:
+		_enter_phase(next, data.phase_change_pause)
+
+
+func _enter_phase(index: int, pause: float) -> void:
+	phase_index = index
+	emitter.set_attack(current_phase().attack, pause)
+	if index > 0:
+		_flash = pause
+		_pause_left = pause
+		health.invincible = true
+	phase_changed.emit(index)
+
+
+func _on_died() -> void:
+	died.emit(self)
+	queue_free()
