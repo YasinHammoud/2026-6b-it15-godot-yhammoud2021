@@ -14,8 +14,10 @@ var _flash: float = 0.0
 var _pause_left: float = 0.0
 
 @onready var health: Health = $Health
-@onready var emitter: BulletEmitter = $BulletEmitter
+@onready var emitter: BulletEmitter = find_child("BulletEmitter") as BulletEmitter  # may sit under Turret
 @onready var _body: Node2D = $Body
+## What the phase's spin_speed turns: a "Turret" child if there is one, else the body.
+@onready var _spinner: Node2D = $Turret if has_node("Turret") else $Body
 
 
 func _ready() -> void:
@@ -36,7 +38,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	_body.rotation += delta * current_phase().spin_speed * TimeWarp.enemy_scale()
+	_spinner.rotation += delta * current_phase().spin_speed * TimeWarp.enemy_scale()
 	_flash = maxf(_flash - delta, 0.0)
 	if _pause_left > 0.0:
 		_pause_left -= delta

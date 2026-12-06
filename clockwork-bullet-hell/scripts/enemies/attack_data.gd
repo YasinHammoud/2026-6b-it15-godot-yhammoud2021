@@ -24,3 +24,14 @@ extends Resource
 @export_group("Fan")
 @export var fan_count: int = 5
 @export var fan_spread_degrees: float = 40.0
+@export_group("Cannons")
+## CANNON_VOLLEY: one shot per cannon, outward from a ring that turns with the emitter.
+@export var cannon_count: int = 8
+## Distance from the centre to the cannon muzzles.
+@export var cannon_radius: float = 30.0
+## Bullets per cannon, each a bit faster, so every cannon fires a short line.
+@export var volley_shots: int = 1
+@export_group("Salvo")
+## SALVO: single aimed shots in quick succession.
+@export var salvo_shots: int = 5
+@export var salvo_interval: float = 0.15

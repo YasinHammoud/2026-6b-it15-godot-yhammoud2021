@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/davinci_tank.gd" id="1_tank"]
+[ext_resource type="Resource" path="res://data/bosses/davinci_tank.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/davinci_tank_hull.png" id="3_hull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/davinci_tank_cannons.png" id="4_cannons"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/ram_warning.png" id="5_warning"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="6_health"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="7_emitter"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tank"]
+radius = 28.0
+
+[node name="DaVinciTank" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_tank")
+data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_tank")
+
+[node name="RamWarning" type="Sprite2D" parent="."]
+texture = ExtResource("5_warning")
+offset = Vector2(78, 0)
+
+[node name="Turret" type="Node2D" parent="."]
+
+[node name="Cannons" type="Sprite2D" parent="Turret"]
+texture = ExtResource("4_cannons")
+
+[node name="BulletEmitter" type="Node2D" parent="Turret"]
+script = ExtResource("7_emitter")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("3_hull")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("6_health")

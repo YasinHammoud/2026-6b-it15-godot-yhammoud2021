@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_03.tscn" id="5_r3"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_04.tscn" id="9_r4"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/boss_room.tscn" id="6_boss"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/davinci_room.tscn" id="6b_davinci"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_hud"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_05.tscn" id="95_r5"]
@@ -57,6 +58,9 @@ position = Vector2(5440, 0)
 position = Vector2(0, -800)
 
 [node name="MainspringRoom" parent="Rooms/BossRooms" instance=ExtResource("6_boss")]
+
+[node name="DaVinciRoom" parent="Rooms/BossRooms" instance=ExtResource("6b_davinci")]
+position = Vector2(680, 0)
 
 [node name="Player" parent="." instance=ExtResource("7_player")]
 position = Vector2(320, 316)

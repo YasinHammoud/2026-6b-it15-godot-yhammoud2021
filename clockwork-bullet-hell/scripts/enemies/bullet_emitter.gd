@@ -1,9 +1,10 @@
 class_name BulletEmitter
 extends Node2D
 ## Fires the patterns of an AttackData in a loop while `active`.
-## Patterns: RING (all around), SPIRAL (timed, rotating arms), FAN (aimed at the player).
+## Patterns: RING (all around), SPIRAL (timed, rotating arms), FAN (aimed at the player),
+## CANNON_VOLLEY (from a ring of cannons that turns with this node), SALVO (aimed, one by one).
 
-enum Pattern { RING, SPIRAL, FAN }
+enum Pattern { RING, SPIRAL, FAN, CANNON_VOLLEY, SALVO }
 
 var attack: AttackData
 var active: bool = false
@@ -13,6 +14,8 @@ var _next: int = 0
 var _spiral_left: int = 0
 var _spiral_angle: float = 0.0
 var _spiral_timer: float = 0.0
+var _salvo_left: int = 0
+var _salvo_timer: float = 0.0
 
 
 ## Switch attack. first_delay < 0 keeps the current timer.
@@ -26,6 +29,7 @@ func set_attack(new_attack: AttackData, first_delay: float = -1.0) -> void:
 func _process(delta: float) -> void:
 	delta *= TimeWarp.enemy_scale()
 	_update_spiral(delta)
+	_update_salvo(delta)
 	if not active or attack == null or attack.patterns.is_empty():
 		return
 	_fire_timer -= delta
@@ -49,11 +53,16 @@ func _perform(pattern: Pattern) -> void:
 			_fire_timer += attack.spiral_cooldown
 		Pattern.FAN:
 			_fan(_aim_angle())
+		Pattern.CANNON_VOLLEY:
+			_cannon_volley()
+		Pattern.SALVO:
+			_salvo_left = attack.salvo_shots
+			_salvo_timer = 0.0
 
 
-func fire(angle: float) -> void:
+func fire(angle: float, from: Vector2 = global_position, speed_scale: float = 1.0) -> void:
 	var bullet: Bullet = attack.bullet_scene.instantiate()
-	bullet.setup(global_position, Vector2.RIGHT.rotated(angle) * attack.bullet_speed, attack.bullet_damage)
+	bullet.setup(from, Vector2.RIGHT.rotated(angle) * attack.bullet_speed * speed_scale, attack.bullet_damage)
 	get_tree().current_scene.add_child(bullet)
 
 
@@ -65,6 +74,24 @@ func _fan(center: float) -> void:
 	var spread: float = deg_to_rad(attack.fan_spread_degrees)
 	for i in count:
 		fire(center - spread / 2.0 + spread * i / (count - 1))
+
+
+func _cannon_volley() -> void:
+	for i in attack.cannon_count:
+		var angle: float = global_rotation + TAU * i / attack.cannon_count
+		var muzzle: Vector2 = global_position + Vector2.RIGHT.rotated(angle) * attack.cannon_radius
+		for shot in attack.volley_shots:
+			fire(angle, muzzle, 1.0 + 0.25 * shot)
+
+
+func _update_salvo(delta: float) -> void:
+	if _salvo_left <= 0 or attack == null or not active:
+		return
+	_salvo_timer -= delta
+	while _salvo_timer <= 0.0 and _salvo_left > 0:
+		_salvo_timer += attack.salvo_interval
+		fire(_aim_angle(), global_position, 1.3)
+		_salvo_left -= 1
 
 
 func _update_spiral(delta: float) -> void:
