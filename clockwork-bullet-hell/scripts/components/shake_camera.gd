@@ -4,8 +4,8 @@ extends Camera2D
 ##   get_tree().call_group(&"shake_camera", &"shake_event", &"player_hit")
 ## Strengths are pixels of the strongest offset; a shake fades out by itself.
 
-## Off switch for the future Settings screen (applies to every camera).
-static var shake_enabled: bool = true
+## Set by Settings: 0 = no shake, 1 = normal (applies to every camera).
+static var shake_scale: float = 1.0
 
 @export var player_hit: float = 5.0
 @export var enemy_death: float = 1.5
@@ -34,7 +34,8 @@ func shake_event(event_name: StringName) -> void:
 
 ## Adds a shake of `strength` pixels (stronger shakes win over weaker ones).
 func shake(strength: float) -> void:
-	if not shake_enabled:
+	strength *= shake_scale
+	if strength <= 0.0:
 		return
 	_trauma = maxf(_trauma, clampf(strength / max_offset, 0.0, 1.0))
 

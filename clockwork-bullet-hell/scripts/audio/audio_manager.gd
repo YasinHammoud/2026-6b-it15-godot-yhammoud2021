@@ -2,7 +2,7 @@ extends Node
 ## Autoload "AudioManager": plays sound effects by name and loops the music.
 ## Sounds are files in assets/audio/sfx/<name>.wav (or .ogg / .mp3), so a new
 ## file with the same name replaces a placeholder. Missing files are skipped.
-## Volumes live on the "Sfx" and "Music" buses (default_bus_layout.tres).
+## Volumes live on the "Sfx" and "Music" buses (default_bus_layout.tres); Settings sets them.
 
 const SFX_DIR: String = "res://assets/audio/sfx/"
 const MUSIC_PATH: String = "res://assets/audio/music/theme"
@@ -65,13 +65,6 @@ func play(sound: StringName, volume_db: float = 0.0) -> void:
 func play_music() -> void:
 	if _music.stream and not _music.playing:
 		_music.play()
-
-
-## For the future Settings screen: 0.0 = silent, 1.0 = default level.
-func set_bus_volume(bus: StringName, linear: float) -> void:
-	var index: int = AudioServer.get_bus_index(bus)
-	if index >= 0:
-		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(linear, 0.0001)))
 
 
 func _stream(sound: StringName) -> AudioStream:

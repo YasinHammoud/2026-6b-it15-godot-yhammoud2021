@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	if _pause_left > 0.0:
 		_pause_left -= delta
 		health.invincible = _pause_left > 0.0
-	_body.modulate = Color(2.5, 2.5, 2.5) if fmod(_flash, 0.1) > 0.05 else Color.WHITE
+	_body.modulate = Fx.hit_flash_color() if fmod(_flash, 0.1) > 0.05 else Color.WHITE
 
 
 func current_phase() -> BossPhase:
