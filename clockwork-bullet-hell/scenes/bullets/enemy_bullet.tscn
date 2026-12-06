@@ -12,6 +12,7 @@ collision_mask = 3
 monitorable = false
 script = ExtResource("1_bullet")
 lifetime = 6.0
+affected_by_time_warp = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_bullet")

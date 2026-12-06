@@ -24,6 +24,7 @@ func set_attack(new_attack: AttackData, first_delay: float = -1.0) -> void:
 
 
 func _process(delta: float) -> void:
+	delta *= TimeWarp.enemy_scale()
 	_update_spiral(delta)
 	if not active or attack == null or attack.patterns.is_empty():
 		return
