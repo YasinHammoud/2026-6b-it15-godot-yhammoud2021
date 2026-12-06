@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/pocket_bellows_blast.gd" id="1_blast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/pocket_bellows_blast.png" id="2_tex"]
+
+[node name="PocketBellowsBlast" type="Node2D"]
+z_index = 5
+script = ExtResource("1_blast")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0, 0)
+texture = ExtResource("2_tex")

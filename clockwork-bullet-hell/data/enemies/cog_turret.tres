@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="2_bullet"]
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Cog Turret"
+max_hp = 15
+move_speed = 30.0
+keep_distance = 130.0
+bullet_scene = ExtResource("2_bullet")
+bullet_speed = 90.0
+bullet_damage = 1
+fire_interval = 1.6
+ring_count = 12
+spiral_shots = 18
+spiral_step_degrees = 23.0
+spiral_interval = 0.07
+fan_count = 5
+fan_spread_degrees = 40.0
