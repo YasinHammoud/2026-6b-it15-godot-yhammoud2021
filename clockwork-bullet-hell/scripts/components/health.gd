@@ -1,0 +1,67 @@
+class_name Health
+extends Node
+## HP counted in watch ticks. Shared by the player and enemies.
+
+signal changed(hp: int, max_hp: int)
+signal died
+
+@export var max_hp: int = 12
+## Seconds of invulnerability after taking a hit (0 = none).
+@export var hit_invuln_time: float = 0.0
+
+var hp: int = 0
+## Set by e.g. the dash; while true no damage is taken.
+var invincible: bool = false
+var _invuln_left: float = 0.0
+
+
+func _ready() -> void:
+	hp = max_hp
+
+
+func _process(delta: float) -> void:
+	if _invuln_left > 0.0:
+		_invuln_left -= delta
+
+
+## Refill to max_hp (call after changing max_hp from data).
+func reset() -> void:
+	_invuln_left = 0.0
+	_set_hp(max_hp)
+
+
+func is_alive() -> bool:
+	return hp > 0
+
+
+func is_invulnerable() -> bool:
+	return invincible or _invuln_left > 0.0
+
+
+## Returns true if the damage landed.
+func take_damage(amount: int) -> bool:
+	if is_invulnerable() or not is_alive():
+		return false
+	_invuln_left = hit_invuln_time
+	_set_hp(hp - amount)
+	return true
+
+
+## Pay ticks for an ability. You can never spend your last tick.
+func spend(amount: int) -> bool:
+	if hp <= amount:
+		return false
+	_set_hp(hp - amount)
+	return true
+
+
+func heal(amount: int) -> void:
+	if is_alive():
+		_set_hp(mini(hp + amount, max_hp))
+
+
+func _set_hp(value: int) -> void:
+	hp = maxi(value, 0)
+	changed.emit(hp, max_hp)
+	if hp == 0:
+		died.emit()
