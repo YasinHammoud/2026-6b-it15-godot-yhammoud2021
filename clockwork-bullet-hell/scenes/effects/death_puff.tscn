@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/burst.gd" id="1_burst"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/death_puff.png" id="2_tex"]
+
+[node name="DeathPuff" type="Sprite2D"]
+texture = ExtResource("2_tex")
+script = ExtResource("1_burst")
+time = 0.35
+start_scale = 0.5
+end_scale = 1.8

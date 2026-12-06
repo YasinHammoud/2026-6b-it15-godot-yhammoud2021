@@ -39,6 +39,7 @@ func take_hit(amount: int) -> bool:
 	var landed: bool = health.take_damage(amount)
 	if landed:
 		_flash = 0.07
+		AudioManager.play(&"hit_enemy")
 	return landed
 
 
@@ -53,5 +54,8 @@ func _steer(player: Node2D) -> Vector2:
 
 
 func _on_died() -> void:
+	AudioManager.play(&"enemy_death")
+	Fx.spawn(self, Fx.DEATH_PUFF, global_position)
+	Fx.shake(self, &"enemy_death")
 	died.emit(self)
 	queue_free()

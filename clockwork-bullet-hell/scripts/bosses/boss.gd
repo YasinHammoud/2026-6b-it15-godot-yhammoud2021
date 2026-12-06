@@ -53,6 +53,9 @@ func current_phase() -> BossPhase:
 ## Called by player bullets. Returns false if the hit was ignored.
 func take_hit(amount: int) -> bool:
 	var landed: bool = health.take_damage(amount)
+	if landed:
+		AudioManager.play(&"hit_enemy", -3.0)
+		Fx.shake(self, &"boss_hit")
 	if landed and _flash <= 0.0:
 		_flash = 0.06
 	return landed
@@ -74,9 +77,15 @@ func _enter_phase(index: int, pause: float) -> void:
 		_flash = pause
 		_pause_left = pause
 		health.invincible = true
+		AudioManager.play(&"boss_phase")
+		Fx.shake(self, &"boss_phase")
 	phase_changed.emit(index)
 
 
 func _on_died() -> void:
+	AudioManager.play(&"enemy_death")
+	AudioManager.play(&"boss_phase")
+	Fx.spawn(self, Fx.DEATH_PUFF, global_position)
+	Fx.shake(self, &"boss_death")
 	died.emit(self)
 	queue_free()

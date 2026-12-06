@@ -52,6 +52,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if mode == Mode.RAM and get_slide_collision_count() > 0:
 		_set_mode(Mode.STUNNED, stun_time)
+		Fx.shake(self, &"ram_stun")
 	emitter.active = alive and mode == Mode.ROLL
 
 
@@ -89,5 +90,7 @@ func _set_mode(new_mode: Mode, time: float) -> void:
 	mode = new_mode
 	_mode_left = time
 	_warning.visible = mode == Mode.TELEGRAPH
+	if mode == Mode.RAM:
+		AudioManager.play(&"ram")
 	if mode == Mode.ROLL:
 		_ram_timer = current_phase().ram_interval

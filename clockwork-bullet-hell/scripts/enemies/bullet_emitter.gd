@@ -55,6 +55,7 @@ func _perform(pattern: Pattern) -> void:
 			_fan(_aim_angle())
 		Pattern.CANNON_VOLLEY:
 			_cannon_volley()
+			Fx.shake(self, &"volley")
 		Pattern.SALVO:
 			_salvo_left = attack.salvo_shots
 			_salvo_timer = 0.0

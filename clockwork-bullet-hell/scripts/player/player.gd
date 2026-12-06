@@ -11,6 +11,8 @@ signal picked_up(pickup: PickupData)
 var _dash_left: float = 0.0
 var _dash_cooldown: float = 0.0
 var _dash_dir: Vector2 = Vector2.ZERO
+## Seconds left of the red "got hit" flash.
+var _hurt_flash: float = 0.0
 
 @onready var health: Health = $Health
 @onready var gun: Gun = $Gun
@@ -64,7 +66,12 @@ func is_dashing() -> bool:
 
 ## Called by enemy bullets. Returns false if the hit was ignored.
 func take_hit(amount: int) -> bool:
-	return health.take_damage(amount)
+	var landed: bool = health.take_damage(amount)
+	if landed:
+		_hurt_flash = 0.18
+		AudioManager.play(&"player_hurt")
+		Fx.shake(self, &"player_hit")
+	return landed
 
 
 ## Called by pickups. Returns false if the pickup is no use right now (it stays).
@@ -78,6 +85,8 @@ func apply_pickup(pickup: PickupData) -> bool:
 			gun.boost(pickup.multiplier, pickup.duration)
 		PickupData.Kind.SHIELD:
 			health.add_shield(pickup.amount)
+	AudioManager.play(&"pickup")
+	Fx.spawn(self, Fx.PICKUP_FLASH, global_position)
 	picked_up.emit(pickup)
 	return true
 
@@ -87,10 +96,14 @@ func _start_dash(input: Vector2) -> void:
 	_dash_left = stats.dash_time
 	_dash_cooldown = stats.dash_time + stats.dash_cooldown
 	health.invincible = true
+	AudioManager.play(&"dash", -3.0)
 
 
 func _update_look() -> void:
-	if is_dashing():
+	_hurt_flash = maxf(_hurt_flash - get_process_delta_time(), 0.0)
+	if _hurt_flash > 0.0:
+		_body.modulate = Color(1.0, 0.3, 0.25)
+	elif is_dashing():
 		_body.modulate = Color(0.6, 1.0, 1.0, 0.6)
 	elif health.is_invulnerable():
 		var blink: bool = int(Time.get_ticks_msec() / 80.0) % 2 == 0
