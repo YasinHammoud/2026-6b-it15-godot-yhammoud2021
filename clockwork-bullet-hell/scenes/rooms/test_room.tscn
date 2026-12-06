@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/test_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/visuals/room_visual.gd" id="2_visual"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="4_turret"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="Rect_horizontal"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="Rect_vertical"]
+size = Vector2(16, 360)
+
+[node name="TestRoom" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Floor" type="Node2D" parent="."]
+z_index = -10
+script = ExtResource("2_visual")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 8)
+shape = SubResource("Rect_horizontal")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 352)
+shape = SubResource("Rect_horizontal")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 180)
+shape = SubResource("Rect_vertical")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(632, 180)
+shape = SubResource("Rect_vertical")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(320, 270)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="CogTurret" parent="Enemies" instance=ExtResource("4_turret")]
+position = Vector2(200, 110)
+
+[node name="CogTurret2" parent="Enemies" instance=ExtResource("4_turret")]
+position = Vector2(440, 110)
+
+[node name="Hud" parent="." instance=ExtResource("5_hud")]

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Resource" path="res://data/enemies/cog_turret.tres" id="2_data"]
+[ext_resource type="Script" path="res://scripts/visuals/gear_visual.gd" id="3_gear"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="5_emitter"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 11.0
+
+[node name="CogTurret" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_enemy")
+data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="Body" type="Node2D" parent="."]
+script = ExtResource("3_gear")
+radius = 13.0
+teeth = 9
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="BulletEmitter" type="Node2D" parent="."]
+script = ExtResource("5_emitter")
