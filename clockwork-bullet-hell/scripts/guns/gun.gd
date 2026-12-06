@@ -64,3 +64,4 @@ func try_fire() -> void:
 		charged_shots -= 1
 		charged_shots_changed.emit(charged_shots)
 	get_tree().current_scene.add_child(bullet)
+	AudioManager.play(&"shoot", -4.0)

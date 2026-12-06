@@ -45,4 +45,6 @@ func use() -> void:
 	effect.global_position = user.global_position
 	get_tree().current_scene.add_child(effect)
 	effect.activate(watch, user)
+	AudioManager.play(&"watch_ability")
+	Fx.shake(self, &"watch_ability")
 	used.emit(watch)

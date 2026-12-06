@@ -18,6 +18,11 @@ The design is in `docs/GDD.md` and the art spec is in `assets/README.md`.
 - Every kill adds its `score` from `EnemyData`/`BossData` (rooms emit `enemy_killed`). Killing a boss calls `win()`.
 - The HUD shows the score and a PAUSED / GAME OVER / YOU WIN label from `state_changed`. R reloads the scene, which starts a new run.
 
+## Game feel
+- `AudioManager` autoload (`scripts/audio/audio_manager.gd`): `AudioManager.play(&"name")` plays `assets/audio/sfx/<name>` on the `Sfx` bus (12 voices, small pitch jitter, the same sound at most every 35 ms); `music/theme` loops on the `Music` bus. `set_bus_volume()` is ready for the Settings screen. Win and game over sounds come from `GameState.state_changed`.
+- `ShakeCamera` (the stage's Camera2D): `Fx.shake(self, &"player_hit")` shakes by a named strength exported on the camera (player_hit, enemy_death, boss_hit, boss_phase, boss_death, ram_stun, volley, watch_ability). `ShakeCamera.shake_enabled` switches it off for the Settings screen.
+- Flashes: enemies and bosses flash white when hit, the player flashes red, and `Fx.spawn()` adds the death puff and pickup flash scenes from `scenes/effects/` (`burst.gd`: grow and fade).
+
 ## How a stage plays
 Everything is a real scene placed in the editor, so you can see the whole stage in the 2D view.
 `scenes/stages/stage.tscn` is placed in `main.tscn`, and every room is placed in it as an instance:
@@ -46,11 +51,12 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 | `scenes/bullets/`, `scripts/bullets/` | `Bullet`. Bullets are in group `enemy_bullets` or `player_bullets`. Walls and pillars are found with a ray along each frame's motion, because the Area2D does not report static bodies. |
 | `scenes/watches/`, `scripts/watches/` | `WatchData`, the `WatchAbility` base, and the 3 watches: Pocket Bellows (1 tick, clears nearby bullets), Tempo Regulator (2 ticks, slows enemies and their bullets to 35% for 4 s), and Gearheart (3 ticks, the next 5 shots pierce and deal double damage). |
 | `scenes/pickups/`, `scripts/pickups/` | `Pickup` base scene (inherited per pickup), `PickupData` (kind, amount, multiplier, duration) and `DropTable`. The player applies them in `apply_pickup()`. |
-| `scripts/components/` | `Health` (HP in ticks, i-frames, `shield` hits, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
+| `scenes/effects/`, `scripts/effects/`, `scripts/audio/` | One-shot effect scenes and the `AudioManager` autoload. |
+| `scripts/components/` | `Health` (HP in ticks, i-frames, `shield` hits, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), `ShakeCamera`, `Fx` (shake and effect helpers), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
 | `ui/hud/` | HUD: wristwatch health, room counter, score, boss bar, messages, state label (scenes and scripts together). |
 | `docs/` | `GDD.md` (design) and `PLAYTEST.md` (playtest notes for task 15.11). |
 | `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `pickups/`, `rooms/` (spawn rules), `bosses/`, `watches/`. |
-| `assets/` | Placeholder PNGs plus `README.md` (sizes, pivots). |
+| `assets/` | Placeholder PNGs and sounds plus `README.md` (sizes, pivots, sound names). |
 
 ## Adding things
 - **Room:** in the editor, create a New Inherited Scene from `scenes/rooms/room_base.tscn`. Add pillars or cover walls under `Obstacles`. Under `SpawnAreas`, add `Area2D`s with the `spawn_area.gd` script and a `RectangleShape2D` where enemies may appear. Make a `RoomSpawns` `.tres` in `data/rooms/` (count, waves, one `SpawnRule` per enemy type) and set it as the room's `spawns`. Then drag the room scene into `stage.tscn` under `Rooms/Pool` and place it next to the others. A new boss room goes under `Rooms/BossRooms` with the boss placed under `Enemies`.
@@ -62,5 +68,5 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 ## Status (Dec 2026)
 - Done: player movement, shooting and dash, the wristwatch HP bar, 3 watches (Pocket Bellows, Tempo Regulator, Gearheart), 3 enemy types, room flow with locked doors (start room, 3 random rooms out of 9, then a boss room), random enemies per room, and the first boss, The Mainspring, with 3 phases that get faster. Game loop (task 15.11): GameState with score, pause, game over, win and restart.
 - Pickups (tick refill, damage boost, shield) and 9 combat room layouts.
-- Also done: main menu (Settings and Collectibles are placeholders), random enemy spawns with per-room rules and waves, second boss The Da Vinci Tank.
+- Also done: main menu (Settings and Collectibles are placeholders), random enemy spawns with per-room rules and waves, second boss The Da Vinci Tank, polish (screenshake, hit flashes, placeholder sounds and music).
 - Next: Settings and Collectibles screens, the clockwork/Renaissance theme pass for the other enemies, more bosses, then finding or choosing watches during a run instead of switching with 1-3.

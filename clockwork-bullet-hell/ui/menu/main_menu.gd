@@ -14,6 +14,8 @@ func _ready() -> void:
 	$Buttons/Settings.pressed.connect(_coming.bind("Settings"))
 	$Buttons/Collectibles.pressed.connect(_coming.bind("Collectibles"))
 	$Buttons/Quit.pressed.connect(get_tree().quit)
+	for button: Button in $Buttons.get_children():
+		button.pressed.connect(AudioManager.play.bind(&"menu_click"))
 	_coming_soon.hide()
 	_play.grab_focus()
 

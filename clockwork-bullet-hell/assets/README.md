@@ -73,3 +73,29 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background. The title is a Label for now and the buttons use the default theme. |
+
+## Effects (`assets/sprites/effects/`)
+| File | Size | Pivot | Used by | Notes |
+|---|---|---|---|---|
+| `death_puff.png` | 24x24 | centre | `scenes/effects/death_puff.tscn` | Grows and fades when an enemy or boss dies. |
+| `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Grows and fades when a pickup is collected. |
+
+## Audio (`assets/audio/`)
+Played by the `AudioManager` autoload by file name. To replace a sound, drop in a file with the same name as `.ogg`, `.wav` or `.mp3` (`.ogg` wins if both exist) and delete the placeholder. A missing file is simply silent. Volumes are on the `Sfx` (-6 dB) and `Music` (-12 dB) buses in `default_bus_layout.tres`. Placeholders are 22 kHz mono and quiet.
+
+| File | When it plays |
+|---|---|
+| `sfx/shoot` | Player fires (very short, plays a lot) |
+| `sfx/hit_enemy` | A player bullet hits an enemy or boss |
+| `sfx/enemy_death` | An enemy or boss dies |
+| `sfx/player_hurt` | The player loses a tick (or a shield) to a hit |
+| `sfx/dash` | Dash starts |
+| `sfx/watch_ability` | A watch ability is used |
+| `sfx/pickup` | A pickup is collected |
+| `sfx/door_open` | A room's exit door unlocks |
+| `sfx/boss_phase` | A boss enters a new phase (and when it dies) |
+| `sfx/ram` | The Da Vinci Tank starts its ram |
+| `sfx/menu_click` | Any main menu button |
+| `sfx/win` | The run is won |
+| `sfx/game_over` | The run is lost |
+| `music/theme` | Loops in the menu and during runs |

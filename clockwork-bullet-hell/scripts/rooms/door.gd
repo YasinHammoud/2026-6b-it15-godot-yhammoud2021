@@ -25,6 +25,7 @@ func open() -> void:
 	is_open = true
 	_sprite.texture = open_texture
 	_blocker.set_deferred("disabled", true)
+	AudioManager.play(&"door_open", -2.0)
 
 
 func _on_trigger_body_entered(body: Node2D) -> void:
