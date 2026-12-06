@@ -32,6 +32,90 @@ texture = ExtResource("3_face")
 [node name="Ticks" type="Node2D" parent="Wristwatch"]
 position = Vector2(32, 32)
 
+[node name="Tick01" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(11, -19.053)
+rotation = 0.523599
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick02" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(19.053, -11)
+rotation = 1.047198
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick03" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(22, 0)
+rotation = 1.570796
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick04" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(19.053, 11)
+rotation = 2.094395
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick05" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(11, 19.053)
+rotation = 2.617994
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick06" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(0, 22)
+rotation = 3.141593
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick07" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(-11, 19.053)
+rotation = 3.665191
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick08" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(-19.053, 11)
+rotation = 4.18879
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick09" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(-22, 0)
+rotation = 4.712389
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick10" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(-19.053, -11)
+rotation = 5.235988
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick11" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(-11, -19.053)
+rotation = 5.759587
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
+[node name="Tick12" type="Sprite2D" parent="Wristwatch/Ticks"]
+position = Vector2(0, -22)
+rotation = 6.283185
+texture = ExtResource("4_lit")
+centered = false
+offset = Vector2(-1.5, 0)
+
 [node name="HourHand" type="Sprite2D" parent="Wristwatch"]
 position = Vector2(32, 32)
 texture = ExtResource("6_hour")
