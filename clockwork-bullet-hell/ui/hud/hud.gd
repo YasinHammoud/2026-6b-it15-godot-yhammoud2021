@@ -117,11 +117,11 @@ func _on_score_changed(new_score: int) -> void:
 func _on_state_changed(new_state: int) -> void:
 	match new_state:
 		GameState.State.PAUSED:
-			_state_label.text = "PAUSED\nEsc to resume"
+			_state_label.text = "PAUSED\nEsc to resume   M for menu"
 		GameState.State.GAME_OVER:
-			_state_label.text = "GAME OVER\nYour watch stopped.  Score %d\nPress R to restart" % GameState.score
+			_state_label.text = "GAME OVER\nYour watch stopped.  Score %d\nR to restart   M for menu" % GameState.score
 		GameState.State.WON:
-			_state_label.text = "YOU WIN\nBoss defeated!  Score %d\nPress R to play again" % GameState.score
+			_state_label.text = "YOU WIN\nBoss defeated!  Score %d\nR to play again   M for menu" % GameState.score
 		_:
 			_state_label.hide()
 			return

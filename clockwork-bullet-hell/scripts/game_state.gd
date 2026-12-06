@@ -11,6 +11,8 @@ signal health_changed(new_health: int)
 
 ## The 12 ticks of the wristwatch.
 const START_HEALTH: int = 12
+const MENU_SCENE: String = "res://ui/menu/main_menu.tscn"
+const GAME_SCENE: String = "res://scenes/main.tscn"
 
 var state: State = State.MENU
 var score: int = 0
@@ -22,10 +24,14 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if state == State.MENU:
+		return  # the menu has its own buttons
 	if event.is_action_pressed("pause"):
 		toggle_pause()
 	elif event.is_action_pressed("restart"):
 		restart()
+	elif event.is_action_pressed("menu") and state != State.PLAYING:
+		go_to_menu()
 
 
 func start_game() -> void:
@@ -35,6 +41,22 @@ func start_game() -> void:
 	score_changed.emit(score)
 	health_changed.emit(health)
 	_set_state(State.PLAYING)
+
+
+## Called by the menu's Play button.
+func play() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(GAME_SCENE)  # main.gd then calls start_game()
+
+
+## Back to the main menu (from pause, game over or win).
+func go_to_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(MENU_SCENE)  # main_menu.gd then calls enter_menu()
+
+
+func enter_menu() -> void:
+	_set_state(State.MENU)
 
 
 func add_score(points: int) -> void:

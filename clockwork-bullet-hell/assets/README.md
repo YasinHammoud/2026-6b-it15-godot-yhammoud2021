@@ -65,3 +65,8 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 |---|---|---|---|
 | `under.png` | 200x8 | top-left | Empty bar / frame, always shown. |
 | `fill.png` | 200x8 | top-left | Full bar. It gets cropped from the right as the boss loses HP. |
+
+## Main menu (`assets/ui/menu/`)
+| File | Size | Pivot | Used in | Notes |
+|---|---|---|---|---|
+| `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background. The title is a Label for now and the buttons use the default theme. |
