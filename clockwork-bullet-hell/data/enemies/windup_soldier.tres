@@ -8,7 +8,7 @@
 script = ExtResource("2_attack")
 bullet_scene = ExtResource("3_bullet")
 patterns = Array[int]([4])
-bullet_speed = 120.0
+bullet_speed = 132.0
 salvo_shots = 4
 salvo_interval = 0.12
 
