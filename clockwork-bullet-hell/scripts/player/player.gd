@@ -5,6 +5,8 @@ extends CharacterBody2D
 signal died
 ## Emitted after a pickup was collected (for the HUD).
 signal picked_up(pickup: PickupData)
+## Emitted when a hit lands (a shield block counts too). Used by watch challenges.
+signal hit
 
 @export var stats: PlayerStats
 
@@ -76,6 +78,7 @@ func take_hit(amount: int) -> bool:
 		_hurt_flash = 0.18
 		AudioManager.play(&"player_hurt")
 		Fx.shake(self, &"player_hit")
+		hit.emit()
 	return landed
 
 

@@ -24,6 +24,8 @@ var room: Room
 var room_index: int = -1
 var _rooms: Array[Room] = []
 var _busy: bool = false
+## Seconds since the current room was entered (for the fast-clear challenge).
+var _room_time: float = 0.0
 
 @onready var _player: Player = $Player
 @onready var _camera: Camera2D = $Camera2D
@@ -43,7 +45,14 @@ func _ready() -> void:
 		r.enemy_killed.connect(_on_enemy_killed)
 		r.wave_started.connect(func(n: int, total: int) -> void: _hud.flash_message("WAVE %d / %d" % [n, total], 1.0))
 	_hud.bind(_player)
+	# Watch challenges (see the Unlocks autoload).
+	_player.hit.connect(Unlocks.note_hit)
+	_player.watch_slot.used.connect(func(_w: WatchData) -> void: Unlocks.note_ability())
 	_enter_room(0)
+
+
+func _process(delta: float) -> void:
+	_room_time += delta
 
 
 ## One RNG for the whole run, so `run_seed` replays rooms and enemies exactly.
@@ -84,10 +93,12 @@ func _enter_room(index: int) -> void:
 	_player.global_position = room.spawn.global_position
 	_camera.global_position = room.get_center()
 	_camera.reset_smoothing()
+	_room_time = 0.0
 	_hud.set_room_label("%s  -  room %d / %d" % [display_name, index + 1, _rooms.size()])
 	for enemy in room.get_enemies():
 		if enemy is Boss:
 			_hud.show_boss(enemy)
+			Unlocks.note_boss_started()
 
 
 func _on_room_exited() -> void:
@@ -109,12 +120,15 @@ func _on_room_cleared() -> void:
 	_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
 	if _drop_rng.randf() < clear_drop_chance:
 		_drop_pickup(room.get_center())
+	if room.get_parent() == $Rooms/Pool:
+		Unlocks.note_room_cleared(_room_time)
 
 
 ## Score for every kill; beating a boss wins the run.
 func _on_enemy_killed(enemy: Node) -> void:
 	if enemy is Boss:
 		GameState.add_score((enemy as Boss).data.score)
+		Unlocks.note_boss_killed()
 		GameState.win()
 	elif enemy is Enemy:
 		var data: EnemyData = (enemy as Enemy).data

@@ -40,6 +40,7 @@ func start_game() -> void:
 	health = START_HEALTH
 	score_changed.emit(score)
 	health_changed.emit(health)
+	Unlocks.begin_run()
 	_set_state(State.PLAYING)
 
 
@@ -82,11 +83,13 @@ func set_health(value: int) -> void:
 
 func game_over() -> void:
 	if state == State.PLAYING:
+		Unlocks.end_run(false, score)
 		_set_state(State.GAME_OVER)
 
 
 func win() -> void:
 	if state == State.PLAYING:
+		Unlocks.end_run(true, score)
 		_set_state(State.WON)
 
 

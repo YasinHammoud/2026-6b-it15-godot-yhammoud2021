@@ -1,7 +1,9 @@
 class_name WatchSlot
 extends Node
 ## Holds the player's watches and pays HP ticks to trigger the active one.
-## For testing, keys 1-3 switch between the watches in `watches`.
+## Only unlocked watches are kept (see the Unlocks autoload); the run starts
+## with the one picked on the watch-select screen. For testing, keys 1-3
+## switch between the unlocked watches.
 
 signal used(watch: WatchData)
 ## Emitted when the ability can't be paid for (never spends the last tick).
@@ -19,8 +21,15 @@ var _cooldown: float = 0.0
 
 
 func _ready() -> void:
-	if not watches.is_empty():
-		watch = watches[0]
+	var allowed := Unlocks.unlocked_watches()
+	var kept: Array[WatchData] = []
+	for w in watches:
+		if w in allowed:
+			kept.append(w)
+	if not kept.is_empty():
+		watches = kept
+	var picked := Unlocks.selected_watch()
+	watch = picked if picked in watches else (watches[0] if not watches.is_empty() else null)
 
 
 func _process(delta: float) -> void:

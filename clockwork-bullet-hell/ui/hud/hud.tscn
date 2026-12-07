@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/boss_bar/fill.png" id="10_bar_fill"]
 
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="20_settings"]
+[ext_resource type="PackedScene" path="res://ui/hud/unlock_toast.tscn" id="21_toast"]
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
@@ -273,6 +274,9 @@ text = "Settings"
 [node name="MainMenu" type="Button" parent="PauseMenu"]
 layout_mode = 2
 text = "Main menu"
+
+[node name="UnlockToast" parent="." instance=ExtResource("21_toast")]
+visible = false
 
 [node name="SettingsPanel" parent="." instance=ExtResource("20_settings")]
 visible = false

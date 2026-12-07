@@ -51,6 +51,7 @@ and Godot will pick it up. No code or scene changes are needed.
 | `pickups/tick_refill.png` | 12x12 | centre | `scenes/pickups/tick_refill.tscn` | Restores 1 tick. Bobs up and down in game. |
 | `pickups/power_spring.png` | 12x12 | centre | `scenes/pickups/power_spring.tscn` | Damage boost. |
 | `pickups/brass_shield.png` | 12x12 | centre | `scenes/pickups/brass_shield.tscn` | Blocks the next hit. |
+| `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Rare sealed watch case; bobs slowly. Opens (unlocks a watch) if the run is won. |
 
 ## Wristwatch HUD (`assets/ui/wristwatch/`)
 
@@ -81,7 +82,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
 | File | Size | Pivot | Notes |
 |---|---|---|---|
-| `pocket_bellows.png` | 16x16 | top-left | Shown in the HUD next to the active watch's name. |
+| `pocket_bellows.png` | 16x16 | top-left | Shown in the HUD next to the active watch's name, at 32x32 on the watch cards (watch-select and Collectibles) and in the unlock banner. Locked watches show the same icon tinted almost black as a silhouette, so give it a clear outline shape. |
 | `tempo_regulator.png` | 16x16 | top-left | Same. |
 | `gearheart.png` | 16x16 | top-left | Same. |
 
@@ -95,7 +96,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 ## Main menu (`assets/ui/menu/`)
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `panel.png` | 24x24 | 9-slice, 6 px margins | `ui/menu/settings_panel.tscn` (Frame) | Frame behind the settings screen; stretched, so keep the border within 6 px. |
+| `panel.png` | 24x24 | 9-slice, 6 px margins | `ui/menu/settings_panel.tscn`, `watch_select_panel.tscn`, `collectibles_panel.tscn` (Frame), `ui/hud/unlock_toast.tscn` | Frame behind the settings, watch-select and Collectibles screens and the unlock banner; stretched, so keep the border within 6 px. The watch cards use the default button theme. |
 | `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background. The title is a Label for now and the buttons use the default theme. |
 
 ## Effects (`assets/sprites/effects/`)
@@ -122,6 +123,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/boss_phase` | A boss enters a new phase (and when it dies) |
 | `sfx/ram` | The Da Vinci Tank starts its ram |
 | `sfx/menu_click` | Any main menu button |
+| `sfx/unlock` | A watch unlocks or a sealed case is found (no file yet, so it is silent) |
 | `sfx/win` | The run is won |
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Loops in the menu and during runs |

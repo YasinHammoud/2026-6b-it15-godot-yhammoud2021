@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_pillar"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_h.tscn" id="7_wallh"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_v.tscn" id="8_wallv"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/sealed_case.tscn" id="9_case"]
+[ext_resource type="Resource" path="res://data/unlocks/gearheart.tres" id="10_gearheart"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(560, 200)
@@ -34,6 +36,10 @@ position = Vector2(420, 200)
 
 [node name="Pillar7" parent="Obstacles" instance=ExtResource("3_pillar")]
 position = Vector2(320, 250)
+
+[node name="SealedCase" parent="." instance=ExtResource("9_case")]
+position = Vector2(320, 274)
+unlock = ExtResource("10_gearheart")
 
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
 position = Vector2(320, 150)
