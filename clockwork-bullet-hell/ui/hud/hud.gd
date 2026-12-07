@@ -57,6 +57,7 @@ func bind(player: Player) -> void:
 
 func _on_watch_changed(watch: WatchData) -> void:
 	_watch = watch
+	_wristwatch.apply_watch(watch)
 	_update_watch_label()
 
 

@@ -56,7 +56,7 @@ Only the current room runs, and the camera jumps to it. The player and HUD belon
 | `scenes/pickups/`, `scripts/pickups/` | `Pickup` base scene (inherited per pickup), `PickupData` (kind, amount, multiplier, duration) and `DropTable`. The player applies them in `apply_pickup()`. |
 | `scenes/effects/`, `scripts/effects/`, `scripts/audio/` | One-shot effect scenes and the `AudioManager` autoload. |
 | `scripts/components/` | `Health` (HP in ticks, i-frames, `shield` hits, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), `ShakeCamera`, `Fx` (shake and effect helpers), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
-| `ui/hud/` | HUD: wristwatch health, room counter, score, boss bar, messages, state label (scenes and scripts together). |
+| `ui/hud/` | HUD: wristwatch health (its art follows the equipped watch: `WatchData` "Wristwatch art" points to `assets/ui/wristwatch/<watch>/`), room counter, score, boss bar, messages, state label (scenes and scripts together). |
 | `docs/` | `GDD.md` (design) and `PLAYTEST.md` (playtest notes for task 15.11). |
 | `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `pickups/`, `rooms/` (spawn rules), `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs and sounds plus `README.md` (sizes, pivots, sound names). |

@@ -12,6 +12,16 @@ extends Resource
 @export var ability_scene: PackedScene
 ## Small icon for the HUD (see assets/README.md).
 @export var icon: Texture2D
+@export_group("Wristwatch art")
+## The HUD wristwatch shows these while this watch is equipped (assets/ui/wristwatch/<watch>/).
+## One design per watch: the same tick sprites are reused for every HP value.
+## Empty fields keep the default art placed in hud.tscn.
+@export var face: Texture2D
+@export var tick_lit: Texture2D
+@export var tick_dim: Texture2D
+@export var hand_hour: Texture2D
+@export var hand_second: Texture2D
+@export var hub: Texture2D
 @export_group("Effect")
 ## What these mean depends on the ability; see each ability script.
 @export var radius: float = 0.0

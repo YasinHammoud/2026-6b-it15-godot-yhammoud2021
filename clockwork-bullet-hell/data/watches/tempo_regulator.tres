@@ -3,6 +3,12 @@
 [ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
 [ext_resource type="PackedScene" path="res://scenes/watches/tempo_regulator.tscn" id="2_scene"]
 [ext_resource type="Texture2D" path="res://assets/ui/watches/tempo_regulator.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/face.png" id="10_face"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/tick_lit.png" id="11_tick_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/tick_dim.png" id="12_tick_dim"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/hand_hour.png" id="13_hand_hour"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/hand_second.png" id="14_hand_second"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/hub.png" id="15_hub"]
 
 [resource]
 script = ExtResource("1_watch")
@@ -12,5 +18,11 @@ tick_cost = 2
 cooldown = 5.0
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
+face = ExtResource("10_face")
+tick_lit = ExtResource("11_tick_lit")
+tick_dim = ExtResource("12_tick_dim")
+hand_hour = ExtResource("13_hand_hour")
+hand_second = ExtResource("14_hand_second")
+hub = ExtResource("15_hub")
 duration = 4.0
 strength = 0.35
