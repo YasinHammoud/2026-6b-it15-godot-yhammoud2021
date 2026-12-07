@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+
+[sub_resource type="Resource" id="Attack_main"]
+script = ExtResource("2_attack")
+bullet_scene = ExtResource("3_bullet")
+patterns = Array[int]([2])
+bullet_speed = 190.0
+fan_count = 1
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Cuckoo"
+max_hp = 8
+score = 120
+drop_chance = 0.2
+spin_speed = 0.0
+move_speed = 0.0
+windup_time = 0.5
+recover_time = 0.5
+cooldown = 2.2
+attack = SubResource("Attack_main")

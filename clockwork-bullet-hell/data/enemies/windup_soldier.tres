@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+
+[sub_resource type="Resource" id="Attack_main"]
+script = ExtResource("2_attack")
+bullet_scene = ExtResource("3_bullet")
+patterns = Array[int]([4])
+bullet_speed = 120.0
+salvo_shots = 4
+salvo_interval = 0.12
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Wind-up Soldier"
+max_hp = 12
+score = 120
+drop_chance = 0.2
+spin_speed = 0.0
+move_speed = 32.0
+keep_distance = 110.0
+windup_time = 1.0
+recover_time = 0.6
+cooldown = 2.2
+windup_damage_multiplier = 2.0
+attack = SubResource("Attack_main")

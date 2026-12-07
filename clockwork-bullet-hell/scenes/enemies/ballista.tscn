@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ballista.gd" id="1_enemy"]
+[ext_resource type="Resource" path="res://data/enemies/ballista.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ballista.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ballista_aim.png" id="3_aim"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="5_emitter"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 10.0
+
+[node name="Ballista" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_enemy")
+data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="AimLine" type="Sprite2D" parent="."]
+scale = Vector2(4, 1)
+texture = ExtResource("3_aim")
+centered = false
+offset = Vector2(0, -1)
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="BulletEmitter" type="Node2D" parent="."]
+script = ExtResource("5_emitter")

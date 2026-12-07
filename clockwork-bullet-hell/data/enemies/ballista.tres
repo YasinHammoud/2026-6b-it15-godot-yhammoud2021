@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/ballista_bolt.tscn" id="3_bullet"]
+
+[sub_resource type="Resource" id="Attack_main"]
+script = ExtResource("2_attack")
+bullet_scene = ExtResource("3_bullet")
+patterns = Array[int]([2])
+bullet_speed = 330.0
+fan_count = 1
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Ballista"
+max_hp = 14
+score = 150
+drop_chance = 0.25
+spin_speed = 0.0
+move_speed = 12.0
+keep_distance = 220.0
+windup_time = 1.2
+lock_time = 0.35
+recover_time = 0.4
+cooldown = 1.8
+attack = SubResource("Attack_main")

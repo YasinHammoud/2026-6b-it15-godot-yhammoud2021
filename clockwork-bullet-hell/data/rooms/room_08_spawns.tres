@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spring_hopper.tscn" id="3_H"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="3_M"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cuckoo.tscn" id="3_C"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ballista.tscn" id="3_B"]
 
 [sub_resource type="Resource" id="Rule_T"]
 script = ExtResource("2_rule")
@@ -24,9 +26,21 @@ enemy_scene = ExtResource("3_M")
 weight = 1
 max_per_wave = 1
 
+[sub_resource type="Resource" id="Rule_C"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_C")
+weight = 1
+max_per_wave = 1
+
+[sub_resource type="Resource" id="Rule_B"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_B")
+weight = 1
+max_per_wave = 1
+
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 3
 max_enemies = 4
 waves = 2
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_T"), SubResource("Rule_H"), SubResource("Rule_M")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_T"), SubResource("Rule_H"), SubResource("Rule_M"), SubResource("Rule_C"), SubResource("Rule_B")])

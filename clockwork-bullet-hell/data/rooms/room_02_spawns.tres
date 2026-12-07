@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/spring_hopper.tscn" id="3_H"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="3_M"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spring_mine.tscn" id="3_S"]
 
 [sub_resource type="Resource" id="Rule_H"]
 script = ExtResource("2_rule")
@@ -24,9 +25,15 @@ enemy_scene = ExtResource("3_M")
 weight = 0.5
 max_per_wave = 1
 
+[sub_resource type="Resource" id="Rule_S"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_S")
+weight = 1
+max_per_wave = 2
+
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 2
 max_enemies = 3
 waves = 1
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_H"), SubResource("Rule_T"), SubResource("Rule_M")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_H"), SubResource("Rule_T"), SubResource("Rule_M"), SubResource("Rule_S")])

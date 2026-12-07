@@ -61,6 +61,16 @@ func _perform(pattern: Pattern) -> void:
 			_salvo_timer = 0.0
 
 
+## Fires one pattern right now (for enemies that time their own attacks).
+func perform(pattern: Pattern) -> void:
+	_perform(pattern)
+
+
+## Angle from this emitter to the player.
+func aim_angle() -> float:
+	return _aim_angle()
+
+
 func fire(angle: float, from: Vector2 = global_position, speed_scale: float = 1.0) -> void:
 	var bullet: Bullet = attack.bullet_scene.instantiate()
 	bullet.setup(from, Vector2.RIGHT.rotated(angle) * attack.bullet_speed * speed_scale, attack.bullet_damage)

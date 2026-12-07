@@ -21,6 +21,15 @@ and Godot will pick it up. No code or scene changes are needed.
 | `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Slowly spins in game. |
 | `enemies/spring_hopper.png` | 16x16 | centre | `scenes/enemies/spring_hopper.tscn` (Body) | Small fast chaser. Does not spin. Hitbox radius is 7 px. |
 | `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Slow and tanky. Spins very slowly. Hitbox radius is 13 px. |
+| `enemies/cuckoo_house.png` | 24x24 | centre | `scenes/enemies/cuckoo.tscn` (Body) | Clock house, always shown. Bullets pass through while the bird is hidden. Hitbox radius is 10 px. |
+| `enemies/cuckoo_bird.png` | 12x8 | centre | `scenes/enemies/cuckoo.tscn` (Bird) | Shown only while the bird is out (then it can be hit). Sits 2 px below the house centre, in front of the door. |
+| `enemies/spring_mine.png` | 16x16 | centre | `scenes/enemies/spring_mine.tscn` (Body) | Resting mine. Hitbox radius is 7 px. |
+| `enemies/spring_mine_wound.png` | 16x16 | centre | `scenes/enemies/spring_mine.tscn` (`wound_texture`) | Shown while it winds up before the burst (the sprite also shakes). Make it look tense/dangerous. |
+| `enemies/ballista.png` | 24x24 | centre | `scenes/enemies/ballista.tscn` (Body) | Draw it pointing **right**; it turns to aim. Hitbox radius is 10 px. |
+| `enemies/ballista_aim.png` | 64x2 | left-centre | `scenes/enemies/ballista.tscn` (AimLine) | Telegraph line, stretched along x up to the first wall. Blinks just before the shot. |
+| `enemies/windup_soldier.png` | 16x16 | centre | `scenes/enemies/windup_soldier.tscn` (Body) | Tin soldier. Squashes a little while winding. Hitbox radius is 7 px. |
+| `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Key on its back, 9 px above the centre. Spins slowly, fast while winding. |
+| `bullets/ballista_bolt.png` | 12x4 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Same hitbox as the normal enemy bullet. |
 | `bullets/player_bullet.png` | 6x6 | centre | `scenes/bullets/player_bullet.tscn` | Rotated to face its flight direction (right = forward). |
 | `bullets/player_bullet_charged.png` | 8x8 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Used for Gearheart shots, which pierce and deal double damage. |
 | `bullets/enemy_bullet.png` | 8x8 | centre | `scenes/bullets/enemy_bullet.tscn` | Same as above. Tinted blue while time is slowed. |
