@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BossData" format=3]
+[gd_resource type="Resource" script_class="BossData" format=3 uid="uid://3c64eonifkst"]
 
-[ext_resource type="Script" path="res://scripts/bosses/boss_data.gd" id="1_boss"]
-[ext_resource type="Script" path="res://scripts/bosses/boss_phase.gd" id="2_phase"]
-[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="3_attack"]
+[ext_resource type="Script" uid="uid://c36ig05v01whx" path="res://scripts/bosses/boss_data.gd" id="1_boss"]
+[ext_resource type="Script" uid="uid://tae1cif2mqmi" path="res://scripts/bosses/boss_phase.gd" id="2_phase"]
+[ext_resource type="Script" uid="uid://cu8ue1u1gevrb" path="res://scripts/enemies/attack_data.gd" id="3_attack"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="4_bullet"]
 
 [sub_resource type="Resource" id="Attack_1"]
@@ -14,6 +14,10 @@ bullet_speed = 93.5
 ring_count = 16
 fan_count = 7
 fan_spread_degrees = 50.0
+
+[sub_resource type="Resource" id="Phase_1"]
+script = ExtResource("2_phase")
+attack = SubResource("Attack_1")
 
 [sub_resource type="Resource" id="Attack_2"]
 script = ExtResource("3_attack")
@@ -29,6 +33,13 @@ spiral_arms = 3
 fan_count = 7
 fan_spread_degrees = 50.0
 
+[sub_resource type="Resource" id="Phase_2"]
+script = ExtResource("2_phase")
+start_fraction = 0.6
+move_speed = 60.0
+spin_speed = 1.4
+attack = SubResource("Attack_2")
+
 [sub_resource type="Resource" id="Attack_3"]
 script = ExtResource("3_attack")
 bullet_scene = ExtResource("4_bullet")
@@ -43,20 +54,6 @@ spiral_arms = 4
 fan_count = 9
 fan_spread_degrees = 70.0
 
-[sub_resource type="Resource" id="Phase_1"]
-script = ExtResource("2_phase")
-start_fraction = 1.0
-move_speed = 40.0
-spin_speed = 0.6
-attack = SubResource("Attack_1")
-
-[sub_resource type="Resource" id="Phase_2"]
-script = ExtResource("2_phase")
-start_fraction = 0.6
-move_speed = 60.0
-spin_speed = 1.4
-attack = SubResource("Attack_2")
-
 [sub_resource type="Resource" id="Phase_3"]
 script = ExtResource("2_phase")
 start_fraction = 0.25
@@ -69,5 +66,4 @@ script = ExtResource("1_boss")
 display_name = "The Mainspring"
 max_hp = 120
 score = 1000
-phase_change_pause = 0.8
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

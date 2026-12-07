@@ -1,20 +1,19 @@
-[gd_resource type="Resource" script_class="WatchData" format=3]
+[gd_resource type="Resource" script_class="WatchData" format=3 uid="uid://byggs75xgedxh"]
 
-[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="Script" uid="uid://bf5ogqot61pj3" path="res://scripts/watches/watch_data.gd" id="1_watch"]
 [ext_resource type="PackedScene" path="res://scenes/watches/pocket_bellows_blast.tscn" id="2_blast"]
-[ext_resource type="Texture2D" path="res://assets/ui/watches/pocket_bellows.png" id="3_icon"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/pocket_bellows/face.png" id="10_face"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/pocket_bellows/tick_lit.png" id="11_tick_lit"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/pocket_bellows/tick_dim.png" id="12_tick_dim"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/pocket_bellows/hand_hour.png" id="13_hand_hour"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/pocket_bellows/hand_second.png" id="14_hand_second"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/pocket_bellows/hub.png" id="15_hub"]
+[ext_resource type="Texture2D" uid="uid://cgfm0yordsvwk" path="res://assets/ui/watches/pocket_bellows.png" id="3_icon"]
+[ext_resource type="Texture2D" uid="uid://cgf63hdcd66kc" path="res://assets/ui/wristwatch/pocket_bellows/face.png" id="10_face"]
+[ext_resource type="Texture2D" uid="uid://leciabxgk36p" path="res://assets/ui/wristwatch/pocket_bellows/tick_lit.png" id="11_tick_lit"]
+[ext_resource type="Texture2D" uid="uid://c255oc4c2nofj" path="res://assets/ui/wristwatch/pocket_bellows/tick_dim.png" id="12_tick_dim"]
+[ext_resource type="Texture2D" uid="uid://s6qsihcshxvm" path="res://assets/ui/wristwatch/pocket_bellows/hand_hour.png" id="13_hand_hour"]
+[ext_resource type="Texture2D" uid="uid://dgkge8eofwmry" path="res://assets/ui/wristwatch/pocket_bellows/hand_second.png" id="14_hand_second"]
+[ext_resource type="Texture2D" uid="uid://c31ap7o7vjybp" path="res://assets/ui/wristwatch/pocket_bellows/hub.png" id="15_hub"]
 
 [resource]
 script = ExtResource("1_watch")
 display_name = "Pocket Bellows"
 description = "Steam blast clears nearby bullets"
-tick_cost = 1
 cooldown = 0.6
 ability_scene = ExtResource("2_blast")
 icon = ExtResource("3_icon")

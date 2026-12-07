@@ -1,36 +1,35 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bciwafsu2xntw"]
 
-[ext_resource type="Script" path="res://scripts/enemies/ballista.gd" id="1_enemy"]
-[ext_resource type="Resource" path="res://data/enemies/ballista.tres" id="2_data"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ballista.png" id="3_tex"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ballista_aim.png" id="3_aim"]
-[ext_resource type="Script" path="res://scripts/components/health.gd" id="4_health"]
-[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="5_emitter"]
+[ext_resource type="Script" uid="uid://cdnmexmyns0us" path="res://scripts/enemies/ballista.gd" id="1_enemy"]
+[ext_resource type="Resource" uid="uid://1rb10c77funp" path="res://data/enemies/ballista.tres" id="2_data"]
+[ext_resource type="Texture2D" uid="uid://bc3liowpy88b8" path="res://assets/sprites/enemies/ballista_aim.png" id="3_aim"]
+[ext_resource type="Texture2D" uid="uid://d00awli8u6d74" path="res://assets/sprites/enemies/ballista.png" id="3_tex"]
+[ext_resource type="Script" uid="uid://bhrkh6qwb0nil" path="res://scripts/components/health.gd" id="4_health"]
+[ext_resource type="Script" uid="uid://i57o0ng71c3l" path="res://scripts/enemies/bullet_emitter.gd" id="5_emitter"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
-radius = 10.0
 
-[node name="Ballista" type="CharacterBody2D" groups=["enemies"]]
+[node name="Ballista" type="CharacterBody2D" unique_id=1621146972 groups=["enemies"]]
 collision_layer = 4
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_enemy")
 data = ExtResource("2_data")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=253833064]
 shape = SubResource("CircleShape2D_enemy")
 
-[node name="AimLine" type="Sprite2D" parent="."]
+[node name="AimLine" type="Sprite2D" parent="." unique_id=395436473]
 scale = Vector2(4, 1)
 texture = ExtResource("3_aim")
 centered = false
 offset = Vector2(0, -1)
 
-[node name="Body" type="Sprite2D" parent="."]
+[node name="Body" type="Sprite2D" parent="." unique_id=2006394254]
 texture = ExtResource("3_tex")
 
-[node name="Health" type="Node" parent="."]
+[node name="Health" type="Node" parent="." unique_id=163118630]
 script = ExtResource("4_health")
 
-[node name="BulletEmitter" type="Node2D" parent="."]
+[node name="BulletEmitter" type="Node2D" parent="." unique_id=1603677537]
 script = ExtResource("5_emitter")

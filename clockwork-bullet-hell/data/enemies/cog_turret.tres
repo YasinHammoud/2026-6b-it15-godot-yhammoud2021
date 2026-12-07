@@ -1,29 +1,20 @@
-[gd_resource type="Resource" script_class="EnemyData" format=3]
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://by0j1vxsmfm74"]
 
-[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
-[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="Script" uid="uid://c0xl7aisiql3h" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://cu8ue1u1gevrb" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
 
 [sub_resource type="Resource" id="Attack_cog"]
 script = ExtResource("2_attack")
 bullet_scene = ExtResource("3_bullet")
-patterns = Array[int]([0, 1, 2])
 fire_interval = 2.0
 bullet_speed = 82.5
-bullet_damage = 1
 ring_count = 10
 spiral_shots = 12
-spiral_step_degrees = 23.0
 spiral_interval = 0.08
-spiral_arms = 2
 spiral_cooldown = 2.5
 fan_count = 3
-fan_spread_degrees = 40.0
 
 [resource]
 script = ExtResource("1_enemy")
-display_name = "Cog Turret"
-max_hp = 15
-move_speed = 30.0
-keep_distance = 130.0
 attack = SubResource("Attack_cog")

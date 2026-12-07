@@ -1,41 +1,35 @@
-[gd_resource type="Resource" script_class="RoomSpawns" format=3]
+[gd_resource type="Resource" script_class="RoomSpawns" format=3 uid="uid://coefa8r0dgcw0"]
 
-[ext_resource type="Script" path="res://scripts/rooms/room_spawns.gd" id="1_spawns"]
-[ext_resource type="Script" path="res://scripts/rooms/spawn_rule.gd" id="2_rule"]
+[ext_resource type="Script" uid="uid://cmsiag8hs6m58" path="res://scripts/rooms/room_spawns.gd" id="1_spawns"]
+[ext_resource type="Script" uid="uid://gbf5tpipbokt" path="res://scripts/rooms/spawn_rule.gd" id="2_rule"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spring_hopper.tscn" id="3_H"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="3_M"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spring_mine.tscn" id="3_S"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/windup_soldier.tscn" id="3_W"]
 
 [sub_resource type="Resource" id="Rule_H"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_H")
-weight = 4
-max_per_wave = 0
 
 [sub_resource type="Resource" id="Rule_T"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_T")
-weight = 1
 max_per_wave = 1
 
 [sub_resource type="Resource" id="Rule_M"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_M")
-weight = 1
 max_per_wave = 1
 
 [sub_resource type="Resource" id="Rule_S"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_S")
-weight = 2
 max_per_wave = 2
 
 [sub_resource type="Resource" id="Rule_W"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_W")
-weight = 1
 max_per_wave = 1
 
 [resource]

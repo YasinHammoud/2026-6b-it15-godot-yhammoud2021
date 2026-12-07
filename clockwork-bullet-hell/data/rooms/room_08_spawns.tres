@@ -1,46 +1,39 @@
-[gd_resource type="Resource" script_class="RoomSpawns" format=3]
+[gd_resource type="Resource" script_class="RoomSpawns" format=3 uid="uid://crp63w4ir34ld"]
 
-[ext_resource type="Script" path="res://scripts/rooms/room_spawns.gd" id="1_spawns"]
-[ext_resource type="Script" path="res://scripts/rooms/spawn_rule.gd" id="2_rule"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
+[ext_resource type="Script" uid="uid://cmsiag8hs6m58" path="res://scripts/rooms/room_spawns.gd" id="1_spawns"]
+[ext_resource type="Script" uid="uid://gbf5tpipbokt" path="res://scripts/rooms/spawn_rule.gd" id="2_rule"]
+[ext_resource type="PackedScene" uid="uid://bciwafsu2xntw" path="res://scenes/enemies/ballista.tscn" id="3_B"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cuckoo.tscn" id="3_C"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spring_hopper.tscn" id="3_H"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="3_M"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/cuckoo.tscn" id="3_C"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/ballista.tscn" id="3_B"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
 
 [sub_resource type="Resource" id="Rule_T"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_T")
-weight = 2
 max_per_wave = 2
 
 [sub_resource type="Resource" id="Rule_H"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_H")
-weight = 2
-max_per_wave = 0
 
 [sub_resource type="Resource" id="Rule_M"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_M")
-weight = 1
 max_per_wave = 1
 
 [sub_resource type="Resource" id="Rule_C"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_C")
-weight = 1
 max_per_wave = 1
 
 [sub_resource type="Resource" id="Rule_B"]
 script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_B")
-weight = 1
 max_per_wave = 1
 
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 3
-max_enemies = 4
 waves = 2
 rules = Array[ExtResource("2_rule")]([SubResource("Rule_T"), SubResource("Rule_H"), SubResource("Rule_M"), SubResource("Rule_C"), SubResource("Rule_B")])

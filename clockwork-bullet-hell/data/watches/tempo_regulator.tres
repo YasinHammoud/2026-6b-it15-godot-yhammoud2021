@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="WatchData" format=3]
+[gd_resource type="Resource" script_class="WatchData" format=3 uid="uid://1bbhdpo4i7s0"]
 
-[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="Script" uid="uid://bf5ogqot61pj3" path="res://scripts/watches/watch_data.gd" id="1_watch"]
 [ext_resource type="PackedScene" path="res://scenes/watches/tempo_regulator.tscn" id="2_scene"]
-[ext_resource type="Texture2D" path="res://assets/ui/watches/tempo_regulator.png" id="3_icon"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/face.png" id="10_face"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/tick_lit.png" id="11_tick_lit"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/tick_dim.png" id="12_tick_dim"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/hand_hour.png" id="13_hand_hour"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/hand_second.png" id="14_hand_second"]
-[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/hub.png" id="15_hub"]
+[ext_resource type="Texture2D" uid="uid://d3xbvdx2ncb8k" path="res://assets/ui/watches/tempo_regulator.png" id="3_icon"]
+[ext_resource type="Texture2D" uid="uid://c5fpfpw6704n" path="res://assets/ui/wristwatch/tempo_regulator/face.png" id="10_face"]
+[ext_resource type="Texture2D" uid="uid://ca3coqtr28s6h" path="res://assets/ui/wristwatch/tempo_regulator/tick_lit.png" id="11_tick_lit"]
+[ext_resource type="Texture2D" uid="uid://crm5d8entpx8" path="res://assets/ui/wristwatch/tempo_regulator/tick_dim.png" id="12_tick_dim"]
+[ext_resource type="Texture2D" uid="uid://oqqm6hsxxc25" path="res://assets/ui/wristwatch/tempo_regulator/hand_hour.png" id="13_hand_hour"]
+[ext_resource type="Texture2D" uid="uid://bto1gcglhwvx5" path="res://assets/ui/wristwatch/tempo_regulator/hand_second.png" id="14_hand_second"]
+[ext_resource type="Texture2D" uid="uid://cxo44j0b4ffuj" path="res://assets/ui/wristwatch/tempo_regulator/hub.png" id="15_hub"]
 
 [resource]
 script = ExtResource("1_watch")

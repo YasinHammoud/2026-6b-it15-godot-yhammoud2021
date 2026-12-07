@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="EnemyData" format=3]
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dtnsacavqrjvl"]
 
-[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
-[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="Script" uid="uid://c0xl7aisiql3h" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://cu8ue1u1gevrb" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
 
 [sub_resource type="Resource" id="Attack_main"]
@@ -14,14 +14,13 @@ ring_count = 8
 [resource]
 script = ExtResource("1_enemy")
 display_name = "Spring Mine"
-max_hp = 6
+max_hp = 5
 score = 80
 drop_chance = 0.15
 spin_speed = 0.0
 move_speed = 0.0
+attack = SubResource("Attack_main")
 windup_time = 0.8
 recover_time = 0.2
-cooldown = 2.0
 trigger_range = 80.0
 blast_radius = 56.0
-attack = SubResource("Attack_main")
