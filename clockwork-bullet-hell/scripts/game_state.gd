@@ -28,7 +28,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return  # the menu has its own buttons
 	if event.is_action_pressed("pause"):
 		toggle_pause()
-	elif event.is_action_pressed("restart"):
+	elif event.is_action_pressed("restart") and state != State.PLAYING:  # R also reloads in play
 		restart()
 	elif event.is_action_pressed("menu") and state != State.PLAYING:
 		go_to_menu()

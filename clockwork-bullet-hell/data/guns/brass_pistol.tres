@@ -11,3 +11,5 @@ fire_interval = 0.18
 bullet_speed = 300.0
 damage = 1
 spread_degrees = 4.0
+magazine_size = 7
+reload_time = 1.0

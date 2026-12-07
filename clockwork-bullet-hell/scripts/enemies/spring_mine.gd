@@ -1,34 +1,44 @@
 class_name SpringMine
 extends TimedEnemy
 ## Spring Mine: sits still. When the player comes within `trigger_range` it winds up
-## (swaps to the wound sprite and shakes harder), then bursts into a ring of shots.
+## (wound sprite, shakes, the blast radius shows), then explodes: the player takes
+## `attack.bullet_damage` if within `blast_radius`, and the mine is destroyed.
+
+const BLAST_EFFECT: String = "res://scenes/effects/mine_blast.tscn"
 
 ## Sprite shown while winding up.
 @export var wound_texture: Texture2D
 ## How far the sprite shakes at the end of the wind-up, in pixels.
 @export var shake_pixels: float = 2.0
 
-var _idle_texture: Texture2D
+@onready var _radius: Sprite2D = $BlastRadius
 
 
 func _ready() -> void:
-	_idle_texture = ($Body as Sprite2D).texture
 	super()
+	# The radius sprite is drawn as a full circle filling its texture.
+	_radius.scale = Vector2.ONE * data.blast_radius * 2.0 / _radius.texture.get_width()
 
 
 func _on_wait() -> void:
-	(_body as Sprite2D).texture = _idle_texture
+	_radius.visible = false
 
 
 func _on_windup() -> void:
 	(_body as Sprite2D).texture = wound_texture
+	_radius.visible = true
 
 
 func _on_attack() -> void:
-	emitter.perform(BulletEmitter.Pattern.RING)
-	(_body as Sprite2D).texture = _idle_texture
+	var player := _target()
+	if player and global_position.distance_to(player.global_position) <= data.blast_radius:
+		player.take_hit(data.attack.bullet_damage)
+	Fx.spawn(self, BLAST_EFFECT, global_position)
+	health.take_damage(health.hp)  # destroyed by its own blast
 
 
 func _update(_delta: float, _player: Node2D) -> void:
-	var amount: float = shake_pixels * windup_progress()
+	var progress: float = windup_progress()
+	var amount: float = shake_pixels * progress
 	_body.position = Vector2(randf_range(-amount, amount), randf_range(-amount, amount)).round()
+	_radius.modulate.a = lerpf(0.25, 0.8, progress)

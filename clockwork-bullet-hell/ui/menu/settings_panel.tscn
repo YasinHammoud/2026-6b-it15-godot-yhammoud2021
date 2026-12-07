@@ -278,6 +278,19 @@ custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 text = "-"
 
+[node name="reload" type="HBoxContainer" parent="Tabs/Controls/Scroll/List"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Tabs/Controls/Scroll/List/reload"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "Reload"
+
+[node name="Key" type="Button" parent="Tabs/Controls/Scroll/List/reload"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "-"
+
 [node name="dash" type="HBoxContainer" parent="Tabs/Controls/Scroll/List"]
 layout_mode = 2
 
@@ -362,7 +375,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="Tabs/Controls/Scroll/List/restart"]
 custom_minimum_size = Vector2(170, 0)
 layout_mode = 2
-text = "Restart"
+text = "Restart (paused)"
 
 [node name="Key" type="Button" parent="Tabs/Controls/Scroll/List/restart"]
 custom_minimum_size = Vector2(140, 0)

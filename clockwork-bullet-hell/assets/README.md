@@ -25,6 +25,7 @@ and Godot will pick it up. No code or scene changes are needed.
 | `enemies/cuckoo_bird.png` | 12x8 | centre | `scenes/enemies/cuckoo.tscn` (Bird) | Shown only while the bird is out (then it can be hit). Sits 2 px below the house centre, in front of the door. |
 | `enemies/spring_mine.png` | 16x16 | centre | `scenes/enemies/spring_mine.tscn` (Body) | Resting mine. Hitbox radius is 7 px. |
 | `enemies/spring_mine_wound.png` | 16x16 | centre | `scenes/enemies/spring_mine.tscn` (`wound_texture`) | Shown while it winds up before the burst (the sprite also shakes). Make it look tense/dangerous. |
+| `enemies/mine_blast_radius.png` | 64x64 | centre | `scenes/enemies/spring_mine.tscn` (BlastRadius) | Circle filling the whole image; scaled to the blast radius and shown (fading in) during the wind-up. |
 | `enemies/ballista.png` | 24x24 | centre | `scenes/enemies/ballista.tscn` (Body) | Draw it pointing **right**; it turns to aim. Hitbox radius is 10 px. |
 | `enemies/ballista_aim.png` | 64x2 | left-centre | `scenes/enemies/ballista.tscn` (AimLine) | Telegraph line, stretched along x up to the first wall. Blinks just before the shot. |
 | `enemies/windup_soldier.png` | 16x16 | centre | `scenes/enemies/windup_soldier.tscn` (Body) | Tin soldier. Squashes a little while winding. Hitbox radius is 7 px. |
@@ -88,6 +89,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `death_puff.png` | 24x24 | centre | `scenes/effects/death_puff.tscn` | Grows and fades when an enemy or boss dies. |
+| `mine_blast.png` | 64x64 | centre | `scenes/effects/mine_blast.tscn` | Spring Mine explosion; grows to the blast radius and fades. |
 | `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Grows and fades when a pickup is collected. |
 
 ## Audio (`assets/audio/`)
@@ -99,6 +101,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/hit_enemy` | A player bullet hits an enemy or boss |
 | `sfx/enemy_death` | An enemy or boss dies |
 | `sfx/player_hurt` | The player loses a tick (or a shield) to a hit |
+| `sfx/reload` | A reload starts (no file yet, so it is silent) |
 | `sfx/dash` | Dash starts |
 | `sfx/watch_ability` | A watch ability is used |
 | `sfx/pickup` | A pickup is collected |

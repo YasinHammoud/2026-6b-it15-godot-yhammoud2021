@@ -13,6 +13,7 @@ extends CanvasLayer
 @onready var _score_label: Label = $ScoreLabel
 @onready var _state_label: Label = $StateLabel
 @onready var _buff_label: Label = $BuffLabel
+@onready var _ammo_label: Label = $AmmoLabel
 @onready var _pause_menu: Control = $PauseMenu
 @onready var _settings_panel: Control = $SettingsPanel
 
@@ -43,6 +44,9 @@ func bind(player: Player) -> void:
 	player.watch_slot.failed.connect(_on_watch_failed)
 	player.watch_slot.watch_changed.connect(_on_watch_changed)
 	player.gun.charged_shots_changed.connect(_on_charged_shots_changed)
+	player.gun.ammo_changed.connect(_on_ammo_changed)
+	if player.gun.data:
+		_on_ammo_changed(player.gun.ammo, player.gun.data.magazine_size, false)
 	player.gun.boost_changed.connect(func(m: float) -> void: _boost = m; _update_buffs())
 	player.health.shield_changed.connect(func(s: int) -> void: _shield = s; _update_buffs())
 	player.picked_up.connect(func(p: PickupData) -> void: flash_message(p.display_name.to_upper(), 0.8))
@@ -118,6 +122,11 @@ func _update_buffs() -> void:
 	_buff_label.text = "   ".join(parts)
 
 
+func _on_ammo_changed(ammo: int, magazine_size: int, reloading: bool) -> void:
+	_ammo_label.visible = magazine_size > 0
+	_ammo_label.text = "RELOADING..." if reloading else "AMMO %d / %d" % [ammo, magazine_size]
+
+
 func _on_score_changed(new_score: int) -> void:
 	_score_label.text = "SCORE %d" % new_score
 
@@ -125,8 +134,8 @@ func _on_score_changed(new_score: int) -> void:
 ## The hint at the bottom follows the player's key bindings.
 func _update_controls_hint() -> void:
 	var k := func(action: StringName) -> String: return Settings.event_label(Settings.primary_event(action))
-	$Controls.text = "%s%s%s%s move   %s shoot   %s dash   %s watch   %s/%s/%s switch   %s pause   %s restart" % [
-		k.call(&"move_up"), k.call(&"move_left"), k.call(&"move_down"), k.call(&"move_right"), k.call(&"shoot"), k.call(&"dash"),
+	$Controls.text = "%s%s%s%s move   %s shoot   %s reload   %s dash   %s watch   %s/%s/%s switch   %s pause   %s restart (paused)" % [
+		k.call(&"move_up"), k.call(&"move_left"), k.call(&"move_down"), k.call(&"move_right"), k.call(&"shoot"), k.call(&"reload"), k.call(&"dash"),
 		k.call(&"watch_ability"), k.call(&"watch_1"), k.call(&"watch_2"), k.call(&"watch_3"), k.call(&"pause"), k.call(&"restart")]
 
 

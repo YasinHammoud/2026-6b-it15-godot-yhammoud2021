@@ -52,6 +52,8 @@ func _process(_delta: float) -> void:
 	gun.aim_at(get_global_mouse_position())
 	if Input.is_action_pressed("shoot") and not is_dashing():
 		gun.try_fire()
+	if Input.is_action_just_pressed("reload"):
+		gun.reload()
 	if Input.is_action_just_pressed("watch_ability"):
 		watch_slot.use()
 	for i in 3:

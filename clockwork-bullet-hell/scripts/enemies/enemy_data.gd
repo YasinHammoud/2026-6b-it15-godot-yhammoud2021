@@ -28,5 +28,7 @@ extends Resource
 @export var cooldown: float = 2.0
 ## Player must be this close to start the wind-up (0 = any distance).
 @export var trigger_range: float = 0.0
+## Spring Mine: the explosion hurts the player within this radius (damage = attack.bullet_damage).
+@export var blast_radius: float = 0.0
 ## Damage taken is multiplied by this during the wind-up.
 @export var windup_damage_multiplier: float = 1.0

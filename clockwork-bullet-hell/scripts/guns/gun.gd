@@ -7,9 +7,14 @@ signal charged_shots_changed(count: int)
 ## Emitted when a damage boost starts or ends (multiplier 1.0 = none).
 signal boost_changed(multiplier: float)
 
+## Emitted when the ammo count or reload state changes (for the HUD).
+signal ammo_changed(ammo: int, magazine_size: int, reloading: bool)
+
 @export var data: GunData
 
 var charged_shots: int = 0
+var ammo: int = 0
+var _reload_left: float = 0.0
 var _charge_multiplier: float = 2.0
 var _cooldown: float = 0.0
 var _boost: float = 1.0
@@ -18,8 +23,18 @@ var _boost_left: float = 0.0
 @onready var _muzzle: Marker2D = $Muzzle
 
 
+func _ready() -> void:
+	if data:
+		ammo = data.magazine_size
+
+
 func _process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
+	if _reload_left > 0.0:
+		_reload_left -= delta
+		if _reload_left <= 0.0:
+			ammo = data.magazine_size
+			ammo_changed.emit(ammo, data.magazine_size, false)
 	if _boost_left > 0.0:
 		_boost_left -= delta
 		if _boost_left <= 0.0:
@@ -51,9 +66,30 @@ func charge_shots(count: int, multiplier: float) -> void:
 	charged_shots_changed.emit(charged_shots)
 
 
-func try_fire() -> void:
-	if data == null or _cooldown > 0.0:
+func is_reloading() -> bool:
+	return _reload_left > 0.0
+
+
+## Starts a reload unless one is running or the magazine is full.
+func reload() -> void:
+	if data == null or data.magazine_size <= 0 or is_reloading() or ammo >= data.magazine_size:
 		return
+	_reload_left = data.reload_time
+	AudioManager.play(&"reload")
+	ammo_changed.emit(ammo, data.magazine_size, true)
+
+
+func try_fire() -> void:
+	if data == null or _cooldown > 0.0 or is_reloading():
+		return
+	if data.magazine_size > 0:
+		if ammo <= 0:
+			reload()
+			return
+		ammo -= 1
+		ammo_changed.emit(ammo, data.magazine_size, false)
+		if ammo <= 0:
+			reload()  # auto-reload on the last shot
 	_cooldown = data.fire_interval
 	var spread: float = deg_to_rad(randf_range(-data.spread_degrees, data.spread_degrees))
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)

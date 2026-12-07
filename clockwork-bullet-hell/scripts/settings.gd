@@ -9,7 +9,7 @@ const PATH: String = "user://settings.cfg"
 const FPS_COUNTER: String = "res://ui/fps_counter.tscn"
 ## Actions the player can rebind (their first input event is the one changed).
 const REBINDABLE: Array[StringName] = [
-	&"move_up", &"move_down", &"move_left", &"move_right", &"shoot", &"dash",
+	&"move_up", &"move_down", &"move_left", &"move_right", &"shoot", &"reload", &"dash",
 	&"watch_ability", &"watch_1", &"watch_2", &"watch_3", &"pause", &"restart", &"menu"]
 
 # Audio (0..1)
