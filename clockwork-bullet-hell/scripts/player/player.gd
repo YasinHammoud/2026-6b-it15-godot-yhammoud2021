@@ -19,6 +19,7 @@ var _hurt_flash: float = 0.0
 @onready var watch_slot: WatchSlot = $WatchSlot
 @onready var _body: Node2D = $Body
 @onready var _shield: Sprite2D = $Shield
+@onready var _reload_bar: TextureProgressBar = $ReloadBar
 
 
 func _ready() -> void:
@@ -60,6 +61,8 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_pressed("watch_%d" % (i + 1)):
 			watch_slot.select(i)
 	_update_look()
+	_reload_bar.visible = gun.is_reloading()
+	_reload_bar.value = gun.reload_progress()
 
 
 func is_dashing() -> bool:

@@ -70,6 +70,13 @@ func is_reloading() -> bool:
 	return _reload_left > 0.0
 
 
+## Share of the running reload that is done (0..1), or 0 when not reloading.
+func reload_progress() -> float:
+	if not is_reloading() or data.reload_time <= 0.0:
+		return 0.0
+	return 1.0 - _reload_left / data.reload_time
+
+
 ## Starts a reload unless one is running or the magazine is full.
 func reload() -> void:
 	if data == null or data.magazine_size <= 0 or is_reloading() or ammo >= data.magazine_size:

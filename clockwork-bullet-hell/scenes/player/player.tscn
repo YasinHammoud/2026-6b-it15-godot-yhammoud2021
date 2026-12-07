@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://data/watches/gearheart.tres" id="9_gearheart"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/player/shield.png" id="10_shield"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/reload_bar_under.png" id="11_under"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/reload_bar_fill.png" id="12_fill"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 6.0
@@ -34,6 +36,19 @@ visible = false
 texture = ExtResource("10_shield")
 
 [node name="Gun" parent="." instance=ExtResource("4_gun")]
+
+[node name="ReloadBar" type="TextureProgressBar" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.75)
+offset_left = -8.0
+offset_top = -15.0
+offset_right = 8.0
+offset_bottom = -12.0
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+texture_under = ExtResource("11_under")
+texture_progress = ExtResource("12_fill")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("5_health")
