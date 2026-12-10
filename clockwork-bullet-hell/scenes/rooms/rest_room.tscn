@@ -1,16 +1,17 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_rest.png" id="mm_icon"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/rest_bench.tscn" id="2_bench"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="10_pillar"]
 
 [node name="RestRoom" instance=ExtResource("1_base")]
+map_icon = ExtResource("mm_icon")
 title = "WATCHMAKER'S REST"
 
 [node name="Walls" parent="."]
 size = Vector2(704, 400)
-door_side = 0
-door_at = 0.5
+doors = 15
 
 [node name="PlayerSpawn" parent="."]
 position = Vector2(352, 350)

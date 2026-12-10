@@ -19,6 +19,9 @@ extends CanvasLayer
 @onready var _settings_panel: Control = $SettingsPanel
 
 @onready var _watch_icon: TextureRect = $WatchIcon
+@onready var _minimap: Minimap = $Minimap
+## The same map, big and centred, shown while the `map` key is held.
+@onready var _big_map: Minimap = $BigMap
 
 var _message_tween: Tween
 var _watch: WatchData
@@ -82,6 +85,22 @@ func set_room_label(text: String) -> void:
 	_room_label.text = text
 
 
+## The stage's floor (room per grid cell) for both maps.
+func set_floor(rooms: Dictionary) -> void:
+	_minimap.set_floor(rooms)
+	_big_map.set_floor(rooms)
+
+
+func visit_room(cell: Vector2i) -> void:
+	_minimap.visit(cell)
+	_big_map.visit(cell)
+
+
+func _process(_delta: float) -> void:
+	_big_map.visible = GameState.state == GameState.State.PLAYING and Input.is_action_pressed(&"map")
+	_minimap.visible = not _big_map.visible
+
+
 ## Shows a message until replaced.
 func show_message(text: String) -> void:
 	if _message_tween:
@@ -137,9 +156,9 @@ func _on_score_changed(new_score: int) -> void:
 ## The hint at the bottom follows the player's key bindings.
 func _update_controls_hint() -> void:
 	var k := func(action: StringName) -> String: return Settings.event_label(Settings.primary_event(action))
-	$Controls.text = "%s%s%s%s move   %s shoot   %s reload   %s dash   %s watch   %s/%s/%s switch   %s pause   %s restart (paused)" % [
+	$Controls.text = "%s%s%s%s move   %s shoot   %s reload   %s dash   %s watch   %s/%s/%s switch   %s map   %s pause   %s restart (paused)" % [
 		k.call(&"move_up"), k.call(&"move_left"), k.call(&"move_down"), k.call(&"move_right"), k.call(&"shoot"), k.call(&"reload"), k.call(&"dash"),
-		k.call(&"watch_ability"), k.call(&"watch_1"), k.call(&"watch_2"), k.call(&"watch_3"), k.call(&"pause"), k.call(&"restart")]
+		k.call(&"watch_ability"), k.call(&"watch_1"), k.call(&"watch_2"), k.call(&"watch_3"), k.call(&"map"), k.call(&"pause"), k.call(&"restart")]
 
 
 func _open_settings() -> void:

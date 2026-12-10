@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_shop.png" id="mm_icon"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/shopkeeper.tscn" id="2_keeper"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/shop_pedestal.tscn" id="3_pedestal"]
 [ext_resource type="Resource" path="res://data/pickups/tick_refill.tres" id="4_tick"]
@@ -12,12 +13,12 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="10_pillar"]
 
 [node name="ShopRoom" instance=ExtResource("1_base")]
+map_icon = ExtResource("mm_icon")
 title = "WATCHMAKER'S SHOP"
 
 [node name="Walls" parent="."]
 size = Vector2(768, 432)
-door_side = 0
-door_at = 0.5
+doors = 15
 
 [node name="PlayerSpawn" parent="."]
 position = Vector2(384, 380)

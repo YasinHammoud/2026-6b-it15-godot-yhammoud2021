@@ -134,8 +134,22 @@ texture = ExtResource("3_wall")
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 180)
 
-[node name="Door" parent="." instance=ExtResource("4_door")]
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="Top" parent="Doors" instance=ExtResource("4_door")]
 position = Vector2(320, 8)
+
+[node name="Bottom" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(320, 352)
+rotation = 3.1415927
+
+[node name="Left" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(8, 180)
+rotation = -1.5707964
+
+[node name="Right" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(632, 180)
+rotation = 1.5707964
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(320, 316)

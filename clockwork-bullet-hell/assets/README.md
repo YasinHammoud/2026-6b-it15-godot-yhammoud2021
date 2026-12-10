@@ -101,6 +101,18 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `under.png` | 200x8 | top-left | Empty bar / frame, always shown. |
 | `fill.png` | 200x8 | top-left | Full bar. It gets cropped from the right as the boss loses HP. |
 
+## Minimap (`assets/ui/minimap/`)
+Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel art. The floor plan scenes also show the cell and icons in the editor.
+
+| File | Size | Pivot | Notes |
+|---|---|---|---|
+| `cell_seen.png` | 12x9 | top-left | A room next to one you visited, not entered yet (dim). |
+| `cell_visited.png` | 12x9 | top-left | A room you have been in. |
+| `cell_current.png` | 12x9 | top-left | The room you are in (bright). |
+| `link_h.png` | 2x3 | top-left | Door link between two rooms side by side. |
+| `link_v.png` | 3x2 | top-left | Door link between two rooms above each other. |
+| `icon_start.png`, `icon_shop.png`, `icon_treasure.png`, `icon_rest.png`, `icon_boss.png` | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. |
+
 ## Main menu (`assets/ui/menu/`)
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|

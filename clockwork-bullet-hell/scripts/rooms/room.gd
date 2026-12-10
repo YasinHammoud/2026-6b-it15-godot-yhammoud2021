@@ -8,8 +8,8 @@ extends Node2D
 
 ## Emitted once when the last enemy of the last wave dies (not for empty rooms).
 signal cleared
-## Emitted when the player walks through the open exit door.
-signal exited
+## Emitted when the player walks through an open door (`side` is a RoomWalls.WallSide).
+signal exited(side: int)
 ## Emitted for every enemy (or boss) that dies here.
 signal enemy_killed(enemy: Node)
 ## Emitted when a wave appears (only for rooms with more than one wave).
@@ -23,7 +23,13 @@ const ENEMY_SPACING: float = 28.0
 @export var spawns: RoomSpawns
 ## Shown as a message when the room is entered (e.g. "WATCHMAKER'S SHOP"). Empty = none.
 @export var title: String = ""
+## Icon on the minimap (shop, treasure, boss...). Empty = a plain room.
+@export var map_icon: Texture2D
 
+## Where the player comes in this time (keeps spawned enemies away from it).
+var entry: Vector2
+## True once every wave has died (or at once for rooms without enemies).
+var is_cleared: bool = false
 var enemies_left: int = 0
 var wave: int = 0
 var _enemies_list: Array[Node] = []
@@ -34,14 +40,35 @@ var _started: bool = false
 @onready var _enemies: Node2D = $Enemies
 @onready var _obstacles: Node2D = $Obstacles
 @onready var _spawn_areas: Node2D = $SpawnAreas
-@onready var _door: Door = $Door
 @onready var _walls: RoomWalls = $Walls
 @onready var _nav: RoomNavigation = $Navigation
 
 
 func _ready() -> void:
 	add_to_group(&"rooms")
-	_door.entered.connect(exited.emit)
+	entry = spawn.global_position
+	for side in 4:
+		_door_node(side).entered.connect(exited.emit.bind(side))
+
+
+## True if this room has a door spot on `side` (a RoomWalls.WallSide).
+func has_door_spot(side: int) -> bool:
+	return _walls.doors & RoomWalls.bit(side) != 0
+
+
+## Keeps only the doors on `sides` (a bit per side) and walls up the other spots.
+func use_doors(sides: int) -> void:
+	_walls.open_sides = sides
+
+
+## Just inside the door on `side`, where the player appears when coming through it.
+func entry_point(side: int) -> Vector2:
+	var door := _door_node(side)
+	return door.global_position + Vector2.DOWN.rotated(door.rotation) * 28.0
+
+
+func _door_node(side: int) -> Door:
+	return get_node(NodePath("Doors/" + RoomWalls.DOOR_NAMES[side])) as Door
 
 
 ## Gives the room its own RNG from the run's, so a run_seed replays it.
@@ -105,7 +132,10 @@ func _next_wave() -> void:
 	if spawns and wave < spawns.waves:
 		_next_wave()  # nothing fitted this wave; go on
 		return
-	_door.open()
+	is_cleared = true
+	for side in 4:
+		if _walls.has_door(side):
+			_door_node(side).open()
 	if not _enemies_list.is_empty():
 		cleared.emit()
 
@@ -148,7 +178,7 @@ func _find_spot(taken: Array[Vector2]) -> Variant:
 
 
 func _is_free(point: Vector2, taken: Array[Vector2]) -> bool:
-	if point.distance_to(spawn.global_position) < spawns.min_player_distance:
+	if point.distance_to(entry) < spawns.min_player_distance:
 		return false
 	for other in taken:
 		if point.distance_to(other) < ENEMY_SPACING:

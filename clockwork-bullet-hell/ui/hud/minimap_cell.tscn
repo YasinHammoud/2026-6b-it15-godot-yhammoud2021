@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/minimap_cell.gd" id="1_cell"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/cell_seen.png" id="2_seen"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/cell_visited.png" id="3_visited"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/cell_current.png" id="4_current"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/link_h.png" id="5_link_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/link_v.png" id="6_link_v"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_shop.png" id="7_icon"]
+
+[node name="MinimapCell" type="Control"]
+custom_minimum_size = Vector2(14, 11)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 14.0
+offset_bottom = 11.0
+mouse_filter = 2
+script = ExtResource("1_cell")
+seen_texture = ExtResource("2_seen")
+visited_texture = ExtResource("3_visited")
+current_texture = ExtResource("4_current")
+
+[node name="Room" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("3_visited")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 10.0
+offset_bottom = 8.0
+mouse_filter = 2
+texture = ExtResource("7_icon")
+
+[node name="LinkRight" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 3.0
+offset_right = 14.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("5_link_h")
+
+[node name="LinkDown" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 9.0
+offset_right = 8.0
+offset_bottom = 11.0
+mouse_filter = 2
+texture = ExtResource("6_link_v")

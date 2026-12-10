@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/minimap.gd" id="1_map"]
+[ext_resource type="PackedScene" path="res://ui/hud/minimap_cell.tscn" id="2_cell"]
+
+[node name="Minimap" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 70.0
+offset_bottom = 55.0
+mouse_filter = 2
+script = ExtResource("1_map")
+
+[node name="Cells" type="GridContainer" parent="."]
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 55.0
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 5
+
+[node name="Cell00" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell10" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell20" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell30" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell40" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell01" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell11" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell21" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell31" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell41" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell02" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell12" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell22" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell32" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell42" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell03" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell13" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell23" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell33" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell43" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell04" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell14" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell24" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell34" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell44" parent="Cells" instance=ExtResource("2_cell")]
+layout_mode = 2

@@ -9,7 +9,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] 3 watches: Pocket Bellows, Tempo Regulator, Gearheart
 - [x] 7 enemy types: Cog Turret, Spring Hopper, Steam Mortar, Cuckoo, Spring Mine, Ballista, Wind-up Soldier
 - [x] Smarter enemy AI (flanking, strafing, spacing, line of sight, dodging, leading shots)
-- [x] Room flow: start room, 3 random rooms out of 9, locked doors, boss room
+- [x] Room flow: start room, random rooms out of 9, locked doors, boss room
 - [x] Random enemy spawns with per-room rules and waves
 - [x] 2 bosses: The Mainspring, The Da Vinci Tank
 - [x] Pickups: Tick Refill, Power Spring, Brass Shield, room-clear refill and drop
@@ -28,6 +28,11 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Resize both boss rooms
 - [x] Enemy pathfinding: enemies walk around walls and cover (navigation baked per room)
 - [ ] Playtest enemy pathfinding in the pillar rooms (07, 09) and tune `FEEL_AHEAD`/agent radius if they still scrape corners
+- [x] Branching floor: 4 placed floor plans, rooms with 1 to 4 door spots, walking back through cleared rooms
+- [x] Minimap uncovered as you explore, icons for start, shop, treasure, rest and boss, big map on Tab
+- [ ] Playtest the floor plans (length, where the boss sits) and draw more plans so layouts repeat less
+- [ ] Minimap art (cells, links, icons in `assets/ui/minimap/`)
+- [ ] Decide if the boss door should stay locked until every fight room is cleared
 - [ ] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
 
 ## January 2027: more run content

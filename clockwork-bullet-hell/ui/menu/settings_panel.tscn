@@ -395,6 +395,19 @@ custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 text = "-"
 
+[node name="map" type="HBoxContainer" parent="Tabs/Controls/Scroll/List"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Tabs/Controls/Scroll/List/map"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "Big map (hold)"
+
+[node name="Key" type="Button" parent="Tabs/Controls/Scroll/List/map"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "-"
+
 [node name="Reset" type="Button" parent="Tabs/Controls"]
 layout_mode = 2
 size_flags_horizontal = 0

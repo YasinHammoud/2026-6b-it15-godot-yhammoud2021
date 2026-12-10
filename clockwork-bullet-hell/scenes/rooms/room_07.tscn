@@ -18,8 +18,8 @@ spawns = ExtResource("20_spawns")
 
 [node name="Walls" parent="."]
 size = Vector2(960, 560)
-door_side = 2
-door_at = 0.35
+doors = 13
+door_at_left = 0.35
 
 [node name="PlayerSpawn" parent="."]
 position = Vector2(900, 500)

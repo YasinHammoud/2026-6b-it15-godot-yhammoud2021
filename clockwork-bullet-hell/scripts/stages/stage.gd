@@ -1,15 +1,20 @@
 class_name Stage
 extends Node2D
 ## A stage is one scene with every room placed in it (see stage.tscn), so all
-## rooms are visible in the editor. Each run plays: Rooms/StartRoom, then
-## `rooms_per_run` rooms picked at random from Rooms/Pool with one non-combat
-## room from Rooms/Special (treasure or rest) after `special_after` of them,
-## then Rooms/ShopRoom, then one boss room picked at random from Rooms/BossRooms. Only the current room runs; the exit
-## door fades to the next room, where the camera follows the player.
+## rooms are visible in the editor. Each run picks one of the placed FloorPlans
+## and fills its slots with rooms (FloorBuilder): Rooms/StartRoom, fights from
+## Rooms/Pool, a treasure or rest room from Rooms/Special, Rooms/ShopRoom and one
+## boss room from Rooms/BossRooms. Neighbouring rooms are joined by doors; walking
+## through one fades to that room. Cleared rooms stay cleared when you come back.
+## Only the current room runs.
+
+## Emitted when the floor is built: room per grid cell (for the minimap).
+signal floor_built(rooms: Dictionary)
+## Emitted each time the player enters the room at `cell`.
+signal room_entered(cell: Vector2i)
 
 @export var display_name: String = "Stage 1"
-@export var rooms_per_run: int = 3
-## 0 = a new random order every run; any other number replays the same run.
+## 0 = a new random run every time; any other number replays the same run.
 @export var run_seed: int = 0
 ## Ticks given back each time a room is cleared (see GDD).
 @export var clear_refill_ticks: int = 1
@@ -20,16 +25,12 @@ extends Node2D
 @export var clear_drop_chance: float = 0.5
 ## Brass cog pickup dropped by enemies (how many is `cogs` in their EnemyData).
 @export var cog_scene: PackedScene
-## A random Rooms/Special room comes after this many combat rooms (0 = none).
-@export var special_after: int = 2
-## Rooms/ShopRoom comes right before the boss.
-@export var shop_before_boss: bool = true
 
 var _drop_rng := RandomNumberGenerator.new()
 
 var room: Room
-var room_index: int = -1
-var _rooms: Array[Room] = []
+var cell: Vector2i
+var _floor: Dictionary[Vector2i, Room] = {}
 var _busy: bool = false
 ## Seconds since the current room was entered (for the fast-clear challenge).
 var _room_time: float = 0.0
@@ -44,19 +45,24 @@ func _ready() -> void:
 	_drop_rng.randomize()
 	TimeWarp.reset()  # a restart never inherits a running slow-time
 	var rng := make_rng()
-	_rooms = build_run(rng)
-	for r in _rooms:
+	_floor = build_floor(rng)
+	for c in _floor:
+		var r: Room = _floor[c]
+		r.use_doors(FloorBuilder.needed_sides(c, _floor))
 		r.prepare(rng)  # each room gets its own seed for its spawns
 		r.cleared.connect(_on_room_cleared)
 		r.exited.connect(_on_room_exited)
 		r.enemy_killed.connect(_on_enemy_killed)
 		r.wave_started.connect(func(n: int, total: int) -> void: _hud.flash_message("WAVE %d / %d" % [n, total], 1.0))
-	GameState.rooms_total = _rooms.filter(_is_fight).size()
+	GameState.rooms_total = _floor.values().filter(_is_fight).size()
 	_hud.bind(_player)
+	floor_built.connect(_hud.set_floor)
+	room_entered.connect(_hud.visit_room)
+	floor_built.emit(_floor)
 	# Watch challenges (see the Unlocks autoload).
 	_player.hit.connect(Unlocks.note_hit)
 	_player.watch_slot.used.connect(func(_w: WatchData) -> void: Unlocks.note_ability())
-	_enter_room(0)
+	_enter_room(_floor.find_key($Rooms/StartRoom), -1)
 
 
 func _process(delta: float) -> void:
@@ -73,22 +79,24 @@ func make_rng() -> RandomNumberGenerator:
 	return rng
 
 
-## Picks this run's room order: start room, shuffled pool rooms, one boss room.
-func build_run(rng: RandomNumberGenerator) -> Array[Room]:
-	var pool := _rooms_under($Rooms/Pool)
-	RngUtil.shuffle(pool, rng)
-	var bosses := _rooms_under($Rooms/BossRooms)
-	var specials := _rooms_under($Rooms/Special)
-	var run: Array[Room] = [$Rooms/StartRoom as Room]
-	var fights := pool.slice(0, mini(rooms_per_run, pool.size()))
-	for i in fights.size():
-		run.append(fights[i])
-		if i + 1 == special_after and not specials.is_empty() and i + 1 < fights.size():
-			run.append(specials[rng.randi_range(0, specials.size() - 1)])
-	if shop_before_boss and has_node(^"Rooms/ShopRoom"):
-		run.append($Rooms/ShopRoom as Room)
-	run.append(bosses[rng.randi_range(0, bosses.size() - 1)])
-	return run
+## Picks one placed FloorPlan and fills it with rooms (another plan if one can't be filled).
+func build_floor(rng: RandomNumberGenerator) -> Dictionary[Vector2i, Room]:
+	var pools := {
+		FloorSlot.Role.START: [$Rooms/StartRoom as Room],
+		FloorSlot.Role.FIGHT: _rooms_under($Rooms/Pool),
+		FloorSlot.Role.SPECIAL: _rooms_under($Rooms/Special),
+		FloorSlot.Role.SHOP: [$Rooms/ShopRoom as Room],
+		FloorSlot.Role.BOSS: _rooms_under($Rooms/BossRooms),
+	}
+	var plans: Array = $FloorPlans.get_children().filter(func(n: Node) -> bool: return n is FloorPlan)
+	RngUtil.shuffle(plans, rng)
+	for plan: FloorPlan in plans:
+		var built := FloorBuilder.build(plan, pools, rng)
+		if not built.is_empty():
+			return built
+		push_warning("Floor plan %s can't be filled with the rooms' door spots" % plan.name)
+	push_error("No floor plan fits the rooms")
+	return {Vector2i.ZERO: $Rooms/StartRoom as Room}
 
 
 ## Combat and boss rooms (the ones that count for "rooms cleared").
@@ -96,10 +104,10 @@ func _is_fight(r: Room) -> bool:
 	return r.get_parent() == $Rooms/Pool or r.get_parent() == $Rooms/BossRooms
 
 
-## True if no combat room comes after the current one (only the shop and boss are left).
+## True when every combat room of the floor is cleared (only the boss is left).
 func _last_fight_cleared() -> bool:
-	for i in range(room_index + 1, _rooms.size()):
-		if _rooms[i].get_parent() == $Rooms/Pool:
+	for r: Room in _floor.values():
+		if r.get_parent() == $Rooms/Pool and not r.is_cleared:
 			return false
 	return true
 
@@ -112,17 +120,21 @@ func _rooms_under(parent: Node) -> Array[Room]:
 	return found
 
 
-func _enter_room(index: int) -> void:
+## Enters the room at `at`, through its door on `side` (-1 = at its PlayerSpawn).
+func _enter_room(at: Vector2i, side: int) -> void:
 	_clear_bullets(true)
-	room_index = index
-	room = _rooms[index]
+	cell = at
+	room = _floor[at]
+	room.entry = room.spawn.global_position if side < 0 else room.entry_point(side)
+	var first_visit: bool = not room.is_cleared and room.get_enemies().is_empty()
 	for r: Room in get_tree().get_nodes_in_group(&"rooms"):
 		r.set_active(r == room)
-	_player.global_position = room.spawn.global_position
+	_player.global_position = room.entry
 	_camera.set_room(room.get_rect())
 	_room_time = 0.0
-	_hud.set_room_label("%s  -  room %d / %d" % [display_name, index + 1, _rooms.size()])
-	if room.title != "":
+	_update_room_label()
+	room_entered.emit(at)
+	if room.title != "" and first_visit:
 		_hud.flash_message(room.title, 1.8)
 	for enemy in room.get_enemies():
 		if enemy is Boss:
@@ -131,15 +143,20 @@ func _enter_room(index: int) -> void:
 			Unlocks.note_boss_started()
 
 
-func _on_room_exited() -> void:
-	if _busy:
+func _update_room_label() -> void:
+	_hud.set_room_label("%s  -  rooms cleared %d / %d" % [display_name, GameState.rooms_cleared, GameState.rooms_total])
+
+
+func _on_room_exited(side: int) -> void:
+	if _busy or GameState.state != GameState.State.PLAYING:
 		return
-	if room_index + 1 >= _rooms.size():
-		return  # the boss room: GameState.win() already ended the run
+	var next: Vector2i = cell + RoomWalls.STEP[side]
+	if not _floor.has(next):
+		return
 	_busy = true
 	var tween := create_tween()
 	tween.tween_property(_fade, "color:a", 1.0, fade_time)
-	tween.tween_callback(_enter_room.bind(room_index + 1))
+	tween.tween_callback(_enter_room.bind(next, RoomWalls.OPPOSITE[side]))
 	tween.tween_property(_fade, "color:a", 0.0, fade_time)
 	tween.tween_callback(func() -> void: _busy = false)
 
@@ -148,8 +165,9 @@ func _on_room_cleared() -> void:
 	_clear_bullets()
 	_player.health.heal(clear_refill_ticks)
 	GameState.rooms_cleared += 1
-	if _last_fight_cleared():
-		_hud.flash_message("STAGE CLEAR  +%d tick\nThe boss waits beyond the door" % clear_refill_ticks, 2.5)
+	_update_room_label()
+	if room.get_parent() == $Rooms/Pool and _last_fight_cleared():
+		_hud.flash_message("STAGE CLEAR  +%d tick\nOnly the boss is left" % clear_refill_ticks, 2.5)
 	else:
 		_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
 	if _drop_rng.randf() < clear_drop_chance:
