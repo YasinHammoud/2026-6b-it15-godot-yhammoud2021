@@ -66,7 +66,7 @@ position = Vector2(1200, 0)
 [node name="Player" parent="." unique_id=2066492512 instance=ExtResource("7_player")]
 position = Vector2(320, 316)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2057897102]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2057897102 node_paths=PackedStringArray("target")]
 position = Vector2(320, 180)
 script = ExtResource("91_follow")
 target = NodePath("../Player")
