@@ -7,7 +7,7 @@
 Fight through a clockwork tower room by room. Your health is a wristwatch, and every watch you find gives a power that you pay for with your own health.
 
 ## Core loop
-1. Enter a stage: a short chain of rooms (combat, item, rest).
+1. Enter a stage: a short chain of rooms (combat, then a treasure or rest room midway, and a shop paid with brass cogs from enemies right before the boss).
 2. Clear rooms: doors lock until all enemies are dead.
 3. Reach the boss room: one boss is picked at random from the stage roster.
 4. Beat the boss, pick a reward, go to the next stage. Die and the run restarts.

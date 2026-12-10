@@ -11,6 +11,7 @@ extends CanvasLayer
 @onready var _boss_name: Label = $BossBar/Name
 @onready var _boss_hp: TextureProgressBar = $BossBar/Bar
 @onready var _score_label: Label = $ScoreLabel
+@onready var _cog_label: Label = $CogLabel
 @onready var _state_label: Label = $StateLabel
 @onready var _buff_label: Label = $BuffLabel
 @onready var _ammo_label: Label = $AmmoLabel
@@ -31,6 +32,7 @@ func _ready() -> void:
 	GameState.score_changed.connect(_on_score_changed)
 	GameState.state_changed.connect(_on_state_changed)
 	_on_score_changed(GameState.score)
+	GameState.cogs_changed.connect(func(c: int) -> void: _cog_label.text = "COGS %d" % c)
 	$PauseMenu/Resume.pressed.connect(GameState.toggle_pause)
 	$PauseMenu/Settings.pressed.connect(_open_settings)
 	$PauseMenu/MainMenu.pressed.connect(GameState.go_to_menu)

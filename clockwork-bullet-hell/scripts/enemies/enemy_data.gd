@@ -8,6 +8,8 @@ extends Resource
 @export var score: int = 100
 ## Chance (0-1) to drop a pickup from the stage's drop table when it dies.
 @export var drop_chance: float = 0.2
+## Brass cogs (the shop currency) dropped when it dies.
+@export var cogs: int = 1
 ## Sprite spin in radians per second (0 = no spin).
 @export var spin_speed: float = 1.2
 @export_group("Movement")

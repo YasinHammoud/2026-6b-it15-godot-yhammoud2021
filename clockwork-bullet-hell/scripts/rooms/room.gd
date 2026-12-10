@@ -21,6 +21,8 @@ const OBSTACLE_MARGIN: float = 14.0
 const ENEMY_SPACING: float = 28.0
 
 @export var spawns: RoomSpawns
+## Shown as a message when the room is entered (e.g. "WATCHMAKER'S SHOP"). Empty = none.
+@export var title: String = ""
 
 var enemies_left: int = 0
 var wave: int = 0

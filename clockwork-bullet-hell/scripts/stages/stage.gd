@@ -2,8 +2,9 @@ class_name Stage
 extends Node2D
 ## A stage is one scene with every room placed in it (see stage.tscn), so all
 ## rooms are visible in the editor. Each run plays: Rooms/StartRoom, then
-## `rooms_per_run` rooms picked at random from Rooms/Pool, then one boss room
-## picked at random from Rooms/BossRooms. Only the current room runs; the exit
+## `rooms_per_run` rooms picked at random from Rooms/Pool with one non-combat
+## room from Rooms/Special (treasure or rest) after `special_after` of them,
+## then Rooms/ShopRoom, then one boss room picked at random from Rooms/BossRooms. Only the current room runs; the exit
 ## door fades to the next room, where the camera follows the player.
 
 @export var display_name: String = "Stage 1"
@@ -17,6 +18,12 @@ extends Node2D
 @export var drop_table: DropTable
 ## Chance (0-1) that clearing a room drops one more pickup in its centre.
 @export var clear_drop_chance: float = 0.5
+## Brass cog pickup dropped by enemies (how many is `cogs` in their EnemyData).
+@export var cog_scene: PackedScene
+## A random Rooms/Special room comes after this many combat rooms (0 = none).
+@export var special_after: int = 2
+## Rooms/ShopRoom comes right before the boss.
+@export var shop_before_boss: bool = true
 
 var _drop_rng := RandomNumberGenerator.new()
 
@@ -44,7 +51,7 @@ func _ready() -> void:
 		r.exited.connect(_on_room_exited)
 		r.enemy_killed.connect(_on_enemy_killed)
 		r.wave_started.connect(func(n: int, total: int) -> void: _hud.flash_message("WAVE %d / %d" % [n, total], 1.0))
-	GameState.rooms_total = _rooms.size() - 1  # the start room has no fight
+	GameState.rooms_total = _rooms.filter(_is_fight).size()
 	_hud.bind(_player)
 	# Watch challenges (see the Unlocks autoload).
 	_player.hit.connect(Unlocks.note_hit)
@@ -71,10 +78,30 @@ func build_run(rng: RandomNumberGenerator) -> Array[Room]:
 	var pool := _rooms_under($Rooms/Pool)
 	RngUtil.shuffle(pool, rng)
 	var bosses := _rooms_under($Rooms/BossRooms)
+	var specials := _rooms_under($Rooms/Special)
 	var run: Array[Room] = [$Rooms/StartRoom as Room]
-	run.append_array(pool.slice(0, mini(rooms_per_run, pool.size())))
+	var fights := pool.slice(0, mini(rooms_per_run, pool.size()))
+	for i in fights.size():
+		run.append(fights[i])
+		if i + 1 == special_after and not specials.is_empty() and i + 1 < fights.size():
+			run.append(specials[rng.randi_range(0, specials.size() - 1)])
+	if shop_before_boss and has_node(^"Rooms/ShopRoom"):
+		run.append($Rooms/ShopRoom as Room)
 	run.append(bosses[rng.randi_range(0, bosses.size() - 1)])
 	return run
+
+
+## Combat and boss rooms (the ones that count for "rooms cleared").
+func _is_fight(r: Room) -> bool:
+	return r.get_parent() == $Rooms/Pool or r.get_parent() == $Rooms/BossRooms
+
+
+## True if no combat room comes after the current one (only the shop and boss are left).
+func _last_fight_cleared() -> bool:
+	for i in range(room_index + 1, _rooms.size()):
+		if _rooms[i].get_parent() == $Rooms/Pool:
+			return false
+	return true
 
 
 func _rooms_under(parent: Node) -> Array[Room]:
@@ -95,6 +122,8 @@ func _enter_room(index: int) -> void:
 	_camera.set_room(room.get_rect())
 	_room_time = 0.0
 	_hud.set_room_label("%s  -  room %d / %d" % [display_name, index + 1, _rooms.size()])
+	if room.title != "":
+		_hud.flash_message(room.title, 1.8)
 	for enemy in room.get_enemies():
 		if enemy is Boss:
 			_hud.show_boss(enemy)
@@ -119,7 +148,7 @@ func _on_room_cleared() -> void:
 	_clear_bullets()
 	_player.health.heal(clear_refill_ticks)
 	GameState.rooms_cleared += 1
-	if room_index + 2 == _rooms.size():
+	if _last_fight_cleared():
 		_hud.flash_message("STAGE CLEAR  +%d tick\nThe boss waits beyond the door" % clear_refill_ticks, 2.5)
 	else:
 		_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
@@ -138,6 +167,7 @@ func _on_enemy_killed(enemy: Node) -> void:
 	elif enemy is Enemy:
 		var data: EnemyData = (enemy as Enemy).data
 		GameState.add_score(data.score)
+		_drop_cogs(data.cogs, (enemy as Enemy).global_position)
 		if _drop_rng.randf() < data.drop_chance:
 			_drop_pickup((enemy as Enemy).global_position)
 
@@ -152,6 +182,17 @@ func _drop_pickup(at: Vector2) -> void:
 	var pickup: Node2D = scene.instantiate()
 	pickup.position = at - room.global_position
 	room.add_child.call_deferred(pickup)
+
+
+## Scatters `count` brass cogs around a point in the current room.
+func _drop_cogs(count: int, at: Vector2) -> void:
+	if cog_scene == null:
+		return
+	for i in count:
+		var cog: Node2D = cog_scene.instantiate()
+		var offset := Vector2.from_angle(_drop_rng.randf() * TAU) * _drop_rng.randf_range(4.0, 14.0)
+		cog.position = at + offset - room.global_position
+		room.add_child.call_deferred(cog)
 
 
 func _clear_bullets(and_pickups: bool = false) -> void:

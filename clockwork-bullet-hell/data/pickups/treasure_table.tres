@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DropTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/drop_table.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/repair_kit.tscn" id="2_kit"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/brass_shield.tscn" id="3_shield"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/tick_refill.tscn" id="4_tick"]
+
+[resource]
+script = ExtResource("1_script")
+scenes = Array[PackedScene]([ExtResource("2_kit"), ExtResource("3_shield"), ExtResource("4_tick")])
+weights = Array[float]([2.0, 2.0, 1.0])

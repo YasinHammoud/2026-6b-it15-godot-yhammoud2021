@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/shopkeeper.tscn" id="2_keeper"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/shop_pedestal.tscn" id="3_pedestal"]
+[ext_resource type="Resource" path="res://data/pickups/tick_refill.tres" id="4_tick"]
+[ext_resource type="Resource" path="res://data/pickups/brass_shield.tres" id="5_shield"]
+[ext_resource type="Resource" path="res://data/pickups/repair_kit.tres" id="6_kit"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/tick_refill.png" id="7_tick_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_shield.png" id="8_shield_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/repair_kit.png" id="9_kit_tex"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="10_pillar"]
+
+[node name="ShopRoom" instance=ExtResource("1_base")]
+title = "WATCHMAKER'S SHOP"
+
+[node name="Walls" parent="."]
+size = Vector2(768, 432)
+door_side = 0
+door_at = 0.5
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(384, 380)
+
+[node name="Pillar1" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(160, 120)
+
+[node name="Pillar2" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(608, 120)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Shopkeeper" parent="Props" instance=ExtResource("2_keeper")]
+position = Vector2(384, 112)
+
+[node name="TickRefill" parent="Props" instance=ExtResource("3_pedestal")]
+position = Vector2(288, 200)
+item = ExtResource("4_tick")
+price = 5
+icon = ExtResource("7_tick_tex")
+
+[node name="BrassShield" parent="Props" instance=ExtResource("3_pedestal")]
+position = Vector2(384, 200)
+item = ExtResource("5_shield")
+price = 10
+icon = ExtResource("8_shield_tex")
+
+[node name="RepairKit" parent="Props" instance=ExtResource("3_pedestal")]
+position = Vector2(480, 200)
+item = ExtResource("6_kit")
+price = 14
+icon = ExtResource("9_kit_tex")

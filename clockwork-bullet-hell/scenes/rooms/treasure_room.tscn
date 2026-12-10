@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/treasure_chest.tscn" id="2_chest"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="10_pillar"]
+
+[node name="TreasureRoom" instance=ExtResource("1_base")]
+title = "TREASURE VAULT"
+
+[node name="Walls" parent="."]
+size = Vector2(704, 400)
+door_side = 0
+door_at = 0.5
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(352, 350)
+
+[node name="Pillar1" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(160, 128)
+
+[node name="Pillar2" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(544, 128)
+
+[node name="Pillar3" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(160, 272)
+
+[node name="Pillar4" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(544, 272)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="TreasureChest" parent="Props" instance=ExtResource("2_chest")]
+position = Vector2(352, 176)

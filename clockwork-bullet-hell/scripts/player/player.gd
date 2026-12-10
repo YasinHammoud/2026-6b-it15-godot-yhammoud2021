@@ -93,6 +93,10 @@ func apply_pickup(pickup: PickupData) -> bool:
 			gun.boost(pickup.multiplier, pickup.duration)
 		PickupData.Kind.SHIELD:
 			health.add_shield(pickup.amount)
+		PickupData.Kind.COGS:
+			GameState.add_cogs(pickup.amount)
+			AudioManager.play(&"pickup", -8.0)
+			return true  # no flash or message: cogs come in handfuls
 	AudioManager.play(&"pickup")
 	Fx.spawn(self, Fx.PICKUP_FLASH, global_position)
 	picked_up.emit(pickup)

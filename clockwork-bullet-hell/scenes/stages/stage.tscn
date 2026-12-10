@@ -17,10 +17,15 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_07.tscn" id="97_r7"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_08.tscn" id="98_r8"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_09.tscn" id="99_r9"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/brass_cog.tscn" id="92_cog"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/shop_room.tscn" id="93_shop"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/treasure_room.tscn" id="94_treasure"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/rest_room.tscn" id="94b_rest"]
 
 [node name="Stage" type="Node2D" unique_id=806686931]
 script = ExtResource("1_stage")
 drop_table = ExtResource("90_drops")
+cog_scene = ExtResource("92_cog")
 
 [node name="Rooms" type="Node2D" parent="." unique_id=2147116236]
 
@@ -61,6 +66,17 @@ position = Vector2(0, -1600)
 [node name="MainspringRoom" parent="Rooms/BossRooms" unique_id=292317567 instance=ExtResource("6_boss")]
 
 [node name="DaVinciRoom" parent="Rooms/BossRooms" unique_id=437511160 instance=ExtResource("6b_davinci")]
+position = Vector2(1200, 0)
+
+[node name="ShopRoom" parent="Rooms" instance=ExtResource("93_shop")]
+position = Vector2(0, -2400)
+
+[node name="Special" type="Node2D" parent="Rooms"]
+position = Vector2(0, -3200)
+
+[node name="TreasureRoom" parent="Rooms/Special" instance=ExtResource("94_treasure")]
+
+[node name="RestRoom" parent="Rooms/Special" instance=ExtResource("94b_rest")]
 position = Vector2(1200, 0)
 
 [node name="Player" parent="." unique_id=2066492512 instance=ExtResource("7_player")]

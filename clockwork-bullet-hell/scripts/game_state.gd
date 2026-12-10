@@ -8,6 +8,7 @@ enum State { MENU, PLAYING, PAUSED, GAME_OVER, WON }
 signal state_changed(new_state: State)
 signal score_changed(new_score: int)
 signal health_changed(new_health: int)
+signal cogs_changed(new_cogs: int)
 
 ## The 12 ticks of the wristwatch.
 const START_HEALTH: int = 12
@@ -17,6 +18,8 @@ const GAME_SCENE: String = "res://scenes/main.tscn"
 var state: State = State.MENU
 var score: int = 0
 var health: int = START_HEALTH
+## Brass cogs: the run's currency, dropped by enemies and spent in shops.
+var cogs: int = 0
 ## Run stats for the win and death screen (the Stage sets rooms_total and counts clears).
 var run_time: float = 0.0
 var rooms_cleared: int = 0
@@ -49,7 +52,9 @@ func start_game() -> void:
 	health = START_HEALTH
 	run_time = 0.0
 	rooms_cleared = 0
+	cogs = 0
 	score_changed.emit(score)
+	cogs_changed.emit(cogs)
 	health_changed.emit(health)
 	Unlocks.begin_run()
 	_set_state(State.PLAYING)
@@ -76,6 +81,20 @@ func add_score(points: int) -> void:
 		return
 	score += points
 	score_changed.emit(score)
+
+
+func add_cogs(amount: int) -> void:
+	cogs += amount
+	cogs_changed.emit(cogs)
+
+
+## Pays `price` cogs if there are enough. Returns false (and pays nothing) otherwise.
+func spend_cogs(price: int) -> bool:
+	if cogs < price:
+		return false
+	cogs -= price
+	cogs_changed.emit(cogs)
+	return true
 
 
 func damage_player(amount: int = 1) -> void:

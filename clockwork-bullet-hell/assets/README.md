@@ -51,6 +51,14 @@ and Godot will pick it up. No code or scene changes are needed.
 | `pickups/tick_refill.png` | 12x12 | centre | `scenes/pickups/tick_refill.tscn` | Restores 1 tick. Bobs up and down in game. |
 | `pickups/power_spring.png` | 12x12 | centre | `scenes/pickups/power_spring.tscn` | Damage boost. |
 | `pickups/brass_shield.png` | 12x12 | centre | `scenes/pickups/brass_shield.tscn` | Blocks the next hit. |
+| `pickups/brass_cog.png` | 8x8 | centre | `scenes/pickups/brass_cog.tscn`, HUD has a text counter | Currency dropped by enemies. Bobs and flies to the player. |
+| `pickups/repair_kit.png` | 12x12 | centre | `scenes/pickups/repair_kit.tscn`, shop pedestal icon | Restores 3 ticks. |
+| `rooms/shopkeeper.png` | 24x24 | centre | `scenes/rooms/shopkeeper.tscn` | Shop owner behind the pedestals. Solid (blocks walking and bullets). |
+| `rooms/shop_pedestal.png` | 20x20 | centre | `scenes/rooms/shop_pedestal.tscn` (Base) | Stand an item for sale floats on; price tag below. |
+| `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Closed chest in the treasure room. |
+| `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest once opened. |
+| `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench in the rest room. |
+| `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting (dimmer). |
 | `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Rare sealed watch case; bobs slowly. Opens (unlocks a watch) if the run is won. |
 
 ## Wristwatch HUD (`assets/ui/wristwatch/`)

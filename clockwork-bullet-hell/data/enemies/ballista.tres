@@ -15,6 +15,7 @@ fan_count = 1
 script = ExtResource("1_enemy")
 display_name = "Ballista"
 max_hp = 14
+cogs = 2
 score = 150
 drop_chance = 0.25
 spin_speed = 0.0

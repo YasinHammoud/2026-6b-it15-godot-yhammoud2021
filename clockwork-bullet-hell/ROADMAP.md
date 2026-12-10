@@ -33,7 +33,10 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] 4th watch (e.g. Stopwatch: freeze enemy bullets, cost 2)
 - [ ] Use the ABILITY_USES challenge for a watch unlock
 - [ ] 1-2 more challenges
-- [ ] Non-combat rooms: item room and rest room
+- [x] Non-combat rooms: item (treasure) room and rest room
+- [x] Brass cog currency dropped by enemies, shop room before the boss
+- [ ] Playtest cog income vs shop prices and tune them
+- [ ] More shop stock: random items per run, watches or permanent upgrades for sale
 - [ ] Boss reward choice after a boss kill
 
 ## February 2027: guns
