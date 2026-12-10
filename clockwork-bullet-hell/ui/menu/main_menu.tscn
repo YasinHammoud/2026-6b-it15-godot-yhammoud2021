@@ -1,12 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cbisi2bltw8qw"]
 
-[ext_resource type="Script" path="res://ui/menu/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/ui/menu/menu_background.png" id="2_bg"]
+[ext_resource type="Script" uid="uid://dj7safc8kvml" path="res://ui/menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://ttc8mm5ssord" path="res://assets/ui/menu/menu_background.png" id="2_bg"]
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="3_settings"]
 [ext_resource type="PackedScene" path="res://ui/menu/watch_select_panel.tscn" id="4_select"]
 [ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="5_collect"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1842672040]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,13 +15,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=1102636327]
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
 texture = ExtResource("2_bg")
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=1322823705]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 40.0
@@ -34,7 +34,7 @@ theme_override_font_sizes/font_size = 32
 text = "Clockwork
 Bullet Hell"
 
-[node name="Buttons" type="VBoxContainer" parent="."]
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1570327294]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 165.0
@@ -42,30 +42,30 @@ offset_right = 200.0
 offset_bottom = 325.0
 theme_override_constants/separation = 8
 
-[node name="Play" type="Button" parent="Buttons"]
+[node name="Play" type="Button" parent="Buttons" unique_id=751412568]
 layout_mode = 2
 text = "Play"
 
-[node name="Settings" type="Button" parent="Buttons"]
+[node name="Settings" type="Button" parent="Buttons" unique_id=1816998009]
 layout_mode = 2
 text = "Settings"
 
-[node name="Collectibles" type="Button" parent="Buttons"]
+[node name="Collectibles" type="Button" parent="Buttons" unique_id=1216902204]
 layout_mode = 2
 text = "Collectibles"
 
-[node name="Quit" type="Button" parent="Buttons"]
+[node name="Quit" type="Button" parent="Buttons" unique_id=1566425139]
 layout_mode = 2
 text = "Quit"
 
-[node name="SettingsPanel" parent="." instance=ExtResource("3_settings")]
+[node name="SettingsPanel" parent="." unique_id=866813108 instance=ExtResource("3_settings")]
 visible = false
 layout_mode = 1
 
-[node name="WatchSelectPanel" parent="." instance=ExtResource("4_select")]
+[node name="WatchSelectPanel" parent="." unique_id=1141284078 instance=ExtResource("4_select")]
 visible = false
 layout_mode = 1
 
-[node name="CollectiblesPanel" parent="." instance=ExtResource("5_collect")]
+[node name="CollectiblesPanel" parent="." unique_id=405804804 instance=ExtResource("5_collect")]
 visible = false
 layout_mode = 1

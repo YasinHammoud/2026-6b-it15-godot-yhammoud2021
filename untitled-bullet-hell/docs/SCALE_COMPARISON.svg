@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+  <defs>
+    <pattern id="floor" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#25252b"/>
+      <path d="M0 0H32V32H0Z" fill="none" stroke="#424044" stroke-width="2"/>
+      <path d="M4 5H27M5 8V27" stroke="#302f34" stroke-width="1"/>
+    </pattern>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #e8e2d9; }
+      .title { font-size: 25px; font-weight: 700; }
+      .sub { font-size: 15px; fill: #c1b9ad; }
+      .label { font-size: 16px; font-weight: 600; }
+      .note { font-size: 13px; fill: #c1b9ad; }
+      .panel { fill: #17181d; stroke: #70665a; stroke-width: 2; }
+      .stage { fill: url(#floor); stroke: #817663; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="#101116"/>
+  <text x="40" y="46" class="title">Pixel-scale comparison — same 1280×720 output</text>
+  <text x="40" y="74" class="sub">Left: current sprite size. Right: candidate 2× output size. Press T in-game to compare; viewport and gameplay stay unchanged.</text>
+
+  <rect x="40" y="100" width="585" height="565" rx="8" class="panel"/>
+  <rect x="655" y="100" width="585" height="565" rx="8" class="panel"/>
+  <text x="64" y="137" class="label">Current · 1280×720 viewport</text>
+  <text x="679" y="137" class="label">Candidate · 640×360 @ 2×</text>
+  <text x="64" y="163" class="note">Sprites shown at current texture sizes</text>
+  <text x="679" y="163" class="note">Target art: 24×32 player, 64×64 Warden, 16×16 tile</text>
+
+  <rect x="64" y="184" width="537" height="340" class="stage"/>
+  <rect x="679" y="184" width="537" height="340" class="stage"/>
+
+  <image href="../assets/pixel/player_body.png" x="170" y="325" width="32" height="40" style="image-rendering:pixelated"/>
+  <image href="../assets/pixel/rimebound_warden.png" x="385" y="292" width="80" height="80" style="image-rendering:pixelated"/>
+  <image href="../assets/pixel/floor_a.png" x="92" y="430" width="32" height="32" style="image-rendering:pixelated"/>
+  <text x="140" y="496" class="note">Player 32×40</text>
+  <text x="365" y="496" class="note">Warden 80×80</text>
+  <text x="74" y="515" class="note">Tile 32×32 output</text>
+
+  <image href="../assets/pixel/player_body.png" x="751" y="312" width="48" height="64" style="image-rendering:pixelated"/>
+  <image href="../assets/pixel/rimebound_warden.png" x="972" y="268" width="128" height="128" style="image-rendering:pixelated"/>
+  <image href="../assets/pixel/floor_a.png" x="707" y="430" width="32" height="32" style="image-rendering:pixelated"/>
+  <text x="747" y="496" class="note">Player 48×64 output</text>
+  <text x="956" y="496" class="note">Warden 128×128 output</text>
+  <text x="679" y="515" class="note">Tile remains 32×32 output</text>
+
+  <text x="64" y="566" class="label">What changes</text>
+  <text x="64" y="592" class="note">Candidate output sprites are about 1.5–1.6× larger; room scale and pixel detail also need review.</text>
+  <text x="64" y="618" class="note">This tests sprite readability only; a real 640×360 logical viewport needs separate layout and gameplay checks.</text>
+  <text x="64" y="644" class="note">Redraw at the target logical pixel grid; do not treat stretched current sprites as final art.</text>
+
+  <text x="679" y="566" class="label">Review before changing project settings</text>
+  <text x="679" y="592" class="note">Check player/boss proportions, attack readability, and floor detail in motion.</text>
+  <text x="679" y="618" class="note">This sheet compares output size only; it is not a full gameplay or viewport test.</text>
+  <text x="679" y="644" class="note">Original dark-fantasy direction; references inform readability, not copied designs.</text>
+</svg>
