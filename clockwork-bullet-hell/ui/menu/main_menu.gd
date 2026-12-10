@@ -11,6 +11,14 @@ func _ready() -> void:
 	$Buttons/Play.pressed.connect(GameState.go_to_workshop)
 	_link($Buttons/Settings, $SettingsPanel)
 	_link($Buttons/Collectibles, $CollectiblesPanel)
+	# The test arena (DevPanel) only exists in debug builds and the editor.
+	if OS.is_debug_build():
+		_link($Buttons/TestArena, $DevPanel)
+	else:
+		var test_button: Button = $Buttons/TestArena
+		$Buttons.remove_child(test_button)  # out of the loop below too
+		test_button.queue_free()
+		$DevPanel.queue_free()
 	$Buttons/Quit.pressed.connect(get_tree().quit)
 	for button: Button in $Buttons.get_children():
 		button.pressed.connect(AudioManager.play.bind(&"menu_click"))

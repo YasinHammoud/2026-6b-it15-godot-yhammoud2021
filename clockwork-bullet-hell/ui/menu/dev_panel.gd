@@ -1,0 +1,66 @@
+class_name DevPanel
+extends Control
+## Dev builds only (main menu "Test Arena", removed in release builds): pick
+## enemies and bosses with how many of each, a watch and god mode, then Fight
+## drops you into scenes/dev/test_arena.tscn. One placed DevPickRow per type.
+
+signal closed
+
+## Same order as the items of `Watch` (an OptionButton); item 0 is "Workshop pick" (null).
+@export var watches: Array[Resource] = []
+
+@onready var _fight: Button = $Buttons/Fight
+@onready var _watch: OptionButton = $Watch
+@onready var _god: CheckBox = $GodMode
+
+
+func _ready() -> void:
+	_fight.pressed.connect(_on_fight)
+	$Buttons/Clear.pressed.connect(_clear)
+	$Buttons/Back.pressed.connect(close)
+
+
+func open() -> void:
+	var last: PracticeSetup = GameState.last_practice
+	if last:
+		for row: DevPickRow in _rows():
+			var counts: Dictionary = last.bosses if row.boss else last.enemies
+			row.count = counts.get(row.scene, 0)
+		_watch.selected = maxi(watches.find(last.watch), 0)
+		_god.button_pressed = last.god_mode
+	show()
+	_fight.grab_focus()
+
+
+func close() -> void:
+	hide()
+	closed.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+		get_viewport().set_input_as_handled()
+		close()
+
+
+func _on_fight() -> void:
+	var setup := PracticeSetup.new()
+	for row: DevPickRow in _rows():
+		if row.scene and row.count > 0:
+			(setup.bosses if row.boss else setup.enemies)[row.scene] = row.count
+	setup.watch = watches[_watch.selected] as WatchData if _watch.selected < watches.size() else null
+	setup.god_mode = _god.button_pressed
+	GameState.go_to_arena(setup)
+
+
+func _clear() -> void:
+	for row: DevPickRow in _rows():
+		row.count = 0
+
+
+func _rows() -> Array[DevPickRow]:
+	var rows: Array[DevPickRow] = []
+	for node in find_children("*", "", true, false):
+		if node is DevPickRow:
+			rows.append(node)
+	return rows

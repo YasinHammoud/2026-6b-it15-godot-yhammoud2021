@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menu/dev_pick_row.gd" id="1_row"]
+
+[node name="DevPickRow" type="HBoxContainer"]
+offset_right = 200.0
+offset_bottom = 20.0
+script = ExtResource("1_row")
+
+[node name="Name" type="Label" parent="."]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Enemy"
+
+[node name="Count" type="SpinBox" parent="."]
+layout_mode = 2
+max_value = 10.0

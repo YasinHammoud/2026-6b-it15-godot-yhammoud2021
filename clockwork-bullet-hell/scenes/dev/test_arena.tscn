@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/test_arena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/dev/test_arena_room.tscn" id="2_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/components/follow_camera.gd" id="4_follow"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="5_hud"]
+
+[node name="TestArena" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="Room" parent="." instance=ExtResource("2_room")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(480, 480)
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(480, 480)
+script = ExtResource("4_follow")
+target = NodePath("../Player")
+
+[node name="Hud" parent="." instance=ExtResource("5_hud")]
+
+[node name="DevBar" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Status" type="Label" parent="DevBar"]
+offset_left = 120.0
+offset_top = 340.0
+offset_right = 520.0
+offset_bottom = 356.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 8
+text = "F1 god mode   F2 refill HP   F3 wind watch   F5 restart fight   F6 test menu"
+horizontal_alignment = 1

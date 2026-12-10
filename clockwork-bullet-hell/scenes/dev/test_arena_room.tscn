@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="2_area"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_pillar"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_h.tscn" id="4_wallh"]
+
+[sub_resource type="RectangleShape2D" id="Rect_area1"]
+size = Vector2(880, 320)
+
+[node name="TestArenaRoom" instance=ExtResource("1_base")]
+title = "TEST ARENA"
+
+[node name="Walls" parent="."]
+size = Vector2(960, 544)
+doors = 1
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(480, 480)
+
+[node name="Pillar1" parent="Obstacles" instance=ExtResource("3_pillar")]
+position = Vector2(288, 288)
+
+[node name="Pillar2" parent="Obstacles" instance=ExtResource("3_pillar")]
+position = Vector2(672, 288)
+
+[node name="WallH1" parent="Obstacles" instance=ExtResource("4_wallh")]
+position = Vector2(480, 400)
+
+[node name="Area1" type="Area2D" parent="SpawnAreas"]
+position = Vector2(480, 200)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
+shape = SubResource("Rect_area1")
+
+[node name="BossSpawn" type="Marker2D" parent="."]
+position = Vector2(480, 150)

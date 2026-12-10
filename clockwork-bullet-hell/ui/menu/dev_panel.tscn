@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menu/dev_panel.gd" id="1_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/panel.png" id="2_frame"]
+[ext_resource type="PackedScene" path="res://ui/menu/dev_pick_row.tscn" id="3_row"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="e_cog_turret"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spring_hopper.tscn" id="e_spring_hopper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="e_steam_mortar"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cuckoo.tscn" id="e_cuckoo"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spring_mine.tscn" id="e_spring_mine"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ballista.tscn" id="e_ballista"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/windup_soldier.tscn" id="e_windup_soldier"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/mainspring.tscn" id="b_mainspring"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/davinci_tank.tscn" id="b_davinci_tank"]
+[ext_resource type="Resource" path="res://data/watches/pocket_bellows.tres" id="w_pocket_bellows"]
+[ext_resource type="Resource" path="res://data/watches/tempo_regulator.tres" id="w_tempo_regulator"]
+[ext_resource type="Resource" path="res://data/watches/gearheart.tres" id="w_gearheart"]
+[ext_resource type="Resource" path="res://data/watches/mainspring_heart.tres" id="w_mainspring_heart"]
+
+[node name="DevPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("1_panel")
+watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart")])
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 16.0
+offset_right = 580.0
+offset_bottom = 344.0
+texture = ExtResource("2_frame")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 22.0
+offset_right = 560.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_font_sizes/font_size = 18
+text = "Test arena (dev builds only)"
+horizontal_alignment = 1
+
+[node name="Enemies" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 50.0
+offset_right = 300.0
+offset_bottom = 300.0
+theme_override_constants/separation = 2
+
+[node name="Header" type="Label" parent="Enemies"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "Enemies (how many)"
+
+[node name="CogTurret" parent="Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_cog_turret")
+label_text = "Cog Turret"
+
+[node name="SpringHopper" parent="Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_spring_hopper")
+label_text = "Spring Hopper"
+
+[node name="SteamMortar" parent="Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_steam_mortar")
+label_text = "Steam Mortar"
+
+[node name="Cuckoo" parent="Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_cuckoo")
+label_text = "Cuckoo"
+
+[node name="SpringMine" parent="Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_spring_mine")
+label_text = "Spring Mine"
+
+[node name="Ballista" parent="Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_ballista")
+label_text = "Ballista"
+
+[node name="WindupSoldier" parent="Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_windup_soldier")
+label_text = "Wind-up Soldier"
+
+[node name="Bosses" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 50.0
+offset_right = 560.0
+offset_bottom = 120.0
+theme_override_constants/separation = 2
+
+[node name="Header" type="Label" parent="Bosses"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "Bosses"
+
+[node name="TheMainspring" parent="Bosses" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("b_mainspring")
+label_text = "The Mainspring"
+boss = true
+
+[node name="TheDaVinciTank" parent="Bosses" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("b_davinci_tank")
+label_text = "The Da Vinci Tank"
+boss = true
+
+[node name="WatchLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 140.0
+offset_right = 560.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "Watch"
+
+[node name="Watch" type="OptionButton" parent="."]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 160.0
+offset_right = 520.0
+offset_bottom = 184.0
+selected = 0
+item_count = 5
+popup/item_0/text = "Workshop pick"
+popup/item_0/id = 0
+popup/item_1/text = "Pocket Bellows"
+popup/item_1/id = 1
+popup/item_2/text = "Tempo Regulator"
+popup/item_2/id = 2
+popup/item_3/text = "Gearheart"
+popup/item_3/id = 3
+popup/item_4/text = "Mainspring Heart"
+popup/item_4/id = 4
+
+[node name="GodMode" type="CheckBox" parent="."]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 196.0
+offset_right = 520.0
+offset_bottom = 220.0
+text = "God mode (F1 in the arena)"
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 228.0
+offset_right = 566.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 8
+text = "In the arena: F1 god mode, F2 refill HP,
+F3 wind the watch, F5 restart the fight,
+F6 back here. Nothing is saved."
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 308.0
+offset_right = 556.0
+offset_bottom = 332.0
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Fight" type="Button" parent="Buttons"]
+layout_mode = 2
+text = "Fight!"
+
+[node name="Clear" type="Button" parent="Buttons"]
+layout_mode = 2
+text = "Clear"
+
+[node name="Back" type="Button" parent="Buttons"]
+layout_mode = 2
+text = "Back"

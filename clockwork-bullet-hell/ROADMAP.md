@@ -40,6 +40,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Try the dock's "Build in open room" part in the editor and give wall pieces their own art (they reuse `wall_tile.png`)
 - [ ] Use the dock to add rooms for door combinations with few rooms (e.g. one or two doors) so floors repeat less
 - [ ] Tools like the Rooms dock for enemies, then watches, then bosses (one at a time)
+- [x] Dev test arena: pick enemies, bosses, counts and watch from the menu and fight them (god mode, refill, restart), hidden in release builds
+- [ ] Try the test arena; add a waves count or a room picker to it if needed
 
 ## January 2027: more run content
 - [x] Watch unlocking v2: tiered recipes (challenges, codex folios, boss parts, banked cogs), workshop hub with bench, watch rack and codex lectern

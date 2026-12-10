@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ttc8mm5ssord" path="res://assets/ui/menu/menu_background.png" id="2_bg"]
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="3_settings"]
 [ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="5_collect"]
+[ext_resource type="PackedScene" path="res://ui/menu/dev_panel.tscn" id="6_dev"]
 
 [node name="MainMenu" type="Control" unique_id=1842672040]
 layout_mode = 3
@@ -53,6 +54,10 @@ text = "Settings"
 layout_mode = 2
 text = "Collectibles"
 
+[node name="TestArena" type="Button" parent="Buttons"]
+layout_mode = 2
+text = "Test Arena (dev)"
+
 [node name="Quit" type="Button" parent="Buttons" unique_id=1566425139]
 layout_mode = 2
 text = "Quit"
@@ -62,5 +67,9 @@ visible = false
 layout_mode = 1
 
 [node name="CollectiblesPanel" parent="." unique_id=405804804 instance=ExtResource("5_collect")]
+visible = false
+layout_mode = 1
+
+[node name="DevPanel" parent="." instance=ExtResource("6_dev")]
 visible = false
 layout_mode = 1

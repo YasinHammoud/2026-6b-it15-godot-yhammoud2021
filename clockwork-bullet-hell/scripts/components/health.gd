@@ -14,6 +14,8 @@ signal shield_changed(shield: int)
 var hp: int = 0
 ## Set by e.g. the dash; while true no damage is taken.
 var invincible: bool = false
+## Dev test arena only (F1): never takes damage.
+var god_mode: bool = false
 ## Hits that are blocked before HP is lost (e.g. from a Brass Shield pickup).
 var shield: int = 0
 var _invuln_left: float = 0.0
@@ -39,7 +41,7 @@ func is_alive() -> bool:
 
 
 func is_invulnerable() -> bool:
-	return invincible or _invuln_left > 0.0
+	return invincible or god_mode or _invuln_left > 0.0
 
 
 ## Returns true if the damage landed.
