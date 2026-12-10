@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="UnlockList" format=3]
+[gd_resource type="Resource" script_class="UnlockList" format=3 uid="uid://bgjhb2r7tdufa"]
 
-[ext_resource type="Script" path="res://scripts/unlocks/unlock_list.gd" id="1_list"]
-[ext_resource type="Script" path="res://scripts/unlocks/watch_unlock.gd" id="2_unlock"]
+[ext_resource type="Script" uid="uid://d3u2fqdf33wrg" path="res://scripts/unlocks/unlock_list.gd" id="1_list"]
+[ext_resource type="Script" uid="uid://cf67wrv2ta2yv" path="res://scripts/unlocks/watch_unlock.gd" id="2_unlock"]
 [ext_resource type="Resource" path="res://data/unlocks/pocket_bellows.tres" id="3_bellows"]
 [ext_resource type="Resource" path="res://data/unlocks/tempo_regulator.tres" id="4_tempo"]
-[ext_resource type="Resource" path="res://data/unlocks/gearheart.tres" id="5_gearheart"]
+[ext_resource type="Resource" uid="uid://lkimnmj7grvq" path="res://data/unlocks/gearheart.tres" id="5_gearheart"]
 [ext_resource type="Resource" path="res://data/unlocks/mainspring_heart.tres" id="6_heart"]
 
 [resource]

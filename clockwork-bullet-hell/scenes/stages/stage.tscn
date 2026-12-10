@@ -10,23 +10,22 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_hud"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_04.tscn" id="9_r4"]
+[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_01.tscn" id="80_fp1"]
+[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_02.tscn" id="81_fp2"]
+[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_03.tscn" id="82_fp3"]
+[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_04.tscn" id="83_fp4"]
 [ext_resource type="Resource" path="res://data/pickups/drop_table.tres" id="90_drops"]
-[ext_resource type="Script" path="res://scripts/components/follow_camera.gd" id="91_follow"]
+[ext_resource type="Script" uid="uid://dfrm214nje1g4" path="res://scripts/components/follow_camera.gd" id="91_follow"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/brass_cog.tscn" id="92_cog"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/shop_room.tscn" id="93_shop"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/rest_room.tscn" id="94b_rest"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/treasure_room.tscn" id="94_treasure"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_05.tscn" id="95_r5"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_06.tscn" id="96_r6"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_07.tscn" id="97_r7"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_08.tscn" id="98_r8"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_09.tscn" id="99_r9"]
-[ext_resource type="PackedScene" path="res://scenes/pickups/brass_cog.tscn" id="92_cog"]
-[ext_resource type="PackedScene" path="res://scenes/rooms/shop_room.tscn" id="93_shop"]
-[ext_resource type="PackedScene" path="res://scenes/rooms/treasure_room.tscn" id="94_treasure"]
-[ext_resource type="PackedScene" path="res://scenes/rooms/rest_room.tscn" id="94b_rest"]
-[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_01.tscn" id="80_fp1"]
-[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_02.tscn" id="81_fp2"]
-[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_03.tscn" id="82_fp3"]
-[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_04.tscn" id="83_fp4"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_10.tscn" id="rt_room_10"]
-[ext_resource type="PackedScene" path="res://scenes/rooms/hallway.tscn" id="rt_hallway"]
 
 [node name="Stage" type="Node2D" unique_id=806686931]
 script = ExtResource("1_stage")
@@ -66,7 +65,7 @@ position = Vector2(8400, 0)
 [node name="Room09" parent="Rooms/Pool" unique_id=1681995361 instance=ExtResource("99_r9")]
 position = Vector2(9600, 0)
 
-[node name="Room10" parent="Rooms/Pool" instance=ExtResource("rt_room_10")]
+[node name="Room10" parent="Rooms/Pool" unique_id=1650319208 instance=ExtResource("rt_room_10")]
 position = Vector2(10800, 0)
 
 [node name="BossRooms" type="Node2D" parent="Rooms" unique_id=543850547]
@@ -77,34 +76,31 @@ position = Vector2(0, -1600)
 [node name="DaVinciRoom" parent="Rooms/BossRooms" unique_id=437511160 instance=ExtResource("6b_davinci")]
 position = Vector2(1200, 0)
 
-[node name="Shops" type="Node2D" parent="Rooms"]
+[node name="Shops" type="Node2D" parent="Rooms" unique_id=468692373]
 position = Vector2(0, -2400)
 
-[node name="ShopRoom" parent="Rooms/Shops" instance=ExtResource("93_shop")]
+[node name="ShopRoom" parent="Rooms/Shops" unique_id=2111306248 instance=ExtResource("93_shop")]
 
-[node name="Special" type="Node2D" parent="Rooms"]
+[node name="Special" type="Node2D" parent="Rooms" unique_id=1349550801]
 position = Vector2(0, -3200)
 
-[node name="TreasureRoom" parent="Rooms/Special" instance=ExtResource("94_treasure")]
+[node name="TreasureRoom" parent="Rooms/Special" unique_id=2023446340 instance=ExtResource("94_treasure")]
 
-[node name="RestRoom" parent="Rooms/Special" instance=ExtResource("94b_rest")]
+[node name="RestRoom" parent="Rooms/Special" unique_id=1605001777 instance=ExtResource("94b_rest")]
 position = Vector2(1200, 0)
 
-[node name="Hallway" parent="Rooms/Special" instance=ExtResource("rt_hallway")]
-position = Vector2(2400, 0)
-
-[node name="FloorPlans" type="Node2D" parent="."]
+[node name="FloorPlans" type="Node2D" parent="." unique_id=7899631]
 position = Vector2(-1600, -3200)
 
-[node name="FloorPlan01" parent="FloorPlans" instance=ExtResource("80_fp1")]
+[node name="FloorPlan01" parent="FloorPlans" unique_id=1187319805 instance=ExtResource("80_fp1")]
 
-[node name="FloorPlan02" parent="FloorPlans" instance=ExtResource("81_fp2")]
+[node name="FloorPlan02" parent="FloorPlans" unique_id=1983686214 instance=ExtResource("81_fp2")]
 position = Vector2(0, 400)
 
-[node name="FloorPlan03" parent="FloorPlans" instance=ExtResource("82_fp3")]
+[node name="FloorPlan03" parent="FloorPlans" unique_id=1619698850 instance=ExtResource("82_fp3")]
 position = Vector2(0, 800)
 
-[node name="FloorPlan04" parent="FloorPlans" instance=ExtResource("83_fp4")]
+[node name="FloorPlan04" parent="FloorPlans" unique_id=954105350 instance=ExtResource("83_fp4")]
 position = Vector2(0, 1200)
 
 [node name="Player" parent="." unique_id=2066492512 instance=ExtResource("7_player")]

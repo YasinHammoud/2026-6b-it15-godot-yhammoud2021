@@ -44,7 +44,6 @@ ram_speed = 280
 script = ExtResource("3_attack")
 bullet_scene = ExtResource("4_bullet")
 patterns = Array[int]([3, 3, 4, 0])
-fire_interval = 1
 bullet_speed = 121.0
 ring_count = 16
 cannon_radius = 40.0

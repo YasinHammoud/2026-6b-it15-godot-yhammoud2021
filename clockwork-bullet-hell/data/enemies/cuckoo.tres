@@ -15,7 +15,7 @@ fan_count = 1
 [resource]
 script = ExtResource("1_enemy")
 display_name = "Cuckoo"
-max_hp = 8
+max_hp = 7
 score = 120
 cogs = 2
 spin_speed = 0.0

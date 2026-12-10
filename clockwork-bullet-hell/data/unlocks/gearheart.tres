@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="WatchUnlock" format=3]
+[gd_resource type="Resource" script_class="WatchUnlock" format=3 uid="uid://lkimnmj7grvq"]
 
-[ext_resource type="Script" path="res://scripts/unlocks/watch_unlock.gd" id="1_unlock"]
-[ext_resource type="Resource" path="res://data/watches/gearheart.tres" id="2_watch"]
+[ext_resource type="Script" uid="uid://cf67wrv2ta2yv" path="res://scripts/unlocks/watch_unlock.gd" id="1_unlock"]
+[ext_resource type="Resource" uid="uid://dcaqe7kh1uhou" path="res://data/watches/gearheart.tres" id="2_watch"]
 
 [resource]
 script = ExtResource("1_unlock")
