@@ -44,6 +44,7 @@ func _ready() -> void:
 		r.exited.connect(_on_room_exited)
 		r.enemy_killed.connect(_on_enemy_killed)
 		r.wave_started.connect(func(n: int, total: int) -> void: _hud.flash_message("WAVE %d / %d" % [n, total], 1.0))
+	GameState.rooms_total = _rooms.size() - 1  # the start room has no fight
 	_hud.bind(_player)
 	# Watch challenges (see the Unlocks autoload).
 	_player.hit.connect(Unlocks.note_hit)
@@ -97,6 +98,7 @@ func _enter_room(index: int) -> void:
 	for enemy in room.get_enemies():
 		if enemy is Boss:
 			_hud.show_boss(enemy)
+			_hud.flash_message((enemy as Boss).data.display_name.to_upper(), 2.0)
 			Unlocks.note_boss_started()
 
 
@@ -116,7 +118,11 @@ func _on_room_exited() -> void:
 func _on_room_cleared() -> void:
 	_clear_bullets()
 	_player.health.heal(clear_refill_ticks)
-	_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
+	GameState.rooms_cleared += 1
+	if room_index + 2 == _rooms.size():
+		_hud.flash_message("STAGE CLEAR  +%d tick\nThe boss waits beyond the door" % clear_refill_ticks, 2.5)
+	else:
+		_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
 	if _drop_rng.randf() < clear_drop_chance:
 		_drop_pickup(room.get_center())
 	if room.get_parent() == $Rooms/Pool:

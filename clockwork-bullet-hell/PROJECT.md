@@ -16,7 +16,8 @@ The design is in `docs/GDD.md` and the art spec is in `assets/README.md`.
 `scripts/game_state.gd` is the autoload `GameState`: `State` (MENU, PLAYING, PAUSED, GAME_OVER, WON), score, and health (`START_HEALTH` = the 12 wristwatch ticks). It emits `state_changed`, `score_changed` and `health_changed`, and handles the pause, restart and menu keys (it runs while paused). `play()` and `go_to_menu()` switch scenes; the menu calls `enter_menu()`.
 - The player's `Health` reports every change to `GameState.set_health()` and follows `health_changed` back, so `damage_player()` moves the wristwatch too. 0 ticks calls `game_over()`.
 - Every kill adds its `score` from `EnemyData`/`BossData` (rooms emit `enemy_killed`). Killing a boss calls `win()`.
-- The HUD shows the score and a PAUSED / GAME OVER / YOU WIN label from `state_changed`. R reloads the scene, which starts a new run.
+- The HUD shows the score and a PAUSED label. Winning or dying opens `ui/hud/run_end_panel.tscn` (`RunEndPanel`, placed hidden in the HUD) after a short delay: title, score, rooms cleared, run time (`GameState.run_time`, `rooms_cleared`, `rooms_total`) and Retry / Main menu. R and M still work there.
+- Clearing the last combat room shows "STAGE CLEAR" and that the boss is next; entering the boss room flashes the boss's name.
 
 ## Watch unlocks
 `scripts/unlocks/unlocks.gd` is the autoload `Unlocks`: unlocked watches, lifetime stats (runs, wins, best score, bosses beaten, abilities used, fastest room) and the watch picked for the next run, saved to `user://save.cfg` (delete it to reset).
@@ -65,7 +66,7 @@ Only the current room runs. The stage camera (`FollowCamera`, extends `ShakeCame
 | `scenes/pickups/`, `scripts/pickups/` | `Pickup` base scene (inherited per pickup), `PickupData` (kind, amount, multiplier, duration) and `DropTable`. The player applies them in `apply_pickup()`. |
 | `scenes/effects/`, `scripts/effects/`, `scripts/audio/` | One-shot effect scenes and the `AudioManager` autoload. |
 | `scripts/components/` | `Health` (HP in ticks, i-frames, `shield` hits, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), `ShakeCamera`, `FollowCamera`, `Fx` (shake and effect helpers), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
-| `ui/hud/` | HUD: wristwatch health (its art follows the equipped watch: `WatchData` "Wristwatch art" points to `assets/ui/wristwatch/<watch>/`), room counter, score, boss bar, messages, state label (scenes and scripts together). |
+| `ui/hud/` | HUD: `RunEndPanel` (win and death screen), wristwatch health (its art follows the equipped watch: `WatchData` "Wristwatch art" points to `assets/ui/wristwatch/<watch>/`), room counter, score, boss bar, messages, state label (scenes and scripts together). |
 | `docs/` | `GDD.md` (design) and `PLAYTEST.md` (playtest notes for task 15.11). |
 | `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `pickups/`, `rooms/` (spawn rules), `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs and sounds plus `README.md` (sizes, pivots, sound names). |
@@ -83,6 +84,6 @@ Only the current room runs. The stage camera (`FollowCamera`, extends `ShakeCame
 - Pickups (tick refill, damage boost, shield) and 9 combat room layouts.
 - Also done: main menu, random enemy spawns with per-room rules and waves, second boss The Da Vinci Tank, polish (screenshake, hit flashes, placeholder sounds and music), settings screen with saved options and key rebinding.
 - Watch unlocks: save file, 2 challenges, sealed case, watch-select and Collectibles screens, unlock toast.
-- In progress (bigger rooms + run flow): bigger rooms and the follow camera are on trial in `start_room` (832x480), `room_06` (1120x640, door right) and `room_07` (960x560, door left). Still to do: the other 7 combat rooms and the boss rooms, then win and death screens and a boss-ahead step.
+- In progress (bigger rooms + run flow): bigger rooms and the follow camera are on trial in `start_room` (832x480), `room_06` (1120x640, door right) and `room_07` (960x560, door left). Win and death screens and the stage-clear step are done. Still to do: resize the other 7 combat rooms and the boss rooms once the feel is approved (`resize` by setting `Walls.size`/`door_side`, scaling pillars and spawn areas, and moving `PlayerSpawn` opposite the door).
 - Smarter enemy AI (Dec 2026): flanking, keeping distance, strafing, separation, line of sight, bullet dodging (hopper), staggered wind-ups and leading shots, all tuned in `data/enemies/`.
 - Next: more watches and challenges, the clockwork/Renaissance theme pass for the other enemies, more bosses, then finding or choosing watches during a run instead of switching with 1-3.

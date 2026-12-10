@@ -17,10 +17,19 @@ const GAME_SCENE: String = "res://scenes/main.tscn"
 var state: State = State.MENU
 var score: int = 0
 var health: int = START_HEALTH
+## Run stats for the win and death screen (the Stage sets rooms_total and counts clears).
+var run_time: float = 0.0
+var rooms_cleared: int = 0
+var rooms_total: int = 0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _process(delta: float) -> void:
+	if state == State.PLAYING:
+		run_time += delta
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -38,6 +47,8 @@ func start_game() -> void:
 	get_tree().paused = false
 	score = 0
 	health = START_HEALTH
+	run_time = 0.0
+	rooms_cleared = 0
 	score_changed.emit(score)
 	health_changed.emit(health)
 	Unlocks.begin_run()

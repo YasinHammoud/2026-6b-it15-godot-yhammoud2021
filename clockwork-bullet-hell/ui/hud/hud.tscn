@@ -13,6 +13,7 @@
 
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="20_settings"]
 [ext_resource type="PackedScene" path="res://ui/hud/unlock_toast.tscn" id="21_toast"]
+[ext_resource type="PackedScene" path="res://ui/hud/run_end_panel.tscn" id="22_end"]
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
@@ -274,6 +275,9 @@ text = "Settings"
 [node name="MainMenu" type="Button" parent="PauseMenu"]
 layout_mode = 2
 text = "Main menu"
+
+[node name="RunEndPanel" parent="." instance=ExtResource("22_end")]
+visible = false
 
 [node name="UnlockToast" parent="." instance=ExtResource("21_toast")]
 visible = false
