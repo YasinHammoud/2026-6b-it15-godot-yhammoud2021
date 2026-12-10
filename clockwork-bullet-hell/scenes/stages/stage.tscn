@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_hud"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_04.tscn" id="9_r4"]
 [ext_resource type="Resource" path="res://data/pickups/drop_table.tres" id="90_drops"]
-[ext_resource type="Script" uid="uid://dbh77nputsd7n" path="res://scripts/components/shake_camera.gd" id="91_shake"]
+[ext_resource type="Script" path="res://scripts/components/follow_camera.gd" id="91_follow"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_05.tscn" id="95_r5"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_06.tscn" id="96_r6"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_07.tscn" id="97_r7"]
@@ -27,48 +27,49 @@ drop_table = ExtResource("90_drops")
 [node name="StartRoom" parent="Rooms" unique_id=616582670 instance=ExtResource("2_start")]
 
 [node name="Pool" type="Node2D" parent="Rooms" unique_id=1498346499]
-position = Vector2(0, -400)
+position = Vector2(0, -800)
 
 [node name="Room01" parent="Rooms/Pool" unique_id=1438605139 instance=ExtResource("3_r1")]
 
 [node name="Room02" parent="Rooms/Pool" unique_id=1337642741 instance=ExtResource("4_r2")]
-position = Vector2(680, 0)
+position = Vector2(1200, 0)
 
 [node name="Room03" parent="Rooms/Pool" unique_id=1272496915 instance=ExtResource("5_r3")]
-position = Vector2(1360, 0)
+position = Vector2(2400, 0)
 
 [node name="Room04" parent="Rooms/Pool" unique_id=1420822543 instance=ExtResource("9_r4")]
-position = Vector2(2040, 0)
+position = Vector2(3600, 0)
 
 [node name="Room05" parent="Rooms/Pool" unique_id=1275140620 instance=ExtResource("95_r5")]
-position = Vector2(2720, 0)
+position = Vector2(4800, 0)
 
 [node name="Room06" parent="Rooms/Pool" unique_id=282192855 instance=ExtResource("96_r6")]
-position = Vector2(3400, 0)
+position = Vector2(6000, 0)
 
 [node name="Room07" parent="Rooms/Pool" unique_id=1048727719 instance=ExtResource("97_r7")]
-position = Vector2(4080, 0)
+position = Vector2(7200, 0)
 
 [node name="Room08" parent="Rooms/Pool" unique_id=516403458 instance=ExtResource("98_r8")]
-position = Vector2(4760, 0)
+position = Vector2(8400, 0)
 
 [node name="Room09" parent="Rooms/Pool" unique_id=1681995361 instance=ExtResource("99_r9")]
-position = Vector2(5440, 0)
+position = Vector2(9600, 0)
 
 [node name="BossRooms" type="Node2D" parent="Rooms" unique_id=543850547]
-position = Vector2(0, -800)
+position = Vector2(0, -1600)
 
 [node name="MainspringRoom" parent="Rooms/BossRooms" unique_id=292317567 instance=ExtResource("6_boss")]
 
 [node name="DaVinciRoom" parent="Rooms/BossRooms" unique_id=437511160 instance=ExtResource("6b_davinci")]
-position = Vector2(680, 0)
+position = Vector2(1200, 0)
 
 [node name="Player" parent="." unique_id=2066492512 instance=ExtResource("7_player")]
 position = Vector2(320, 316)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2057897102]
 position = Vector2(320, 180)
-script = ExtResource("91_shake")
+script = ExtResource("91_follow")
+target = NodePath("../Player")
 
 [node name="Hud" parent="." unique_id=2022186426 instance=ExtResource("8_hud")]
 

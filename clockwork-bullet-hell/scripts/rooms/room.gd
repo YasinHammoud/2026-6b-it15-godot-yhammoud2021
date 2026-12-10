@@ -33,6 +33,7 @@ var _started: bool = false
 @onready var _obstacles: Node2D = $Obstacles
 @onready var _spawn_areas: Node2D = $SpawnAreas
 @onready var _door: Door = $Door
+@onready var _walls: RoomWalls = $Walls
 
 
 func _ready() -> void:
@@ -53,9 +54,14 @@ func set_active(active: bool) -> void:
 		_start()
 
 
-## Centre of the room in world space (rooms are 640x360, origin top-left).
+## Centre of the room in world space (origin top-left, size set on `Walls`).
 func get_center() -> Vector2:
-	return global_position + Vector2(320, 180)
+	return get_rect().get_center()
+
+
+## The room's area in world space, walls included (the camera stays inside it).
+func get_rect() -> Rect2:
+	return Rect2(global_position, _walls.size)
 
 
 ## Enemies (and bosses) fighting in this room right now.

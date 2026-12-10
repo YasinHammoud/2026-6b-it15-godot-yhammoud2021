@@ -4,7 +4,7 @@ extends Node2D
 ## rooms are visible in the editor. Each run plays: Rooms/StartRoom, then
 ## `rooms_per_run` rooms picked at random from Rooms/Pool, then one boss room
 ## picked at random from Rooms/BossRooms. Only the current room runs; the exit
-## door fades to the next room and moves the camera there.
+## door fades to the next room, where the camera follows the player.
 
 @export var display_name: String = "Stage 1"
 @export var rooms_per_run: int = 3
@@ -28,7 +28,7 @@ var _busy: bool = false
 var _room_time: float = 0.0
 
 @onready var _player: Player = $Player
-@onready var _camera: Camera2D = $Camera2D
+@onready var _camera: FollowCamera = $Camera2D
 @onready var _hud: Hud = $Hud
 @onready var _fade: ColorRect = $Fade/ColorRect
 
@@ -91,8 +91,7 @@ func _enter_room(index: int) -> void:
 	for r: Room in get_tree().get_nodes_in_group(&"rooms"):
 		r.set_active(r == room)
 	_player.global_position = room.spawn.global_position
-	_camera.global_position = room.get_center()
-	_camera.reset_smoothing()
+	_camera.set_room(room.get_rect())
 	_room_time = 0.0
 	_hud.set_room_label("%s  -  room %d / %d" % [display_name, index + 1, _rooms.size()])
 	for enemy in room.get_enemies():

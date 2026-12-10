@@ -8,14 +8,22 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_v.tscn" id="8_wallv"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
-size = Vector2(560, 220)
+size = Vector2(980, 391)
 
 
 [node name="Room06" instance=ExtResource("1_base")]
 spawns = ExtResource("20_spawns")
 
+[node name="Walls" parent="."]
+size = Vector2(1120, 640)
+door_side = 3
+door_at = 0.5
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(80, 320)
+
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
-position = Vector2(320, 160)
+position = Vector2(560, 284)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
