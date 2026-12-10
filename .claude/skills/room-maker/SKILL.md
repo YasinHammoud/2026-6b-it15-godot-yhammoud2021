@@ -13,7 +13,7 @@ The tools live in `clockwork-bullet-hell/addons/room_tools/` (editor plugin "Roo
 - Size and door spots are set on `Walls` (`RoomWalls`): `size` (at least 640x360, multiples of 16, at most 1152x752 so it fits its slot in the stage), `doors` flags (1 to 4 spots) and `door_at_*` (0-1 along each wall). Walls, floor and doors follow live in the editor.
 - A floor plan slot only gets a room that has a door spot towards **every** neighbouring slot. More rooms with the door combinations the plans need = more variety. Spots without a neighbour become wall at runtime.
 - Keep a **64x64 px space just inside every door spot** free of cover and props. Every door, and every spawn area, must be reachable on the nav floor (cover under `Obstacles` is cut out of it with a 10 px margin).
-- Cover (pillars `pillar.tscn`, cover walls `low_wall_h.tscn` / `low_wall_v.tscn`) goes under `Obstacles`; only `RectangleShape2D` collision is used by spawning and the checker.
+- Cover (pillars `pillar.tscn`, cover walls `low_wall_h.tscn` / `low_wall_v.tscn`, walls of any size `inner_wall.tscn` with `size` set on the instance) goes under `Obstacles`; only `RectangleShape2D` collision is used by spawning and the checker.
 - **Fight rooms**: `spawns` = a `RoomSpawns` `.tres` in `data/rooms/` (count, waves, one `SpawnRule` per enemy type) and at least one `SpawnArea` (Area2D + `spawn_area.gd` + `RectangleShape2D`) under `SpawnAreas`, fully inside the walls. Nothing spawns within `min_player_distance` of the door the player came in by.
 - **Treasure / rest / special**: no `spawns`, a `title`, a `map_icon` (`assets/ui/minimap/icon_*.png`), props under `Props`.
 - **Shop**: like special, with a `Shopkeeper` and `ShopPedestal`s (item, price, icon per pedestal).
@@ -21,7 +21,7 @@ The tools live in `clockwork-bullet-hell/addons/room_tools/` (editor plugin "Roo
 - A room only shows up in runs once it is placed in `scenes/stages/stage.tscn` under its pool: `Rooms/Pool` (fight), `Rooms/Special` (treasure/rest/special), `Rooms/Shops` (shop), `Rooms/BossRooms` (boss). Rooms in a pool sit 1200 px apart along x. `Rooms/StartRoom` is the only start room.
 
 ## Making a room
-In the editor (what Yasin uses): the **Rooms** dock (top right). Fill in name, kind, width, height, door spots (and the spawns template, boss or title), keep "Place in stage.tscn" ticked, press **Create room**. It writes the scene (and a copy of the spawns `.tres` for fight rooms), places it in the stage pool, opens it and checks it. Then add cover and move the spawn area by hand.
+In the editor (what Yasin uses): the **Rooms** dock (top right). Fill in name, kind, width, height, door spots (and the spawns template, boss or title), keep "Place in stage.tscn" ticked, press **Create room**. It writes the scene (and a copy of the spawns `.tres` for fight rooms), places it in the stage pool, opens it and checks it. Then add cover with the dock's **Build in open room** part (pick a piece, click the live map; it lands under `Obstacles` and the room is re-checked) and move the spawn area by hand.
 
 Headless (what Claude uses), from `clockwork-bullet-hell/`:
 ```powershell

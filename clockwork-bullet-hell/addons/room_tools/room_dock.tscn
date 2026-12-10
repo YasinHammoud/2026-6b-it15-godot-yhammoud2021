@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://addons/room_tools/room_dock.gd" id="1_dock"]
 [ext_resource type="Script" path="res://addons/room_tools/room_preview.gd" id="2_preview"]
+[ext_resource type="Script" path="res://addons/room_tools/room_builder.gd" id="3_builder"]
+[ext_resource type="Script" path="res://addons/room_tools/room_layout_preview.gd" id="4_layout"]
 
 [node name="Rooms" type="VBoxContainer"]
 custom_minimum_size = Vector2(220, 0)
@@ -123,6 +125,71 @@ autowrap_mode = 3
 [node name="Create" type="Button" parent="."]
 text = "Create room"
 
+[node name="BuildSeparator" type="HSeparator" parent="."]
+
+[node name="Build" type="VBoxContainer" parent="."]
+script = ExtResource("3_builder")
+
+[node name="BuildLabel" type="Label" parent="Build"]
+text = "Build in open room"
+
+[node name="Form" type="GridContainer" parent="Build"]
+columns = 2
+
+[node name="PieceLabel" type="Label" parent="Build/Form"]
+text = "Piece"
+
+[node name="Piece" type="OptionButton" parent="Build/Form"]
+size_flags_horizontal = 3
+selected = 3
+item_count = 4
+popup/item_0/text = "Pillar (24x24)"
+popup/item_0/id = 0
+popup/item_1/text = "Cover wall, across (96x16)"
+popup/item_1/id = 1
+popup/item_2/text = "Cover wall, down (16x96)"
+popup/item_2/id = 2
+popup/item_3/text = "Wall (any size)"
+popup/item_3/id = 3
+
+[node name="WidthLabel" type="Label" parent="Build/Form"]
+text = "Width"
+
+[node name="Width" type="SpinBox" parent="Build/Form"]
+size_flags_horizontal = 3
+min_value = 16.0
+max_value = 1120.0
+step = 16.0
+value = 128.0
+suffix = "px"
+
+[node name="HeightLabel" type="Label" parent="Build/Form"]
+text = "Height"
+
+[node name="Height" type="SpinBox" parent="Build/Form"]
+size_flags_horizontal = 3
+min_value = 16.0
+max_value = 720.0
+step = 16.0
+value = 16.0
+suffix = "px"
+
+[node name="Layout" type="Control" parent="Build"]
+custom_minimum_size = Vector2(0, 170)
+mouse_default_cursor_shape = 3
+script = ExtResource("4_layout")
+
+[node name="Hint" type="Label" parent="Build"]
+theme_override_font_sizes/font_size = 11
+text = "Click the map to place the piece under Obstacles (Ctrl+Z undoes). Drag it or set its size in the Inspector to fine-tune. Red-filled box: cover blocks that door."
+autowrap_mode = 3
+
+[node name="AddCentre" type="Button" parent="Build"]
+text = "Add at room centre"
+
+[node name="Refresh" type="Timer" parent="Build"]
+wait_time = 0.3
+
 [node name="HSeparator" type="HSeparator" parent="."]
 
 [node name="CheckLabel" type="Label" parent="."]
@@ -141,6 +208,6 @@ tooltip_text = "Checks every room scene and whether each floor plan can be fille
 text = "All + floors"
 
 [node name="Results" type="ItemList" parent="."]
-custom_minimum_size = Vector2(0, 240)
+custom_minimum_size = Vector2(0, 160)
 size_flags_vertical = 3
 tooltip_text = "Double-click a line to open the room and select the node."

@@ -39,6 +39,7 @@ func _ready() -> void:
 		_update_preview()
 		_show(Report.check_all()))
 	_results.item_activated.connect(_on_result_activated)
+	$Build.built.connect(_on_check_open)
 	_width.value_changed.connect(func(_v: float) -> void: _update_preview())
 	_height.value_changed.connect(func(_v: float) -> void: _update_preview())
 	for box in _doors:
