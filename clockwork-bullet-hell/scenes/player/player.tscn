@@ -7,9 +7,6 @@
 [ext_resource type="Script" path="res://scripts/components/health.gd" id="5_health"]
 [ext_resource type="Script" path="res://scripts/player/watch_slot.gd" id="6_slot"]
 [ext_resource type="Resource" path="res://data/watches/pocket_bellows.tres" id="7_watch"]
-[ext_resource type="Resource" path="res://data/watches/tempo_regulator.tres" id="8_tempo"]
-[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="6_slot_data"]
-[ext_resource type="Resource" path="res://data/watches/gearheart.tres" id="9_gearheart"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/player/shield.png" id="10_shield"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/reload_bar_under.png" id="11_under"]
@@ -55,6 +52,6 @@ script = ExtResource("5_health")
 
 [node name="WatchSlot" type="Node" parent="." node_paths=PackedStringArray("health", "user")]
 script = ExtResource("6_slot")
-watches = Array[ExtResource("6_slot_data")]([ExtResource("7_watch"), ExtResource("8_tempo"), ExtResource("9_gearheart")])
+fallback = ExtResource("7_watch")
 health = NodePath("../Health")
 user = NodePath("..")

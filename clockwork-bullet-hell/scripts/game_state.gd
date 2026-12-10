@@ -9,11 +9,14 @@ signal state_changed(new_state: State)
 signal score_changed(new_score: int)
 signal health_changed(new_health: int)
 signal cogs_changed(new_cogs: int)
+## A player bullet hit something for mount (winds the watch's spring).
+signal damage_dealt(amount: int)
 
 ## The 12 ticks of the wristwatch.
 const START_HEALTH: int = 12
 const MENU_SCENE: String = "res://ui/menu/main_menu.tscn"
 const GAME_SCENE: String = "res://scenes/main.tscn"
+const WORKSHOP_SCENE: String = "res://scenes/hub/workshop.tscn"
 
 var state: State = State.MENU
 var score: int = 0
@@ -60,10 +63,16 @@ func start_game() -> void:
 	_set_state(State.PLAYING)
 
 
-## Called by the menu's Play button.
+## Called by the workshop's tower door.
 func play() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(GAME_SCENE)  # main.gd then calls start_game()
+
+
+## The watchmaker's workshop between runs (menu Play, run-end screen).
+func go_to_workshop() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(WORKSHOP_SCENE)  # workshop.gd then calls enter_menu()
 
 
 ## Back to the main menu (from pause, game over or win).
@@ -97,6 +106,11 @@ func spend_cogs(price: int) -> bool:
 	return true
 
 
+func report_damage(amount: int) -> void:
+	if state == State.PLAYING:
+		damage_dealt.emit(amount)
+
+
 func damage_player(amount: int = 1) -> void:
 	set_health(health - amount)
 
@@ -113,13 +127,13 @@ func set_health(value: int) -> void:
 
 func game_over() -> void:
 	if state == State.PLAYING:
-		Unlocks.end_run(false, score)
+		Unlocks.end_run(false, score, cogs)
 		_set_state(State.GAME_OVER)
 
 
 func win() -> void:
 	if state == State.PLAYING:
-		Unlocks.end_run(true, score)
+		Unlocks.end_run(true, score, cogs)
 		_set_state(State.WON)
 
 

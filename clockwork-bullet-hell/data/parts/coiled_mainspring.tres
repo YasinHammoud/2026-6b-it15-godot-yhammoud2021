@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartData" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/part_data.gd" id="1_part"]
+[ext_resource type="Texture2D" path="res://assets/ui/parts/coiled_mainspring.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"coiled_mainspring"
+display_name = "Coiled Mainspring"
+description = "Still warm. It remembers how to turn."
+icon = ExtResource("2_icon")

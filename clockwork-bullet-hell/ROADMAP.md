@@ -40,10 +40,17 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Tools like the Rooms dock for enemies, then watches, then bosses (one at a time)
 
 ## January 2027: more run content
-- [ ] Watches found during a run (instead of switching with 1-3)
-- [ ] 4th watch (e.g. Stopwatch: freeze enemy bullets, cost 2)
+- [x] Watch unlocking v2: tiered recipes (challenges, codex folios, boss parts, banked cogs), workshop hub with bench, watch rack and codex lectern
+- [x] One watch per run (picked at the workshop rack) with a winding spring: free when wound, overwind costs ticks
+- [x] 4th watch: Mainspring Heart (tier 3, ring of bullets) and the CLEAN_ROOMS challenge
+- [ ] Playtest winding (`wind_needed`, tick costs), cog banking, recipe cog costs and folio chance
+- [ ] Art: workshop props and room, wind gauge, Mainspring Heart icon and burst, Coiled Mainspring icon
+- [ ] Boss part for the Da Vinci Tank and a tier 3 watch that uses it (idea: Vitruvian Gyro, ornithopter drone)
+- [ ] More watches from the design (Stopwatch, Pendulum, Orrery), one at a time
+- [ ] Fix the missing `scenes/rooms/hallway.tscn` referenced by `stage.tscn`
+- [ ] 5th watch (e.g. Stopwatch: freeze enemy bullets)
 - [ ] Use the ABILITY_USES challenge for a watch unlock
-- [ ] 1-2 more challenges
+- [x] 1-2 more challenges (CLEAN_ROOMS)
 - [x] Non-combat rooms: item (treasure) room and rest room
 - [x] Brass cog currency dropped by enemies, shop room before the boss
 - [ ] Playtest cog income vs shop prices and tune them

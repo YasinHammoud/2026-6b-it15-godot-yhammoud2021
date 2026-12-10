@@ -9,6 +9,8 @@ signal picked_up(pickup: PickupData)
 signal hit
 
 @export var stats: PlayerStats
+## False in the workshop: walk and dash only, no shooting or watch.
+@export var armed: bool = true
 
 var _dash_left: float = 0.0
 var _dash_cooldown: float = 0.0
@@ -53,15 +55,13 @@ func _physics_process(delta: float) -> void:
 
 func _process(_delta: float) -> void:
 	gun.aim_at(get_global_mouse_position())
-	if Input.is_action_pressed("shoot") and not is_dashing():
-		gun.try_fire()
-	if Input.is_action_just_pressed("reload"):
-		gun.reload()
-	if Input.is_action_just_pressed("watch_ability"):
-		watch_slot.use()
-	for i in 3:
-		if Input.is_action_just_pressed("watch_%d" % (i + 1)):
-			watch_slot.select(i)
+	if armed:
+		if Input.is_action_pressed("shoot") and not is_dashing():
+			gun.try_fire()
+		if Input.is_action_just_pressed("reload"):
+			gun.reload()
+		if Input.is_action_just_pressed("watch_ability"):
+			watch_slot.use()
 	_update_look()
 	_reload_bar.visible = gun.is_reloading()
 	_reload_bar.value = gun.reload_progress()

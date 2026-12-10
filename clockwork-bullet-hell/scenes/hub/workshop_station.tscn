@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hub/workshop_station.gd" id="1_station"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/bench.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="Rect_reach"]
+size = Vector2(64, 52)
+
+[sub_resource type="RectangleShape2D" id="Rect_body"]
+size = Vector2(32, 16)
+
+[node name="WorkshopStation" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_station")
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_reach")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+shape = SubResource("Rect_body")
+
+[node name="Prompt" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -34.0
+offset_right = 60.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Use"
+horizontal_alignment = 1

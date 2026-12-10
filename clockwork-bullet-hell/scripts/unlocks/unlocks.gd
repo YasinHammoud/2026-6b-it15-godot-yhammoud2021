@@ -1,37 +1,83 @@
 extends Node
-## Autoload "Unlocks": which watches are unlocked, lifetime stats, the watch
-## picked for the next run, and this run's progress towards each challenge.
-## Saved to user://save.cfg. Every watch has a WatchUnlock in LIST.
-## The Stage and GameState report run events here (note_*); a met challenge
-## unlocks its watch at once and emits `unlocked` (the HUD shows a toast).
+## Autoload "Unlocks": the watch collection that carries over between runs.
+## Unlocked watches, done challenges (feats), codex folios, boss parts, banked
+## cogs, the watch picked for the next run and lifetime stats, saved to
+## user://save.cfg. Every watch has a WatchUnlock (its recipe) in LIST.
+## The Stage and GameState report run events here (note_*). Tier 1 watches
+## unlock as soon as their recipe is met; tier 2 and 3 are crafted at the bench.
 
 signal unlocked(unlock: WatchUnlock)
-## A SealedCase was picked up; it opens if the run is won.
-signal case_found(unlock: WatchUnlock)
+signal feat_done(unlock: WatchUnlock)
+signal folio_found(unlock: WatchUnlock)
+signal part_found(part: PartData)
+## Every piece of a bench recipe is owned (only the cogs may still be missing).
+signal ready_to_craft(unlock: WatchUnlock)
+signal banked_changed(cogs: int)
 
 const SAVE_PATH: String = "user://save.cfg"
 const LIST: UnlockList = preload("res://data/unlocks/unlock_list.tres")
+## Share of the run's cogs banked when the run is lost (a win banks them all).
+const DEATH_BANK_SHARE: float = 0.5
 
 var stats: Dictionary = {
 	"runs": 0, "wins": 0, "best_score": 0, "bosses_beaten": 0,
 	"abilities_used": 0, "fastest_room": 0.0,
 }
 var selected_id: StringName = &""
+## Cogs kept between runs (the workshop's parts drawer), spent at the bench.
+var banked: int = 0
+## Cogs banked at the end of the last run (for the run-end screen).
+var last_banked: int = 0
 var _unlocked: Array[StringName] = []
+var _feats: Array[StringName] = []
+var _folios: Array[StringName] = []
+var _parts: Array[StringName] = []
 
 # This run only.
 var _boss_hits: int = 0
 var _in_boss: bool = false
 var _ability_uses: int = 0
-var _cases: Array[WatchUnlock] = []
+var _hits_since_clear: int = 0
+var _clean_streak: int = 0
 
 
 func _ready() -> void:
 	_load()
 
 
-func is_unlocked(unlock: WatchUnlock) -> bool:
-	return unlock.condition == WatchUnlock.Condition.START or unlock.id in _unlocked
+func is_unlocked(u: WatchUnlock) -> bool:
+	return u.condition == WatchUnlock.Condition.START or u.id in _unlocked
+
+
+func has_feat(u: WatchUnlock) -> bool:
+	return not u.has_challenge() or u.id in _feats
+
+
+func has_folio(u: WatchUnlock) -> bool:
+	return not u.needs_folio or u.id in _folios
+
+
+func has_part(u: WatchUnlock) -> bool:
+	return u.part == null or u.part.id in _parts
+
+
+## Every piece except the cogs is owned.
+func has_pieces(u: WatchUnlock) -> bool:
+	return has_feat(u) and has_folio(u) and has_part(u)
+
+
+func can_craft(u: WatchUnlock) -> bool:
+	return u.is_crafted() and not is_unlocked(u) and has_pieces(u) and banked >= u.cog_cost
+
+
+## Pays the bench recipe and unlocks the watch. Returns false if it can't.
+func craft(u: WatchUnlock) -> bool:
+	if not can_craft(u):
+		return false
+	banked -= u.cog_cost
+	banked_changed.emit(banked)
+	unlock(u)
+	return true
 
 
 func unlocked_watches() -> Array[WatchData]:
@@ -42,7 +88,7 @@ func unlocked_watches() -> Array[WatchData]:
 	return found
 
 
-## The watch picked on the watch-select screen (first unlocked one by default).
+## The one watch worn this run (picked at the workshop rack; first unlocked by default).
 func selected_watch() -> WatchData:
 	for u: WatchUnlock in LIST.unlocks:
 		if u.id == selected_id and is_unlocked(u):
@@ -51,8 +97,8 @@ func selected_watch() -> WatchData:
 	return all[0] if not all.is_empty() else null
 
 
-func select(unlock: WatchUnlock) -> void:
-	selected_id = unlock.id
+func select(u: WatchUnlock) -> void:
+	selected_id = u.id
 	save()
 
 
@@ -64,27 +110,58 @@ func unlock(u: WatchUnlock) -> void:
 	unlocked.emit(u)
 
 
+## A locked watch whose folio can be found now (its boss part, if any, is owned). Null if none.
+func wanted_folio(rng: RandomNumberGenerator) -> WatchUnlock:
+	var wanted: Array[WatchUnlock] = []
+	for u: WatchUnlock in LIST.unlocks:
+		if u.needs_folio and not is_unlocked(u) and not has_folio(u) and has_part(u):
+			wanted.append(u)
+	return wanted[rng.randi() % wanted.size()] if not wanted.is_empty() else null
+
+
+func add_folio(u: WatchUnlock) -> void:
+	if has_folio(u) or is_unlocked(u):
+		return
+	_folios.append(u.id)
+	save()
+	folio_found.emit(u)
+	_progress(u)
+
+
+func add_part(part: PartData) -> void:
+	if part == null or part.id in _parts:
+		return
+	_parts.append(part.id)
+	save()
+	part_found.emit(part)
+	for u: WatchUnlock in LIST.unlocks:
+		if u.part == part:
+			_progress(u)
+
+
 # --- Run events ---
 
 func begin_run() -> void:
 	_boss_hits = 0
 	_in_boss = false
 	_ability_uses = 0
-	_cases.clear()
+	_hits_since_clear = 0
+	_clean_streak = 0
 	stats.runs += 1
 
 
-func end_run(won: bool, score: int) -> void:
+func end_run(won: bool, score: int, cogs: int) -> void:
 	stats.best_score = maxi(stats.best_score, score)
 	if won:
 		stats.wins += 1
-		for u in _cases:
-			unlock(u)
-	_cases.clear()
+	last_banked = cogs if won else floori(cogs * DEATH_BANK_SHARE)
+	banked += last_banked
+	banked_changed.emit(banked)
 	save()
 
 
 func note_hit() -> void:
+	_hits_since_clear += 1
 	if _in_boss:
 		_boss_hits += 1
 
@@ -98,7 +175,10 @@ func note_ability() -> void:
 func note_room_cleared(seconds: float) -> void:
 	if stats.fastest_room <= 0.0 or seconds < stats.fastest_room:
 		stats.fastest_room = snappedf(seconds, 0.1)
+	_clean_streak = _clean_streak + 1 if _hits_since_clear == 0 else 0
+	_hits_since_clear = 0
 	_check(WatchUnlock.Condition.FAST_ROOM_CLEAR, seconds)
+	_check(WatchUnlock.Condition.CLEAN_ROOMS, _clean_streak)
 
 
 func note_boss_started() -> void:
@@ -106,33 +186,43 @@ func note_boss_started() -> void:
 	_boss_hits = 0
 
 
-func note_boss_killed() -> void:
+func note_boss_killed(boss: BossData) -> void:
 	stats.bosses_beaten += 1
 	if _boss_hits == 0:
 		_check(WatchUnlock.Condition.BOSS_NO_HIT, 0.0)
-
-
-func note_case_found(u: WatchUnlock) -> void:
-	if not is_unlocked(u) and u not in _cases:
-		_cases.append(u)
-		case_found.emit(u)
+	if boss:
+		add_part(boss.part)
 
 
 func _check(condition: WatchUnlock.Condition, value: float) -> void:
 	for u: WatchUnlock in LIST.unlocks:
-		if u.condition == condition and not is_unlocked(u) and u.met_by(value):
-			unlock(u)
+		if u.condition == condition and not is_unlocked(u) and not has_feat(u) and u.met_by(value):
+			_feats.append(u.id)
+			save()
+			feat_done.emit(u)
+			_progress(u)
+
+
+## After a new piece: a tier 1 watch unlocks at once, a bench watch becomes craftable.
+func _progress(u: WatchUnlock) -> void:
+	if is_unlocked(u) or not has_pieces(u):
+		return
+	if u.is_crafted():
+		ready_to_craft.emit(u)
+	else:
+		unlock(u)
 
 
 # --- Save file ---
 
 func save() -> void:
 	var cfg := ConfigFile.new()
-	var ids: PackedStringArray = []
-	for id in _unlocked:
-		ids.append(String(id))
-	cfg.set_value("unlocks", "watches", ids)
+	cfg.set_value("unlocks", "watches", _ids(_unlocked))
+	cfg.set_value("unlocks", "feats", _ids(_feats))
+	cfg.set_value("unlocks", "folios", _ids(_folios))
+	cfg.set_value("unlocks", "parts", _ids(_parts))
 	cfg.set_value("unlocks", "selected", String(selected_id))
+	cfg.set_value("unlocks", "banked_cogs", banked)
 	for key: String in stats:
 		cfg.set_value("stats", key, stats[key])
 	cfg.save(SAVE_PATH)
@@ -142,8 +232,23 @@ func _load() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) != OK:
 		return
-	for id: String in cfg.get_value("unlocks", "watches", PackedStringArray()):
-		_unlocked.append(StringName(id))
+	_read_ids(cfg, "watches", _unlocked)
+	_read_ids(cfg, "feats", _feats)
+	_read_ids(cfg, "folios", _folios)
+	_read_ids(cfg, "parts", _parts)
 	selected_id = StringName(cfg.get_value("unlocks", "selected", ""))
+	banked = cfg.get_value("unlocks", "banked_cogs", 0)
 	for key: String in stats:
 		stats[key] = cfg.get_value("stats", key, stats[key])
+
+
+func _ids(list: Array[StringName]) -> PackedStringArray:
+	var out: PackedStringArray = []
+	for id in list:
+		out.append(String(id))
+	return out
+
+
+func _read_ids(cfg: ConfigFile, key: String, into: Array[StringName]) -> void:
+	for id: String in cfg.get_value("unlocks", key, PackedStringArray()):
+		into.append(StringName(id))

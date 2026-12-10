@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/ui/wind_gauge_under.png" id="wind_under"]
+[ext_resource type="Texture2D" path="res://assets/ui/wind_gauge_fill.png" id="wind_fill"]
 [ext_resource type="Script" path="res://ui/hud/hud.gd" id="1_hud"]
 [ext_resource type="Script" path="res://ui/hud/wristwatch.gd" id="2_watch"]
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/face.png" id="3_face"]
@@ -143,6 +145,17 @@ offset_top = 20.0
 offset_right = 84.0
 offset_bottom = 36.0
 mouse_filter = 2
+
+[node name="WindGauge" type="TextureProgressBar" parent="."]
+offset_left = 68.0
+offset_top = 38.0
+offset_right = 84.0
+offset_bottom = 41.0
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+texture_under = ExtResource("wind_under")
+texture_progress = ExtResource("wind_fill")
 
 [node name="WatchLabel" type="Label" parent="."]
 offset_left = 88.0

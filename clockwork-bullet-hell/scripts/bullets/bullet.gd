@@ -15,6 +15,8 @@ var velocity: Vector2 = Vector2.ZERO
 var damage: int = 1
 ## Piercing bullets fly on after hitting a target (walls still stop them).
 var pierce: bool = false
+## Player bullets: a landed hit winds the watch's spring (GameState.report_damage).
+var winds_watch: bool = true
 
 
 func setup(start: Vector2, start_velocity: Vector2, hit_damage: int) -> void:
@@ -61,6 +63,10 @@ func _hits_world(motion: Vector2) -> bool:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_hit"):
 		# A target that ignores the hit (e.g. mid-dash) lets the bullet fly on.
-		if not body.take_hit(damage) or pierce:
+		if not body.take_hit(damage):
+			return
+		if winds_watch and is_in_group(&"player_bullets"):
+			GameState.report_damage(damage)
+		if pierce:
 			return
 	queue_free()

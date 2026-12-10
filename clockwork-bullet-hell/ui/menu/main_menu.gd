@@ -1,6 +1,6 @@
 extends Control
-## Title screen: Play opens the placed WatchSelectPanel (picking a watch starts
-## the run), Settings opens the SettingsPanel, Collectibles opens the
+## Title screen: Play goes to the watchmaker's workshop (the hub between runs),
+## Settings opens the SettingsPanel, Collectibles opens the
 ## CollectiblesPanel, Quit closes the game.
 
 @onready var _play: Button = $Buttons/Play
@@ -8,7 +8,7 @@ extends Control
 
 func _ready() -> void:
 	GameState.enter_menu()
-	_link($Buttons/Play, $WatchSelectPanel)
+	$Buttons/Play.pressed.connect(GameState.go_to_workshop)
 	_link($Buttons/Settings, $SettingsPanel)
 	_link($Buttons/Collectibles, $CollectiblesPanel)
 	$Buttons/Quit.pressed.connect(get_tree().quit)

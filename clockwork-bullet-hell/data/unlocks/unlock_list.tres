@@ -5,7 +5,8 @@
 [ext_resource type="Resource" path="res://data/unlocks/pocket_bellows.tres" id="3_bellows"]
 [ext_resource type="Resource" path="res://data/unlocks/tempo_regulator.tres" id="4_tempo"]
 [ext_resource type="Resource" path="res://data/unlocks/gearheart.tres" id="5_gearheart"]
+[ext_resource type="Resource" path="res://data/unlocks/mainspring_heart.tres" id="6_heart"]
 
 [resource]
 script = ExtResource("1_list")
-unlocks = Array[ExtResource("2_unlock")]([ExtResource("3_bellows"), ExtResource("4_tempo"), ExtResource("5_gearheart")])
+unlocks = Array[ExtResource("2_unlock")]([ExtResource("3_bellows"), ExtResource("4_tempo"), ExtResource("5_gearheart"), ExtResource("6_heart")])

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/rooms/treasure_chest_open.png" id="3_open"]
 [ext_resource type="Resource" path="res://data/pickups/treasure_table.tres" id="4_loot"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/brass_cog.tscn" id="5_cog"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/sealed_case.tscn" id="6_case"]
 
 [sub_resource type="RectangleShape2D" id="Rect_chest"]
 size = Vector2(28, 22)
@@ -17,6 +18,7 @@ script = ExtResource("1_script")
 loot = ExtResource("4_loot")
 cog_scene = ExtResource("5_cog")
 open_texture = ExtResource("3_open")
+case_scene = ExtResource("6_case")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_closed")

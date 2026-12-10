@@ -180,7 +180,7 @@ func _on_room_cleared() -> void:
 func _on_enemy_killed(enemy: Node) -> void:
 	if enemy is Boss:
 		GameState.add_score((enemy as Boss).data.score)
-		Unlocks.note_boss_killed()
+		Unlocks.note_boss_killed((enemy as Boss).data)  # also drops its boss part
 		GameState.win()
 	elif enemy is Enemy:
 		var data: EnemyData = (enemy as Enemy).data

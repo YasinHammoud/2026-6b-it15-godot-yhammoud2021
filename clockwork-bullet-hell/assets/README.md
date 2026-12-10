@@ -39,6 +39,7 @@ and Godot will pick it up. No code or scene changes are needed.
 | `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |
 | `watches/tempo_regulator_pulse.png` | 64x64 | centre | `scenes/watches/tempo_regulator.tscn` | Pulses once per second around the player while time is slowed. |
 | `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Short burst on the player when Gearheart is used. |
+| `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Grows and fades on the player when Mainspring Heart fires its ring (placeholder: a copy of the Gearheart burst). |
 | `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Spins, faster in later phases. Hitbox is a 26 px radius circle. |
 | `bosses/davinci_tank_hull.png` | 56x56 | centre | `scenes/bosses/davinci_tank.tscn` (Body) | Round wooden war machine seen from above, drawn over the cannons. Does not rotate. Hitbox is a 28 px radius circle. |
 | `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannons) | Ring of 8 cannons pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. |
@@ -59,7 +60,7 @@ and Godot will pick it up. No code or scene changes are needed.
 | `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest once opened. |
 | `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench in the rest room. |
 | `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting (dimmer). |
-| `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Rare sealed watch case; bobs slowly. Opens (unlocks a watch) if the run is won. |
+| `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Sealed watch case holding a codex folio (a watch blueprint); bobs slowly. Placed in rooms or thrown out by a treasure chest. |
 
 ## Wristwatch HUD (`assets/ui/wristwatch/`)
 
@@ -93,6 +94,24 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `pocket_bellows.png` | 16x16 | top-left | Shown in the HUD next to the active watch's name, at 32x32 on the watch cards (watch-select and Collectibles) and in the unlock banner. Locked watches show the same icon tinted almost black as a silhouette, so give it a clear outline shape. |
 | `tempo_regulator.png` | 16x16 | top-left | Same. |
 | `gearheart.png` | 16x16 | top-left | Same. |
+| `mainspring_heart.png` | 16x16 | top-left | Same (placeholder: a copy of the Gearheart icon). |
+
+## Watch spring and boss parts (`assets/ui/`)
+
+| File | Size | Pivot | Used by | Notes |
+|---|---|---|---|---|
+| `wind_gauge_under.png` | 16x3 | top-left | `ui/hud/hud.tscn` (WindGauge) | Empty spring gauge under the watch icon (placeholder: copy of the reload bar). |
+| `wind_gauge_fill.png` | 16x3 | top-left | same | Fills left to right as the spring winds; full = the ability is free. |
+| `parts/coiled_mainspring.png` | 16x16 | top-left | `data/parts/coiled_mainspring.tres` | Boss part from The Mainspring, shown in the unlock banner (placeholder: copy of the Tempo Regulator icon). One PNG per boss part. |
+
+## Workshop (`assets/sprites/workshop/`)
+
+| File | Size | Pivot | Used by | Notes |
+|---|---|---|---|---|
+| `bench.png` | 48x24 | centre | `scenes/hub/workshop_station.tscn` (Bench in `workshop.tscn`) | Watchmaker's bench: crafting tier 2 and 3 watches. |
+| `watch_rack.png` | 36x28 | centre | `workshop.tscn` (Props/Rack) | Rack of watches: pick the one watch for the run. |
+| `codex_lectern.png` | 24x30 | centre | `workshop.tscn` (Props/Lectern) | Lectern with the open codex: every watch, hints and stats. |
+ workshop floor, walls and tower door reuse the room tiles.
 
 ## Boss health bar (`assets/ui/boss_bar/`)
 
@@ -143,7 +162,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/boss_phase` | A boss enters a new phase (and when it dies) |
 | `sfx/ram` | The Da Vinci Tank starts its ram |
 | `sfx/menu_click` | Any main menu button |
-| `sfx/unlock` | A watch unlocks or a sealed case is found (no file yet, so it is silent) |
+| `sfx/unlock` | A watch unlocks, or a folio, boss part or feat is gained (no file yet, so it is silent) |
 | `sfx/win` | The run is won |
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Loops in the menu and during runs |

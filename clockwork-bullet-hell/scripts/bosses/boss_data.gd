@@ -8,5 +8,7 @@ extends Resource
 @export var score: int = 100
 ## Seconds of invulnerability (and a flash) when a new phase starts.
 @export var phase_change_pause: float = 0.8
+## Boss part kept forever when it dies (used in tier 3 watch recipes). Empty = none.
+@export var part: PartData
 ## Ordered from first to last; each starts at its start_fraction.
 @export var phases: Array[BossPhase] = []

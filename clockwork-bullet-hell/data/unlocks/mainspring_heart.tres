@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WatchUnlock" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/watch_unlock.gd" id="1_unlock"]
+[ext_resource type="Resource" path="res://data/watches/mainspring_heart.tres" id="2_watch"]
+[ext_resource type="Resource" path="res://data/parts/coiled_mainspring.tres" id="3_part"]
+
+[resource]
+script = ExtResource("1_unlock")
+id = &"mainspring_heart"
+watch = ExtResource("2_watch")
+tier = 3
+condition = 5
+amount = 3.0
+needs_folio = true
+part = ExtResource("3_part")
+cog_cost = 80
+hint = "Three chambers, not one scratch on the glass."

@@ -3,6 +3,8 @@ extends Area2D
 ## A chest placed in a treasure room. Touching it opens it once: it spills
 ## `cogs` brass cogs and `loot_count` pickups from `loot` around itself.
 ## Loot from a chest never vanishes (it is still cleared when you leave the room).
+## With folio_chance it also throws out a SealedCase holding the codex folio of a
+## locked watch (Unlocks.wanted_folio()), if one can be found yet.
 
 @export var cogs: int = 10
 @export var loot: DropTable
@@ -11,6 +13,8 @@ extends Area2D
 @export var open_texture: Texture2D
 ## How far the loot is thrown from the chest.
 @export var spread: float = 28.0
+@export_range(0.0, 1.0) var folio_chance: float = 0.35
+@export var case_scene: PackedScene
 
 var opened: bool = false
 
@@ -34,6 +38,7 @@ func _on_body_entered(body: Node) -> void:
 		var scene: PackedScene = loot.pick(rng) if loot else null
 		if scene:
 			_throw(scene, rng, spread, true)
+	_throw_folio(rng)
 	for i in cogs:
 		if cog_scene:
 			_throw(cog_scene, rng, spread * 0.7, false)
@@ -46,3 +51,16 @@ func _throw(scene: PackedScene, rng: RandomNumberGenerator, dist: float, keep: b
 	if keep and pickup is Pickup:
 		(pickup as Pickup).lifetime = 0.0
 	get_parent().add_child.call_deferred(pickup)
+
+
+func _throw_folio(rng: RandomNumberGenerator) -> void:
+	if case_scene == null or rng.randf() >= folio_chance:
+		return
+	var wanted: WatchUnlock = Unlocks.wanted_folio(rng)
+	if wanted == null:
+		return
+	var case_node: SealedCase = case_scene.instantiate()
+	case_node.unlock = wanted
+	case_node.chance = 1.0
+	case_node.position = position + Vector2(0, -24)
+	get_parent().add_child.call_deferred(case_node)

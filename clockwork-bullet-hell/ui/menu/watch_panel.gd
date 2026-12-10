@@ -2,12 +2,13 @@ class_name WatchPanel
 extends Control
 ## Screen that lists every watch as a WatchCard placed under Grid.
 ## Used by collectibles_panel.tscn (look only, with lifetime stats) and
-## watch_select_panel.tscn (`picking`: an unlocked card starts the run with it).
+## watch_select_panel.tscn (`picking`, the workshop's watch rack: pressing an
+## unlocked card makes it the one watch worn next run).
 ## Esc or Back closes it.
 
 signal closed
 
-## True on the watch-select screen: locked cards are disabled, a press starts a run.
+## True on the watch rack: locked cards are disabled, a press picks the worn watch.
 @export var picking: bool = false
 
 @onready var _grid: Container = $Grid
@@ -57,12 +58,13 @@ func _on_picked(unlock: WatchUnlock) -> void:
 	if not picking or not Unlocks.is_unlocked(unlock):
 		return
 	Unlocks.select(unlock)
-	GameState.play()
+	AudioManager.play(&"menu_click")
+	close()
 
 
 func _stats_text() -> String:
 	var s: Dictionary = Unlocks.stats
 	var found := Unlocks.unlocked_watches().size()
 	var fastest: String = "-" if s.fastest_room <= 0.0 else "%.1f s" % s.fastest_room
-	return "Watches %d / %d     Runs %d     Wins %d     Bosses %d     Best score %d     Fastest room %s" % [
-		found, Unlocks.LIST.unlocks.size(), s.runs, s.wins, s.bosses_beaten, s.best_score, fastest]
+	return "Watches %d / %d     Runs %d     Wins %d     Bosses %d     Best score %d     Fastest room %s     Banked cogs %d" % [
+		found, Unlocks.LIST.unlocks.size(), s.runs, s.wins, s.bosses_beaten, s.best_score, fastest, Unlocks.banked]

@@ -19,12 +19,14 @@ extends CanvasLayer
 @onready var _settings_panel: Control = $SettingsPanel
 
 @onready var _watch_icon: TextureRect = $WatchIcon
+@onready var _wind_gauge: TextureProgressBar = $WindGauge
 @onready var _minimap: Minimap = $Minimap
 ## The same map, big and centred, shown while the `map` key is held.
 @onready var _big_map: Minimap = $BigMap
 
 var _message_tween: Tween
 var _watch: WatchData
+var _slot: WatchSlot
 var _charged_shots: int = 0
 var _shield: int = 0
 var _boost: float = 1.0
@@ -47,7 +49,8 @@ func _ready() -> void:
 func bind(player: Player) -> void:
 	_wristwatch.bind(player.health)
 	player.watch_slot.failed.connect(_on_watch_failed)
-	player.watch_slot.watch_changed.connect(_on_watch_changed)
+	_slot = player.watch_slot
+	_slot.wind_changed.connect(_on_wind_changed)
 	player.gun.charged_shots_changed.connect(_on_charged_shots_changed)
 	player.gun.ammo_changed.connect(_on_ammo_changed)
 	if player.gun.data:
@@ -56,13 +59,19 @@ func bind(player: Player) -> void:
 	player.health.shield_changed.connect(func(s: int) -> void: _shield = s; _update_buffs())
 	player.picked_up.connect(func(p: PickupData) -> void: flash_message(p.display_name.to_upper(), 0.8))
 	_update_buffs()
-	_on_watch_changed(player.watch_slot.watch)
+	_on_watch_changed(_slot.watch)
+	_on_wind_changed(_slot.wind)
 	_message.hide()
 
 
 func _on_watch_changed(watch: WatchData) -> void:
 	_watch = watch
 	_wristwatch.apply_watch(watch)
+	_update_watch_label()
+
+
+func _on_wind_changed(wind: float) -> void:
+	_wind_gauge.value = wind
 	_update_watch_label()
 
 
@@ -75,7 +84,9 @@ func _update_watch_label() -> void:
 	if _watch == null:
 		return
 	_watch_icon.texture = _watch.icon
-	var text := "[Q] %s  -%d tick\n%s" % [_watch.display_name, _watch.tick_cost, _watch.description]
+	var price: int = _slot.cost() if _slot else _watch.tick_cost
+	var cost_text: String = "WOUND" if price == 0 else "-%d tick" % price
+	var text := "[Q] %s  %s\n%s" % [_watch.display_name, cost_text, _watch.description]
 	if _charged_shots > 0:
 		text += "\nCharged shots: %d" % _charged_shots
 	_watch_label.text = text
@@ -156,9 +167,9 @@ func _on_score_changed(new_score: int) -> void:
 ## The hint at the bottom follows the player's key bindings.
 func _update_controls_hint() -> void:
 	var k := func(action: StringName) -> String: return Settings.event_label(Settings.primary_event(action))
-	$Controls.text = "%s%s%s%s move   %s shoot   %s reload   %s dash   %s watch   %s/%s/%s switch   %s map   %s pause   %s restart (paused)" % [
+	$Controls.text = "%s%s%s%s move   %s shoot   %s reload   %s dash   %s watch   %s map   %s pause   %s restart (paused)" % [
 		k.call(&"move_up"), k.call(&"move_left"), k.call(&"move_down"), k.call(&"move_right"), k.call(&"shoot"), k.call(&"reload"), k.call(&"dash"),
-		k.call(&"watch_ability"), k.call(&"watch_1"), k.call(&"watch_2"), k.call(&"watch_3"), k.call(&"map"), k.call(&"pause"), k.call(&"restart")]
+		k.call(&"watch_ability"), k.call(&"map"), k.call(&"pause"), k.call(&"restart")]
 
 
 func _open_settings() -> void:

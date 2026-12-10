@@ -1,11 +1,15 @@
 class_name WatchData
 extends Resource
-## One collectable watch. Its ability costs HP ticks.
+## One collectable watch. Its spring winds up as you deal damage; using the
+## ability fully wound is free. Using it early "overwinds" it: you pay HP ticks
+## for the part of the spring still missing (see WatchSlot).
 ## A new watch = a new .tres in data/watches/ plus a small ability scene.
 
 @export var display_name: String = "Watch"
 @export_multiline var description: String = ""
-## HP ticks spent on each use.
+## Damage you must deal to wind the spring fully.
+@export var wind_needed: float = 20.0
+## HP ticks to overwind from an empty spring (less the more it is wound).
 @export var tick_cost: int = 1
 @export var cooldown: float = 1.0
 ## Scene whose root extends WatchAbility; spawned at the player on use.

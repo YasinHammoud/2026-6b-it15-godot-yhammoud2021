@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dj7safc8kvml" path="res://ui/menu/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://ttc8mm5ssord" path="res://assets/ui/menu/menu_background.png" id="2_bg"]
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="3_settings"]
-[ext_resource type="PackedScene" path="res://ui/menu/watch_select_panel.tscn" id="4_select"]
 [ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="5_collect"]
 
 [node name="MainMenu" type="Control" unique_id=1842672040]
@@ -59,10 +58,6 @@ layout_mode = 2
 text = "Quit"
 
 [node name="SettingsPanel" parent="." unique_id=866813108 instance=ExtResource("3_settings")]
-visible = false
-layout_mode = 1
-
-[node name="WatchSelectPanel" parent="." unique_id=1141284078 instance=ExtResource("4_select")]
 visible = false
 layout_mode = 1
 

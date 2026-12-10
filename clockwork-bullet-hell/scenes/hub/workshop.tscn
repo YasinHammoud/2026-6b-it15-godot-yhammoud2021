@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/hub/workshop.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://scenes/hub/workshop_station.tscn" id="3_station"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/watch_rack.png" id="4_rack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/codex_lectern.png" id="5_lectern"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://ui/workshop/bench_panel.tscn" id="7_bench"]
+[ext_resource type="PackedScene" path="res://ui/menu/watch_select_panel.tscn" id="8_rack"]
+[ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="9_codex"]
+[ext_resource type="PackedScene" path="res://ui/hud/unlock_toast.tscn" id="10_toast"]
+
+[node name="Workshop" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+title = "THE WATCHMAKER'S WORKSHOP"
+
+[node name="Walls" parent="." index="1"]
+doors = 1
+
+[node name="PlayerSpawn" parent="." index="3"]
+position = Vector2(320, 300)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Bench" parent="Props" instance=ExtResource("3_station")]
+position = Vector2(140, 180)
+prompt = "Watchmaker's bench"
+
+[node name="Rack" parent="Props" instance=ExtResource("3_station")]
+position = Vector2(500, 110)
+prompt = "Watch rack"
+
+[node name="Sprite2D" parent="Props/Rack" index="1"]
+texture = ExtResource("4_rack")
+
+[node name="Lectern" parent="Props" instance=ExtResource("3_station")]
+position = Vector2(500, 250)
+prompt = "Codex lectern"
+
+[node name="Sprite2D" parent="Props/Lectern" index="1"]
+texture = ExtResource("5_lectern")
+
+[node name="Player" parent="." instance=ExtResource("6_player")]
+position = Vector2(320, 300)
+armed = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Drawer" type="Label" parent="UI"]
+offset_left = 8.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "Parts drawer: 0 cogs     Worn: Pocket Bellows"
+
+[node name="Hint" type="Label" parent="UI"]
+offset_left = 8.0
+offset_top = 340.0
+offset_right = 632.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 0.8)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "Walk to a station and use it. The door at the top climbs the tower (starts a run). Esc: main menu"
+horizontal_alignment = 1
+
+[node name="BenchPanel" parent="UI" instance=ExtResource("7_bench")]
+visible = false
+
+[node name="RackPanel" parent="UI" instance=ExtResource("8_rack")]
+visible = false
+
+[node name="CodexPanel" parent="UI" instance=ExtResource("9_codex")]
+visible = false
+
+[node name="UnlockToast" parent="UI" instance=ExtResource("10_toast")]

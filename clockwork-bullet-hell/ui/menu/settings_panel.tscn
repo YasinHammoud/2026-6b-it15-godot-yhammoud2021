@@ -317,41 +317,15 @@ custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 text = "-"
 
-[node name="watch_1" type="HBoxContainer" parent="Tabs/Controls/Scroll/List"]
+[node name="interact" type="HBoxContainer" parent="Tabs/Controls/Scroll/List"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Tabs/Controls/Scroll/List/watch_1"]
+[node name="Label" type="Label" parent="Tabs/Controls/Scroll/List/interact"]
 custom_minimum_size = Vector2(170, 0)
 layout_mode = 2
-text = "Watch 1"
+text = "Use (workshop)"
 
-[node name="Key" type="Button" parent="Tabs/Controls/Scroll/List/watch_1"]
-custom_minimum_size = Vector2(140, 0)
-layout_mode = 2
-text = "-"
-
-[node name="watch_2" type="HBoxContainer" parent="Tabs/Controls/Scroll/List"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Tabs/Controls/Scroll/List/watch_2"]
-custom_minimum_size = Vector2(170, 0)
-layout_mode = 2
-text = "Watch 2"
-
-[node name="Key" type="Button" parent="Tabs/Controls/Scroll/List/watch_2"]
-custom_minimum_size = Vector2(140, 0)
-layout_mode = 2
-text = "-"
-
-[node name="watch_3" type="HBoxContainer" parent="Tabs/Controls/Scroll/List"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Tabs/Controls/Scroll/List/watch_3"]
-custom_minimum_size = Vector2(170, 0)
-layout_mode = 2
-text = "Watch 3"
-
-[node name="Key" type="Button" parent="Tabs/Controls/Scroll/List/watch_3"]
+[node name="Key" type="Button" parent="Tabs/Controls/Scroll/List/interact"]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 text = "-"

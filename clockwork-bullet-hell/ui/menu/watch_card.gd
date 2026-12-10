@@ -32,6 +32,10 @@ func refresh() -> void:
 	_icon.modulate = Color.WHITE if open else silhouette_color
 	_name.text = unlock.watch.display_name if open else "???"
 	if open:
-		_text.text = "%s\n-%d tick" % [unlock.watch.description, unlock.watch.tick_cost]
+		_text.text = "%s\nEarly: up to -%d tick" % [unlock.watch.description, unlock.watch.tick_cost]
+	elif unlock.is_crafted():
+		_text.text = "Tier %d\nAssembled at the workshop bench" % unlock.tier
+	elif unlock.needs_folio:
+		_text.text = "Tier %d\nIts folio hides in the tower" % unlock.tier
 	else:
-		_text.text = "\"%s\"" % unlock.hint
+		_text.text = "Tier %d\n\"%s\"" % [unlock.tier, unlock.hint]

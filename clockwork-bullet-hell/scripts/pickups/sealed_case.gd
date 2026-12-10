@@ -1,8 +1,9 @@
 class_name SealedCase
 extends Area2D
-## A rare sealed watch case, placed in a room in the editor. Each run it
-## appears with `chance` (only while its watch is still locked). Touching it
-## picks it up; winning the run then unlocks `unlock`'s watch.
+## A sealed watch case holding a codex folio (a watch blueprint). Placed in a
+## room in the editor it appears with `chance` each run; a TreasureChest can
+## also throw one out (chance 1). Only shows while that watch is locked and its
+## folio not found. Touching it keeps the folio at once, even if the run is lost.
 
 @export var unlock: WatchUnlock
 @export_range(0.0, 1.0) var chance: float = 0.1
@@ -13,7 +14,7 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
-	if unlock == null or Unlocks.is_unlocked(unlock) or randf() >= chance:
+	if unlock == null or Unlocks.is_unlocked(unlock) or Unlocks.has_folio(unlock) or randf() >= chance:
 		queue_free()
 
 
@@ -22,7 +23,7 @@ func _physics_process(delta: float) -> void:
 	_sprite.position.y = sin(_time * 3.0) * 2.0
 	for body in get_overlapping_bodies():
 		if body is Player:
-			Unlocks.note_case_found(unlock)
+			Unlocks.add_folio(unlock)
 			AudioManager.play(&"pickup")
 			queue_free()
 			return

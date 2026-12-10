@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://tae1cif2mqmi" path="res://scripts/bosses/boss_phase.gd" id="2_phase"]
 [ext_resource type="Script" uid="uid://cu8ue1u1gevrb" path="res://scripts/enemies/attack_data.gd" id="3_attack"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="4_bullet"]
+[ext_resource type="Resource" path="res://data/parts/coiled_mainspring.tres" id="5_part"]
 
 [sub_resource type="Resource" id="Attack_1"]
 script = ExtResource("3_attack")
@@ -66,4 +67,5 @@ script = ExtResource("1_boss")
 display_name = "The Mainspring"
 max_hp = 120
 score = 1000
+part = ExtResource("5_part")
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

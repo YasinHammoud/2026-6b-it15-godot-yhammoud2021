@@ -1,7 +1,8 @@
 class_name UnlockToast
 extends Control
-## Banner at the top of the screen when a watch unlocks or a sealed case is
-## found (from the Unlocks autoload). Several in a row queue up.
+## Banner at the top of the screen for watch collection news from the Unlocks
+## autoload: a watch unlocked, a folio, boss part or feat gained, a recipe
+## complete. Several in a row queue up. Placed in the HUD and in the workshop.
 
 @export var show_time: float = 2.5
 @export var fade_time: float = 0.3
@@ -19,8 +20,15 @@ func _ready() -> void:
 	hide()
 	Unlocks.unlocked.connect(func(u: WatchUnlock) -> void:
 		_push(u.watch.icon, "WATCH UNLOCKED", u.watch.display_name))
-	Unlocks.case_found.connect(func(_u: WatchUnlock) -> void:
-		_push(null, "SEALED WATCH CASE", "Win the run to open it"))
+	Unlocks.folio_found.connect(func(u: WatchUnlock) -> void:
+		_push(null, "CODEX FOLIO FOUND", "\"%s\"" % u.hint))
+	Unlocks.part_found.connect(func(p: PartData) -> void:
+		_push(p.icon, "BOSS PART", p.display_name))
+	Unlocks.feat_done.connect(func(u: WatchUnlock) -> void:
+		if u.is_crafted():  # a tier 1 feat unlocks the watch, which has its own toast
+			_push(null, "FEAT DONE", "\"%s\"" % u.hint))
+	Unlocks.ready_to_craft.connect(func(_u: WatchUnlock) -> void:
+		_push(null, "A RECIPE IS COMPLETE", "Assemble it at the workshop bench"))
 
 
 func _push(icon: Texture2D, title: String, text: String) -> void:

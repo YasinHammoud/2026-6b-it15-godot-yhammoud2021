@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/mainspring_heart.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/player_bullet.tscn" id="2_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/mainspring_heart_burst.png" id="3_burst"]
+
+[node name="MainspringHeart" type="Node2D"]
+z_index = 5
+script = ExtResource("1_script")
+bullet_scene = ExtResource("2_bullet")
+
+[node name="Burst" type="Sprite2D" parent="."]
+texture = ExtResource("3_burst")

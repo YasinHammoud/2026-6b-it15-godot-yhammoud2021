@@ -1,6 +1,6 @@
 class_name RunEndPanel
 extends Control
-## The win and death screen: title, the run's stats and Retry / Main menu.
+## The win and death screen: title, the run's stats and Retry / Workshop.
 ## Placed hidden in the HUD; opens by itself when GameState wins or loses.
 
 ## Seconds to wait so the last explosion can be seen first.
@@ -17,7 +17,7 @@ func _ready() -> void:
 	hide()
 	GameState.state_changed.connect(_on_state_changed)
 	_retry.pressed.connect(GameState.restart)
-	$Box/Buttons/MainMenu.pressed.connect(GameState.go_to_menu)
+	$Box/Buttons/MainMenu.pressed.connect(GameState.go_to_workshop)
 
 
 func _on_state_changed(new_state: int) -> void:
@@ -34,7 +34,7 @@ func _open(title: String, subtitle: String) -> void:
 	if GameState.state != GameState.State.WON and GameState.state != GameState.State.GAME_OVER:
 		return  # restarted or left meanwhile
 	var seconds: int = int(GameState.run_time)
-	_stats.text = "Score  %d\nRooms cleared  %d / %d\nTime  %d:%02d" % [
-		GameState.score, GameState.rooms_cleared, GameState.rooms_total, seconds / 60, seconds % 60]
+	_stats.text = "Score  %d\nRooms cleared  %d / %d\nTime  %d:%02d\nCogs banked  %d" % [
+		GameState.score, GameState.rooms_cleared, GameState.rooms_total, seconds / 60, seconds % 60, Unlocks.last_banked]
 	show()
 	_retry.grab_focus()
