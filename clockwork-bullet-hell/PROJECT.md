@@ -2,6 +2,7 @@
 
 Top-down bullet hell roguelite in Godot 4.7. Your health is a wristwatch and watch abilities cost HP ticks.
 The design is in `docs/GDD.md` and the art spec is in `assets/README.md`.
+What is still to do, by milestone up to the June 2027 hand-in, is the checklist in `ROADMAP.md`: tick a task there when it is done.
 
 ## Basics
 - Viewport is 640x360, pixel-perfect (integer scaling, nearest filter). The window opens at 1280x720.
@@ -67,6 +68,7 @@ Only the current room runs. The stage camera (`FollowCamera`, extends `ShakeCame
 | `scenes/effects/`, `scripts/effects/`, `scripts/audio/` | One-shot effect scenes and the `AudioManager` autoload. |
 | `scripts/components/` | `Health` (HP in ticks, i-frames, `shield` hits, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), `ShakeCamera`, `FollowCamera`, `Fx` (shake and effect helpers), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
 | `ui/hud/` | HUD: `RunEndPanel` (win and death screen), wristwatch health (its art follows the equipped watch: `WatchData` "Wristwatch art" points to `assets/ui/wristwatch/<watch>/`), room counter, score, boss bar, messages, state label (scenes and scripts together). |
+| `ROADMAP.md` | Checklist of what is left to do, grouped by month up to the June 2027 hand-in. Tick tasks off when done. |
 | `docs/` | `GDD.md` (design) and `PLAYTEST.md` (playtest notes for task 15.11). |
 | `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `pickups/`, `rooms/` (spawn rules), `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs and sounds plus `README.md` (sizes, pivots, sound names). |

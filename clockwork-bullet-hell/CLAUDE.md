@@ -1,6 +1,6 @@
 # Clockwork Bullet Hell: rules for Claude
 
-Read `PROJECT.md` first. It maps the project and its current status.
+Read `PROJECT.md` first. It maps the project and its current status. `ROADMAP.md` lists what is still to do: tick a task (`- [x]`) when you finish it.
 
 ## Tech
 - Godot 4.7, GDScript with static typing, small files (aim for under 150 lines), snake_case files and PascalCase `class_name`.
@@ -20,5 +20,5 @@ Read `PROJECT.md` first. It maps the project and its current status.
 - Never force-push. Never commit the repo-root `project.godot` or `icon.svg.import`, and don't touch other top-level folders.
 
 ## Docs
-- The only docs to keep updated are `PROJECT.md` and `assets/README.md`. Update `PROJECT.md` whenever files or status change, and update `assets/README.md` whenever art files change.
+- The only docs to keep updated are `PROJECT.md`, `ROADMAP.md` and `assets/README.md`. Update `PROJECT.md` whenever files or status change, and update `assets/README.md` whenever art files change.
 - `docs/GDD.md` is the design reference. Change it only when asked.

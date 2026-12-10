@@ -1,0 +1,81 @@
+# Clockwork Bullet Hell: roadmap to hand-in (June 2027)
+
+Tick a box (`- [ ]` → `- [x]`) when a task is done. Claude reads this file to know what is left and ticks tasks off when it finishes them.
+Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun variety, then extra watches. Bosses are never cut.
+
+## Done so far (Dec 2026)
+- [x] Player: move, aim, shoot, dash with i-frames, ammo and reload
+- [x] Wristwatch HP bar (12 ticks), art follows the equipped watch
+- [x] 3 watches: Pocket Bellows, Tempo Regulator, Gearheart
+- [x] 7 enemy types: Cog Turret, Spring Hopper, Steam Mortar, Cuckoo, Spring Mine, Ballista, Wind-up Soldier
+- [x] Smarter enemy AI (flanking, strafing, spacing, line of sight, dodging, leading shots)
+- [x] Room flow: start room, 3 random rooms out of 9, locked doors, boss room
+- [x] Random enemy spawns with per-room rules and waves
+- [x] 2 bosses: The Mainspring, The Da Vinci Tank
+- [x] Pickups: Tick Refill, Power Spring, Brass Shield, room-clear refill and drop
+- [x] Game loop: score, pause, game over, win, restart
+- [x] Main menu, settings screen (audio, video, accessibility, key rebinding)
+- [x] Screenshake, hit flashes, placeholder sounds and music
+- [x] Watch unlocks: save file, 2 challenges, sealed case, watch-select and Collectibles screens
+- [x] Win and death screens with run stats, stage-clear and boss name messages
+
+## December 2026: bigger rooms and run flow
+- [x] Room size and door side set on `Walls` (doors can be on any side)
+- [x] Trial rooms resized: start room, room 06, room 07
+- [ ] Follow camera works in every room (now only in the spawn room)
+- [ ] Approve the feel of the bigger rooms and camera
+- [ ] Resize rooms 01-05, 08, 09 and move their doors off the top wall
+- [ ] Resize both boss rooms
+- [ ] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
+
+## January 2027: more run content
+- [ ] Watches found during a run (instead of switching with 1-3)
+- [ ] 4th watch (e.g. Stopwatch: freeze enemy bullets, cost 2)
+- [ ] Use the ABILITY_USES challenge for a watch unlock
+- [ ] 1-2 more challenges
+- [ ] Non-combat rooms: item room and rest room
+- [ ] Boss reward choice after a boss kill
+
+## February 2027: guns
+- [ ] Gun pickups during a run (GDD: 3-4 guns)
+- [ ] 2nd gun
+- [ ] 3rd gun
+- [ ] (stretch) 4th gun
+- [ ] Weapon sprites for every gun (art)
+
+## March 2027: stage 2
+- [ ] Stage 2 with its own room pool
+- [ ] Stage transition after the stage 1 boss (stage 1 → stage 2)
+- [ ] 2 bosses for stage 2 (2 per stage, picked at random)
+- [ ] Stage 2 enemy mix and spawn rules
+- [ ] 5th-6th watch (GDD: 4-6 watches)
+
+## April 2027: art pass
+Yasin draws all art; see `assets/README.md` for sizes and names.
+- [ ] Player sprite and animations
+- [ ] Enemy sprites (all 7, clockwork/Renaissance theme)
+- [ ] Boss sprites (all bosses)
+- [ ] Bullets and effects
+- [ ] Room tiles: floors, walls, doors, pillars, cover walls
+- [ ] Pickups, watch icons, wristwatch HUD art
+- [ ] Menu and UI art, title screen
+
+## May 2027: audio, balance, menus
+- [ ] Final sound effects
+- [ ] Music: menu, stage, boss
+- [ ] Balance pass: enemy HP, damage, spawn counts, watch costs
+- [ ] Difficulty curve over the run
+- [ ] Tutorial or controls screen for first-time players
+- [ ] Credits screen
+
+## June 2027: polish and hand-in
+- [ ] Full playtests, fix bugs (notes in `docs/PLAYTEST.md`)
+- [ ] Performance check (many bullets on screen)
+- [ ] Export a Windows build
+- [ ] Final docs (`PROJECT.md`, `GDD.md` up to date)
+- [ ] Hand in
+
+## Stretch
+- [ ] Stage 3
+- [ ] Gamepad support
+- [ ] Extra bosses beyond the GDD
