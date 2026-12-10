@@ -17,6 +17,6 @@ fan_count = 3
 
 [resource]
 script = ExtResource("1_enemy")
-attack = SubResource("Attack_cog")
 strafe = 0.6
 flank_angle_degrees = 20.0
+attack = SubResource("Attack_cog")
