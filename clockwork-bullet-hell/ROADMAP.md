@@ -36,6 +36,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
 - [x] Room Tools: Rooms dock to create, place and check rooms (doors, cover, spawn areas, nav) plus a floor plan check, headless commands and the room-maker skill
 - [ ] Try the Rooms dock in the editor and playtest room 10 (gear yard)
+- [x] Rooms dock: build walls (any size), pillars and cover walls in the open room from a live map
+- [ ] Try the dock's "Build in open room" part in the editor and give wall pieces their own art (they reuse `wall_tile.png`)
 - [ ] Use the dock to add rooms for door combinations with few rooms (e.g. one or two doors) so floors repeat less
 - [ ] Tools like the Rooms dock for enemies, then watches, then bosses (one at a time)
 
@@ -47,7 +49,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Art: workshop props and room, wind gauge, Mainspring Heart icon and burst, Coiled Mainspring icon
 - [ ] Boss part for the Da Vinci Tank and a tier 3 watch that uses it (idea: Vitruvian Gyro, ornithopter drone)
 - [ ] More watches from the design (Stopwatch, Pendulum, Orrery), one at a time
-- [ ] Fix the missing `scenes/rooms/hallway.tscn` referenced by `stage.tscn`
+- [x] Fix the missing `scenes/rooms/hallway.tscn` referenced by `stage.tscn`
+- [x] Mainspring Heart bullets home in slightly
+- [ ] Playtest Mainspring Heart homing (`homing` 75 deg/s in `data/watches/mainspring_heart.tres`) and the ballista's new `keep_distance` 260
 - [ ] 5th watch (e.g. Stopwatch: freeze enemy bullets)
 - [ ] Use the ABILITY_USES challenge for a watch unlock
 - [x] 1-2 more challenges (CLEAN_ROOMS)
