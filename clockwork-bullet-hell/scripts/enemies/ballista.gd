@@ -4,8 +4,9 @@ extends TimedEnemy
 ## blinks), then fires one very fast bolt along it. Moving after the lock dodges it.
 
 const WORLD_LAYER: int = 1
-## Longest the aim line gets (it stops at walls and pillars).
-const MAX_RANGE: float = 640.0
+## Longest the aim line gets. It stops at walls and pillars first, so this only has
+## to be longer than the biggest room's diagonal (1152x752 is about 1380 px).
+const MAX_RANGE: float = 2000.0
 ## Closer than this share of keep_distance it backs off at PANIC_SPEED times its speed.
 const PANIC_SHARE: float = 0.55
 const PANIC_SPEED: float = 3.0
