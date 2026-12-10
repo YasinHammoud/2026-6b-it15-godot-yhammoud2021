@@ -5,5 +5,13 @@
 
 [node name="DaVinciRoom" instance=ExtResource("1_base")]
 
+[node name="Walls" parent="."]
+size = Vector2(1024, 640)
+door_side = 0
+door_at = 0.5
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(512, 600)
+
 [node name="DaVinciTank" parent="Enemies" instance=ExtResource("2_boss")]
-position = Vector2(320, 110)
+position = Vector2(512, 196)

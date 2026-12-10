@@ -5,5 +5,13 @@
 
 [node name="BossRoom" instance=ExtResource("1_base")]
 
+[node name="Walls" parent="."]
+size = Vector2(832, 560)
+door_side = 0
+door_at = 0.5
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(416, 520)
+
 [node name="Mainspring" parent="Enemies" instance=ExtResource("2_boss")]
-position = Vector2(320, 100)
+position = Vector2(416, 156)

@@ -5,31 +5,39 @@
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="21_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_pillar"]
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
-size = Vector2(540, 80)
+size = Vector2(756, 121)
 
 [sub_resource type="RectangleShape2D" id="Rect_area2"]
-size = Vector2(100, 200)
+size = Vector2(140, 302)
 
 [sub_resource type="RectangleShape2D" id="Rect_area3"]
-size = Vector2(100, 200)
+size = Vector2(140, 302)
 
 [node name="Room04" instance=ExtResource("1_base")]
 spawns = ExtResource("20_spawns")
 
+[node name="Walls" parent="."]
+size = Vector2(896, 544)
+door_side = 0
+door_at = 0.3
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(448, 504)
+
 [node name="Pillar1" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(280, 150)
+position = Vector2(392, 227)
 
 [node name="Pillar2" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(360, 150)
+position = Vector2(504, 227)
 
 [node name="Pillar3" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(280, 230)
+position = Vector2(392, 348)
 
 [node name="Pillar4" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(360, 230)
+position = Vector2(504, 348)
 
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
-position = Vector2(320, 80)
+position = Vector2(448, 121)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -40,7 +48,7 @@ script = ExtResource("21_area")
 shape = SubResource("Rect_area1")
 
 [node name="Area2" type="Area2D" parent="SpawnAreas"]
-position = Vector2(90, 200)
+position = Vector2(126, 302)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -51,7 +59,7 @@ script = ExtResource("21_area")
 shape = SubResource("Rect_area2")
 
 [node name="Area3" type="Area2D" parent="SpawnAreas"]
-position = Vector2(550, 200)
+position = Vector2(770, 302)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

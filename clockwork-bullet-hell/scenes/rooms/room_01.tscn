@@ -5,14 +5,22 @@
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="21_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_pillar"]
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
-size = Vector2(520, 140)
+size = Vector2(624, 168)
 
 
 [node name="Room01" instance=ExtResource("1_base")]
 spawns = ExtResource("20_spawns")
 
+[node name="Walls" parent="."]
+size = Vector2(768, 432)
+door_side = 0
+door_at = 0.5
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(384, 392)
+
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
-position = Vector2(320, 110)
+position = Vector2(384, 132)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

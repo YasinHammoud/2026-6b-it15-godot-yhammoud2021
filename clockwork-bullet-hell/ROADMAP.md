@@ -22,10 +22,10 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 ## December 2026: bigger rooms and run flow
 - [x] Room size and door side set on `Walls` (doors can be on any side)
 - [x] Trial rooms resized: start room, room 06, room 07
-- [ ] Follow camera works in every room (now only in the spawn room)
+- [x] Follow camera works in every room
 - [ ] Approve the feel of the bigger rooms and camera
-- [ ] Resize rooms 01-05, 08, 09 and move their doors off the top wall
-- [ ] Resize both boss rooms
+- [x] Resize rooms 01-05, 08, 09 and move their doors off the top wall
+- [x] Resize both boss rooms
 - [ ] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
 
 ## January 2027: more run content
