@@ -16,3 +16,4 @@ icon = ExtResource("3_icon")
 radius = 220.0
 strength = 2.0
 charges = 24
+homing = 75.0

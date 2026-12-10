@@ -32,3 +32,6 @@ extends Resource
 @export var duration: float = 0.0
 @export var strength: float = 1.0
 @export var charges: int = 0
+## Bullets fired by the ability curve toward enemies, in degrees per second
+## (0 = straight). Keep it low so it only nudges near misses.
+@export var homing: float = 0.0

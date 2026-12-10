@@ -1,7 +1,8 @@
 extends WatchAbility
 ## Mainspring Heart: the spring lets go and fires a ring of the player's own
 ## bullets. WatchData: `charges` = bullets in the ring, `strength` = damage
-## per bullet, `radius` = bullet speed. The Burst sprite grows and fades.
+## per bullet, `radius` = bullet speed, `homing` = how hard each bullet curves
+## toward the nearest enemy ahead of it. The Burst sprite grows and fades.
 
 @export var bullet_scene: PackedScene
 @export var burst_time: float = 0.35
@@ -19,6 +20,7 @@ func activate(data: WatchData, _user: Node2D) -> void:
 		var dir := Vector2.from_angle(offset + TAU * i / count)
 		bullet.setup(global_position + dir * 8.0, dir * data.radius, roundi(data.strength))
 		bullet.winds_watch = false  # the ring never winds its own spring
+		bullet.homing = deg_to_rad(data.homing)
 		get_tree().current_scene.add_child(bullet)
 
 
