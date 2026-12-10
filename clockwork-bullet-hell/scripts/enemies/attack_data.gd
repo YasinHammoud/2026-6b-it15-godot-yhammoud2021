@@ -11,6 +11,8 @@ extends Resource
 @export var fire_interval: float = 1.6
 @export var bullet_speed: float = 90.0
 @export var bullet_damage: int = 1
+## Aimed shots lead a moving player: 0 = aim at where they are, 1 = where they will be.
+@export_range(0.0, 1.0) var lead_target: float = 0.0
 @export_group("Ring")
 @export var ring_count: int = 12
 @export_group("Spiral")

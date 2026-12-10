@@ -19,6 +19,8 @@ func _on_attack() -> void:
 	_burst_timer = 0.0
 
 
+## Marches and circles between attacks, stands still to wind and fire. It won't start
+## winding (double damage) with the player closer than `min_attack_distance`; it backs off first.
 func _move(player: Node2D) -> Vector2:
 	return _steer(player) if phase == Phase.WAIT else Vector2.ZERO
 
@@ -32,5 +34,5 @@ func _update(delta: float, _player: Node2D) -> void:
 	_burst_timer -= delta
 	while _burst_timer <= 0.0 and _burst_left > 0:
 		_burst_timer += data.attack.salvo_interval
-		emitter.fire(emitter.aim_angle())
+		emitter.fire(emitter.aim_angle())  # re-aims (with lead) for every shot
 		_burst_left -= 1

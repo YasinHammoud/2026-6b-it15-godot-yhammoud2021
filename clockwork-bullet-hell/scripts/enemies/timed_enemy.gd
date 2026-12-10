@@ -7,6 +7,12 @@ extends Enemy
 
 enum Phase { WAIT, WINDUP, RECOVER }
 
+## Two timed enemies never start a wind-up closer together than this, so attacks come
+## one after another instead of all at once.
+const ATTACK_GAP: float = 0.35
+
+static var _last_windup_ms: int = -100000
+
 var phase: Phase = Phase.WAIT
 var _timer: float = 0.0
 
@@ -18,16 +24,18 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	delta *= TimeWarp.enemy_scale()
 	var player := _target()
-	velocity = _move(player) * TimeWarp.enemy_scale() if player else Vector2.ZERO
-	move_and_slide()
+	if player:
+		_brain.tick(delta * TimeWarp.enemy_scale(), player)
+	_move_smooth(_move(player) if player else Vector2.ZERO, delta)
+	delta *= TimeWarp.enemy_scale()
 	if player == null:
 		return
 	_timer -= delta
 	match phase:
 		Phase.WAIT:
-			if _timer <= 0.0 and _in_range(player):
+			if _timer <= 0.0 and _can_start_attack(player):
+				_last_windup_ms = Time.get_ticks_msec()
 				_set_phase(Phase.WINDUP, data.windup_time)
 				_on_windup()
 		Phase.WINDUP:
@@ -72,6 +80,15 @@ func _target() -> Node2D:
 
 func _in_range(player: Node2D) -> bool:
 	return data.trigger_range <= 0.0 or global_position.distance_to(player.global_position) <= data.trigger_range
+
+
+## Wind-up starts only in range, with a clear shot, not too close, and not right
+## after another enemy started one.
+func _can_start_attack(player: Node2D) -> bool:
+	if Time.get_ticks_msec() - _last_windup_ms < ATTACK_GAP * 1000.0:
+		return false
+	var distance: float = global_position.distance_to(player.global_position)
+	return _in_range(player) and can_see_player() and distance >= data.min_attack_distance
 
 
 func _move(_player: Node2D) -> Vector2:

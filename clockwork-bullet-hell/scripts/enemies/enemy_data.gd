@@ -14,6 +14,24 @@ extends Resource
 @export var move_speed: float = 30.0
 ## The enemy drifts to stay roughly this far from the player.
 @export var keep_distance: float = 130.0
+@export_group("AI")
+## Speed change per second; lower = heavier, smoother turns.
+@export var acceleration: float = 400.0
+## Other enemies closer than this push it away, so groups don't stack.
+@export var separation_radius: float = 26.0
+## Share of move_speed used to circle the player while at keep_distance (0 = stand still).
+@export_range(0.0, 1.0) var strafe: float = 0.5
+## Seconds between switching the circling direction (randomised +-40%, also flips on walls).
+@export var strafe_switch_time: float = 2.5
+## Approach at this angle instead of head-on, so enemies come from the sides.
+@export_range(0.0, 80.0) var flank_angle_degrees: float = 25.0
+## Holds fire without a clear line to the player and moves around cover to find one.
+@export var needs_line_of_sight: bool = true
+## Chance (0-1) to sidestep a player bullet that is about to hit it.
+@export_range(0.0, 1.0) var dodge_chance: float = 0.0
+@export var dodge_speed: float = 150.0
+## Timed enemies only start their wind-up when at least this far from the player.
+@export var min_attack_distance: float = 0.0
 @export_group("Attack")
 @export var attack: AttackData
 @export_group("Timed attack")

@@ -9,6 +9,7 @@ script = ExtResource("2_attack")
 bullet_scene = ExtResource("3_bullet")
 patterns = Array[int]([2])
 bullet_speed = 209.0
+lead_target = 0.5
 fan_count = 1
 
 [resource]

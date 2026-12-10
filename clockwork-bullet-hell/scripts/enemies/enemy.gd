@@ -1,12 +1,14 @@
 class_name Enemy
 extends CharacterBody2D
-## Basic clockwork enemy: keeps its distance and fires its AttackData.
+## Basic clockwork enemy: moves with its EnemyBrain (flank, keep distance, circle, spread out)
+## and fires its AttackData while it can see the player.
 
 signal died(enemy: Node)
 
 @export var data: EnemyData
 
 var _flash: float = 0.0
+var _brain: EnemyBrain
 
 @onready var health: Health = $Health
 @onready var emitter: BulletEmitter = $BulletEmitter
@@ -17,14 +19,28 @@ func _ready() -> void:
 	health.max_hp = data.max_hp
 	health.reset()
 	health.died.connect(_on_died)
+	_brain = EnemyBrain.new(self)
 	emitter.set_attack(data.attack, randf_range(0.8, 1.6))  # stagger enemies
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	var active: bool = player != null and player.visible
-	emitter.active = active
-	velocity = _steer(player) * TimeWarp.enemy_scale() if active else Vector2.ZERO
+	if active:
+		_brain.tick(delta * TimeWarp.enemy_scale(), player)
+	emitter.active = active and can_see_player()
+	_move_smooth(_steer(player) if active else Vector2.ZERO, delta)
+
+
+## True when it may shoot: it sees the player, or its data says it doesn't need to.
+func can_see_player() -> bool:
+	return not data.needs_line_of_sight or _brain.has_line_of_sight
+
+
+## Accelerates towards `desired` (scaled by the enemy time warp) and moves.
+func _move_smooth(desired: Vector2, delta: float) -> void:
+	var warp: float = TimeWarp.enemy_scale()
+	velocity = velocity.move_toward(desired * warp, data.acceleration * warp * delta)
 	move_and_slide()
 
 
@@ -44,13 +60,7 @@ func take_hit(amount: int) -> bool:
 
 
 func _steer(player: Node2D) -> Vector2:
-	var offset: Vector2 = player.global_position - global_position
-	var distance: float = offset.length()
-	if distance > data.keep_distance + 20.0:
-		return offset.normalized() * data.move_speed
-	if distance < data.keep_distance - 20.0:
-		return -offset.normalized() * data.move_speed
-	return Vector2.ZERO
+	return _brain.desired_velocity(player)
 
 
 func _on_died() -> void:

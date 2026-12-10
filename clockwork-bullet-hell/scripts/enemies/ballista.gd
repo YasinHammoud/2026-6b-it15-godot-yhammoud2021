@@ -6,6 +6,9 @@ extends TimedEnemy
 const WORLD_LAYER: int = 1
 ## Longest the aim line gets (it stops at walls and pillars).
 const MAX_RANGE: float = 640.0
+## Closer than this share of keep_distance it backs off at PANIC_SPEED times its speed.
+const PANIC_SHARE: float = 0.55
+const PANIC_SPEED: float = 3.0
 
 var _aim: float = 0.0
 
@@ -25,8 +28,12 @@ func _on_attack() -> void:
 	emitter.fire(_aim)
 
 
+## Repositions only between shots; scrambles back fast when the player gets close.
 func _move(player: Node2D) -> Vector2:
-	return _steer(player) if phase == Phase.WAIT else Vector2.ZERO
+	if phase != Phase.WAIT:
+		return Vector2.ZERO
+	var close: bool = global_position.distance_to(player.global_position) < data.keep_distance * PANIC_SHARE
+	return _steer(player) * (PANIC_SPEED if close else 1.0)
 
 
 func _update(_delta: float, _player: Node2D) -> void:

@@ -5,6 +5,8 @@ extends TimedEnemy
 ## `attack.bullet_damage` if within `blast_radius`, and the mine is destroyed.
 
 const BLAST_EFFECT: String = "res://scenes/effects/mine_blast.tscn"
+## How far ahead (seconds) it predicts where the player runs to.
+const PREDICT_TIME: float = 0.35
 
 ## Sprite shown while winding up.
 @export var wound_texture: Texture2D
@@ -18,6 +20,16 @@ func _ready() -> void:
 	super()
 	# The radius sprite is drawn as a full circle filling its texture.
 	_radius.scale = Vector2.ONE * data.blast_radius * 2.0 / _radius.texture.get_width()
+
+
+## Arms when the player is in range now or will be in a moment, so running past
+## it still sets it off.
+func _in_range(player: Node2D) -> bool:
+	var ahead: Vector2 = player.global_position
+	if player is CharacterBody2D:
+		ahead += (player as CharacterBody2D).velocity * PREDICT_TIME
+	var range_now: float = global_position.distance_to(player.global_position)
+	return super(player) or minf(range_now, global_position.distance_to(ahead)) <= data.trigger_range
 
 
 func _on_wait() -> void:

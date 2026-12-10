@@ -121,4 +121,8 @@ func _aim_angle() -> float:
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player == null:
 		return PI / 2.0
-	return global_position.angle_to_point(player.global_position)
+	var target: Vector2 = player.global_position
+	if attack and attack.lead_target > 0.0 and player is CharacterBody2D:
+		var flight: float = global_position.distance_to(target) / maxf(attack.bullet_speed, 1.0)
+		target += (player as CharacterBody2D).velocity * flight * attack.lead_target
+	return global_position.angle_to_point(target)
