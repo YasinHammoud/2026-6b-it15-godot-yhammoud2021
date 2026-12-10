@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_08.tscn" id="98_r8"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_09.tscn" id="99_r9"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_10.tscn" id="rt_room_10"]
+[ext_resource type="PackedScene" uid="uid://cvsywx137ak63" path="res://scenes/rooms/room_11.tscn" id="rt_room_11"]
 
 [node name="Stage" type="Node2D" unique_id=806686931]
 script = ExtResource("1_stage")
@@ -67,6 +68,9 @@ position = Vector2(9600, 0)
 
 [node name="Room10" parent="Rooms/Pool" unique_id=1650319208 instance=ExtResource("rt_room_10")]
 position = Vector2(10800, 0)
+
+[node name="Room11" parent="Rooms/Pool" unique_id=691198904 instance=ExtResource("rt_room_11")]
+position = Vector2(12000, 0)
 
 [node name="BossRooms" type="Node2D" parent="Rooms" unique_id=543850547]
 position = Vector2(0, -1600)

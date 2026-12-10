@@ -9,7 +9,8 @@
 script = ExtResource("3_attack")
 bullet_scene = ExtResource("4_bullet")
 patterns = Array[int]([3, 4])
-bullet_speed = 96.8
+fire_interval = 1.5
+bullet_speed = 110.0
 cannon_radius = 40.0
 
 [sub_resource type="Resource" id="Phase_1"]
@@ -18,6 +19,8 @@ move_speed = 25
 spin_speed = 0.5
 attack = SubResource("Attack_1")
 ram_interval = 7
+ram_telegraph = 0.8
+ram_speed = 280.0
 
 [sub_resource type="Resource" id="Attack_2"]
 script = ExtResource("3_attack")
@@ -27,29 +30,31 @@ fire_interval = 1.3
 bullet_speed = 108.9
 cannon_radius = 40.0
 volley_shots = 2
-salvo_shots = 6
-salvo_interval = 0.13
+salvo_shots = 7
+salvo_interval = 0.11
 
 [sub_resource type="Resource" id="Phase_2"]
 script = ExtResource("2_phase")
 start_fraction = 0.6
 move_speed = 30
-spin_speed = 0.9
+spin_speed = 0.7
 attack = SubResource("Attack_2")
 ram_interval = 5.5
 ram_telegraph = 0.8
-ram_speed = 280
+ram_speed = 300.0
 
 [sub_resource type="Resource" id="Attack_3"]
 script = ExtResource("3_attack")
 bullet_scene = ExtResource("4_bullet")
-patterns = Array[int]([3, 3, 4, 0])
-bullet_speed = 121.0
+patterns = Array[int]([3, 2, 2, 2, 3, 4, 0])
+bullet_speed = 135.0
 ring_count = 16
+fan_count = 8
+fan_spread_degrees = 55.0
 cannon_radius = 40.0
 volley_shots = 3
-salvo_shots = 8
-salvo_interval = 0.1
+salvo_shots = 9
+salvo_interval = 0.09
 
 [sub_resource type="Resource" id="Phase_3"]
 script = ExtResource("2_phase")
@@ -58,8 +63,8 @@ move_speed = 35
 spin_speed = -1.4
 attack = SubResource("Attack_3")
 ram_interval = 4
-ram_telegraph = 0.7
-ram_speed = 300
+ram_telegraph = 0.5
+ram_speed = 320.0
 
 [resource]
 script = ExtResource("1_boss")
