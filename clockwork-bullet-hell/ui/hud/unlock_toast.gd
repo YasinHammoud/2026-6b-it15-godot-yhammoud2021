@@ -1,8 +1,9 @@
 class_name UnlockToast
-extends Control
+extends CenterContainer
 ## Banner at the top of the screen for watch collection news from the Unlocks
 ## autoload: a watch unlocked, a folio, boss part or feat gained, a recipe
 ## complete. Several in a row queue up. Placed in the HUD and in the workshop.
+## The frame is a PanelContainer, so it grows to fit the text and stays centred.
 
 @export var show_time: float = 2.5
 @export var fade_time: float = 0.3
@@ -10,9 +11,10 @@ extends Control
 var _queue: Array[Array] = []
 var _busy: bool = false
 
-@onready var _icon: TextureRect = $Icon
-@onready var _title: Label = $Title
-@onready var _name: Label = $Name
+@onready var _icon: TextureRect = $Frame/Row/Icon
+@onready var _title: Label = $Frame/Row/Text/Title
+@onready var _name: Label = $Frame/Row/Text/Name
+@onready var _frame: Control = $Frame
 
 
 func _ready() -> void:
@@ -48,6 +50,7 @@ func _next() -> void:
 	_icon.visible = item[0] != null
 	_title.text = item[1]
 	_name.text = item[2]
+	_frame.reset_size()  # shrink back after a longer banner
 	modulate.a = 0.0
 	show()
 	AudioManager.play(&"unlock")
