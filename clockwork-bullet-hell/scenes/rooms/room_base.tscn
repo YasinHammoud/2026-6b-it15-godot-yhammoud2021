@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/rooms/wall_tile.png" id="3_wall"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="4_door"]
 [ext_resource type="Script" path="res://scripts/rooms/room_walls.gd" id="5_walls"]
+[ext_resource type="Script" path="res://scripts/rooms/room_navigation.gd" id="6_nav"]
 
 [sub_resource type="RectangleShape2D" id="Rect_TopA"]
 resource_local_to_scene = true
@@ -140,6 +141,9 @@ position = Vector2(320, 8)
 position = Vector2(320, 316)
 
 [node name="Obstacles" type="Node2D" parent="."]
+
+[node name="Navigation" type="NavigationRegion2D" parent="."]
+script = ExtResource("6_nav")
 
 [node name="Enemies" type="Node2D" parent="."]
 

@@ -36,6 +36,7 @@ var _started: bool = false
 @onready var _spawn_areas: Node2D = $SpawnAreas
 @onready var _door: Door = $Door
 @onready var _walls: RoomWalls = $Walls
+@onready var _nav: RoomNavigation = $Navigation
 
 
 func _ready() -> void:
@@ -85,6 +86,8 @@ func _start() -> void:
 		var rng := RandomNumberGenerator.new()
 		rng.randomize()
 		prepare(rng)
+	var t: float = RoomWalls.THICKNESS
+	_nav.bake_room(Rect2(Vector2(t, t), _walls.size - Vector2(t, t) * 2.0), _obstacles)
 	for child in _enemies.get_children():
 		_track(child)
 	_next_wave()

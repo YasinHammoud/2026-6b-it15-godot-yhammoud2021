@@ -26,6 +26,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Approve the feel of the bigger rooms and camera
 - [x] Resize rooms 01-05, 08, 09 and move their doors off the top wall
 - [x] Resize both boss rooms
+- [x] Enemy pathfinding: enemies walk around walls and cover (navigation baked per room)
+- [ ] Playtest enemy pathfinding in the pillar rooms (07, 09) and tune `FEEL_AHEAD`/agent radius if they still scrape corners
 - [ ] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
 
 ## January 2027: more run content

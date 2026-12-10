@@ -11,6 +11,14 @@ const DISTANCE_BAND: float = 20.0
 const DODGE_LOOKAHEAD: float = 0.35
 const DODGE_TIME: float = 0.22
 const DODGE_COOLDOWN: float = 0.9
+## How often the path to the player is asked again from the room's navigation.
+const PATH_TIME: float = 0.25
+## A path corner closer than this counts as reached.
+const CORNER_REACHED: float = 4.0
+## How far ahead a flank or retreat direction must be free of walls and cover.
+const FEEL_AHEAD: float = 28.0
+## A path whose next corner is this close to the straight line (cos ~5°) counts as straight.
+const STRAIGHT_DOT: float = 0.996
 
 ## True while nothing solid is between the enemy and the player.
 var has_line_of_sight: bool = true
@@ -25,6 +33,8 @@ var _los_timer: float = 0.0
 var _dodge_velocity: Vector2 = Vector2.ZERO
 var _dodge_timer: float = 0.0
 var _dodge_cooldown: float = 0.0
+var _path: PackedVector2Array = PackedVector2Array()
+var _path_timer: float = 0.0
 
 
 func _init(enemy: Enemy) -> void:
@@ -42,6 +52,11 @@ func tick(delta: float, player: Node2D) -> void:
 	if _los_timer <= 0.0:
 		_los_timer = LOS_CHECK_TIME
 		has_line_of_sight = _check_line_of_sight(player)
+	_path_timer -= delta
+	if _path_timer <= 0.0 and _data.move_speed > 0.0:
+		_path_timer = PATH_TIME
+		var map: RID = _enemy.get_world_2d().navigation_map
+		_path = NavigationServer2D.map_get_path(map, _enemy.global_position, player.global_position, true)
 	_strafe_timer -= delta
 	var since_flip: float = _strafe_switch - _strafe_timer
 	if _strafe_timer <= 0.0 or (since_flip > 0.5 and _hit_wall()):
@@ -65,17 +80,45 @@ func desired_velocity(player: Node2D) -> Vector2:
 	var toward: Vector2 = offset / distance
 	var around: Vector2 = toward.orthogonal() * _strafe_dir
 	var speed: float = _data.move_speed
+	var detour: Vector2 = _detour()
 	var move: Vector2
 	if _data.needs_line_of_sight and not has_line_of_sight:
-		move = (around + toward * 0.4).normalized() * speed  # walk around the cover
+		# Ranged: walk around the cover only until the player is in sight again.
+		move = (detour if detour != Vector2.ZERO else (around + toward * 0.4).normalized()) * speed
 	elif distance > _data.keep_distance + DISTANCE_BAND:
-		var flank: float = deg_to_rad(_data.flank_angle_degrees) * _flank_side
-		move = toward.rotated(flank) * speed
+		if detour != Vector2.ZERO:
+			move = detour * speed  # cover in the way: follow the path around it
+		else:
+			var flank: Vector2 = toward.rotated(deg_to_rad(_data.flank_angle_degrees) * _flank_side)
+			move = (flank if _is_clear(flank) else toward) * speed
 	elif distance < _data.keep_distance - DISTANCE_BAND:
-		move = (-toward + around * 0.5).normalized() * speed  # back off sideways, not into a corner
+		var back: Vector2 = (-toward + around * 0.5).normalized()  # back off sideways, not into a corner
+		move = (back if _is_clear(back) else around) * speed
 	else:
 		move = around * speed * _data.strafe
 	return move + _separation() * speed
+
+
+## Direction to the next corner of the navigation path when the way to the player
+## bends around cover, or zero when the straight line is free (or there is no path).
+func _detour() -> Vector2:
+	if _path.size() < 2:
+		return Vector2.ZERO
+	var from: Vector2 = _enemy.global_position
+	var straight: Vector2 = (_path[_path.size() - 1] - from).normalized()
+	for point in _path:
+		var to_point: Vector2 = point - from
+		if to_point.length() > CORNER_REACHED:
+			var dir: Vector2 = to_point.normalized()
+			return Vector2.ZERO if dir.dot(straight) > STRAIGHT_DOT else dir
+	return Vector2.ZERO
+
+
+## True when nothing solid is within FEEL_AHEAD px in `direction`.
+func _is_clear(direction: Vector2) -> bool:
+	var from: Vector2 = _enemy.global_position
+	var query := PhysicsRayQueryParameters2D.create(from, from + direction * FEEL_AHEAD, WORLD_LAYER)
+	return _enemy.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
 ## True when nothing on the world layer blocks the line to `target`.
