@@ -89,24 +89,28 @@ func _layout() -> void:
 			_place_door(door, side)
 
 
-func _place_door(door: Node2D, side: int) -> void:
-	var w: float = size.x
-	var h: float = size.y
+## Centre of the door spot on `side`, in the middle of the wall (room-local).
+func door_point(side: int) -> Vector2:
 	var t: float = THICKNESS
-	door.visible = has_door(side)
 	match side:
 		WallSide.TOP:
-			door.position = Vector2(_door_center(side, w), t / 2.0)
-			door.rotation = 0.0
+			return Vector2(_door_center(side, size.x), t / 2.0)
 		WallSide.BOTTOM:
-			door.position = Vector2(_door_center(side, w), h - t / 2.0)
-			door.rotation = PI
+			return Vector2(_door_center(side, size.x), size.y - t / 2.0)
 		WallSide.LEFT:
-			door.position = Vector2(t / 2.0, _door_center(side, h))
-			door.rotation = -PI / 2.0
-		WallSide.RIGHT:
-			door.position = Vector2(w - t / 2.0, _door_center(side, h))
-			door.rotation = PI / 2.0
+			return Vector2(t / 2.0, _door_center(side, size.y))
+	return Vector2(size.x - t / 2.0, _door_center(side, size.y))
+
+
+## The room's floor inside the walls (room-local).
+func inner_rect() -> Rect2:
+	return Rect2(Vector2(THICKNESS, THICKNESS), size - Vector2(THICKNESS, THICKNESS) * 2.0)
+
+
+func _place_door(door: Node2D, side: int) -> void:
+	door.visible = has_door(side)
+	door.position = door_point(side)
+	door.rotation = [0.0, PI, -PI / 2.0, PI / 2.0][side]
 
 
 ## Door centre along a wall of `length`, snapped to whole pixels.

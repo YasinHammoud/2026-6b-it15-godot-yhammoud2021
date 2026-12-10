@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_02.tscn" id="81_fp2"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_03.tscn" id="82_fp3"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_04.tscn" id="83_fp4"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_10.tscn" id="rt_room_10"]
 
 [node name="Stage" type="Node2D" unique_id=806686931]
 script = ExtResource("1_stage")
@@ -64,6 +65,9 @@ position = Vector2(8400, 0)
 [node name="Room09" parent="Rooms/Pool" unique_id=1681995361 instance=ExtResource("99_r9")]
 position = Vector2(9600, 0)
 
+[node name="Room10" parent="Rooms/Pool" instance=ExtResource("rt_room_10")]
+position = Vector2(10800, 0)
+
 [node name="BossRooms" type="Node2D" parent="Rooms" unique_id=543850547]
 position = Vector2(0, -1600)
 
@@ -72,8 +76,10 @@ position = Vector2(0, -1600)
 [node name="DaVinciRoom" parent="Rooms/BossRooms" unique_id=437511160 instance=ExtResource("6b_davinci")]
 position = Vector2(1200, 0)
 
-[node name="ShopRoom" parent="Rooms" instance=ExtResource("93_shop")]
+[node name="Shops" type="Node2D" parent="Rooms"]
 position = Vector2(0, -2400)
+
+[node name="ShopRoom" parent="Rooms/Shops" instance=ExtResource("93_shop")]
 
 [node name="Special" type="Node2D" parent="Rooms"]
 position = Vector2(0, -3200)

@@ -11,4 +11,4 @@ size = Vector2(832, 480)
 doors = 15
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(416, 420)
+position = Vector2(416, 392)

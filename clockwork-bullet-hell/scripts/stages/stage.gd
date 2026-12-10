@@ -3,7 +3,7 @@ extends Node2D
 ## A stage is one scene with every room placed in it (see stage.tscn), so all
 ## rooms are visible in the editor. Each run picks one of the placed FloorPlans
 ## and fills its slots with rooms (FloorBuilder): Rooms/StartRoom, fights from
-## Rooms/Pool, a treasure or rest room from Rooms/Special, Rooms/ShopRoom and one
+## Rooms/Pool, a treasure or rest room from Rooms/Special, a shop from Rooms/Shops and one
 ## boss room from Rooms/BossRooms. Neighbouring rooms are joined by doors; walking
 ## through one fades to that room. Cleared rooms stay cleared when you come back.
 ## Only the current room runs.
@@ -85,7 +85,7 @@ func build_floor(rng: RandomNumberGenerator) -> Dictionary[Vector2i, Room]:
 		FloorSlot.Role.START: [$Rooms/StartRoom as Room],
 		FloorSlot.Role.FIGHT: _rooms_under($Rooms/Pool),
 		FloorSlot.Role.SPECIAL: _rooms_under($Rooms/Special),
-		FloorSlot.Role.SHOP: [$Rooms/ShopRoom as Room],
+		FloorSlot.Role.SHOP: _rooms_under($Rooms/Shops),
 		FloorSlot.Role.BOSS: _rooms_under($Rooms/BossRooms),
 	}
 	var plans: Array = $FloorPlans.get_children().filter(func(n: Node) -> bool: return n is FloorPlan)

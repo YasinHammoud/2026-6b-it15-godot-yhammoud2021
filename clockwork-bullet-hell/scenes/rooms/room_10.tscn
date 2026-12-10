@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/rooms/room_10_spawns.tres" id="2_spawns"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="4_pillar"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_h.tscn" id="5_wallh"]
+
+[sub_resource type="RectangleShape2D" id="Rect_area1"]
+size = Vector2(768, 384)
+
+[node name="Room10" instance=ExtResource("1_base")]
+spawns = ExtResource("2_spawns")
+
+[node name="Walls" parent="."]
+size = Vector2(896, 512)
+doors = 13
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(56, 256)
+
+[node name="Pillar1" parent="Obstacles" instance=ExtResource("4_pillar")]
+position = Vector2(448, 160)
+
+[node name="Pillar2" parent="Obstacles" instance=ExtResource("4_pillar")]
+position = Vector2(448, 352)
+
+[node name="Pillar3" parent="Obstacles" instance=ExtResource("4_pillar")]
+position = Vector2(320, 256)
+
+[node name="Pillar4" parent="Obstacles" instance=ExtResource("4_pillar")]
+position = Vector2(576, 256)
+
+[node name="WallH1" parent="Obstacles" instance=ExtResource("5_wallh")]
+position = Vector2(224, 144)
+
+[node name="WallH2" parent="Obstacles" instance=ExtResource("5_wallh")]
+position = Vector2(672, 368)
+
+[node name="Area1" type="Area2D" parent="SpawnAreas"]
+position = Vector2(448, 256)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
+shape = SubResource("Rect_area1")

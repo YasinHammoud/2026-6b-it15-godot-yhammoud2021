@@ -7,7 +7,7 @@ extends Sprite2D
 enum Role { START, FIGHT, SPECIAL, SHOP, BOSS }
 
 ## Which stage rooms may fill this slot: StartRoom, Rooms/Pool, Rooms/Special,
-## ShopRoom or Rooms/BossRooms.
+## Rooms/Shops or Rooms/BossRooms.
 @export var role: Role = Role.FIGHT
 
 

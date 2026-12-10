@@ -113,8 +113,7 @@ func _start() -> void:
 		var rng := RandomNumberGenerator.new()
 		rng.randomize()
 		prepare(rng)
-	var t: float = RoomWalls.THICKNESS
-	_nav.bake_room(Rect2(Vector2(t, t), _walls.size - Vector2(t, t) * 2.0), _obstacles)
+	_nav.bake_room(_walls.inner_rect(), _obstacles)
 	for child in _enemies.get_children():
 		_track(child)
 	_next_wave()

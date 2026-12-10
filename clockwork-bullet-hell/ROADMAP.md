@@ -34,6 +34,10 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Minimap art (cells, links, icons in `assets/ui/minimap/`)
 - [ ] Decide if the boss door should stay locked until every fight room is cleared
 - [ ] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
+- [x] Room Tools: Rooms dock to create, place and check rooms (doors, cover, spawn areas, nav) plus a floor plan check, headless commands and the room-maker skill
+- [ ] Try the Rooms dock in the editor and playtest room 10 (gear yard)
+- [ ] Use the dock to add rooms for door combinations with few rooms (e.g. one or two doors) so floors repeat less
+- [ ] Tools like the Rooms dock for enemies, then watches, then bosses (one at a time)
 
 ## January 2027: more run content
 - [ ] Watches found during a run (instead of switching with 1-3)

@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/room_tools/room_dock.gd" id="1_dock"]
+
+[node name="Rooms" type="VBoxContainer"]
+custom_minimum_size = Vector2(220, 0)
+script = ExtResource("1_dock")
+
+[node name="NewLabel" type="Label" parent="."]
+text = "New room"
+
+[node name="Form" type="GridContainer" parent="."]
+columns = 2
+
+[node name="NameLabel" type="Label" parent="Form"]
+text = "Name"
+
+[node name="Name" type="LineEdit" parent="Form"]
+size_flags_horizontal = 3
+placeholder_text = "room_10"
+
+[node name="KindLabel" type="Label" parent="Form"]
+text = "Kind"
+
+[node name="Kind" type="OptionButton" parent="Form"]
+size_flags_horizontal = 3
+selected = 0
+item_count = 6
+popup/item_0/text = "Fight"
+popup/item_0/id = 0
+popup/item_1/text = "Treasure"
+popup/item_1/id = 1
+popup/item_2/text = "Rest"
+popup/item_2/id = 2
+popup/item_3/text = "Special (empty)"
+popup/item_3/id = 3
+popup/item_4/text = "Shop"
+popup/item_4/id = 4
+popup/item_5/text = "Boss"
+popup/item_5/id = 5
+
+[node name="WidthLabel" type="Label" parent="Form"]
+text = "Width"
+
+[node name="Width" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 640.0
+max_value = 1152.0
+step = 16.0
+value = 832.0
+suffix = "px"
+
+[node name="HeightLabel" type="Label" parent="Form"]
+text = "Height"
+
+[node name="Height" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 368.0
+max_value = 752.0
+step = 16.0
+value = 480.0
+suffix = "px"
+
+[node name="SpawnsLabel" type="Label" parent="Form"]
+text = "Spawns from"
+
+[node name="Spawns" type="OptionButton" parent="Form"]
+size_flags_horizontal = 3
+tooltip_text = "The new room gets a copy of this RoomSpawns .tres to edit."
+
+[node name="BossLabel" type="Label" parent="Form"]
+text = "Boss"
+
+[node name="Boss" type="OptionButton" parent="Form"]
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="Form"]
+text = "Title"
+
+[node name="Title" type="LineEdit" parent="Form"]
+size_flags_horizontal = 3
+placeholder_text = "flashed on first visit"
+
+[node name="DoorsLabel" type="Label" parent="."]
+text = "Door spots"
+
+[node name="Doors" type="HBoxContainer" parent="."]
+
+[node name="Top" type="CheckBox" parent="Doors"]
+button_pressed = true
+text = "Top"
+
+[node name="Bottom" type="CheckBox" parent="Doors"]
+button_pressed = true
+text = "Bottom"
+
+[node name="Left" type="CheckBox" parent="Doors"]
+button_pressed = true
+text = "Left"
+
+[node name="Right" type="CheckBox" parent="Doors"]
+button_pressed = true
+text = "Right"
+
+[node name="AddToStage" type="CheckBox" parent="."]
+button_pressed = true
+text = "Place in stage.tscn (its pool)"
+
+[node name="Create" type="Button" parent="."]
+text = "Create room"
+
+[node name="HSeparator" type="HSeparator" parent="."]
+
+[node name="CheckLabel" type="Label" parent="."]
+text = "Check"
+
+[node name="CheckButtons" type="HBoxContainer" parent="."]
+
+[node name="CheckOpen" type="Button" parent="CheckButtons"]
+size_flags_horizontal = 3
+tooltip_text = "Checks the room scene open in the editor, unsaved changes included."
+text = "Open room"
+
+[node name="CheckAll" type="Button" parent="CheckButtons"]
+size_flags_horizontal = 3
+tooltip_text = "Checks every room scene and whether each floor plan can be filled."
+text = "All + floors"
+
+[node name="Results" type="ItemList" parent="."]
+custom_minimum_size = Vector2(0, 240)
+size_flags_vertical = 3
+tooltip_text = "Double-click a line to open the room and select the node."
