@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://addons/room_tools/room_dock.gd" id="1_dock"]
+[ext_resource type="Script" path="res://addons/room_tools/room_preview.gd" id="2_preview"]
 
 [node name="Rooms" type="VBoxContainer"]
 custom_minimum_size = Vector2(220, 0)
@@ -105,6 +106,19 @@ text = "Right"
 [node name="AddToStage" type="CheckBox" parent="."]
 button_pressed = true
 text = "Place in stage.tscn (its pool)"
+
+[node name="Preview" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 170)
+script = ExtResource("2_preview")
+
+[node name="Legend" type="Label" parent="."]
+theme_override_font_sizes/font_size = 11
+text = "gold: door · red box: keep free · green: spawn area · blue: player · yellow/red: props or boss"
+autowrap_mode = 3
+
+[node name="Fit" type="Label" parent="."]
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
 
 [node name="Create" type="Button" parent="."]
 text = "Create room"

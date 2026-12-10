@@ -53,7 +53,7 @@ func create(p: Dictionary) -> Dictionary:
 		root.append('map_icon = ExtResource("%s")' % _res("Texture2D", "res://assets/ui/minimap/%s.png" % ICON[kind], "mm_icon"))
 	_nodes.append("\n".join(root))
 	_nodes.append('[node name="Walls" parent="."]\nsize = Vector2(%d, %d)\ndoors = %d' % [size.x, size.y, int(p.doors) & 15])
-	_nodes.append('[node name="PlayerSpawn" parent="."]\nposition = %s' % _vec(_spawn_point(size, int(p.doors))))
+	_nodes.append('[node name="PlayerSpawn" parent="."]\nposition = %s' % _vec(spawn_point(size, int(p.doors))))
 	_add_content(kind, size, p)
 	var text := "[gd_scene format=3]\n\n%s\n\n" % "\n".join(_ext)
 	if not _subs.is_empty():
@@ -122,7 +122,27 @@ func _copy_spawns(template: String, path: String) -> String:
 	return ""
 
 
-func _spawn_point(size: Vector2, doors: int) -> Vector2:
+## The SpawnArea a new fight room starts with (room-local).
+static func spawn_area_rect(size: Vector2) -> Rect2:
+	return Rect2(Vector2.ONE * (RoomWalls.THICKNESS + SPAWN_MARGIN), size - Vector2.ONE * (RoomWalls.THICKNESS + SPAWN_MARGIN) * 2.0)
+
+
+## Where props go: [[name, position]] for treasure, rest, shop and boss rooms.
+static func prop_points(kind: String, size: Vector2) -> Array:
+	var c := (size / 2.0).round()
+	match kind:
+		"treasure":
+			return [["chest", c]]
+		"rest":
+			return [["bench", c]]
+		"shop":
+			return [["keeper", c + Vector2(0, -64)], ["", c + Vector2(-96, 24)], ["", c + Vector2(0, 24)], ["", c + Vector2(96, 24)]]
+		"boss":
+			return [["boss", Vector2(c.x, roundf(size.y * 0.28))]]
+	return []
+
+
+static func spawn_point(size: Vector2, doors: int) -> Vector2:
 	var c := (size / 2.0).round()
 	for side: int in [RoomWalls.WallSide.BOTTOM, RoomWalls.WallSide.LEFT, RoomWalls.WallSide.RIGHT, RoomWalls.WallSide.TOP]:
 		if doors & RoomWalls.bit(side):

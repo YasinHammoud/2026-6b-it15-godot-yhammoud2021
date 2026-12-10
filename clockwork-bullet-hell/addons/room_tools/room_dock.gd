@@ -19,6 +19,11 @@ const ICONS: Array[StringName] = [&"StatusSuccess", &"StatusWarning", &"StatusEr
 @onready var _doors: Array[CheckBox] = [$Doors/Top, $Doors/Bottom, $Doors/Left, $Doors/Right]
 @onready var _add_to_stage: CheckBox = $AddToStage
 @onready var _results: ItemList = $Results
+@onready var _preview: Control = $Preview
+@onready var _fit: Label = $Fit
+
+## Floor plans from the stage, read once (Refresh by pressing "All + floors").
+var _plans: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -29,9 +34,58 @@ func _ready() -> void:
 	_kind.item_selected.connect(_on_kind_selected)
 	$Create.pressed.connect(_on_create)
 	$CheckButtons/CheckOpen.pressed.connect(_on_check_open)
-	$CheckButtons/CheckAll.pressed.connect(func() -> void: _show(Report.check_all()))
+	$CheckButtons/CheckAll.pressed.connect(func() -> void:
+		_plans = Registry.floor_plans()
+		_update_preview()
+		_show(Report.check_all()))
 	_results.item_activated.connect(_on_result_activated)
+	_width.value_changed.connect(func(_v: float) -> void: _update_preview())
+	_height.value_changed.connect(func(_v: float) -> void: _update_preview())
+	for box in _doors:
+		box.toggled.connect(func(_on: bool) -> void: _update_preview())
+	_plans = Registry.floor_plans()
 	_on_kind_selected(_kind.selected)
+
+
+func _door_flags() -> int:
+	var doors := 0
+	for side in 4:
+		if _doors[side].button_pressed:
+			doors |= RoomWalls.bit(side)
+	return doors
+
+
+## Redraws the preview and says which floor plan slots these door spots can fill.
+func _update_preview() -> void:
+	var kind: String = Writer.KINDS[_kind.selected]
+	var doors := _door_flags()
+	_preview.show_room(Vector2(_width.value, _height.value), doors, kind)
+	var pool: String = Writer.POOL_KIND[kind]
+	var total := 0
+	var fits := 0
+	var plans_hit := 0
+	for plan in _plans:
+		var hit := false
+		for cell: Vector2i in plan.slots:
+			if plan.slots[cell] != pool:
+				continue
+			total += 1
+			var needed := 0
+			for side in 4:
+				if plan.slots.has(cell + RoomWalls.STEP[side]):
+					needed |= RoomWalls.bit(side)
+			if doors & needed == needed:
+				fits += 1
+				hit = true
+		if hit:
+			plans_hit += 1
+	if doors == 0:
+		_fit.text = "Pick at least one door spot."
+	elif fits == 0:
+		_fit.text = "These doors fit none of the %d %s slots in the floor plans: the room would never be used." % [total, pool]
+	else:
+		_fit.text = "Fits %d of %d %s slots (in %d of %d floor plans)." % [fits, total, pool, plans_hit, _plans.size()]
+	_fit.modulate = Color(1, 0.55, 0.45) if fits == 0 else Color(1, 1, 1, 0.8)
 
 
 func _fill(button: OptionButton, dir: String, ext: String) -> void:
@@ -49,6 +103,7 @@ func _on_kind_selected(index: int) -> void:
 		var used: bool = {"Spawns": kind == "fight", "Boss": kind == "boss", "Title": kind != "fight" and kind != "boss"}[field]
 		get_node("Form/" + field).visible = used
 		get_node("Form/%sLabel" % field).visible = used
+	_update_preview()
 
 
 func _on_create() -> void:
