@@ -16,6 +16,11 @@
 [ext_resource type="Resource" path="res://data/watches/tempo_regulator.tres" id="w_tempo_regulator"]
 [ext_resource type="Resource" path="res://data/watches/gearheart.tres" id="w_gearheart"]
 [ext_resource type="Resource" path="res://data/watches/mainspring_heart.tres" id="w_mainspring_heart"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="f_script"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="f_lever"]
+[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="f_hammer"]
+[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="f_fusee"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="f_crown"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -24,6 +29,7 @@ offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_panel")
 watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart")])
+fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown")])
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0
@@ -155,18 +161,39 @@ popup/item_3/id = 3
 popup/item_4/text = "Mainspring Heart"
 popup/item_4/id = 4
 
+[node name="Fitting" type="OptionButton" parent="."]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 190.0
+offset_right = 520.0
+offset_bottom = 214.0
+selected = 0
+item_count = 6
+popup/item_0/text = "No fittings"
+popup/item_0/id = 0
+popup/item_1/text = "Grasshopper Lever"
+popup/item_1/id = 1
+popup/item_2/text = "Strike Hammer"
+popup/item_2/id = 2
+popup/item_3/text = "Fusee"
+popup/item_3/id = 3
+popup/item_4/text = "Crown Wheel (Silver+)"
+popup/item_4/id = 4
+popup/item_5/text = "All four fittings"
+popup/item_5/id = 5
+
 [node name="GodMode" type="CheckBox" parent="."]
 layout_mode = 0
 offset_left = 330.0
-offset_top = 196.0
+offset_top = 220.0
 offset_right = 520.0
-offset_bottom = 220.0
+offset_bottom = 244.0
 text = "God mode (F1 in the arena)"
 
 [node name="Hint" type="Label" parent="."]
 layout_mode = 0
 offset_left = 330.0
-offset_top = 228.0
+offset_top = 250.0
 offset_right = 566.0
 offset_bottom = 300.0
 theme_override_font_sizes/font_size = 8

@@ -21,6 +21,7 @@ var _hurt_flash: float = 0.0
 @onready var health: Health = $Health
 @onready var gun: Gun = $Gun
 @onready var watch_slot: WatchSlot = $WatchSlot
+@onready var fittings: FittingSlots = $Fittings
 @onready var _body: Node2D = $Body
 @onready var _shield: Sprite2D = $Shield
 @onready var _reload_bar: TextureProgressBar = $ReloadBar

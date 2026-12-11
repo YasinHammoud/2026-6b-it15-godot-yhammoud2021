@@ -12,7 +12,7 @@ func activate(data: WatchData, user: Node2D) -> void:
 	_user = user
 	var gun := user.get("gun") as Gun
 	if gun:
-		gun.charge_shots(data.charges, data.strength)
+		gun.charge_shots(maxi(roundi(data.charges * strength), 1), data.strength)
 
 
 func _process(delta: float) -> void:

@@ -63,9 +63,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] More shop stock: random items per run, watches or permanent upgrades for sale
 - [ ] Boss reward choice after a boss kill (pick 1 of 2 fittings; the boss part still drops)
 - [ ] Approve the watch fittings and boss roster design in `docs/GDD.md`
-- [ ] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
-- [ ] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
-- [ ] Breakable boss pieces (child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential
+- [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
+- [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
+- [ ] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)- [ ] Breakable boss pieces (child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential
 
 ## February 2027: guns
 - [ ] Gun pickups during a run (GDD: 3-4 guns)

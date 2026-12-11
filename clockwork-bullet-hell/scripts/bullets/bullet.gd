@@ -21,6 +21,8 @@ var winds_watch: bool = true
 var homing: float = 0.0
 ## Only enemies this close and within HOMING_CONE of the flight direction pull.
 var homing_range: float = 140.0
+## Wall bounces left (Crown Wheel fitting); 0 = a wall stops it.
+var bounces: int = 0
 const HOMING_CONE: float = 0.5  # cos of ~60 degrees
 
 
@@ -50,8 +52,9 @@ func _physics_process(delta: float) -> void:
 	if homing > 0.0:
 		_steer(delta)
 	var motion: Vector2 = velocity * delta
-	if _hits_world(motion):
-		queue_free()
+	var hit: Dictionary = _world_hit(motion)
+	if not hit.is_empty():
+		_bounce_or_free(hit)
 		return
 	position += motion
 	lifetime -= delta
@@ -79,10 +82,22 @@ func _steer(delta: float) -> void:
 
 ## Walls and pillars (layer 1 "world") are checked with a ray along this frame's
 ## motion: the Area2D does not report static bodies, and a ray can't tunnel.
-func _hits_world(motion: Vector2) -> bool:
+func _world_hit(motion: Vector2) -> Dictionary:
 	var query := PhysicsRayQueryParameters2D.create(global_position, global_position + motion, WORLD_LAYER)
 	query.hit_from_inside = true
-	return not get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+	return get_world_2d().direct_space_state.intersect_ray(query)
+
+
+## Bounces off the wall if any `bounces` are left (Crown Wheel), else stops.
+func _bounce_or_free(hit: Dictionary) -> void:
+	var normal: Vector2 = hit.normal
+	if bounces <= 0 or normal == Vector2.ZERO:  # zero normal: started inside the wall
+		queue_free()
+		return
+	bounces -= 1
+	velocity = velocity.bounce(normal)
+	rotation = velocity.angle()
+	global_position = hit.position + normal * 2.0
 
 
 func _on_body_entered(body: Node2D) -> void:

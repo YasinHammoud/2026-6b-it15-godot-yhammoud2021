@@ -12,9 +12,12 @@ var _user: Node2D
 
 
 func activate(data: WatchData, user: Node2D) -> void:
-	_duration = maxf(data.duration, 0.1)
+	_duration = maxf(data.duration * strength, 0.1)
 	_user = user
+	var running: bool = TimeWarp.is_slowed()
 	TimeWarp.slow(data.strength, _duration)
+	if running:
+		queue_free()  # it only lengthens the running slow, whose effect is already shown
 
 
 func _process(delta: float) -> void:
@@ -24,7 +27,7 @@ func _process(delta: float) -> void:
 	var beat: float = fmod(_time, 1.0)  # one pulse per second, like a clock tick
 	_pulse.scale = Vector2.ONE * (0.5 + beat)
 	_pulse.modulate.a = (1.0 - beat) * 0.8
-	var fade: float = clampf((_duration - _time) / 0.4, 0.0, 1.0)
+	var fade: float = clampf(TimeWarp.time_left() / 0.4, 0.0, 1.0)
 	_tint.modulate.a = fade
-	if _time >= _duration or not TimeWarp.is_slowed():
+	if not TimeWarp.is_slowed():
 		queue_free()

@@ -13,7 +13,7 @@ var _time: float = 0.0
 
 
 func activate(data: WatchData, _user: Node2D) -> void:
-	var count: int = maxi(data.charges, 1)
+	var count: int = maxi(roundi(data.charges * strength), 1)
 	var offset: float = randf() * TAU
 	for i in count:
 		var bullet: Bullet = bullet_scene.instantiate()

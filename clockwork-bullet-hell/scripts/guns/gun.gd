@@ -14,6 +14,8 @@ signal ammo_changed(ammo: int, magazine_size: int, reloading: bool)
 
 var charged_shots: int = 0
 var ammo: int = 0
+## Wall bounces per shot (Crown Wheel fitting, set by FittingSlots).
+var bounces: int = 0
 var _reload_left: float = 0.0
 var _charge_multiplier: float = 2.0
 var _cooldown: float = 0.0
@@ -59,9 +61,10 @@ func boost_time_left() -> float:
 	return maxf(_boost_left, 0.0)
 
 
-## The next `count` shots pierce and deal `multiplier` times damage.
+## `count` more shots pierce and deal `multiplier` times damage (adds up, so a
+## Strike Hammer echo doesn't cut the first use short).
 func charge_shots(count: int, multiplier: float) -> void:
-	charged_shots = count
+	charged_shots += count
 	_charge_multiplier = multiplier
 	charged_shots_changed.emit(charged_shots)
 
@@ -102,6 +105,7 @@ func try_fire() -> void:
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
 	var bullet: Bullet = data.bullet_scene.instantiate()
 	bullet.setup(_muzzle.global_position, direction * data.bullet_speed, roundi(data.damage * _boost))
+	bullet.bounces = bounces
 	if charged_shots > 0:
 		bullet.charge(_charge_multiplier)
 		charged_shots -= 1

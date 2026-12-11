@@ -10,6 +10,10 @@ var enemies: Dictionary[PackedScene, int] = {}
 var bosses: Dictionary[PackedScene, int] = {}
 ## Worn watch; null = the one picked at the workshop rack.
 var watch: WatchData
+## Fittings fitted at the start (a Gear Train one needs a Silver or Gold watch).
+var fittings: Array[FittingData] = []
+## The DevPanel's Fitting item, to show it again.
+var fitting_choice: int = 0
 var god_mode: bool = false
 
 

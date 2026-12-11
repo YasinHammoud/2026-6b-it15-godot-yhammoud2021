@@ -16,6 +16,8 @@ signal wind_changed(wind: float)
 @export var user: Node2D
 ## Worn when no watch is picked (e.g. running main.tscn straight from the editor).
 @export var fallback: WatchData
+## The run's fittings (ability strength, Strike Hammer echo, wind speed).
+@export var fittings: FittingSlots
 
 var watch: WatchData
 ## How far the spring is wound, 0..1.
@@ -53,17 +55,38 @@ func use() -> void:
 	_cooldown = watch.cooldown
 	wind = 0.0
 	wind_changed.emit(wind)
-	var effect: WatchAbility = watch.ability_scene.instantiate()
-	effect.global_position = user.global_position
-	get_tree().current_scene.add_child(effect)
-	effect.activate(watch, user)
+	var power: float = fittings.strength() if fittings else 1.0
+	_fire(power)
 	AudioManager.play(&"watch_ability")
 	Fx.shake(self, &"watch_ability")
 	used.emit(watch)
+	var echo: FittingData = fittings.echo() if fittings else null
+	if echo:
+		# Paused with the game; the echo is free and doesn't count as a use.
+		get_tree().create_timer(echo.echo_delay, false).timeout.connect(_echo.bind(watch, power * echo.echo_strength))
+
+
+func _fire(power: float) -> void:
+	var effect: WatchAbility = watch.ability_scene.instantiate()
+	effect.strength = power
+	effect.global_position = user.global_position
+	get_tree().current_scene.add_child(effect)
+	effect.activate(watch, user)
+
+
+## Strike Hammer: the ability again, weaker, unless the run ended or the watch changed.
+func _echo(fired_watch: WatchData, power: float) -> void:
+	if GameState.state != GameState.State.PLAYING or watch != fired_watch:
+		return
+	if not is_instance_valid(user) or not user.visible:
+		return
+	_fire(power)
+	AudioManager.play(&"watch_ability", -6.0)
 
 
 func _on_damage_dealt(amount: int) -> void:
 	if watch == null or wind >= 1.0:
 		return
-	wind = minf(wind + amount / maxf(watch.wind_needed, 1.0), 1.0)
+	var speed: float = fittings.wind_multiplier() if fittings else 1.0
+	wind = minf(wind + amount * speed / maxf(watch.wind_needed, 1.0), 1.0)
 	wind_changed.emit(wind)

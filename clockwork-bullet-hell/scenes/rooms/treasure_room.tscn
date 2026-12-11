@@ -4,6 +4,13 @@
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_treasure.png" id="mm_icon"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/treasure_chest.tscn" id="2_chest"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="10_pillar"]
+[ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="11_offer"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="12_fitting"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="13_lever"]
+[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="14_hammer"]
+[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="15_fusee"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="16_crown"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="17_fdata"]
 
 [node name="TreasureRoom" instance=ExtResource("1_base")]
 map_icon = ExtResource("mm_icon")
@@ -32,3 +39,16 @@ position = Vector2(544, 272)
 
 [node name="TreasureChest" parent="Props" instance=ExtResource("2_chest")]
 position = Vector2(352, 176)
+
+[node name="FittingOffer" type="Node2D" parent="Props"]
+position = Vector2(352, 250)
+script = ExtResource("11_offer")
+pool = Array[ExtResource("17_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown")])
+
+[node name="ChoiceA" parent="Props/FittingOffer" instance=ExtResource("12_fitting")]
+position = Vector2(-40, 0)
+fitting = ExtResource("13_lever")
+
+[node name="ChoiceB" parent="Props/FittingOffer" instance=ExtResource("12_fitting")]
+position = Vector2(40, 0)
+fitting = ExtResource("15_fusee")

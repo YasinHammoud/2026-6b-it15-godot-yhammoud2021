@@ -11,6 +11,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_shield.png" id="8_shield_tex"]
 [ext_resource type="Texture2D" path="res://assets/sprites/pickups/repair_kit.png" id="9_kit_tex"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="10_pillar"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="11_fdata"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="12_fitting"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="13_lever"]
+[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="14_hammer"]
+[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="15_fusee"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="16_crown"]
 
 [node name="ShopRoom" instance=ExtResource("1_base")]
 map_icon = ExtResource("mm_icon")
@@ -51,3 +57,9 @@ position = Vector2(480, 200)
 item = ExtResource("6_kit")
 price = 14
 icon = ExtResource("9_kit_tex")
+
+[node name="Fitting" parent="Props" instance=ExtResource("3_pedestal")]
+position = Vector2(192, 200)
+price = 12
+fittings = Array[ExtResource("11_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown")])
+fitting_drop_scene = ExtResource("12_fitting")

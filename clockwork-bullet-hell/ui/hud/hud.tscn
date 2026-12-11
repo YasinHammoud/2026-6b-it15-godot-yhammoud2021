@@ -17,6 +17,9 @@
 [ext_resource type="PackedScene" path="res://ui/hud/unlock_toast.tscn" id="21_toast"]
 [ext_resource type="PackedScene" path="res://ui/hud/run_end_panel.tscn" id="22_end"]
 [ext_resource type="PackedScene" path="res://ui/hud/minimap.tscn" id="23_minimap"]
+[ext_resource type="Script" path="res://ui/hud/fitting_icons.gd" id="24_fittings"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/slot_frame.png" id="25_slot"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/slot_closed.png" id="26_closed"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -157,6 +160,59 @@ step = 0.0
 texture_under = ExtResource("wind_under")
 texture_progress = ExtResource("wind_fill")
 
+[node name="FittingIcons" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 66.0
+offset_right = 62.0
+offset_bottom = 82.0
+mouse_filter = 2
+script = ExtResource("24_fittings")
+open_frame = ExtResource("25_slot")
+closed_frame = ExtResource("26_closed")
+
+[node name="Balance" type="TextureRect" parent="FittingIcons"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("25_slot")
+
+[node name="Icon" type="TextureRect" parent="FittingIcons/Balance"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Barrel" type="TextureRect" parent="FittingIcons"]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 36.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("25_slot")
+
+[node name="Icon" type="TextureRect" parent="FittingIcons/Barrel"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="GearTrain" type="TextureRect" parent="FittingIcons"]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 56.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("26_closed")
+
+[node name="Icon" type="TextureRect" parent="FittingIcons/GearTrain"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+
 [node name="WatchLabel" type="Label" parent="."]
 offset_left = 88.0
 offset_top = 18.0
@@ -264,9 +320,9 @@ vertical_alignment = 1
 
 [node name="BuffLabel" type="Label" parent="."]
 offset_left = 4.0
-offset_top = 68.0
+offset_top = 86.0
 offset_right = 240.0
-offset_bottom = 80.0
+offset_bottom = 98.0
 theme_override_colors/font_color = Color(0.55, 0.8, 0.95, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
 theme_override_constants/outline_size = 4
@@ -274,9 +330,9 @@ theme_override_font_sizes/font_size = 10
 
 [node name="AmmoLabel" type="Label" parent="."]
 offset_left = 4.0
-offset_top = 80.0
+offset_top = 98.0
 offset_right = 240.0
-offset_bottom = 92.0
+offset_bottom = 110.0
 theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
 theme_override_constants/outline_size = 4

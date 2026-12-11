@@ -104,6 +104,14 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `wind_gauge_fill.png` | 16x3 | top-left | same | Fills left to right as the spring winds; full = the ability is free. |
 | `parts/coiled_mainspring.png` | 16x16 | top-left | `data/parts/coiled_mainspring.tres` | Boss part from The Mainspring, shown in the unlock banner (placeholder: copy of the Tempo Regulator icon). One PNG per boss part. |
 
+## Watch fittings (`assets/ui/fittings/`)
+
+| File | Size | Pivot | Used by | Notes |
+|---|---|---|---|---|
+| `grasshopper_lever.png`, `strike_hammer.png`, `fusee.png`, `crown_wheel.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Later also `windlass_ratchet.png` and `cannon_differential.png`. Placeholders are simple generated shapes. |
+| `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
+| `slot_closed.png` | 16x16 | top-left | same | The Gear Train slot on a Brass watch (closed). |
+
 ## Workshop (`assets/sprites/workshop/`)
 
 | File | Size | Pivot | Used by | Notes |

@@ -10,7 +10,7 @@ var _time: float = 0.0
 
 
 func activate(data: WatchData, _user: Node2D) -> void:
-	_max_radius = data.radius
+	_max_radius = data.radius * strength
 	_duration = maxf(data.duration, 0.05)
 
 

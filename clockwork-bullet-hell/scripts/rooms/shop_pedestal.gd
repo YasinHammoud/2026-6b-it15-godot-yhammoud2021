@@ -17,6 +17,16 @@ extends Area2D
 	set(value):
 		icon = value
 		_refresh()
+## Sells a watch fitting instead of `item`: one of these, picked when the run starts
+## (the editor shows the first). Its icon is the fitting's own.
+@export var fittings: Array[FittingData] = []:
+	set(value):
+		fittings = value
+		_refresh()
+## Where a fitting swapped out by the purchase is dropped.
+@export var fitting_drop_scene: PackedScene
+
+var _fitting: FittingData
 
 const COLOR_OK := Color(1, 0.85, 0.54)
 const COLOR_NO := Color(0.9, 0.35, 0.3)
@@ -31,6 +41,8 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
+	if not Engine.is_editor_hint() and not fittings.is_empty():
+		_fitting = FittingSlots.usable(fittings).pick_random()
 	_refresh()
 	if Engine.is_editor_hint():
 		return
@@ -56,7 +68,16 @@ func _on_body_entered(body: Node) -> void:
 		_name_label.text = "Need %d cogs" % price
 		AudioManager.play(&"menu_click")
 		return
-	if not player.apply_pickup(item):
+	if _fitting:
+		if not player.fittings.can_fit(_fitting):
+			_name_label.text = "Needs a Silver watch"
+			return
+		if player.fittings.get_fitting(_fitting.slot) == _fitting:
+			_name_label.text = "Already fitted"
+			return
+		_drop(player.fittings.fit(_fitting))
+		AudioManager.play(&"pickup")
+	elif not player.apply_pickup(item):
 		_name_label.text = "No use right now"
 		return
 	GameState.spend_cogs(price)
@@ -65,12 +86,25 @@ func _on_body_entered(body: Node) -> void:
 	_refresh()
 
 
+## The fitting a purchase swapped out lands in front of the pedestal.
+func _drop(old: FittingData) -> void:
+	if old == null or fitting_drop_scene == null:
+		return
+	var pickup: FittingPickup = fitting_drop_scene.instantiate()
+	pickup.fitting = old
+	pickup.position = position + Vector2(0, 28)
+	get_parent().add_child.call_deferred(pickup)
+
+
 func _refresh() -> void:
 	if not is_node_ready():
 		return
-	_item_sprite.texture = icon
+	var shown: FittingData = _fitting
+	if shown == null and not fittings.is_empty():
+		shown = fittings[0]
+	_item_sprite.texture = shown.icon if shown else icon
 	_item_sprite.visible = not sold
-	_name_label.text = item.display_name if item else "?"
+	_name_label.text = shown.display_name if shown else (item.display_name if item else "?")
 	if sold:
 		_price_label.text = "SOLD"
 		_price_label.modulate = Color(0.6, 0.55, 0.5)

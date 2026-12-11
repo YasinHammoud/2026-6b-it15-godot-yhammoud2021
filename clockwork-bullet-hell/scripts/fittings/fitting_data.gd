@@ -1,0 +1,31 @@
+class_name FittingData
+extends Resource
+## A watch fitting: a small clock piece found during a run that changes the worn
+## watch (docs/GDD.md "Watch fittings"). Lost when the run ends, never saved and
+## never part of a recipe (boss parts are PartData). One .tres per fitting in
+## data/fittings/. Fittings only change shared numbers, so they work on every watch.
+
+enum Slot {
+	BALANCE,     ## Changes the ability.
+	BARREL,      ## Changes the winding.
+	GEAR_TRAIN,  ## Changes your shots. Only Silver and Gold watches open it.
+}
+
+@export var id: StringName = &""
+@export var display_name: String = "Fitting"
+@export var slot: Slot = Slot.BALANCE
+## 16x16, assets/ui/fittings/.
+@export var icon: Texture2D
+@export_multiline var description: String = ""
+
+@export_group("Effect")
+## Ability strength multiplier (duration, radius or count, per watch).
+@export var strength_multiplier: float = 1.0
+## > 0: the ability fires again this many seconds later (free, no wind used).
+@export var echo_delay: float = 0.0
+## Strength of that echo, as a share of the first use.
+@export var echo_strength: float = 0.5
+## Spring winding speed multiplier.
+@export var wind_multiplier: float = 1.0
+## Wall bounces per gun shot.
+@export var bounces: int = 0

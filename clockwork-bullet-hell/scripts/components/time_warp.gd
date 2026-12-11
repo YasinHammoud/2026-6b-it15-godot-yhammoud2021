@@ -8,10 +8,19 @@ static var _factor: float = 1.0
 static var _until_msec: int = 0
 
 
-## Slow enemies to `factor` (e.g. 0.35) for `seconds` real seconds.
+## Slow enemies to `factor` (e.g. 0.35) for `seconds` real seconds. A second
+## slow while one runs (e.g. a Strike Hammer echo) adds its seconds on top.
 static func slow(factor: float, seconds: float) -> void:
+	if is_slowed():
+		_factor = minf(_factor, clampf(factor, 0.0, 1.0))
+		_until_msec += int(seconds * 1000.0)
+		return
 	_factor = clampf(factor, 0.0, 1.0)
 	_until_msec = Time.get_ticks_msec() + int(seconds * 1000.0)
+
+
+static func time_left() -> float:
+	return maxf((_until_msec - Time.get_ticks_msec()) / 1000.0, 0.0)
 
 
 static func enemy_scale() -> float:

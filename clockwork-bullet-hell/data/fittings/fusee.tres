@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/fusee.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"fusee"
+display_name = "Fusee"
+slot = 1
+icon = ExtResource("2_icon")
+description = "Spring winds 35% faster."
+wind_multiplier = 1.35

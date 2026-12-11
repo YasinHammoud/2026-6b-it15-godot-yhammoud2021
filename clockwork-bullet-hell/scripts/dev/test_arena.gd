@@ -31,6 +31,8 @@ func _ready() -> void:
 		_player.watch_slot.watch = _setup.watch
 	_player.health.god_mode = _setup.god_mode
 	_hud.bind(_player)
+	for fitting in _setup.fittings:
+		_player.fittings.fit(fitting)
 	_hud.set_floor({Vector2i.ZERO: _room})
 	_hud.visit_room(Vector2i.ZERO)
 	_room.use_doors(0)  # no way out: F6 leaves

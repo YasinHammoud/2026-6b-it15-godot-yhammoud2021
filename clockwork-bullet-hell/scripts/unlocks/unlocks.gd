@@ -97,6 +97,14 @@ func selected_watch() -> WatchData:
 	return all[0] if not all.is_empty() else null
 
 
+## A watch's tier: 1 Brass (the starting watch too), 2 Silver, 3 Gold.
+func tier_of(watch: WatchData) -> int:
+	for u: WatchUnlock in LIST.unlocks:
+		if u.watch == watch:
+			return u.tier
+	return 1
+
+
 func select(u: WatchUnlock) -> void:
 	selected_id = u.id
 	save()
