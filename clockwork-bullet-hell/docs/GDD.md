@@ -30,7 +30,54 @@ Stronger watches need more pieces. Hints are cryptic and clockwork-flavoured, ne
 - **Boss parts** drop when a boss dies (The Mainspring: Coiled Mainspring).
 - **The watchmaker's workshop** is the hub between runs: a room you walk around with the bench (craft), the watch rack (loadout), the codex lectern (all watches and stats) and the tower door (start a run).
 - **Kept between runs** (save file): unlocked watches, done challenges, folios, boss parts, banked cogs, the picked watch, stats. A run banks its cogs: all of them on a win, half on a death. Folios and parts are kept when picked up, even if you die.
-- Current watches: Pocket Bellows (start), Tempo Regulator (tier 1: clear a room in 20 s), Gearheart (tier 2: folio + boss without a hit + 40 cogs), Mainspring Heart (tier 3: ring of 24 bullets; Coiled Mainspring + folio + 3 rooms in a row without a hit + 80 cogs). Later ideas: Stopwatch, Pendulum (blink), Orrery (orbiting shields), Vitruvian Gyro (ornithopter drone, part from the Da Vinci Tank).
+- Current watches: Pocket Bellows (start), Tempo Regulator (tier 1: clear a room in 20 s), Gearheart (tier 2: folio + boss without a hit + 40 cogs), Mainspring Heart (tier 3: ring of 24 bullets; Coiled Mainspring + folio + 3 rooms in a row without a hit + 80 cogs). Later ideas: Stopwatch, Pendulum (blink), Orrery (orbiting shields, part from the Da Vinci Tank), Vitruvian Gyro (ornithopter drone, part from the Ornithopter). The GDD caps watches at 6, so not all of these get made.
+
+## Watch fittings (in-run mods, design, not built yet)
+The run's one watch has slots for **fittings**: small clock pieces found during a run that change it. Fittings are **lost when the run ends**. They are not **boss parts**: boss parts are kept forever in the parts drawer and are only used to craft Gold watches at the bench. Fittings never go in a recipe.
+- **Slots:** Balance (changes the ability), Barrel (changes the winding), Gear Train (changes your shots). Brass watches open 2 slots (Balance, Barrel); Silver and Gold open all 3, so a higher tier is also worth crafting for its slots.
+- One fitting per slot. Picking one up for a full slot swaps it; the old one drops on the floor.
+- **Where from:** treasure rooms (pick 1 of 2), the shop (cogs), a boss kill (pick 1 of 2, this is the boss reward choice) and the breakable pieces of some bosses (a fixed fitting).
+- Fittings must work on every watch, so they change shared numbers (ability `strength`, wind, bullets), never one watch's own code.
+- **Starting six** (one 16x16 icon each, plus slot frames on the wristwatch HUD):
+  | Fitting | Slot | Effect | Found |
+  |---|---|---|---|
+  | Grasshopper Lever | Balance | ability 40% stronger (longer, wider or more bullets) | treasure, shop |
+  | Strike Hammer | Balance | ability fires again 1.5 s later at half strength | treasure, shop |
+  | Fusee | Barrel | spring winds 35% faster | treasure, shop |
+  | Windlass Ratchet | Barrel | 30% of the wind stays after using the ability | Giant Crossbow: break the windlass |
+  | Crown Wheel | Gear Train | shots bounce once off walls | treasure, shop |
+  | Cannon Differential | Gear Train | every 4th shot splits into 3 | Da Vinci Tank: tear off the cannon |
+
+## Boss roster: Da Vinci inventions (design, not built yet)
+Two bosses per stage, one picked per run. At most **one boss per stage has breakable pieces**: targets on its body with their own HP; breaking one removes an attack and drops a fixed fitting. The others just fight and drop the normal reward. Every boss drops its **boss part** (for Gold crafting) when killed, as now.
+| Stage | Boss | Fight | Breakable pieces | Boss part |
+|---|---|---|---|---|
+| 1 | The Mainspring | sways, spins, rings and spirals | none | Coiled Mainspring (Mainspring Heart) |
+| 1 | The Da Vinci Tank | rolls at you, cannon volleys, telegraphed ram | cannon turret: torn off, no more volleys but it rams more often | Turret Ring (Orrery) |
+| 2 | The Ornithopter | flies over the room, its shadow shows where it lands; drops bomb lines, wing gusts bend your bullets | none | Ornithopter Wing (Vitruvian Gyro) |
+| 2 | The Giant Crossbow | huge siege crossbow at one end of the room: giant bolts down lanes, fans of small bolts from both arms | left arm, right arm (each removes half the fan), windlass (slower reloads) | Bowstring (no watch yet) |
+| 3 (stretch) | The Mechanical Knight | Da Vinci's robot knight: sword sweeps, a shield blocks shots from the front so you circle it; phase 2 rides the self-propelled cart | none | Knight's Gauntlet (no watch yet) |
+- The self-propelled cart is the Knight's phase 2, not its own boss: a rolling, ramming boss would repeat the Tank.
+- Each boss is a placed scene; breakable pieces are child nodes of the boss scene (own hitbox, HP, sprite), visible in the editor.
+
+## Moving clockwork rooms (design, not built yet)
+Some rooms are machines: hazards move on one shared **tower clock** beat, so a room is a rhythm you learn, not random noise.
+- **Tower clock:** one `TowerClock` autoload with a stage BPM (about 100, so a beat is 0.6 s) and `beat`/`bar` signals (4 beats a bar). It pauses with the game. Every hazard acts on `every_n_beats` + `beat_offset`, so two pendulums can swing in turn. First build runs on its own timer, so it works with music muted. Later the clock reads the music's playback position, so hazards land on the drum hits (only if the music is written to that BPM).
+- **Telegraph rule:** every hazard warns exactly 1 beat before it hurts (rattle, glow, steam puff, sound). Same warning length everywhere, so players learn it once.
+- **Hazards (5):**
+  | Hazard | What it does |
+  |---|---|
+  | Steam Vent | floor grate; blasts a short column on its beat, 1 tick of damage |
+  | Pendulum | blade on a pivot; swings across its arc, hits the bottom on the beat |
+  | Clock Hand | long arm on a floor dial; jumps one step per beat like a second hand, hurts on contact |
+  | Escapement Gate | wall piece that slides open/shut every N bars; blocks bullets and movement while shut |
+  | Gear Conveyor | floor belt that pushes player, enemies and pickups; reverses every 2 bars |
+- **Who they hurt:** player (1 tick, dash i-frames work) and enemies. Luring enemies into them is a skill. Hazard damage does **not** wind the watch spring and gives no extra cogs, so it can't be farmed.
+- **Readability:** hazards never shoot bullets. They sit below bullets (z-index) in dull brass with a red telegraph; bullets keep the bright colours. At most 2 hazard types per room, and clock rooms get fewer enemies (spawn rule budget). "Reduce flashes" swaps the glow for an outline.
+- **Scenes:** each hazard is a placed instance (`scenes/hazards/*.tscn`) under a new `Hazards` node in the room, with its numbers as exports. An editor-only outline shows the swept area and the gate's shut position (a gizmo, not art; art is a PNG per `assets/README.md`). The Rooms dock's "Build in open room" gets the hazards in its palette, and the room checker gets hazard rules: no hazard on a door, the player spawn or a spawn area, and at every beat of a bar there is a safe path between all doors.
+- **Enemy pathfinding:** hazards are not under `Obstacles`, so the baked nav floor ignores them. `EnemyBrain` asks the room "is this spot dangerous in the next beat?" and steps aside, like its bullet dodge. A gate's doorway is cut out of the main bake and gets its own small nav region that turns on only while the gate is open. The conveyor just adds a push.
+- **Where:** stage 1 has 2 or 3 clock rooms with one gentle hazard each; stage 2 leans on them (its theme).
+- **Watches and unlocks:** no new currency, recipe or crafting step. Clock rooms only feed the existing systems: sealed folio cases can sit behind a gate or pendulum, and one challenge ("clear 3 clock rooms without a hazard hit") can be a tier 1 recipe or a tier 3 hard challenge. Open idea, not decided: the Stopwatch also stops the tower clock.
 
 ## Player
 Move (WASD), aim (mouse), shoot, dodge roll with brief invincibility, use watch ability. One starting gun, a few gun pickups per run.

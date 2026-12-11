@@ -49,7 +49,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] 4th watch: Mainspring Heart (tier 3, ring of bullets) and the CLEAN_ROOMS challenge
 - [ ] Playtest winding (`wind_needed`, tick costs), cog banking, recipe cog costs and folio chance
 - [ ] Art: workshop props and room, wind gauge, Mainspring Heart icon and burst, Coiled Mainspring icon
-- [ ] Boss part for the Da Vinci Tank and a tier 3 watch that uses it (idea: Vitruvian Gyro, ornithopter drone)
+- [ ] Boss part for the Da Vinci Tank (Turret Ring) and the tier 3 watch that uses it (Orrery, orbiting shields)
 - [ ] More watches from the design (Stopwatch, Pendulum, Orrery), one at a time
 - [x] Fix the missing `scenes/rooms/hallway.tscn` referenced by `stage.tscn`
 - [x] Mainspring Heart bullets home in slightly
@@ -61,7 +61,11 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Brass cog currency dropped by enemies, shop room before the boss
 - [ ] Playtest cog income vs shop prices and tune them
 - [ ] More shop stock: random items per run, watches or permanent upgrades for sale
-- [ ] Boss reward choice after a boss kill
+- [ ] Boss reward choice after a boss kill (pick 1 of 2 fittings; the boss part still drops)
+- [ ] Approve the watch fittings and boss roster design in `docs/GDD.md`
+- [ ] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
+- [ ] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
+- [ ] Breakable boss pieces (child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential
 
 ## February 2027: guns
 - [ ] Gun pickups during a run (GDD: 3-4 guns)
@@ -70,10 +74,25 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] (stretch) 4th gun
 - [ ] Weapon sprites for every gun (art)
 
+## February-March 2027: moving clockwork rooms (design in `docs/GDD.md`)
+- [ ] Approve the moving rooms design (hazard list, tower clock, music sync later)
+- [ ] `TowerClock` autoload: stage BPM, beat and bar signals, pauses with the game
+- [ ] First 2 hazards as placed scenes under a room's `Hazards` node: Steam Vent, Pendulum (1-beat telegraph, hurt player and enemies)
+- [ ] Clock Hand and Gear Conveyor
+- [ ] Escapement Gate with its own nav region that turns on while open
+- [ ] `EnemyBrain` steps out of hazard danger in the next beat
+- [ ] Rooms dock: hazards in "Build in open room", checker rules (doors, spawns, safe path at every beat)
+- [ ] 2-3 clock rooms in stage 1, fewer enemies in them
+- [ ] Clock-room challenge used in a watch recipe
+- [ ] Hazard art spec in `assets/README.md`, then hazard sprites in the April art pass
+- [ ] (May, only once real music exists) music written to the stage BPM, tower clock follows the music position
+
 ## March 2027: stage 2
 - [ ] Stage 2 with its own room pool
 - [ ] Stage transition after the stage 1 boss (stage 1 → stage 2)
-- [ ] 2 bosses for stage 2 (2 per stage, picked at random)
+- [ ] Stage 2 boss: The Ornithopter (flies, shadow landing, bomb lines, gusts)
+- [ ] Stage 2 boss: The Giant Crossbow (breakable arms and windlass, drops the Windlass Ratchet)
+- [ ] (only if watches stay at 6 or fewer) Vitruvian Gyro watch from the Ornithopter Wing
 - [ ] Stage 2 enemy mix and spawn rules
 - [ ] 5th-6th watch (GDD: 4-6 watches)
 
@@ -81,7 +100,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Player sprite and animations
 - [ ] Enemy sprites (all 7, clockwork/Renaissance theme)
-- [ ] Boss sprites (all bosses)
+- [ ] Boss sprites (all bosses, plus the breakable pieces as separate sprites)
+- [ ] Fitting icons (6) and slot frames on the wristwatch HUD
 - [ ] Bullets and effects
 - [ ] Room tiles: floors, walls, doors, pillars, cover walls
 - [ ] Pickups, watch icons, wristwatch HUD art
@@ -105,4 +125,5 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 ## Stretch
 - [ ] Stage 3
 - [ ] Gamepad support
+- [ ] The Mechanical Knight (stage 3 boss, rides the self-propelled cart in phase 2)
 - [ ] Extra bosses beyond the GDD
