@@ -9,11 +9,13 @@
 [ext_resource type="PackedScene" path="res://scenes/hazards/pendulum.tscn" id="30_pendulum"]
 [ext_resource type="PackedScene" path="res://scenes/hazards/steam_vent.tscn" id="31_vent"]
 
+[ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="32_wall"]
+
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
-size = Vector2(370, 391)
+size = Vector2(270, 391)
 
 [sub_resource type="RectangleShape2D" id="Rect_area2"]
-size = Vector2(370, 391)
+size = Vector2(590, 391)
 
 
 [node name="Room06" instance=ExtResource("1_base")]
@@ -27,18 +29,36 @@ doors = 15
 [node name="PlayerSpawn" parent="."]
 position = Vector2(80, 320)
 
+[node name="DividerTop" parent="Obstacles" instance=ExtResource("32_wall")]
+position = Vector2(400, 102)
+size = Vector2(16, 172)
+
+[node name="DividerMiddle" parent="Obstacles" instance=ExtResource("32_wall")]
+position = Vector2(400, 320)
+size = Vector2(16, 136)
+
+[node name="DividerBottom" parent="Obstacles" instance=ExtResource("32_wall")]
+position = Vector2(400, 538)
+size = Vector2(16, 172)
+
 [node name="PendulumNorth" parent="Hazards" instance=ExtResource("30_pendulum")]
-position = Vector2(560, 150)
+position = Vector2(344, 220)
+rotation = -1.5707964
+active_beats = 0.6
+danger_radius = 32.0
 
 [node name="PendulumSouth" parent="Hazards" instance=ExtResource("30_pendulum")]
-position = Vector2(560, 370)
+position = Vector2(344, 420)
+rotation = -1.5707964
 beat_offset = 1
+active_beats = 0.6
+danger_radius = 32.0
 
 [node name="SteamVent" parent="Hazards" instance=ExtResource("31_vent")]
 position = Vector2(300, 550)
 
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
-position = Vector2(255, 284)
+position = Vector2(205, 284)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -49,7 +69,7 @@ script = ExtResource("21_area")
 shape = SubResource("Rect_area1")
 
 [node name="Area2" type="Area2D" parent="SpawnAreas"]
-position = Vector2(865, 284)
+position = Vector2(755, 284)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

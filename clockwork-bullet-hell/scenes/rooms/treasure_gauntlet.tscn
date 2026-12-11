@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_treasure.png" id="mm_icon"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/treasure_chest.tscn" id="8_treasure_chest"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="9_wall"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/pendulum.tscn" id="10_pendulum"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/steam_vent.tscn" id="11_vent"]
+[ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="12_offer"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="13_fitting"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="14_lever"]
+[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="15_hammer"]
+[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="16_fusee"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="17_crown"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="18_fdata"]
+
+[node name="TreasureGauntlet" instance=ExtResource("1_base")]
+title = "GUARDED VAULT"
+map_icon = ExtResource("mm_icon")
+
+[node name="Walls" parent="."]
+size = Vector2(704, 448)
+doors = 14
+door_at_left = 0.75
+door_at_right = 0.75
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(352, 392)
+
+[node name="BarrierLeft" parent="Obstacles" instance=ExtResource("9_wall")]
+position = Vector2(160, 280)
+size = Vector2(288, 16)
+
+[node name="BarrierRight" parent="Obstacles" instance=ExtResource("9_wall")]
+position = Vector2(544, 280)
+size = Vector2(288, 16)
+
+[node name="CorridorLeft" parent="Obstacles" instance=ExtResource("9_wall")]
+position = Vector2(312, 216)
+size = Vector2(16, 144)
+
+[node name="CorridorRight" parent="Obstacles" instance=ExtResource("9_wall")]
+position = Vector2(392, 216)
+size = Vector2(16, 144)
+
+[node name="MouthVent" parent="Hazards" instance=ExtResource("11_vent")]
+position = Vector2(352, 316)
+
+[node name="LowPendulum" parent="Hazards" instance=ExtResource("10_pendulum")]
+position = Vector2(296, 240)
+rotation = -1.5707964
+beat_offset = 1
+active_beats = 0.6
+danger_radius = 32.0
+
+[node name="HighPendulum" parent="Hazards" instance=ExtResource("10_pendulum")]
+position = Vector2(296, 176)
+rotation = -1.5707964
+active_beats = 0.6
+danger_radius = 32.0
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="TreasureChest" parent="Props" instance=ExtResource("8_treasure_chest")]
+position = Vector2(352, 56)
+
+[node name="FittingOffer" type="Node2D" parent="Props"]
+position = Vector2(352, 104)
+script = ExtResource("12_offer")
+pool = Array[ExtResource("18_fdata")]([ExtResource("14_lever"), ExtResource("15_hammer"), ExtResource("16_fusee"), ExtResource("17_crown")])
+
+[node name="ChoiceA" parent="Props/FittingOffer" instance=ExtResource("13_fitting")]
+position = Vector2(-56, 0)
+fitting = ExtResource("14_lever")
+
+[node name="ChoiceB" parent="Props/FittingOffer" instance=ExtResource("13_fitting")]
+position = Vector2(56, 0)
+fitting = ExtResource("16_fusee")

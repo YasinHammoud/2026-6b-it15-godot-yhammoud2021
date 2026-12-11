@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/rooms/room_13_spawns.tres" id="2_spawns"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="4_wall"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/steam_vent.tscn" id="5_vent"]
+
+[sub_resource type="RectangleShape2D" id="Rect_area1"]
+size = Vector2(560, 110)
+
+[sub_resource type="RectangleShape2D" id="Rect_area2"]
+size = Vector2(560, 110)
+
+[node name="Room13" instance=ExtResource("1_base")]
+title = "STEAM LANE"
+spawns = ExtResource("2_spawns")
+
+[node name="Walls" parent="."]
+size = Vector2(640, 704)
+doors = 3
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(320, 56)
+
+[node name="LeftBlock" parent="Obstacles" instance=ExtResource("4_wall")]
+position = Vector2(156, 352)
+size = Vector2(280, 352)
+
+[node name="RightBlock" parent="Obstacles" instance=ExtResource("4_wall")]
+position = Vector2(484, 352)
+size = Vector2(280, 352)
+
+[node name="Vent1" parent="Hazards" instance=ExtResource("5_vent")]
+position = Vector2(320, 220)
+every_n_beats = 4
+
+[node name="Vent2" parent="Hazards" instance=ExtResource("5_vent")]
+position = Vector2(320, 300)
+every_n_beats = 4
+beat_offset = 1
+
+[node name="Vent3" parent="Hazards" instance=ExtResource("5_vent")]
+position = Vector2(320, 380)
+every_n_beats = 4
+beat_offset = 2
+
+[node name="Vent4" parent="Hazards" instance=ExtResource("5_vent")]
+position = Vector2(320, 460)
+every_n_beats = 4
+beat_offset = 3
+
+[node name="Area1" type="Area2D" parent="SpawnAreas"]
+position = Vector2(320, 95)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
+shape = SubResource("Rect_area1")
+
+[node name="Area2" type="Area2D" parent="SpawnAreas"]
+position = Vector2(320, 609)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area2"]
+shape = SubResource("Rect_area2")
