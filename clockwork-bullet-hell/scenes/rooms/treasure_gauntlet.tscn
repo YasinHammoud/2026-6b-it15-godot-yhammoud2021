@@ -1,78 +1,184 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://02qgqjnjcmca"]
 
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_treasure.png" id="mm_icon"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/treasure_chest.tscn" id="8_treasure_chest"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="9_wall"]
 [ext_resource type="PackedScene" path="res://scenes/hazards/pendulum.tscn" id="10_pendulum"]
 [ext_resource type="PackedScene" path="res://scenes/hazards/steam_vent.tscn" id="11_vent"]
-[ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="12_offer"]
+[ext_resource type="Script" uid="uid://bqprm7i10w5w4" path="res://scripts/rooms/fitting_offer.gd" id="12_offer"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="13_fitting"]
 [ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="14_lever"]
 [ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="15_hammer"]
 [ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="16_fusee"]
 [ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="17_crown"]
-[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="18_fdata"]
+[ext_resource type="Script" uid="uid://ie1juutyes2j" path="res://scripts/fittings/fitting_data.gd" id="18_fdata"]
+[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="19_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="20_diff"]
+[ext_resource type="Texture2D" uid="uid://cnvrp7d1wvcrv" path="res://assets/ui/minimap/icon_treasure.png" id="mm_icon"]
 
-[node name="TreasureGauntlet" instance=ExtResource("1_base")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qqbkf"]
+resource_local_to_scene = true
+size = Vector2(352, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ov676"]
+resource_local_to_scene = true
+size = Vector2(352, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8dg4l"]
+resource_local_to_scene = true
+size = Vector2(336, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yq2db"]
+resource_local_to_scene = true
+size = Vector2(336, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sucyy"]
+resource_local_to_scene = true
+size = Vector2(16, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aagys"]
+resource_local_to_scene = true
+size = Vector2(16, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6oweb"]
+resource_local_to_scene = true
+size = Vector2(16, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ulycv"]
+resource_local_to_scene = true
+size = Vector2(16, 96)
+
+[node name="TreasureGauntlet" unique_id=1293510539 instance=ExtResource("1_base")]
 title = "GUARDED VAULT"
 map_icon = ExtResource("mm_icon")
 
-[node name="Walls" parent="."]
+[node name="Floor" parent="." index="0"]
+region_rect = Rect2(0, 0, 704, 448)
+
+[node name="Walls" parent="." index="1"]
 size = Vector2(704, 448)
 doors = 14
 door_at_left = 0.75
 door_at_right = 0.75
 
-[node name="PlayerSpawn" parent="."]
+[node name="TopA" parent="Walls" index="0"]
+position = Vector2(176, 8)
+shape = SubResource("RectangleShape2D_qqbkf")
+
+[node name="Sprite2D" parent="Walls/TopA" index="0"]
+region_rect = Rect2(0, 0, 352, 16)
+
+[node name="TopB" parent="Walls" index="1"]
+position = Vector2(528, 8)
+shape = SubResource("RectangleShape2D_ov676")
+
+[node name="Sprite2D" parent="Walls/TopB" index="0"]
+region_rect = Rect2(0, 0, 352, 16)
+
+[node name="BottomA" parent="Walls" index="2"]
+position = Vector2(168, 440)
+shape = SubResource("RectangleShape2D_8dg4l")
+
+[node name="Sprite2D" parent="Walls/BottomA" index="0"]
+region_rect = Rect2(0, 0, 336, 16)
+
+[node name="BottomB" parent="Walls" index="3"]
+position = Vector2(536, 440)
+shape = SubResource("RectangleShape2D_yq2db")
+
+[node name="Sprite2D" parent="Walls/BottomB" index="0"]
+region_rect = Rect2(0, 0, 336, 16)
+
+[node name="LeftA" parent="Walls" index="4"]
+position = Vector2(8, 160)
+shape = SubResource("RectangleShape2D_sucyy")
+
+[node name="Sprite2D" parent="Walls/LeftA" index="0"]
+region_rect = Rect2(0, 0, 16, 320)
+
+[node name="LeftB" parent="Walls" index="5"]
+position = Vector2(8, 400)
+shape = SubResource("RectangleShape2D_aagys")
+
+[node name="Sprite2D" parent="Walls/LeftB" index="0"]
+region_rect = Rect2(0, 0, 16, 96)
+
+[node name="RightA" parent="Walls" index="6"]
+position = Vector2(696, 160)
+shape = SubResource("RectangleShape2D_6oweb")
+
+[node name="Sprite2D" parent="Walls/RightA" index="0"]
+region_rect = Rect2(0, 0, 16, 320)
+
+[node name="RightB" parent="Walls" index="7"]
+position = Vector2(696, 400)
+shape = SubResource("RectangleShape2D_ulycv")
+
+[node name="Sprite2D" parent="Walls/RightB" index="0"]
+region_rect = Rect2(0, 0, 16, 96)
+
+[node name="Top" parent="Doors" index="0"]
+visible = false
+position = Vector2(352, 8)
+
+[node name="Bottom" parent="Doors" index="1"]
+position = Vector2(352, 440)
+
+[node name="Left" parent="Doors" index="2"]
+position = Vector2(8, 336)
+
+[node name="Right" parent="Doors" index="3"]
+position = Vector2(696, 336)
+
+[node name="PlayerSpawn" parent="." index="3"]
 position = Vector2(352, 392)
 
-[node name="BarrierLeft" parent="Obstacles" instance=ExtResource("9_wall")]
+[node name="BarrierLeft" parent="Obstacles" index="0" unique_id=1495807680 instance=ExtResource("9_wall")]
 position = Vector2(160, 280)
 size = Vector2(288, 16)
 
-[node name="BarrierRight" parent="Obstacles" instance=ExtResource("9_wall")]
+[node name="BarrierRight" parent="Obstacles" index="1" unique_id=797580297 instance=ExtResource("9_wall")]
 position = Vector2(544, 280)
 size = Vector2(288, 16)
 
-[node name="CorridorLeft" parent="Obstacles" instance=ExtResource("9_wall")]
+[node name="CorridorLeft" parent="Obstacles" index="2" unique_id=699009863 instance=ExtResource("9_wall")]
 position = Vector2(312, 216)
 size = Vector2(16, 144)
 
-[node name="CorridorRight" parent="Obstacles" instance=ExtResource("9_wall")]
+[node name="CorridorRight" parent="Obstacles" index="3" unique_id=1532393010 instance=ExtResource("9_wall")]
 position = Vector2(392, 216)
 size = Vector2(16, 144)
 
-[node name="MouthVent" parent="Hazards" instance=ExtResource("11_vent")]
-position = Vector2(352, 316)
+[node name="MouthVent" parent="Hazards" index="0" unique_id=1380124984 instance=ExtResource("11_vent")]
+position = Vector2(352, 274)
 
-[node name="LowPendulum" parent="Hazards" instance=ExtResource("10_pendulum")]
-position = Vector2(296, 240)
+[node name="LowPendulum" parent="Hazards" index="1" unique_id=1174195135 instance=ExtResource("10_pendulum")]
+position = Vector2(319, 240)
 rotation = -1.5707964
 beat_offset = 1
 active_beats = 0.6
 danger_radius = 32.0
 
-[node name="HighPendulum" parent="Hazards" instance=ExtResource("10_pendulum")]
-position = Vector2(296, 176)
-rotation = -1.5707964
+[node name="HighPendulum" parent="Hazards" index="2" unique_id=2060045814 instance=ExtResource("10_pendulum")]
+position = Vector2(385, 176)
+rotation = 1.5707964
 active_beats = 0.6
 danger_radius = 32.0
 
-[node name="Props" type="Node2D" parent="."]
+[node name="Props" type="Node2D" parent="." index="9" unique_id=421404064]
 
-[node name="TreasureChest" parent="Props" instance=ExtResource("8_treasure_chest")]
+[node name="TreasureChest" parent="Props" index="0" unique_id=588358027 instance=ExtResource("8_treasure_chest")]
 position = Vector2(352, 56)
 
-[node name="FittingOffer" type="Node2D" parent="Props"]
+[node name="FittingOffer" type="Node2D" parent="Props" index="1" unique_id=843281477]
 position = Vector2(352, 104)
 script = ExtResource("12_offer")
-pool = Array[ExtResource("18_fdata")]([ExtResource("14_lever"), ExtResource("15_hammer"), ExtResource("16_fusee"), ExtResource("17_crown")])
+pool = Array[ExtResource("18_fdata")]([ExtResource("14_lever"), ExtResource("15_hammer"), ExtResource("16_fusee"), ExtResource("17_crown"), ExtResource("19_ratchet"), ExtResource("20_diff")])
 
-[node name="ChoiceA" parent="Props/FittingOffer" instance=ExtResource("13_fitting")]
+[node name="ChoiceA" parent="Props/FittingOffer" index="0" unique_id=141372084 instance=ExtResource("13_fitting")]
 position = Vector2(-56, 0)
 fitting = ExtResource("14_lever")
 
-[node name="ChoiceB" parent="Props/FittingOffer" instance=ExtResource("13_fitting")]
+[node name="ChoiceB" parent="Props/FittingOffer" index="1" unique_id=1476105713 instance=ExtResource("13_fitting")]
 position = Vector2(56, 0)
 fitting = ExtResource("16_fusee")
