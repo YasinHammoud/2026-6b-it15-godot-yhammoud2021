@@ -75,22 +75,23 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Weapon sprites for every gun (art)
 
 ## February-March 2027: moving clockwork rooms (design in `docs/GDD.md`)
-- [ ] Approve the moving rooms design (hazard list, tower clock, music sync later)
-- [x] `TowerClock` autoload: stage BPM, beat and bar signals, pauses with the game
-- [x] First 2 hazards as placed scenes under a room's `Hazards` node: Steam Vent, Pendulum (1-beat telegraph, hurt player and enemies)
-- [ ] Playtest the clock room prototype (room 06 "Pendulum Hall"): beat speed, telegraph readability, damage to enemies
-- [ ] Pendulum readability: the blade swings all the time but only hurts near the bottom; decide (hurt along the whole swing, or a floor mark under the bottom)
+- [ ] Approve the moving rooms design (hazard list, shared hazard timer; no music or rhythm system)
+- [x] `TowerClock` autoload: shared hazard timer (fixed steps), pauses with the game
+- [x] First 2 hazards as placed scenes under a room's `Hazards` node: Steam Vent, Pendulum (1-step telegraph, hurt player and enemies)
+- [ ] Playtest the clock rooms (06 Pendulum Hall, 12 Pendulum Corridor, 13 Steam Lane, Guarded Vault treasure room): timer speed, telegraph readability, damage to enemies
+- [ ] Pendulum readability in open spaces: the blade swings all the time but only hurts near the bottom (in corridors it now hurts whenever it is inside the corridor, `active_beats` 0.6)
 - [ ] Hazard sound cues (warn tick, steam hiss, blade swish) through `AudioManager`
 - [ ] Hazards in the test arena (a placed vent and pendulum, or a dev pick)
 - [ ] Clock Hand and Gear Conveyor
 - [ ] Escapement Gate with its own nav region that turns on while open
 - [x] `EnemyBrain` steps out of hazard danger in the next beat
 - [x] Room checker: hazards on doors, PlayerSpawn or spawn areas
-- [ ] Rooms dock: hazards in "Build in open room" and the layout preview; checker rule "safe path at every beat"
-- [ ] 2-3 clock rooms in stage 1, fewer enemies in them (1 of 3 done: room 06)
+- [ ] Rooms dock: hazards in "Build in open room" and the layout preview; checker rule "safe path at every moment of the cycle"
+- [x] 2-3 clock rooms in stage 1 with narrow spaces, fewer enemies in them (06 with a divider wall, 12 corridor, 13 lane)
+- [x] Treasure room variant with the chest behind hazards (`treasure_gauntlet.tscn`, "Guarded Vault")
+- [ ] Room checker: check that props (chest, fitting offer) are reachable, not only doors and spawn areas
 - [ ] Clock-room challenge used in a watch recipe
 - [ ] Hazard art spec in `assets/README.md`, then hazard sprites in the April art pass (the prototype reuses mine, puff, cog and bolt PNGs; the vent grate looks like the mine's blast circle)
-- [ ] (May, only once real music exists) music written to the stage BPM, tower clock follows the music position
 
 ## March 2027: stage 2
 - [ ] Stage 2 with its own room pool
@@ -132,3 +133,5 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Gamepad support
 - [ ] The Mechanical Knight (stage 3 boss, rides the self-propelled cart in phase 2)
 - [ ] Extra bosses beyond the GDD
+- [ ] (optional) Gear ring: 4 rooms around a hub that rotate one step per lever/clear, minimap rotates too (see GDD)
+- [ ] (maybe) Hazard timer follows the music, only if the game ever leans on rhythm

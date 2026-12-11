@@ -60,24 +60,26 @@ Two bosses per stage, one picked per run. At most **one boss per stage has break
 - The self-propelled cart is the Knight's phase 2, not its own boss: a rolling, ramming boss would repeat the Tank.
 - Each boss is a placed scene; breakable pieces are child nodes of the boss scene (own hitbox, HP, sprite), visible in the editor.
 
-## Moving clockwork rooms (design, not built yet)
-Some rooms are machines: hazards move on one shared **tower clock** beat, so a room is a rhythm you learn, not random noise.
-- **Tower clock:** one `TowerClock` autoload with a stage BPM (about 100, so a beat is 0.6 s) and `beat`/`bar` signals (4 beats a bar). It pauses with the game. Every hazard acts on `every_n_beats` + `beat_offset`, so two pendulums can swing in turn. First build runs on its own timer, so it works with music muted. Later the clock reads the music's playback position, so hazards land on the drum hits (only if the music is written to that BPM).
-- **Telegraph rule:** every hazard warns exactly 1 beat before it hurts (rattle, glow, steam puff, sound). Same warning length everywhere, so players learn it once.
+## Moving clockwork rooms (prototype built, Dec 2026)
+Some rooms are machines: their hazards run on one shared timer, so a room has a pattern you learn, not random noise. This is plain hazard timing, not a music or rhythm system: the game is not built around a beat.
+- **Hazard timer:** one `TowerClock` autoload counts fixed steps (0.6 s each; the code calls them beats). It pauses with the game and restarts with a short calm lead-in when a room starts. Every hazard acts every `every_n_beats` steps, shifted by `beat_offset`, so two pendulums can swing in turn.
+- **Telegraph rule:** every hazard warns exactly 1 step before it hurts (rattle, glow, steam puff, sound). Same warning length everywhere, so players learn it once.
+- **Narrow spaces:** hazards only matter where you can't walk around them, so they go in corridors, lanes and gaps in inner walls (a pendulum swinging across a corridor, vents in a row down a lane), and in front of treasure (the chest in an alcove behind them).
 - **Hazards (5):**
   | Hazard | What it does |
   |---|---|
-  | Steam Vent | floor grate; blasts a short column on its beat, 1 tick of damage |
-  | Pendulum | blade on a pivot; swings across its arc, hits the bottom on the beat |
-  | Clock Hand | long arm on a floor dial; jumps one step per beat like a second hand, hurts on contact |
-  | Escapement Gate | wall piece that slides open/shut every N bars; blocks bullets and movement while shut |
-  | Gear Conveyor | floor belt that pushes player, enemies and pickups; reverses every 2 bars |
+  | Steam Vent | floor grate; blasts a short column on its step, 1 tick of damage |
+  | Pendulum | blade on a pivot; swings across its arc and hurts while it passes the bottom |
+  | Clock Hand | long arm on a floor dial; jumps one notch per step like a second hand, hurts on contact |
+  | Escapement Gate | wall piece that slides open/shut every few steps; blocks bullets and movement while shut |
+  | Gear Conveyor | floor belt that pushes player, enemies and pickups; reverses every few seconds |
 - **Who they hurt:** player (1 tick, dash i-frames work) and enemies. Luring enemies into them is a skill. Hazard damage does **not** wind the watch spring and gives no extra cogs, so it can't be farmed.
 - **Readability:** hazards never shoot bullets. They sit below bullets (z-index) in dull brass with a red telegraph; bullets keep the bright colours. At most 2 hazard types per room, and clock rooms get fewer enemies (spawn rule budget). "Reduce flashes" swaps the glow for an outline.
-- **Scenes:** each hazard is a placed instance (`scenes/hazards/*.tscn`) under a new `Hazards` node in the room, with its numbers as exports. An editor-only outline shows the swept area and the gate's shut position (a gizmo, not art; art is a PNG per `assets/README.md`). The Rooms dock's "Build in open room" gets the hazards in its palette, and the room checker gets hazard rules: no hazard on a door, the player spawn or a spawn area, and at every beat of a bar there is a safe path between all doors.
-- **Enemy pathfinding:** hazards are not under `Obstacles`, so the baked nav floor ignores them. `EnemyBrain` asks the room "is this spot dangerous in the next beat?" and steps aside, like its bullet dodge. A gate's doorway is cut out of the main bake and gets its own small nav region that turns on only while the gate is open. The conveyor just adds a push.
+- **Scenes:** each hazard is a placed instance (`scenes/hazards/*.tscn`) under a new `Hazards` node in the room, with its numbers as exports. An editor-only outline shows the swept area and the gate's shut position (a gizmo, not art; art is a PNG per `assets/README.md`). The Rooms dock's "Build in open room" gets the hazards in its palette, and the room checker gets hazard rules: no hazard on a door, the player spawn or a spawn area, and at every moment of the cycle there is a safe path between all doors.
+- **Enemy pathfinding:** hazards are not under `Obstacles`, so the baked nav floor ignores them. `EnemyBrain` asks the room "is this spot dangerous in the next step?" and steps aside, like its bullet dodge. A gate's doorway is cut out of the main bake and gets its own small nav region that turns on only while the gate is open. The conveyor just adds a push.
 - **Where:** stage 1 has 2 or 3 clock rooms with one gentle hazard each; stage 2 leans on them (its theme).
-- **Watches and unlocks:** no new currency, recipe or crafting step. Clock rooms only feed the existing systems: sealed folio cases can sit behind a gate or pendulum, and one challenge ("clear 3 clock rooms without a hazard hit") can be a tier 1 recipe or a tier 3 hard challenge. Open idea, not decided: the Stopwatch also stops the tower clock.
+- **Watches and unlocks:** no new currency, recipe or crafting step. Clock rooms only feed the existing systems: sealed folio cases can sit behind a gate or pendulum, and one challenge ("clear 3 clock rooms without a hazard hit") can be a tier 1 recipe or a tier 3 hard challenge. Open idea, not decided: the Stopwatch also stops the hazard timer.
+- **Gear ring (optional, not planned):** part of a floor is a ring of 4 rooms around a hub room. Pulling a lever or clearing a room turns the ring one step, so different rooms line up with the hub's doors; the minimap turns with it, so you can still plan a route. Risks: the doors must line up after every turn, and the ring must never cut you off from the boss.
 
 ## Player
 Move (WASD), aim (mouse), shoot, dodge roll with brief invincibility, use watch ability. One starting gun, a few gun pickups per run.
