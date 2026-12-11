@@ -11,6 +11,22 @@ and Godot will pick it up. No code or scene changes are needed.
 - Collision shapes are separate from the art. If you make something much bigger or smaller,
   resize its `CollisionShape2D` in the scene too.
 
+## Palette (`assets/palette/`)
+
+32 colours taken from Yasin's own PNGs (player, floor, wall, brass gun, bullets) and tidied:
+near-duplicates merged, two added (`FFFFFF` shine, `D88F72` skin shadow). Rows: neutrals,
+brass, wood and floor, brick and cloth, skin, enemy bullets, player bullets.
+- `palette.gpl`: GIMP palette, loads in Aseprite, GIMP, Krita, Pixelorama, LibreSprite.
+- `palette.hex`: one hex colour per line (Lospec style).
+- `palette_swatch.png`: the swatch, one row per group.
+- The bullet rows are **reserved**: keep those reds/oranges and blues off characters, floors and walls so bullets always pop.
+
+## Scale test (`assets/sprites/scale_test/`)
+
+Only used by `scenes/dev/scale_test.tscn` until the resolution is picked: `player.png`
+(32x32 canvas, figure 16x26), `floor_tile.png` and `wall_tile.png` (16x16). The size table
+below gets rewritten once the scale is decided.
+
 ## Sprites (`assets/sprites/`)
 
 | File | Size | Pivot | Used by | Notes |

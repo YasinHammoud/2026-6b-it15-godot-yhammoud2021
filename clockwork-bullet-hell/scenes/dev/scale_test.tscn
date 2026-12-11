@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/scale_test/floor_tile.png" id="1_floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scale_test/wall_tile.png" id="2_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scale_test/player.png" id="3_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/guns/brass_pistol.png" id="4_gun"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bullets/player_bullet.png" id="5_pbullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bullets/player_bullet_charged.png" id="6_pcharged"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bullets/enemy_bullet.png" id="7_ebullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bullets/ballista_bolt.png" id="8_bolt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/spring_hopper.png" id="9_hopper"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/windup_soldier.png" id="10_soldier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ballista.png" id="11_ballista"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/mainspring.png" id="12_boss"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/pillar.png" id="13_pillar"]
+
+[node name="ScaleTest" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(480, 272)
+
+[node name="Floor" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("1_floor")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 544)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Top" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+texture = ExtResource("2_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 32)
+
+[node name="Bottom" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(0, 528)
+texture = ExtResource("2_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 16)
+
+[node name="Left" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(0, 32)
+texture = ExtResource("2_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 496)
+
+[node name="Right" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(944, 32)
+texture = ExtResource("2_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 496)
+
+[node name="CoverWall" type="Sprite2D" parent="Walls"]
+texture_repeat = 2
+position = Vector2(208, 288)
+texture = ExtResource("2_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 32)
+
+[node name="Pillar" type="Sprite2D" parent="."]
+position = Vector2(696, 384)
+texture = ExtResource("13_pillar")
+
+[node name="Player" type="Sprite2D" parent="."]
+position = Vector2(400, 300)
+texture = ExtResource("3_player")
+
+[node name="Gun" type="Sprite2D" parent="Player"]
+position = Vector2(0, 4)
+texture = ExtResource("4_gun")
+centered = false
+offset = Vector2(-4, -4)
+
+[node name="PlayerBullets" type="Node2D" parent="."]
+
+[node name="B1" type="Sprite2D" parent="PlayerBullets"]
+position = Vector2(456, 304)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_pbullet")
+
+[node name="B2" type="Sprite2D" parent="PlayerBullets"]
+position = Vector2(496, 300)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_pbullet")
+
+[node name="B3" type="Sprite2D" parent="PlayerBullets"]
+position = Vector2(536, 296)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_pbullet")
+
+[node name="Charged" type="Sprite2D" parent="PlayerBullets"]
+position = Vector2(470, 260)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_pcharged")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Hopper" type="Sprite2D" parent="Enemies"]
+position = Vector2(560, 250)
+texture = ExtResource("9_hopper")
+
+[node name="Soldier" type="Sprite2D" parent="Enemies"]
+position = Vector2(600, 336)
+texture = ExtResource("10_soldier")
+
+[node name="Ballista" type="Sprite2D" parent="Enemies"]
+position = Vector2(656, 192)
+texture = ExtResource("11_ballista")
+
+[node name="Mainspring" type="Sprite2D" parent="Enemies"]
+position = Vector2(296, 168)
+texture = ExtResource("12_boss")
+
+[node name="EnemyBullets" type="Node2D" parent="."]
+
+[node name="Bolt" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(600, 226)
+rotation = 2.6
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_bolt")
+
+[node name="S1" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(560, 330)
+texture = ExtResource("7_ebullet")
+
+[node name="S2" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(524, 320)
+texture = ExtResource("7_ebullet")
+
+[node name="S3" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(530, 346)
+texture = ExtResource("7_ebullet")
+
+[node name="S4" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(488, 338)
+texture = ExtResource("7_ebullet")
+
+[node name="R1" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(352, 168)
+texture = ExtResource("7_ebullet")
+
+[node name="R2" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(336, 208)
+texture = ExtResource("7_ebullet")
+
+[node name="R3" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(296, 224)
+texture = ExtResource("7_ebullet")
+
+[node name="R4" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(256, 208)
+texture = ExtResource("7_ebullet")
+
+[node name="R5" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(240, 168)
+texture = ExtResource("7_ebullet")
+
+[node name="R6" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(256, 128)
+texture = ExtResource("7_ebullet")
+
+[node name="R7" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(296, 112)
+texture = ExtResource("7_ebullet")
+
+[node name="R8" type="Sprite2D" parent="EnemyBullets"]
+position = Vector2(336, 128)
+texture = ExtResource("7_ebullet")

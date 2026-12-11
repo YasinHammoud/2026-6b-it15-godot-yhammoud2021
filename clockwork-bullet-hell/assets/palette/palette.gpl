@@ -1,0 +1,43 @@
+GIMP Palette
+Name: Clockwork Bullet Hell
+Columns: 6
+#
+# Neutrals
+  0   0   0	Outline
+ 53  52  50	Charcoal / stone shadow
+114 104  92	Stone
+ 99  99  99	Steel dark
+143 143 143	Steel
+255 255 255	Shine (added)
+# Brass
+ 52  30  17	Brass deep shadow
+ 75  43  24	Brass shadow
+171 121  63	Brass
+214 154  81	Brass light
+212 168  80	Gold
+226 184 134	Brass shine
+# Wood and floor
+ 97  61  31	Wood dark
+132  89  44	Wood
+148  86  35	Floor dark
+162 114  76	Floor
+184 130  86	Floor light
+# Brick and cloth
+115  47  12	Leather / rust
+137  77  29	Brick dark
+177 100  37	Brick
+ 89 101  81	Moss grey
+# Skin
+250 182 145	Skin
+216 143 114	Skin shadow (added)
+# Enemy bullets (reserved)
+177   0   0	Enemy bullet rim
+255   0   0	Enemy bullet red
+255 132   0	Enemy bullet orange
+255 169  77	Enemy bullet core
+# Player bullets (reserved)
+ 45 116 177	Player bullet rim
+ 66 167 255	Player bullet blue
+ 79  66 255	Charged violet
+132 123 255	Charged light
+169 163 255	Charged core

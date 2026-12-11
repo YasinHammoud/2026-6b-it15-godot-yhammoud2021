@@ -73,6 +73,13 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Move Windlass Ratchet and Cannon Differential out of the treasure and shop pools once their boss pieces drop them
 - [ ] Breakable boss pieces (child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential
 
+## December 2026: art scale
+- [x] Scale test room with Yasin's art at 640x360 and 960x540 (`scenes/dev/scale_test.tscn`) and a 32-colour palette from his PNGs (`assets/palette/`)
+- [ ] Pick the resolution, then write the size table in `assets/README.md`
+- [ ] Put the new player (32x32 canvas), floor and wall tiles into the game; player hitbox and reload bar to match
+- [ ] Redraw the brass pistol (now 32 px, as long as the player is tall) and the blue bullets at their final size
+- [ ] Tile sheets with floor and wall variants: switch `room_base` floor and walls from tiled `Sprite2D` strips to a `TileMapLayer` painted by `RoomWalls` (plus inner walls and cover walls)
+
 ## February 2027: guns
 - [ ] Gun pickups during a run (GDD: 3-4 guns)
 - [ ] 2nd gun
