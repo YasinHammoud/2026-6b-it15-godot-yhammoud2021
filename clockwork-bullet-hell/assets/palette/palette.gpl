@@ -1,6 +1,6 @@
 GIMP Palette
 Name: Clockwork Bullet Hell
-Columns: 6
+Columns: 8
 #
 # Neutrals
   0   0   0	Outline
@@ -30,6 +30,13 @@ Columns: 6
 # Skin
 250 182 145	Skin
 216 143 114	Skin shadow (added)
+# From older art
+239 227 196	Ivory (watch faces)
+ 43  36  32	Umber black
+ 30  30  35	Iron black
+ 56  56  63	Gunmetal
+160 152 142	Pewter
+ 90  50 110	Velvet purple
 # Enemy bullets (reserved)
 177   0   0	Enemy bullet rim
 255   0   0	Enemy bullet red

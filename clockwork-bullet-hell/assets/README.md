@@ -13,19 +13,64 @@ and Godot will pick it up. No code or scene changes are needed.
 
 ## Palette (`assets/palette/`)
 
-32 colours taken from Yasin's own PNGs (player, floor, wall, brass gun, bullets) and tidied:
-near-duplicates merged, two added (`FFFFFF` shine, `D88F72` skin shadow). Rows: neutrals,
-brass, wood and floor, brick and cloth, skin, enemy bullets, player bullets.
+38 colours. 32 come from Yasin's own PNGs (player, floor, wall, brass gun, bullets), tidied:
+near-duplicates merged, two added (`FFFFFF` shine, `D88F72` skin shadow). The "From older art"
+row keeps 6 key colours of the placeholder art (ivory watch faces, umber and iron blacks,
+gunmetal, pewter, velvet purple). Rows: neutrals, brass, wood and floor, brick and cloth, skin,
+older art, enemy bullets, player bullets. Each row has 8 slots; the dark dots are free slots to
+grow into (add a colour to the matching row in `palette.gpl` and `palette.hex`).
 - `palette.gpl`: GIMP palette, loads in Aseprite, GIMP, Krita, Pixelorama, LibreSprite.
 - `palette.hex`: one hex colour per line (Lospec style).
 - `palette_swatch.png`: the swatch, one row per group.
 - The bullet rows are **reserved**: keep those reds/oranges and blues off characters, floors and walls so bullets always pop.
 
+## Size table (decided Dec 2026: 640x360)
+
+The screen stays 640x360 (scaled 2x/3x/4x/6x to 720p/1080p/1440p/4K). Draw new art at these
+sizes and show it at scale 1. Hitboxes are set separately and stay smaller than the art.
+
+| Thing | Canvas | Notes |
+|---|---|---|
+| Tiles (floor, wall) | 16x16 | Everything on the room grid is a multiple of 16. Doors are 32 wide. |
+| Player | 32x32 | Figure about 16 wide and 26 tall, feet near the bottom. Hitbox stays about 6 px radius. |
+| Held gun | 16-20 long, 6-10 high | Pointing right, grip at the left. |
+| Small enemy (hopper, mine, soldier) | 20-24 | About as big as the player or a bit smaller. |
+| Medium enemy (turret, cuckoo, ballista, mortar) | 24-32 | |
+| Big enemy | 32-48 | |
+| Boss | 64-128 | Mainspring and Da Vinci Tank can grow to about 96. |
+| Enemy bullet | 8-12 | Bright, outlined, only the reserved bullet colours. Current 11 px is right. |
+| Player bullet | 6-10 | Lighter centre so it reads on the brown floor. |
+| Long shots (bolt) | up to 16 long | |
+| Pickups | 12-16 | |
+| Props (chest, bench, pedestal, stations) | 24-32 | |
+| Pillars and cover | 16, 32 or 48 per side | Match the wall art. |
+
+## Room tile sheet (`assets/sprites/tiles/`)
+
+Rooms will be painted from one tile sheet so walls don't repeat one texture everywhere.
+Draw `tiles_sheet.png` on the 128x80 template `tiles_template.png` (8x5 slots of 16x16);
+`tiles_template_guide.png` names every slot and `tiles_assembly_guide.png` shows how the pieces
+fit in a room. Paint over the tinted slots; leave spare slots empty.
+
+- **Row 1, floor (F1-F8):** F1 is the main tile and F1-F4 are used most, so keep them calm and
+  without a mark that repeats on a grid. F5-F8 are rare details (crack, grate, gear plate, stain).
+- **Row 2, wall face upper (FACE UP 1-3, end L, end R):** the front of the top wall and of inner
+  walls, seen from the front. Plain bricks, no pipe. The ends are where a face stops at a door.
+- **Row 3, wall face base (BASE pipe 1-2, valve, end L, end R):** the bottom row of a wall face,
+  where it meets the floor. **The pipe goes here only**, so it runs once along the wall's foot.
+- **Row 4, wall top (TOP horiz 1-2, TOP vert 1-2, END left/right/up/down):** the cap of a wall
+  seen from above: the top wall's top edge, the side walls and the bottom wall. The ENDs finish a
+  wall run at a door gap.
+- **Row 5, corners and shadow (CORNER TL/TR/BL/BR, SHADOW under face, SHADOW L/R):** the four
+  outer corners and an optional dark strip on the floor under a wall face and along side walls.
+- A top wall is three tiles high: TOP cap, FACE UP, BASE. Side and bottom walls show only the cap.
+
+Until rooms switch to a TileMapLayer, `rooms/floor_tile.png` and `rooms/wall_tile.png` stay in use.
+
 ## Scale test (`assets/sprites/scale_test/`)
 
-Only used by `scenes/dev/scale_test.tscn` until the resolution is picked: `player.png`
-(32x32 canvas, figure 16x26), `floor_tile.png` and `wall_tile.png` (16x16). The size table
-below gets rewritten once the scale is decided.
+Only used by `scenes/dev/scale_test.tscn`: `player.png` (32x32 canvas, figure 16x26),
+`floor_tile.png` and `wall_tile.png` (16x16), Yasin's first versions.
 
 ## Sprites (`assets/sprites/`)
 
