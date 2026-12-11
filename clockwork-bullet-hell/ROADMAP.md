@@ -76,15 +76,20 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 
 ## February-March 2027: moving clockwork rooms (design in `docs/GDD.md`)
 - [ ] Approve the moving rooms design (hazard list, tower clock, music sync later)
-- [ ] `TowerClock` autoload: stage BPM, beat and bar signals, pauses with the game
-- [ ] First 2 hazards as placed scenes under a room's `Hazards` node: Steam Vent, Pendulum (1-beat telegraph, hurt player and enemies)
+- [x] `TowerClock` autoload: stage BPM, beat and bar signals, pauses with the game
+- [x] First 2 hazards as placed scenes under a room's `Hazards` node: Steam Vent, Pendulum (1-beat telegraph, hurt player and enemies)
+- [ ] Playtest the clock room prototype (room 06 "Pendulum Hall"): beat speed, telegraph readability, damage to enemies
+- [ ] Pendulum readability: the blade swings all the time but only hurts near the bottom; decide (hurt along the whole swing, or a floor mark under the bottom)
+- [ ] Hazard sound cues (warn tick, steam hiss, blade swish) through `AudioManager`
+- [ ] Hazards in the test arena (a placed vent and pendulum, or a dev pick)
 - [ ] Clock Hand and Gear Conveyor
 - [ ] Escapement Gate with its own nav region that turns on while open
-- [ ] `EnemyBrain` steps out of hazard danger in the next beat
-- [ ] Rooms dock: hazards in "Build in open room", checker rules (doors, spawns, safe path at every beat)
-- [ ] 2-3 clock rooms in stage 1, fewer enemies in them
+- [x] `EnemyBrain` steps out of hazard danger in the next beat
+- [x] Room checker: hazards on doors, PlayerSpawn or spawn areas
+- [ ] Rooms dock: hazards in "Build in open room" and the layout preview; checker rule "safe path at every beat"
+- [ ] 2-3 clock rooms in stage 1, fewer enemies in them (1 of 3 done: room 06)
 - [ ] Clock-room challenge used in a watch recipe
-- [ ] Hazard art spec in `assets/README.md`, then hazard sprites in the April art pass
+- [ ] Hazard art spec in `assets/README.md`, then hazard sprites in the April art pass (the prototype reuses mine, puff, cog and bolt PNGs; the vent grate looks like the mine's blast circle)
 - [ ] (May, only once real music exists) music written to the stage BPM, tower clock follows the music position
 
 ## March 2027: stage 2
