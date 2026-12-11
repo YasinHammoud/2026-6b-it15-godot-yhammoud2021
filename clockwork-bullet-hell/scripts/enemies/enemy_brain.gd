@@ -19,6 +19,8 @@ const CORNER_REACHED: float = 4.0
 const FEEL_AHEAD: float = 28.0
 ## A path whose next corner is this close to the straight line (cos ~5°) counts as straight.
 const STRAIGHT_DOT: float = 0.996
+## Extra distance kept from a hazard's danger area (about an enemy's body radius).
+const HAZARD_MARGIN: float = 10.0
 
 ## True while nothing solid is between the enemy and the player.
 var has_line_of_sight: bool = true
@@ -70,6 +72,9 @@ func tick(delta: float, player: Node2D) -> void:
 func desired_velocity(player: Node2D) -> Vector2:
 	if _data.move_speed <= 0.0:
 		return Vector2.ZERO
+	var escape: Vector2 = _hazard_escape()
+	if escape != Vector2.ZERO:
+		return escape * _data.move_speed
 	if _dodge_timer > 0.0:
 		return _dodge_velocity
 	_try_dodge()
@@ -161,6 +166,17 @@ func _try_dodge() -> void:
 			_dodge_velocity = side.normalized() * _data.dodge_speed
 			_dodge_timer = DODGE_TIME
 		return
+
+
+## Direction out of a room hazard (Hazard) that will hurt this spot within the next beat,
+## or zero when the spot is safe.
+func _hazard_escape() -> Vector2:
+	var pos: Vector2 = _enemy.global_position
+	for hazard: Hazard in _enemy.get_tree().get_nodes_in_group(&"hazards"):
+		if hazard.is_dangerous_soon(pos, HAZARD_MARGIN):
+			var away: Vector2 = pos - hazard.danger_center()
+			return away.normalized() if away.length() > 0.5 else Vector2.RIGHT.rotated(randf() * TAU)
+	return Vector2.ZERO
 
 
 func _hit_wall() -> bool:

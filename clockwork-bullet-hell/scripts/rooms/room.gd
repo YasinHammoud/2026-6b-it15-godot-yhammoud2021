@@ -80,6 +80,8 @@ func prepare(rng: RandomNumberGenerator) -> void:
 ## Only the current room runs; the others are paused (but still visible in the editor).
 func set_active(active: bool) -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	if active:
+		TowerClock.restart()  # hazards start on a fresh beat with a calm lead-in
 	if active and not _started:
 		_start()
 

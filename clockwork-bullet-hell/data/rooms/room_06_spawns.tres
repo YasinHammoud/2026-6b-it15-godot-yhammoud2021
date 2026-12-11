@@ -34,7 +34,7 @@ max_per_wave = 1
 
 [resource]
 script = ExtResource("1_spawns")
-min_enemies = 3
-max_enemies = 5
+min_enemies = 2
+max_enemies = 4
 waves = 2
 rules = Array[ExtResource("2_rule")]([SubResource("Rule_H"), SubResource("Rule_T"), SubResource("Rule_M"), SubResource("Rule_S"), SubResource("Rule_W")])

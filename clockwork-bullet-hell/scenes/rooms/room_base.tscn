@@ -159,6 +159,8 @@ position = Vector2(320, 316)
 [node name="Navigation" type="NavigationRegion2D" parent="."]
 script = ExtResource("6_nav")
 
+[node name="Hazards" type="Node2D" parent="."]
+
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="SpawnAreas" type="Node2D" parent="."]
