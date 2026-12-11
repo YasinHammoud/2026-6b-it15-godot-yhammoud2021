@@ -134,6 +134,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 ## May 2027: audio, balance, menus
 - [ ] Final sound effects
 - [ ] Music: menu, stage, boss
+- [ ] Stop the `Music` player on quit (Godot reports `theme.wav` still in use at exit; harmless)
 - [ ] Balance pass: enemy HP, damage, spawn counts, watch costs
 - [ ] Difficulty curve over the run
 - [ ] Tutorial or controls screen for first-time players
