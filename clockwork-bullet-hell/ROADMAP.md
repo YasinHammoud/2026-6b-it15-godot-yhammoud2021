@@ -129,7 +129,8 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Fitting icons (6) and slot frames on the wristwatch HUD
 - [x] Bullets: player (normal + charged), enemy, ballista bolt; brass pistol (start gun) sprite
 - [ ] Effects (death puff, pickup flash, mine blast, watch bursts)
-- [ ] Playtest the bullet size (art shown at half scale, about 7-8 px) and the 32 px brass pistol next to the 16 px player
+- [ ] Playtest the bullet size (player bullets shown at half scale, about 7-8 px)
+- [ ] Redraw the brass pistol at about 16x10 (the 32x21 art is shown at half scale for now), then set its Sprite2D scale to 1 and the Muzzle to the new right edge
 - [ ] Room tiles: floors, walls, doors, pillars, cover walls
 - [ ] Pickups, watch icons, wristwatch HUD art
 - [ ] Menu and UI art, title screen
