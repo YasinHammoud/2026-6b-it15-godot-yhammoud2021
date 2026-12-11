@@ -17,6 +17,7 @@ fan_spread_degrees = 24.0
 [resource]
 script = ExtResource("1_enemy")
 display_name = "Spring Hopper"
+size_class = 0
 max_hp = 6
 spin_speed = 0.0
 move_speed = 75.0

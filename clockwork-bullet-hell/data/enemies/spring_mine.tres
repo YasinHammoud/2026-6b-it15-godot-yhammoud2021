@@ -14,6 +14,7 @@ ring_count = 8
 [resource]
 script = ExtResource("1_enemy")
 display_name = "Spring Mine"
+size_class = 0
 max_hp = 5
 score = 80
 drop_chance = 0.15

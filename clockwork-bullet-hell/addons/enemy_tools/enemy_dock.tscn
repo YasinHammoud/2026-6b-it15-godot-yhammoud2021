@@ -1,0 +1,305 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/enemy_tools/enemy_dock.gd" id="1_dock"]
+[ext_resource type="Script" path="res://addons/enemy_tools/enemy_preview.gd" id="2_preview"]
+
+[node name="Enemies" type="VBoxContainer"]
+custom_minimum_size = Vector2(220, 0)
+script = ExtResource("1_dock")
+
+[node name="NewLabel" type="Label" parent="."]
+text = "New enemy"
+
+[node name="Form" type="GridContainer" parent="."]
+columns = 2
+
+[node name="NameLabel" type="Label" parent="Form"]
+text = "Name"
+
+[node name="Name" type="LineEdit" parent="Form"]
+size_flags_horizontal = 3
+placeholder_text = "Tin Beetle"
+
+[node name="SizeLabel" type="Label" parent="Form"]
+text = "Size"
+
+[node name="Size" type="OptionButton" parent="Form"]
+size_flags_horizontal = 3
+
+[node name="HitboxLabel" type="Label" parent="Form"]
+text = "Hitbox radius"
+
+[node name="Hitbox" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 1
+max_value = 40
+step = 1
+value = 7
+suffix = "px"
+
+[node name="MoveLabel" type="Label" parent="Form"]
+text = "Movement"
+
+[node name="Move" type="OptionButton" parent="Form"]
+size_flags_horizontal = 3
+
+[node name="SpeedLabel" type="Label" parent="Form"]
+text = "Speed"
+
+[node name="Speed" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 0
+max_value = 200
+step = 1
+value = 32
+suffix = "px/s"
+
+[node name="KeepLabel" type="Label" parent="Form"]
+text = "Keep distance"
+
+[node name="Keep" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 0
+max_value = 400
+step = 5
+value = 110
+suffix = "px"
+
+[node name="AttackLabel" type="Label" parent="Form"]
+text = "Attack"
+
+[node name="Attack" type="OptionButton" parent="Form"]
+size_flags_horizontal = 3
+
+[node name="PatternLabel" type="Label" parent="Form"]
+text = "Pattern"
+
+[node name="Pattern" type="OptionButton" parent="Form"]
+size_flags_horizontal = 3
+tooltip_text = "Shooters fire their patterns in a loop. Other attacks use a fixed pattern."
+
+[node name="Pattern2Label" type="Label" parent="Form"]
+text = "Then"
+
+[node name="Pattern2" type="OptionButton" parent="Form"]
+size_flags_horizontal = 3
+
+[node name="CountLabel" type="Label" parent="Form"]
+text = "Count"
+
+[node name="Count" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+tooltip_text = "Bullets in the pattern (ring, spiral shots, fan, cannons or salvo shots)."
+min_value = 1
+max_value = 40
+step = 1
+value = 5
+
+[node name="SpreadLabel" type="Label" parent="Form"]
+text = "Fan spread"
+
+[node name="Spread" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 0
+max_value = 360
+step = 1
+value = 40
+suffix = "deg"
+
+[node name="BulletSpeedLabel" type="Label" parent="Form"]
+text = "Bullet speed"
+
+[node name="BulletSpeed" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 20
+max_value = 600
+step = 1
+value = 110
+suffix = "px/s"
+
+[node name="IntervalLabel" type="Label" parent="Form"]
+text = "Fire every"
+
+[node name="Interval" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+tooltip_text = "Shooters only: pause between two patterns."
+min_value = 0.1
+max_value = 10
+step = 0.05
+value = 1.6
+suffix = "s"
+
+[node name="DamageLabel" type="Label" parent="Form"]
+text = "Damage"
+
+[node name="Damage" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 1
+max_value = 6
+step = 1
+value = 1
+suffix = "ticks"
+
+[node name="LeadLabel" type="Label" parent="Form"]
+text = "Lead target"
+
+[node name="Lead" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+tooltip_text = "Aimed shots aim ahead of a moving player (0-1)."
+min_value = 0
+max_value = 1
+step = 0.05
+value = 0
+
+[node name="WindupLabel" type="Label" parent="Form"]
+text = "Wind-up"
+
+[node name="Windup" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+tooltip_text = "Timed attacks only (burst, popout, sniper, mine)."
+min_value = 0.1
+max_value = 3
+step = 0.05
+value = 0.8
+suffix = "s"
+
+[node name="CooldownLabel" type="Label" parent="Form"]
+text = "Cooldown"
+
+[node name="Cooldown" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+tooltip_text = "Timed attacks only."
+min_value = 0.2
+max_value = 8
+step = 0.1
+value = 2
+suffix = "s"
+
+[node name="HpLabel" type="Label" parent="Form"]
+text = "HP"
+
+[node name="Hp" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 1
+max_value = 200
+step = 1
+value = 10
+
+[node name="ScoreLabel" type="Label" parent="Form"]
+text = "Score"
+
+[node name="Score" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 0
+max_value = 1000
+step = 10
+value = 100
+
+[node name="CogsLabel" type="Label" parent="Form"]
+text = "Cogs"
+
+[node name="Cogs" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 0
+max_value = 10
+step = 1
+value = 1
+
+[node name="DropLabel" type="Label" parent="Form"]
+text = "Drop chance"
+
+[node name="Drop" type="SpinBox" parent="Form"]
+size_flags_horizontal = 3
+min_value = 0
+max_value = 1
+step = 0.05
+value = 0.2
+
+[node name="SpriteLabel" type="Label" parent="."]
+text = "Sprite (empty = assets/sprites/enemies/<name>.png, else a placeholder)"
+autowrap_mode = 3
+
+[node name="SpriteRow" type="HBoxContainer" parent="."]
+
+[node name="Sprite" type="LineEdit" parent="SpriteRow"]
+size_flags_horizontal = 3
+placeholder_text = "res://assets/sprites/enemies/..."
+
+[node name="Pick" type="Button" parent="SpriteRow"]
+text = "PNG..."
+
+[node name="About" type="Label" parent="."]
+theme_override_font_sizes/font_size = 11
+autowrap_mode = 3
+
+[node name="Preview" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 170)
+script = ExtResource("2_preview")
+
+[node name="Legend" type="Label" parent="."]
+theme_override_font_sizes/font_size = 11
+text = "3x · grey boxes: size class range · green: hitbox · red: where the first pattern's bullets go · blue: player"
+autowrap_mode = 3
+
+[node name="RoomsLabel" type="Label" parent="."]
+text = "Spawns in rooms (Ctrl+click for several)"
+
+[node name="Rooms" type="ItemList" parent="."]
+custom_minimum_size = Vector2(0, 110)
+select_mode = 1
+max_columns = 3
+same_column_width = true
+
+[node name="Spawn" type="HBoxContainer" parent="."]
+
+[node name="WeightLabel" type="Label" parent="Spawn"]
+text = "Weight"
+
+[node name="Weight" type="SpinBox" parent="Spawn"]
+tooltip_text = "How likely it is picked compared to the room's other enemies (1 = like them)."
+max_value = 5.0
+step = 0.1
+value = 1.0
+
+[node name="MaxLabel" type="Label" parent="Spawn"]
+text = "Max/wave"
+
+[node name="Max" type="SpinBox" parent="Spawn"]
+tooltip_text = "Most of it in one wave (0 = no limit)."
+max_value = 10.0
+value = 2.0
+
+[node name="AddToArena" type="CheckBox" parent="."]
+button_pressed = true
+text = "Add to the test arena list"
+
+[node name="Create" type="Button" parent="."]
+text = "Create enemy"
+
+[node name="HSeparator" type="HSeparator" parent="."]
+
+[node name="CheckLabel" type="Label" parent="."]
+text = "Check"
+
+[node name="CheckButtons" type="HBoxContainer" parent="."]
+
+[node name="CheckOpen" type="Button" parent="CheckButtons"]
+size_flags_horizontal = 3
+tooltip_text = "Checks the enemy scene open in the editor, unsaved changes included."
+text = "Open enemy"
+
+[node name="CheckAll" type="Button" parent="CheckButtons"]
+size_flags_horizontal = 3
+tooltip_text = "Checks every enemy scene in scenes/enemies/."
+text = "All enemies"
+
+[node name="Results" type="ItemList" parent="."]
+custom_minimum_size = Vector2(0, 160)
+size_flags_vertical = 3
+tooltip_text = "Double-click a line to open the enemy and select the node."
+
+[node name="SpriteDialog" type="FileDialog" parent="."]
+title = "Pick the enemy's PNG"
+file_mode = 0
+root_subfolder = "assets/sprites/enemies"
+filters = PackedStringArray("*.png")

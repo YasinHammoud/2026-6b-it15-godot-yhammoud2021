@@ -16,6 +16,7 @@ salvo_interval = 0.12
 [resource]
 script = ExtResource("1_enemy")
 display_name = "Wind-up Soldier"
+size_class = 0
 max_hp = 12
 score = 120
 cogs = 2

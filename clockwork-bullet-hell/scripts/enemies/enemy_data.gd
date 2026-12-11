@@ -2,7 +2,12 @@ class_name EnemyData
 extends Resource
 ## Tunable numbers for one enemy type. New enemies = new .tres in data/enemies/.
 
+## Art size from the size table in assets/README.md: SMALL 20-24 px, MEDIUM 24-32, BIG 32-48.
+## The enemy checker (addons/enemy_tools) compares the Body sprite with it.
+enum SizeClass { SMALL, MEDIUM, BIG }
+
 @export var display_name: String = "Cog Turret"
+@export var size_class: SizeClass = SizeClass.MEDIUM
 @export var max_hp: int = 15
 ## Points added to the score when it dies.
 @export var score: int = 100
