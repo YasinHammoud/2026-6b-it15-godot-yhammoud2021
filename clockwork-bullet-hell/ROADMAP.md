@@ -92,7 +92,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Escapement Gate with its own nav region that turns on while open
 - [x] `EnemyBrain` steps out of hazard danger in the next beat
 - [x] Room checker: hazards on doors, PlayerSpawn or spawn areas
-- [ ] Rooms dock: hazards in "Build in open room" and the layout preview; checker rule "safe path at every moment of the cycle"
+- [x] Pendulums in a room swing only in step or mirrored (`opposite`), checker warns otherwise; dev test `hazard_sync_test.gd`
+- [ ] Rooms dock: hazards in "Build in open room" and the layout preview; checker rule "safe path at every moment of the cycle" and "the hazard really blocks the route" (a pendulum hung along a corridor or a vent narrower than its gap can be walked past)
 - [x] 2-3 clock rooms in stage 1 with narrow spaces, fewer enemies in them (06 with a divider wall, 12 corridor, 13 lane)
 - [x] Treasure room variant with the chest behind hazards (`treasure_gauntlet.tscn`, "Guarded Vault")
 - [ ] Room checker: check that props (chest, fitting offer) are reachable, not only doors and spawn areas
