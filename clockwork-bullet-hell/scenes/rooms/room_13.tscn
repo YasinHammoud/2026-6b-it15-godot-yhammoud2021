@@ -17,41 +17,41 @@ title = "STEAM LANE"
 spawns = ExtResource("2_spawns")
 
 [node name="Walls" parent="."]
-size = Vector2(640, 704)
+size = Vector2(640, 736)
 doors = 3
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(320, 56)
+position = Vector2(320, 88)
 
 [node name="LeftBlock" parent="Obstacles" instance=ExtResource("4_wall")]
-position = Vector2(156, 352)
+position = Vector2(156, 384)
 size = Vector2(280, 352)
 
 [node name="RightBlock" parent="Obstacles" instance=ExtResource("4_wall")]
-position = Vector2(484, 352)
+position = Vector2(484, 384)
 size = Vector2(280, 352)
 
 [node name="Vent1" parent="Hazards" instance=ExtResource("5_vent")]
-position = Vector2(320, 220)
+position = Vector2(320, 252)
 every_n_beats = 4
 
 [node name="Vent2" parent="Hazards" instance=ExtResource("5_vent")]
-position = Vector2(320, 300)
+position = Vector2(320, 332)
 every_n_beats = 4
 beat_offset = 1
 
 [node name="Vent3" parent="Hazards" instance=ExtResource("5_vent")]
-position = Vector2(320, 380)
+position = Vector2(320, 412)
 every_n_beats = 4
 beat_offset = 2
 
 [node name="Vent4" parent="Hazards" instance=ExtResource("5_vent")]
-position = Vector2(320, 460)
+position = Vector2(320, 492)
 every_n_beats = 4
 beat_offset = 3
 
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
-position = Vector2(320, 95)
+position = Vector2(320, 127)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -62,7 +62,7 @@ script = ExtResource("3_area")
 shape = SubResource("Rect_area1")
 
 [node name="Area2" type="Area2D" parent="SpawnAreas"]
-position = Vector2(320, 609)
+position = Vector2(320, 641)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

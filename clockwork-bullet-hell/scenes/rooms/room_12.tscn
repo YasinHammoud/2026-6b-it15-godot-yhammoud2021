@@ -17,41 +17,41 @@ title = "PENDULUM CORRIDOR"
 spawns = ExtResource("2_spawns")
 
 [node name="Walls" parent="."]
-size = Vector2(960, 384)
+size = Vector2(960, 416)
 doors = 12
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(56, 192)
+position = Vector2(56, 224)
 
 [node name="TopBlock" parent="Obstacles" instance=ExtResource("4_wall")]
-position = Vector2(480, 88)
+position = Vector2(480, 120)
 size = Vector2(480, 144)
 
 [node name="BottomBlock" parent="Obstacles" instance=ExtResource("4_wall")]
-position = Vector2(480, 296)
+position = Vector2(480, 328)
 size = Vector2(480, 144)
 
 [node name="Pendulum1" parent="Hazards" instance=ExtResource("5_pendulum")]
-position = Vector2(304, 192)
+position = Vector2(304, 224)
 rotation = -1.5707964
 active_beats = 0.6
 danger_radius = 32.0
 
 [node name="Pendulum2" parent="Hazards" instance=ExtResource("5_pendulum")]
-position = Vector2(424, 192)
+position = Vector2(424, 224)
 rotation = -1.5707964
 opposite = true
 active_beats = 0.6
 danger_radius = 32.0
 
 [node name="Pendulum3" parent="Hazards" instance=ExtResource("5_pendulum")]
-position = Vector2(544, 192)
+position = Vector2(544, 224)
 rotation = -1.5707964
 active_beats = 0.6
 danger_radius = 32.0
 
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
-position = Vector2(128, 192)
+position = Vector2(128, 224)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -62,7 +62,7 @@ script = ExtResource("3_area")
 shape = SubResource("Rect_area1")
 
 [node name="Area2" type="Area2D" parent="SpawnAreas"]
-position = Vector2(832, 192)
+position = Vector2(832, 224)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

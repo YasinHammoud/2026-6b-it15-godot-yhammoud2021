@@ -71,9 +71,9 @@ func _add_content(kind: String, size: Vector2, p: Dictionary) -> void:
 	var c := (size / 2.0).round()
 	match kind:
 		"fight":
-			_subs.append('[sub_resource type="RectangleShape2D" id="Rect_area1"]\nsize = %s' % _vec(size - Vector2.ONE * (RoomWalls.THICKNESS + SPAWN_MARGIN) * 2.0))
+			_subs.append('[sub_resource type="RectangleShape2D" id="Rect_area1"]\nsize = %s' % _vec(spawn_area_rect(size).size))
 			var script := _res("Script", "res://scripts/rooms/spawn_area.gd", "3_area")
-			_nodes.append('[node name="Area1" type="Area2D" parent="SpawnAreas"]\nposition = %s\ncollision_layer = 0\ncollision_mask = 0\nmonitoring = false\nmonitorable = false\nscript = ExtResource("%s")' % [_vec(c), script])
+			_nodes.append('[node name="Area1" type="Area2D" parent="SpawnAreas"]\nposition = %s\ncollision_layer = 0\ncollision_mask = 0\nmonitoring = false\nmonitorable = false\nscript = ExtResource("%s")' % [_vec(spawn_area_rect(size).get_center()), script])
 			_nodes.append('[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]\nshape = SubResource("Rect_area1")')
 		"boss":
 			var boss_path: String = p.get("boss_scene", "")
@@ -122,9 +122,13 @@ func _copy_spawns(template: String, path: String) -> String:
 	return ""
 
 
-## The SpawnArea a new fight room starts with (room-local).
+## The SpawnArea a new fight room starts with (room-local): the floor inside the walls
+## (the top wall is 3 tiles high) less SPAWN_MARGIN on every side.
 static func spawn_area_rect(size: Vector2) -> Rect2:
-	return Rect2(Vector2.ONE * (RoomWalls.THICKNESS + SPAWN_MARGIN), size - Vector2.ONE * (RoomWalls.THICKNESS + SPAWN_MARGIN) * 2.0)
+	var t := RoomWalls.THICKNESS
+	var top := RoomWalls.TOP_THICKNESS
+	return Rect2(Vector2(t, top) + Vector2.ONE * SPAWN_MARGIN,
+		size - Vector2(t * 2.0, top + t) - Vector2.ONE * SPAWN_MARGIN * 2.0)
 
 
 ## Where props go: [[name, position]] for treasure, rest, shop and boss rooms.
@@ -146,9 +150,15 @@ static func spawn_point(size: Vector2, doors: int) -> Vector2:
 	var c := (size / 2.0).round()
 	for side: int in [RoomWalls.WallSide.BOTTOM, RoomWalls.WallSide.LEFT, RoomWalls.WallSide.RIGHT, RoomWalls.WallSide.TOP]:
 		if doors & RoomWalls.bit(side):
-			return [Vector2(c.x, SPAWN_INSET), Vector2(c.x, size.y - SPAWN_INSET),
-				Vector2(SPAWN_INSET, c.y), Vector2(size.x - SPAWN_INSET, c.y)][side]
+			return [Vector2(c.x, RoomWalls.TOP_THICKNESS - RoomWalls.THICKNESS + SPAWN_INSET), Vector2(c.x, size.y - SPAWN_INSET),
+				Vector2(SPAWN_INSET, _side_door_y(size)), Vector2(size.x - SPAWN_INSET, _side_door_y(size))][side]
 	return c
+
+
+## Height of a side door with door_at 0.5 (like RoomWalls: the middle of the wall below the top wall).
+static func _side_door_y(size: Vector2) -> float:
+	var top := RoomWalls.TOP_THICKNESS
+	return roundf((top + (size.y - top - RoomWalls.THICKNESS) / 2.0) / 16.0) * 16.0
 
 
 func _res(type: String, path: String, id: String) -> String:

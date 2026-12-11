@@ -9,16 +9,16 @@
 map_icon = ExtResource("mm_icon")
 
 [node name="Walls" parent="."]
-size = Vector2(832, 560)
+size = Vector2(832, 592)
 doors = 15
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(416, 520)
+position = Vector2(416, 552)
 
 [node name="Mainspring" parent="Enemies" instance=ExtResource("2_boss")]
-position = Vector2(416, 156)
+position = Vector2(416, 188)
 
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Lift" parent="Props" instance=ExtResource("3_lift")]
-position = Vector2(416, 320)
+position = Vector2(416, 352)

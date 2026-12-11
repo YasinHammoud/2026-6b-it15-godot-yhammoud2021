@@ -19,31 +19,31 @@ map_icon = ExtResource("mm_icon")
 title = "TREASURE VAULT"
 
 [node name="Walls" parent="."]
-size = Vector2(704, 400)
+size = Vector2(704, 432)
 doors = 15
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(352, 350)
+position = Vector2(352, 382)
 
 [node name="Pillar1" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(160, 128)
+position = Vector2(160, 160)
 
 [node name="Pillar2" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(544, 128)
+position = Vector2(544, 160)
 
 [node name="Pillar3" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(160, 272)
+position = Vector2(160, 304)
 
 [node name="Pillar4" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(544, 272)
+position = Vector2(544, 304)
 
 [node name="Props" type="Node2D" parent="."]
 
 [node name="TreasureChest" parent="Props" instance=ExtResource("2_chest")]
-position = Vector2(352, 176)
+position = Vector2(352, 208)
 
 [node name="FittingOffer" type="Node2D" parent="Props"]
-position = Vector2(352, 250)
+position = Vector2(352, 282)
 script = ExtResource("11_offer")
 pool = Array[ExtResource("17_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown"), ExtResource("18_ratchet"), ExtResource("19_diff")])
 

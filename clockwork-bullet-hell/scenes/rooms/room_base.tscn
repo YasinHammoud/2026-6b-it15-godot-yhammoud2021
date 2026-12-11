@@ -1,19 +1,18 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/rooms/room.gd" id="1_room"]
-[ext_resource type="Texture2D" path="res://assets/sprites/rooms/floor_tile.png" id="2_floor"]
-[ext_resource type="Texture2D" path="res://assets/sprites/rooms/wall_tile.png" id="3_wall"]
+[ext_resource type="TileSet" path="res://scenes/rooms/room_tileset.tres" id="2_tiles"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="4_door"]
 [ext_resource type="Script" path="res://scripts/rooms/room_walls.gd" id="5_walls"]
 [ext_resource type="Script" path="res://scripts/rooms/room_navigation.gd" id="6_nav"]
 
 [sub_resource type="RectangleShape2D" id="Rect_TopA"]
 resource_local_to_scene = true
-size = Vector2(304, 16)
+size = Vector2(304, 48)
 
 [sub_resource type="RectangleShape2D" id="Rect_TopB"]
 resource_local_to_scene = true
-size = Vector2(304, 16)
+size = Vector2(304, 48)
 
 [sub_resource type="RectangleShape2D" id="Rect_BottomA"]
 resource_local_to_scene = true
@@ -25,130 +24,88 @@ size = Vector2(320, 16)
 
 [sub_resource type="RectangleShape2D" id="Rect_LeftA"]
 resource_local_to_scene = true
-size = Vector2(16, 180)
+size = Vector2(16, 192)
 
 [sub_resource type="RectangleShape2D" id="Rect_LeftB"]
 resource_local_to_scene = true
-size = Vector2(16, 180)
+size = Vector2(16, 144)
 
 [sub_resource type="RectangleShape2D" id="Rect_RightA"]
 resource_local_to_scene = true
-size = Vector2(16, 180)
+size = Vector2(16, 192)
 
 [sub_resource type="RectangleShape2D" id="Rect_RightB"]
 resource_local_to_scene = true
-size = Vector2(16, 180)
+size = Vector2(16, 144)
 
 [node name="RoomBase" type="Node2D"]
 script = ExtResource("1_room")
 
-[node name="Floor" type="Sprite2D" parent="."]
+[node name="Floor" type="TileMapLayer" parent="."]
 z_index = -10
-texture_repeat = 2
-texture = ExtResource("2_floor")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 640, 360)
+tile_set = ExtResource("2_tiles")
+
+[node name="Shade" type="TileMapLayer" parent="Floor"]
+tile_set = ExtResource("2_tiles")
+
+[node name="Decor" type="TileMapLayer" parent="Floor"]
+tile_set = ExtResource("2_tiles")
 
 [node name="Walls" type="StaticBody2D" parent="."]
 collision_mask = 0
 script = ExtResource("5_walls")
 
+[node name="Tiles" type="TileMapLayer" parent="Walls"]
+z_index = -5
+tile_set = ExtResource("2_tiles")
+
 [node name="TopA" type="CollisionShape2D" parent="Walls"]
-position = Vector2(152, 8)
+position = Vector2(152, 24)
 shape = SubResource("Rect_TopA")
 
-[node name="Sprite2D" type="Sprite2D" parent="Walls/TopA"]
-texture_repeat = 2
-texture = ExtResource("3_wall")
-region_enabled = true
-region_rect = Rect2(0, 0, 304, 16)
-
 [node name="TopB" type="CollisionShape2D" parent="Walls"]
-position = Vector2(488, 8)
+position = Vector2(488, 24)
 shape = SubResource("Rect_TopB")
 
-[node name="Sprite2D" type="Sprite2D" parent="Walls/TopB"]
-texture_repeat = 2
-texture = ExtResource("3_wall")
-region_enabled = true
-region_rect = Rect2(0, 0, 304, 16)
-
 [node name="BottomA" type="CollisionShape2D" parent="Walls"]
-position = Vector2(160, 352)
+position = Vector2(160, 360)
 shape = SubResource("Rect_BottomA")
 
-[node name="Sprite2D" type="Sprite2D" parent="Walls/BottomA"]
-texture_repeat = 2
-texture = ExtResource("3_wall")
-region_enabled = true
-region_rect = Rect2(0, 0, 320, 16)
-
 [node name="BottomB" type="CollisionShape2D" parent="Walls"]
-position = Vector2(480, 352)
+position = Vector2(480, 360)
 shape = SubResource("Rect_BottomB")
 
-[node name="Sprite2D" type="Sprite2D" parent="Walls/BottomB"]
-texture_repeat = 2
-texture = ExtResource("3_wall")
-region_enabled = true
-region_rect = Rect2(0, 0, 320, 16)
-
 [node name="LeftA" type="CollisionShape2D" parent="Walls"]
-position = Vector2(8, 90)
+position = Vector2(8, 96)
 shape = SubResource("Rect_LeftA")
 
-[node name="Sprite2D" type="Sprite2D" parent="Walls/LeftA"]
-texture_repeat = 2
-texture = ExtResource("3_wall")
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 180)
-
 [node name="LeftB" type="CollisionShape2D" parent="Walls"]
-position = Vector2(8, 270)
+position = Vector2(8, 296)
 shape = SubResource("Rect_LeftB")
 
-[node name="Sprite2D" type="Sprite2D" parent="Walls/LeftB"]
-texture_repeat = 2
-texture = ExtResource("3_wall")
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 180)
-
 [node name="RightA" type="CollisionShape2D" parent="Walls"]
-position = Vector2(632, 90)
+position = Vector2(632, 96)
 shape = SubResource("Rect_RightA")
 
-[node name="Sprite2D" type="Sprite2D" parent="Walls/RightA"]
-texture_repeat = 2
-texture = ExtResource("3_wall")
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 180)
-
 [node name="RightB" type="CollisionShape2D" parent="Walls"]
-position = Vector2(632, 270)
+position = Vector2(632, 296)
 shape = SubResource("Rect_RightB")
-
-[node name="Sprite2D" type="Sprite2D" parent="Walls/RightB"]
-texture_repeat = 2
-texture = ExtResource("3_wall")
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 180)
 
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Top" parent="Doors" instance=ExtResource("4_door")]
-position = Vector2(320, 8)
+position = Vector2(320, 40)
 
 [node name="Bottom" parent="Doors" instance=ExtResource("4_door")]
-position = Vector2(320, 352)
+position = Vector2(320, 360)
 rotation = 3.1415927
 
 [node name="Left" parent="Doors" instance=ExtResource("4_door")]
-position = Vector2(8, 180)
+position = Vector2(8, 208)
 rotation = -1.5707964
 
 [node name="Right" parent="Doors" instance=ExtResource("4_door")]
-position = Vector2(632, 180)
+position = Vector2(632, 208)
 rotation = 1.5707964
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]

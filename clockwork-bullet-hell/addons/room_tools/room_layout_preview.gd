@@ -23,7 +23,7 @@ const GHOST := Color(1, 1, 1, 0.35)
 const SNAP := 8.0
 
 ## Size of the piece the dock would add (for the ghost under the mouse).
-var ghost_size := Vector2(24, 24)
+var ghost_size := Vector2(32, 32)
 var _room: Node
 var _mouse := Vector2(-1, -1)
 var _scale := 1.0
@@ -72,7 +72,7 @@ func _draw() -> void:
 		draw_rect(_px(a.rect), SPAWN_AREA)
 	for side in geo.door_sides():
 		var across := Vector2(t, RoomWalls.DOOR_WIDTH) if side >= 2 else Vector2(RoomWalls.DOOR_WIDTH, t)
-		draw_rect(_px(Rect2(walls.door_point(side) - across / 2.0, across)), DOOR)
+		draw_rect(_px(Rect2(walls.door_point(side) - across / 2.0, across)), DOOR)  # the door sits at the floor end of the gap
 		var clear := geo.door_clearance(side)
 		var blocked := geo.obstacles.any(func(o: Dictionary) -> bool: return (o.rect as Rect2).intersects(clear))
 		draw_rect(_px(clear), KEEP_FREE, blocked, 1.0)
@@ -88,7 +88,8 @@ func _draw() -> void:
 	if spawn:
 		draw_circle(_pt(geo.local_xform(spawn).origin), 3.0, PLAYER)
 	if _mouse.x >= 0.0:
-		draw_rect(_px(Rect2(to_room(_mouse) - ghost_size / 2.0, ghost_size)), GHOST, false, 1.0)
+		var at: Vector2 = (to_room(_mouse) - ghost_size / 2.0).snapped(Vector2(16, 16))  # like RoomBuilder.on_grid
+		draw_rect(_px(Rect2(at, ghost_size)), GHOST, false, 1.0)
 
 
 func _px(r: Rect2) -> Rect2:

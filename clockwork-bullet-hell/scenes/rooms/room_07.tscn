@@ -17,40 +17,40 @@ size = Vector2(840, 311)
 spawns = ExtResource("20_spawns")
 
 [node name="Walls" parent="."]
-size = Vector2(960, 560)
+size = Vector2(960, 592)
 doors = 13
 door_at_left = 0.35
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(900, 500)
+position = Vector2(900, 532)
 
 [node name="Pillar1" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(240, 171)
+position = Vector2(240, 203)
 
 [node name="Pillar2" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(420, 171)
+position = Vector2(420, 203)
 
 [node name="Pillar3" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(600, 171)
+position = Vector2(600, 203)
 
 [node name="Pillar4" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(780, 171)
+position = Vector2(780, 203)
 
 [node name="Pillar5" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(330, 311)
+position = Vector2(330, 343)
 
 [node name="Pillar6" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(630, 311)
+position = Vector2(630, 343)
 
 [node name="Pillar7" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(480, 389)
+position = Vector2(480, 421)
 
 [node name="SealedCase" parent="." instance=ExtResource("9_case")]
-position = Vector2(480, 426)
+position = Vector2(480, 458)
 unlock = ExtResource("10_gearheart")
 
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
-position = Vector2(480, 233)
+position = Vector2(480, 265)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

@@ -23,42 +23,42 @@ title = "PENDULUM HALL"
 spawns = ExtResource("20_spawns")
 
 [node name="Walls" parent="."]
-size = Vector2(1120, 640)
+size = Vector2(1120, 672)
 doors = 15
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(80, 320)
+position = Vector2(80, 352)
 
 [node name="DividerTop" parent="Obstacles" instance=ExtResource("32_wall")]
-position = Vector2(400, 102)
+position = Vector2(400, 134)
 size = Vector2(16, 172)
 
 [node name="DividerMiddle" parent="Obstacles" instance=ExtResource("32_wall")]
-position = Vector2(400, 320)
+position = Vector2(400, 352)
 size = Vector2(16, 136)
 
 [node name="DividerBottom" parent="Obstacles" instance=ExtResource("32_wall")]
-position = Vector2(400, 538)
+position = Vector2(400, 570)
 size = Vector2(16, 172)
 
 [node name="PendulumNorth" parent="Hazards" instance=ExtResource("30_pendulum")]
-position = Vector2(344, 220)
+position = Vector2(344, 252)
 rotation = -1.5707964
 active_beats = 0.6
 danger_radius = 32.0
 
 [node name="PendulumSouth" parent="Hazards" instance=ExtResource("30_pendulum")]
-position = Vector2(344, 420)
+position = Vector2(344, 452)
 rotation = -1.5707964
 opposite = true
 active_beats = 0.6
 danger_radius = 32.0
 
 [node name="SteamVent" parent="Hazards" instance=ExtResource("31_vent")]
-position = Vector2(300, 550)
+position = Vector2(300, 582)
 
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
-position = Vector2(205, 284)
+position = Vector2(205, 316)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -69,7 +69,7 @@ script = ExtResource("21_area")
 shape = SubResource("Rect_area1")
 
 [node name="Area2" type="Area2D" parent="SpawnAreas"]
-position = Vector2(755, 284)
+position = Vector2(755, 316)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

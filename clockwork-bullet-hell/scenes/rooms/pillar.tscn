@@ -1,15 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/rooms/pillar.png" id="1_tex"]
+[ext_resource type="TileSet" path="res://scenes/rooms/room_tileset.tres" id="2_tiles"]
+[ext_resource type="Script" path="res://scripts/rooms/tile_block.gd" id="3_block"]
 
 [sub_resource type="RectangleShape2D" id="Rect_pillar"]
-size = Vector2(24, 24)
+size = Vector2(32, 32)
 
 [node name="Pillar" type="StaticBody2D"]
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_tex")
+[node name="Tiles" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_tiles")
+script = ExtResource("3_block")
+size = Vector2(32, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("Rect_pillar")

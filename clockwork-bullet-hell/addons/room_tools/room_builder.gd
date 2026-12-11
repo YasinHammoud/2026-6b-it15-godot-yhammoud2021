@@ -8,7 +8,7 @@ extends VBoxContainer
 signal built
 
 const PIECES: Array[Dictionary] = [
-	{name = "Pillar", scene = "res://scenes/rooms/pillar.tscn", size = Vector2(24, 24)},
+	{name = "Pillar", scene = "res://scenes/rooms/pillar.tscn", size = Vector2(32, 32)},
 	{name = "LowWallH", scene = "res://scenes/rooms/low_wall_h.tscn", size = Vector2(96, 16)},
 	{name = "LowWallV", scene = "res://scenes/rooms/low_wall_v.tscn", size = Vector2(16, 96)},
 	{name = "Wall", scene = "res://scenes/rooms/inner_wall.tscn", size = Vector2.ZERO},
@@ -31,7 +31,7 @@ func _ready() -> void:
 	$AddCentre.pressed.connect(func() -> void:
 		var walls := _walls()
 		if walls:
-			_add((walls.size / 2.0).snapped(Vector2(8, 8))))
+			_add(walls.size / 2.0))
 	_refresh.timeout.connect(_on_refresh)
 	_refresh.start()
 	_update_fields()
@@ -63,6 +63,11 @@ func _on_refresh() -> void:
 	_layout.show_room(walls.get_parent() if walls else null)
 
 
+## Centre for a piece of `size` near `at` whose edges sit on the 16 px tile grid.
+static func on_grid(at: Vector2, size: Vector2) -> Vector2:
+	return (at - size / 2.0).snapped(Vector2(16, 16)) + size / 2.0
+
+
 ## Adds the picked piece under Obstacles at room-local `at`, as one undo step.
 func _add(at: Vector2) -> void:
 	var root := EditorInterface.get_edited_scene_root()
@@ -74,6 +79,7 @@ func _add(at: Vector2) -> void:
 	node.name = piece.name
 	if node is InnerWall:
 		(node as InnerWall).size = _piece_size()
+	at = on_grid(at, _piece_size())
 	node.position = obstacles.transform.affine_inverse() * at  # Obstacles sits directly under the room
 	var undo := EditorInterface.get_editor_undo_redo()
 	undo.create_action("Add %s to %s" % [piece.name, root.name])

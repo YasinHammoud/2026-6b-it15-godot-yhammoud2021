@@ -12,8 +12,8 @@ const WARN := 1
 const ERROR := 2
 const MIN_SIZE := Vector2(640, 360)
 ## Rooms sit 1200 px apart in a row and rows are 800 px apart in stage.tscn.
-const MAX_SIZE := Vector2(1152, 752)
-const BASE_NODES: Array[String] = ["Floor", "Walls", "Doors/Top", "Doors/Bottom", "Doors/Left",
+const MAX_SIZE := Vector2(1152, 784)
+const BASE_NODES: Array[String] = ["Floor", "Floor/Shade", "Walls", "Walls/Tiles", "Doors/Top", "Doors/Bottom", "Doors/Left",
 	"Doors/Right", "PlayerSpawn", "Obstacles", "Navigation", "Enemies", "SpawnAreas"]
 
 var issues: Array[Dictionary] = []

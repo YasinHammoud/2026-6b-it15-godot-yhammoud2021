@@ -7,8 +7,8 @@
 map_icon = ExtResource("mm_icon")
 
 [node name="Walls" parent="."]
-size = Vector2(832, 480)
+size = Vector2(832, 512)
 doors = 15
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(416, 392)
+position = Vector2(416, 424)

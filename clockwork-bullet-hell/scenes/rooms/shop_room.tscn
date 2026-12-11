@@ -25,43 +25,43 @@ map_icon = ExtResource("mm_icon")
 title = "WATCHMAKER'S SHOP"
 
 [node name="Walls" parent="."]
-size = Vector2(768, 432)
+size = Vector2(768, 464)
 doors = 15
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(384, 380)
+position = Vector2(384, 412)
 
 [node name="Pillar1" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(160, 120)
+position = Vector2(160, 152)
 
 [node name="Pillar2" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(608, 120)
+position = Vector2(608, 152)
 
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Shopkeeper" parent="Props" instance=ExtResource("2_keeper")]
-position = Vector2(384, 112)
+position = Vector2(384, 144)
 
 [node name="TickRefill" parent="Props" instance=ExtResource("3_pedestal")]
-position = Vector2(288, 200)
+position = Vector2(288, 232)
 item = ExtResource("4_tick")
 price = 5
 icon = ExtResource("7_tick_tex")
 
 [node name="BrassShield" parent="Props" instance=ExtResource("3_pedestal")]
-position = Vector2(384, 200)
+position = Vector2(384, 232)
 item = ExtResource("5_shield")
 price = 10
 icon = ExtResource("8_shield_tex")
 
 [node name="RepairKit" parent="Props" instance=ExtResource("3_pedestal")]
-position = Vector2(480, 200)
+position = Vector2(480, 232)
 item = ExtResource("6_kit")
 price = 14
 icon = ExtResource("9_kit_tex")
 
 [node name="Fitting" parent="Props" instance=ExtResource("3_pedestal")]
-position = Vector2(192, 200)
+position = Vector2(192, 232)
 price = 12
 fittings = Array[ExtResource("11_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown"), ExtResource("17_ratchet"), ExtResource("18_diff")])
 fitting_drop_scene = ExtResource("12_fitting")

@@ -10,25 +10,25 @@ map_icon = ExtResource("mm_icon")
 title = "WATCHMAKER'S REST"
 
 [node name="Walls" parent="."]
-size = Vector2(704, 400)
+size = Vector2(704, 432)
 doors = 15
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(352, 350)
+position = Vector2(352, 382)
 
 [node name="Pillar1" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(160, 128)
+position = Vector2(160, 160)
 
 [node name="Pillar2" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(544, 128)
+position = Vector2(544, 160)
 
 [node name="Pillar3" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(160, 272)
+position = Vector2(160, 304)
 
 [node name="Pillar4" parent="Obstacles" instance=ExtResource("10_pillar")]
-position = Vector2(544, 272)
+position = Vector2(544, 304)
 
 [node name="Props" type="Node2D" parent="."]
 
 [node name="RestBench" parent="Props" instance=ExtResource("2_bench")]
-position = Vector2(352, 176)
+position = Vector2(352, 208)

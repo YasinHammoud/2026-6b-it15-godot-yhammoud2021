@@ -23,29 +23,29 @@ size = Vector2(320, 178)
 spawns = ExtResource("20_spawns")
 
 [node name="Walls" parent="."]
-size = Vector2(1024, 640)
+size = Vector2(1024, 672)
 doors = 15
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(512, 600)
+position = Vector2(512, 632)
 
 [node name="WallH1" parent="Obstacles" instance=ExtResource("7_wallh")]
-position = Vector2(240, 320)
+position = Vector2(240, 352)
 
 [node name="WallH2" parent="Obstacles" instance=ExtResource("7_wallh")]
-position = Vector2(784, 320)
+position = Vector2(784, 352)
 
 [node name="WallV1" parent="Obstacles" instance=ExtResource("8_wallv")]
-position = Vector2(512, 213)
+position = Vector2(512, 245)
 
 [node name="Pillar1" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(400, 480)
+position = Vector2(400, 512)
 
 [node name="Pillar2" parent="Obstacles" instance=ExtResource("3_pillar")]
-position = Vector2(624, 480)
+position = Vector2(624, 512)
 
 [node name="Area1" type="Area2D" parent="SpawnAreas"]
-position = Vector2(240, 178)
+position = Vector2(240, 210)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -56,7 +56,7 @@ script = ExtResource("21_area")
 shape = SubResource("Rect_area1")
 
 [node name="Area2" type="Area2D" parent="SpawnAreas"]
-position = Vector2(784, 178)
+position = Vector2(784, 210)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -67,7 +67,7 @@ script = ExtResource("21_area")
 shape = SubResource("Rect_area2")
 
 [node name="Area3" type="Area2D" parent="SpawnAreas"]
-position = Vector2(240, 462)
+position = Vector2(240, 494)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -78,7 +78,7 @@ script = ExtResource("21_area")
 shape = SubResource("Rect_area3")
 
 [node name="Area4" type="Area2D" parent="SpawnAreas"]
-position = Vector2(784, 462)
+position = Vector2(784, 494)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

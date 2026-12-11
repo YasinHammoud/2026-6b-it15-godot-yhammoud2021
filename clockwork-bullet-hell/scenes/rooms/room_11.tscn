@@ -6,92 +6,15 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_m1e0a"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_h.tscn" id="4_s45o2"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tqk6v"]
-resource_local_to_scene = true
-size = Vector2(304, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fyxi0"]
-resource_local_to_scene = true
-size = Vector2(304, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nwivn"]
-resource_local_to_scene = true
-size = Vector2(320, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijgog"]
-resource_local_to_scene = true
-size = Vector2(320, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6hj8b"]
-resource_local_to_scene = true
-size = Vector2(16, 360)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwi1m"]
-resource_local_to_scene = true
-size = Vector2(16, 360)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ys70o"]
-resource_local_to_scene = true
-size = Vector2(16, 376)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gcvc3"]
-resource_local_to_scene = true
-size = Vector2(16, 376)
-
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(512, 624)
 
 [node name="Room11" unique_id=2100717175 instance=ExtResource("1_base")]
 spawns = ExtResource("2_spawns")
 
-[node name="Floor" parent="." index="0"]
-region_rect = Rect2(0, 0, 640, 752)
-
 [node name="Walls" parent="." index="1"]
-size = Vector2(640, 752)
+size = Vector2(640, 784)
 doors = 5
-
-[node name="TopA" parent="Walls" index="0"]
-shape = SubResource("RectangleShape2D_tqk6v")
-
-[node name="TopB" parent="Walls" index="1"]
-shape = SubResource("RectangleShape2D_fyxi0")
-
-[node name="BottomA" parent="Walls" index="2"]
-position = Vector2(160, 744)
-shape = SubResource("RectangleShape2D_nwivn")
-
-[node name="BottomB" parent="Walls" index="3"]
-position = Vector2(480, 744)
-shape = SubResource("RectangleShape2D_ijgog")
-
-[node name="LeftA" parent="Walls" index="4"]
-position = Vector2(8, 180)
-shape = SubResource("RectangleShape2D_6hj8b")
-
-[node name="Sprite2D" parent="Walls/LeftA" index="0"]
-region_rect = Rect2(0, 0, 16, 360)
-
-[node name="LeftB" parent="Walls" index="5"]
-position = Vector2(8, 572)
-shape = SubResource("RectangleShape2D_rwi1m")
-
-[node name="Sprite2D" parent="Walls/LeftB" index="0"]
-region_rect = Rect2(0, 0, 16, 360)
-
-[node name="RightA" parent="Walls" index="6"]
-position = Vector2(632, 188)
-shape = SubResource("RectangleShape2D_ys70o")
-
-[node name="Sprite2D" parent="Walls/RightA" index="0"]
-region_rect = Rect2(0, 0, 16, 376)
-
-[node name="RightB" parent="Walls" index="7"]
-position = Vector2(632, 564)
-shape = SubResource("RectangleShape2D_gcvc3")
-
-[node name="Sprite2D" parent="Walls/RightB" index="0"]
-region_rect = Rect2(0, 0, 16, 376)
 
 [node name="Bottom" parent="Doors" index="1"]
 visible = false
@@ -105,56 +28,56 @@ visible = false
 position = Vector2(632, 376)
 
 [node name="PlayerSpawn" parent="." index="3"]
-position = Vector2(56, 376)
+position = Vector2(56, 408)
 
 [node name="Pillar" type="StaticBody2D" parent="Obstacles" index="0" unique_id=344073834 instance=ExtResource("3_m1e0a")]
-position = Vector2(164, 272)
+position = Vector2(164, 304)
 collision_mask = 0
 
 [node name="LowWallH" type="StaticBody2D" parent="Obstacles" index="1" unique_id=1714616814 instance=ExtResource("4_s45o2")]
-position = Vector2(224, 252)
+position = Vector2(224, 284)
 collision_mask = 0
 
 [node name="LowWallH" parent="Obstacles/LowWallH" index="2" unique_id=724008570 instance=ExtResource("4_s45o2")]
 position = Vector2(96, 0)
 
 [node name="Pillar2" type="StaticBody2D" parent="Obstacles" index="2" unique_id=458264558 instance=ExtResource("3_m1e0a")]
-position = Vector2(476, 272)
+position = Vector2(476, 304)
 collision_mask = 0
 
 [node name="LowWallH2" type="StaticBody2D" parent="Obstacles" index="3" unique_id=1355804540 instance=ExtResource("4_s45o2")]
-position = Vector2(416, 252)
+position = Vector2(416, 284)
 collision_mask = 0
 
 [node name="Pillar3" type="StaticBody2D" parent="Obstacles" index="4" unique_id=1883344397 instance=ExtResource("3_m1e0a")]
-position = Vector2(164, 296)
+position = Vector2(164, 328)
 collision_mask = 0
 
 [node name="Pillar4" type="StaticBody2D" parent="Obstacles" index="5" unique_id=484318030 instance=ExtResource("3_m1e0a")]
-position = Vector2(476, 296)
+position = Vector2(476, 328)
 collision_mask = 0
 
 [node name="Pillar5" type="StaticBody2D" parent="Obstacles" index="6" unique_id=1057316234 instance=ExtResource("3_m1e0a")]
-position = Vector2(164, 320)
+position = Vector2(164, 352)
 collision_mask = 0
 
 [node name="Pillar6" type="StaticBody2D" parent="Obstacles" index="7" unique_id=2082922126 instance=ExtResource("3_m1e0a")]
-position = Vector2(476, 320)
+position = Vector2(476, 352)
 collision_mask = 0
 
 [node name="Pillar7" type="StaticBody2D" parent="Obstacles" index="8" unique_id=514341936 instance=ExtResource("3_m1e0a")]
-position = Vector2(225, 497)
+position = Vector2(225, 529)
 collision_mask = 0
 
 [node name="Pillar7" parent="Obstacles/Pillar7" index="2" unique_id=854183410 instance=ExtResource("3_m1e0a")]
 position = Vector2(225, 497)
 
 [node name="Pillar8" type="StaticBody2D" parent="Obstacles" index="9" unique_id=1709807986 instance=ExtResource("3_m1e0a")]
-position = Vector2(419, 500)
+position = Vector2(419, 532)
 collision_mask = 0
 
 [node name="Area1" type="Area2D" parent="SpawnAreas" index="0" unique_id=1346196015]
-position = Vector2(338, 391)
+position = Vector2(338, 423)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

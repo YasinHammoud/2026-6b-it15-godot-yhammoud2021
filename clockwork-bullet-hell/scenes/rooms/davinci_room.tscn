@@ -9,16 +9,16 @@
 map_icon = ExtResource("mm_icon")
 
 [node name="Walls" parent="."]
-size = Vector2(1024, 640)
+size = Vector2(1024, 672)
 doors = 15
 
 [node name="PlayerSpawn" parent="."]
-position = Vector2(512, 600)
+position = Vector2(512, 632)
 
 [node name="DaVinciTank" parent="Enemies" instance=ExtResource("2_boss")]
-position = Vector2(512, 196)
+position = Vector2(512, 228)
 
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Lift" parent="Props" instance=ExtResource("3_lift")]
-position = Vector2(512, 380)
+position = Vector2(512, 412)

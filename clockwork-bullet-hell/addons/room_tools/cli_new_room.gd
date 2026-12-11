@@ -22,7 +22,7 @@ func _initialize() -> void:
 	var kind: String = args.get("kind", "fight")
 	var result := Writer.new().create({
 		name = args.get("name", ""), kind = kind, doors = doors, title = args.get("title", ""),
-		size = Vector2(int(size_text[0]), int(size_text[1]) if size_text.size() > 1 else 360),
+		size = Vector2(int(size_text[0]), int(size_text[1]) if size_text.size() > 1 else 368),
 		spawns_template = "res://data/rooms/" + String(args.get("spawns", "room_01_spawns.tres")),
 		boss_scene = "res://scenes/bosses/" + String(args.boss) if args.has("boss") else ""})
 	if result.error != "":

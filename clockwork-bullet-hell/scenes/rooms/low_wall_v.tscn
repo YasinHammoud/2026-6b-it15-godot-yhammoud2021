@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/rooms/wall_tile.png" id="1_tex"]
+[ext_resource type="TileSet" path="res://scenes/rooms/room_tileset.tres" id="2_tiles"]
+[ext_resource type="Script" path="res://scripts/rooms/tile_block.gd" id="3_block"]
 
 [sub_resource type="RectangleShape2D" id="Rect_wall"]
 size = Vector2(16, 96)
@@ -8,11 +9,10 @@ size = Vector2(16, 96)
 [node name="LowWallV" type="StaticBody2D"]
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture_repeat = 2
-texture = ExtResource("1_tex")
-region_enabled = true
-region_rect = Rect2(0, 0, 16, 96)
+[node name="Tiles" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_tiles")
+script = ExtResource("3_block")
+size = Vector2(16, 96)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("Rect_wall")

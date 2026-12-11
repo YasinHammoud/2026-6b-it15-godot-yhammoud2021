@@ -47,6 +47,8 @@ func _draw() -> void:
 			draw_rect(rect_px.call(piece), WALL)
 		if has:
 			var across := Vector2(t, RoomWalls.DOOR_WIDTH) if side >= 2 else Vector2(RoomWalls.DOOR_WIDTH, t)
+			if side == RoomWalls.WallSide.TOP:
+				across.y = RoomWalls.TOP_THICKNESS
 			draw_rect(rect_px.call(Rect2(door - across / 2.0, across)), DOOR)
 			draw_rect(rect_px.call(_keep_free(side, door)), KEEP_FREE, false, 1.0)
 	for prop: Array in Writer.prop_points(kind, room_size):
@@ -61,15 +63,19 @@ func _draw() -> void:
 	draw_string(font, Vector2(4, size.y - 4), label, HORIZONTAL_ALIGNMENT_LEFT, size.x - 8, 11, Color(1, 1, 1, 0.7))
 
 
-## Door centre on `side` with the default door_at 0.5, like RoomWalls.door_point().
+## Door centre on `side` with the default door_at 0.5 (the middle of the whole gap for
+## the top door, so the marker covers all three wall rows).
 func _door_center(side: int) -> Vector2:
 	var t := RoomWalls.THICKNESS
-	return [Vector2(roundf(room_size.x / 2.0), t / 2.0), Vector2(roundf(room_size.x / 2.0), room_size.y - t / 2.0),
-		Vector2(t / 2.0, roundf(room_size.y / 2.0)), Vector2(room_size.x - t / 2.0, roundf(room_size.y / 2.0))][side]
+	var top := RoomWalls.TOP_THICKNESS
+	var x := roundf(room_size.x / 2.0 / 16.0) * 16.0
+	var y := roundf((top + (room_size.y - top - t) / 2.0) / 16.0) * 16.0
+	return [Vector2(x, top / 2.0), Vector2(x, room_size.y - t / 2.0),
+		Vector2(t / 2.0, y), Vector2(room_size.x - t / 2.0, y)][side]
 
 
 func _wall_pieces(side: int, door: Vector2, has_door: bool) -> Array[Rect2]:
-	var t := RoomWalls.THICKNESS
+	var t := RoomWalls.thickness(side)
 	var wall: Rect2 = [Rect2(0, 0, room_size.x, t), Rect2(0, room_size.y - t, room_size.x, t),
 		Rect2(0, 0, t, room_size.y), Rect2(room_size.x - t, 0, t, room_size.y)][side]
 	if not has_door:
@@ -86,5 +92,5 @@ func _wall_pieces(side: int, door: Vector2, has_door: bool) -> Array[Rect2]:
 func _keep_free(side: int, door: Vector2) -> Rect2:
 	var inward := -Vector2(RoomWalls.STEP[side])
 	var across := Vector2(inward.y, inward.x) * Geo.CLEAR_WIDTH / 2.0
-	var face := door + inward * RoomWalls.THICKNESS / 2.0
+	var face := door + inward * RoomWalls.thickness(side) / 2.0
 	return Rect2(face - across, Vector2.ZERO).expand(face + across + inward * Geo.CLEAR_DEPTH)
