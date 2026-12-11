@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/bullets/player_bullet_charged.png" id="3_charged"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
-radius = 4.0
+radius = 2.5
 
 [node name="PlayerBullet" type="Area2D" groups=["player_bullets"]]
 collision_layer = 8
@@ -19,4 +19,5 @@ charged_texture = ExtResource("3_charged")
 shape = SubResource("CircleShape2D_bullet")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_tex")
