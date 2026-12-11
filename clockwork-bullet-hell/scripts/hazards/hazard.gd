@@ -62,9 +62,14 @@ func is_dangerous_soon(point: Vector2, margin: float = 0.0) -> bool:
 	return point.distance_to(danger_center()) < danger_radius + margin
 
 
-## Centre of the area it hurts (world space). Override when it is not the node itself.
+## Centre of the area it hurts (world space).
 func danger_center() -> Vector2:
-	return global_position
+	return to_global(danger_offset())
+
+
+## Centre of the area it hurts, in the hazard's own space. Override when it is not the origin.
+func danger_offset() -> Vector2:
+	return Vector2.ZERO
 
 
 ## Moves the hazard's parts for `beats` (TowerClock beats). Override for moving hazards.
@@ -93,4 +98,4 @@ func _draw() -> void:
 	if not Engine.is_editor_hint():
 		return
 	# Editor-only gizmo of the danger area (not art).
-	draw_arc(to_local(danger_center()), danger_radius, 0.0, TAU, 32, Color(1, 0.2, 0.2, 0.8), 1.0)
+	draw_arc(danger_offset(), danger_radius, 0.0, TAU, 32, Color(1, 0.2, 0.2, 0.8), 1.0)

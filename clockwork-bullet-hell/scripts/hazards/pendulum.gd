@@ -23,8 +23,8 @@ func _ready() -> void:
 	super()
 
 
-func danger_center() -> Vector2:
-	return global_position + Vector2.DOWN.rotated(global_rotation) * arm_length
+func danger_offset() -> Vector2:
+	return Vector2(0.0, arm_length)
 
 
 func _update_motion(beats: float) -> void:

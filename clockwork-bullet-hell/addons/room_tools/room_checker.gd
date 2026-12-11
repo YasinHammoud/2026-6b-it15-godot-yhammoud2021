@@ -35,6 +35,7 @@ func check(room: Node, kind: String) -> Array[Dictionary]:
 	_check_size()
 	_check_obstacles()
 	_check_points(kind)
+	_check_hazards()
 	match kind:
 		"fight":
 			_check_fight()
@@ -108,6 +109,33 @@ func _check_points(kind: String) -> void:
 				if _geo.door_clearance(side).has_point(p):
 					_add(WARN if node == spawn else ERROR, "%s stands in front of the %s door"
 						% [node.name, RoomWalls.DOOR_NAMES[side]], node)
+
+
+## Hazards under `Hazards` must keep their danger area off the doors, PlayerSpawn and
+## the spawn areas (enemies would appear inside them).
+func _check_hazards() -> void:
+	var parent := _room.get_node_or_null(^"Hazards")
+	if parent == null:
+		return
+	var spawn := _room.get_node_or_null(^"PlayerSpawn") as Node2D
+	for node in parent.get_children():
+		if not node.has_method(&"danger_offset"):
+			continue
+		var center: Vector2 = _geo.local_xform(node) * (node.danger_offset() as Vector2)
+		var radius: float = node.get(&"danger_radius")
+		for side in _geo.door_sides():
+			if _circle_hits(center, radius, _geo.door_clearance(side)):
+				_add(ERROR, "%s hurts in front of the %s door" % [node.name, RoomWalls.DOOR_NAMES[side]], node)
+		if spawn and _geo.local_xform(spawn).origin.distance_to(center) < radius + 16.0:
+			_add(WARN, "%s hurts at PlayerSpawn" % node.name, node)
+		for a: Dictionary in _geo.spawn_areas:
+			if _circle_hits(center, radius, a.rect):
+				_add(ERROR, "%s overlaps %s: enemies can spawn inside it" % [node.name, a.node.name], node)
+
+
+static func _circle_hits(center: Vector2, radius: float, rect: Rect2) -> bool:
+	var closest := center.clamp(rect.position, rect.end)
+	return closest.distance_to(center) < radius
 
 
 func _check_fight() -> void:
