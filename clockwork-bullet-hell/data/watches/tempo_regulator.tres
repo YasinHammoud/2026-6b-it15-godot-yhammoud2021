@@ -14,7 +14,7 @@
 script = ExtResource("1_watch")
 display_name = "Tempo Regulator"
 description = "Slows enemies and their bullets for 4 s"
-wind_needed = 30.0
+wind_needed = 75.0
 tick_cost = 2
 cooldown = 5.0
 ability_scene = ExtResource("2_scene")

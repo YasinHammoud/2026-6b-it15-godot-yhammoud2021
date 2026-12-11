@@ -1,16 +1,15 @@
-[gd_resource type="Resource" script_class="WatchData" format=3]
+[gd_resource type="Resource" script_class="WatchData" format=3 uid="uid://bdt20md0644ls"]
 
-[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="Script" uid="uid://bf5ogqot61pj3" path="res://scripts/watches/watch_data.gd" id="1_watch"]
 [ext_resource type="PackedScene" path="res://scenes/watches/mainspring_heart.tscn" id="2_scene"]
-[ext_resource type="Texture2D" path="res://assets/ui/watches/mainspring_heart.png" id="3_icon"]
+[ext_resource type="Texture2D" uid="uid://wtlfltiiusn1" path="res://assets/ui/watches/mainspring_heart.png" id="3_icon"]
 
 [resource]
 script = ExtResource("1_watch")
 display_name = "Mainspring Heart"
 description = "Lets the spring go: a ring of 24 bullets"
-wind_needed = 50.0
+wind_needed = 75.0
 tick_cost = 3
-cooldown = 1.0
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
 radius = 220.0

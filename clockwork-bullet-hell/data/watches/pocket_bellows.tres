@@ -14,7 +14,7 @@
 script = ExtResource("1_watch")
 display_name = "Pocket Bellows"
 description = "Steam blast clears nearby bullets"
-wind_needed = 15.0
+wind_needed = 30.0
 cooldown = 0.6
 ability_scene = ExtResource("2_blast")
 icon = ExtResource("3_icon")

@@ -14,7 +14,7 @@
 script = ExtResource("1_watch")
 display_name = "Gearheart"
 description = "Next 5 shots pierce and deal double damage"
-wind_needed = 45.0
+wind_needed = 80.0
 tick_cost = 3
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
@@ -25,4 +25,4 @@ hand_hour = ExtResource("13_hand_hour")
 hand_second = ExtResource("14_hand_second")
 hub = ExtResource("15_hub")
 strength = 2.0
-charges = 5
+charges = 12
