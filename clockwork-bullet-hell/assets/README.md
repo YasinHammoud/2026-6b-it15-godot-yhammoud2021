@@ -47,7 +47,7 @@ sizes and show it at scale 1. Hitboxes are set separately and stay smaller than 
 
 ## Room tile sheet (`assets/sprites/tiles/`)
 
-Rooms will be painted from one tile sheet so walls don't repeat one texture everywhere.
+Rooms are painted from one tile sheet so walls don't repeat one texture everywhere.
 Draw `tiles_sheet.png` on the 128x80 template `tiles_template.png` (8x5 slots of 16x16);
 `tiles_template_guide.png` names every slot and `tiles_assembly_guide.png` shows how the pieces
 fit in a room. Paint over the tinted slots; leave spare slots empty.
@@ -65,7 +65,14 @@ fit in a room. Paint over the tinted slots; leave spare slots empty.
   outer corners and an optional dark strip on the floor under a wall face and along side walls.
 - A top wall is three tiles high: TOP cap, FACE UP, BASE. Side and bottom walls show only the cap.
 
-Until rooms switch to a TileMapLayer, `rooms/floor_tile.png` and `rooms/wall_tile.png` stay in use.
+Rooms use it now: `scenes/rooms/room_tileset.tres` points at `tiles_sheet.png`, and every room,
+inner wall, pillar and cover wall is painted from it (`scripts/rooms/room_tiles.gd` names the slots).
+The `tiles_sheet.png` in the repo is a **placeholder** made from the scale-test floor and wall tiles;
+draw over it (or replace the file) keeping the slot layout and the game picks it up as is.
+Slots, left to right as listed above. The ENDs and face ends are named after the side of the run they
+finish: END left is the left end of a horizontal run (the gap is to its left), END down the bottom
+end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles
+cover about 3.5% of the floor. Pillars are 2x2 tiles (cap row + BASE row), cover walls one row of caps.
 
 ## Scale test (`assets/sprites/scale_test/`)
 
@@ -106,11 +113,12 @@ Only used by `scenes/dev/scale_test.tscn`: `player.png` (32x32 canvas, figure 16
 | `bosses/davinci_tank_hull.png` | 56x56 | centre | `scenes/bosses/davinci_tank.tscn` (Body) | Round wooden war machine seen from above, drawn over the cannons. Does not rotate. Hitbox is a 28 px radius circle. |
 | `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannons) | Ring of 8 cannons pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. |
 | `bosses/ram_warning.png` | 96x12 | left-centre (offset 78,0) | `scenes/bosses/davinci_tank.tscn` (RamWarning) | Arrow pointing right; rotated to the ram direction and shown only while the tank winds up. |
-| `rooms/floor_tile.png` | 64x64 | top-left | `scenes/rooms/room_base.tscn` (Floor) | Tiled across the floor, so it must tile seamlessly. |
-| `rooms/wall_tile.png` | 16x16 | top-left | `scenes/rooms/room_base.tscn` (Walls), `low_wall_h.tscn`, `low_wall_v.tscn` | Tiled along all four walls (walls are 16 px thick) and the 96x16 cover walls inside rooms. |
+| `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
+| `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
+| `rooms/wall_tile.png` | 16x16 | top-left | (not used any more) | The old wall, before the tile sheet. |
 | `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Exit door in the top wall while enemies are alive. |
 | `rooms/door_open.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Same door once the room is cleared. The player walks up through it. |
-| `rooms/pillar.png` | 24x24 | centre | `scenes/rooms/pillar.tscn` | Solid cover; blocks bullets. |
+| `rooms/pillar.png` | 24x24 | centre | `scenes/hazards/pendulum.tscn` (blade placeholder) | Pillars themselves are painted from the tile sheet now (32x32). |
 | `pickups/tick_refill.png` | 12x12 | centre | `scenes/pickups/tick_refill.tscn` | Restores 1 tick. Bobs up and down in game. |
 | `pickups/power_spring.png` | 12x12 | centre | `scenes/pickups/power_spring.tscn` | Damage boost. |
 | `pickups/brass_shield.png` | 12x12 | centre | `scenes/pickups/brass_shield.tscn` | Blocks the next hit. |

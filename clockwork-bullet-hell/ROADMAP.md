@@ -43,7 +43,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Room Tools: Rooms dock to create, place and check rooms (doors, cover, spawn areas, nav) plus a floor plan check, headless commands and the room-maker skill
 - [ ] Try the Rooms dock in the editor and playtest room 10 (gear yard)
 - [x] Rooms dock: build walls (any size), pillars and cover walls in the open room from a live map
-- [ ] Try the dock's "Build in open room" part in the editor and give wall pieces their own art (they reuse `wall_tile.png`)
+- [ ] Try the dock's "Build in open room" part in the editor (wall pieces are painted from the tile sheet now)
 - [ ] Use the dock to add rooms for door combinations with few rooms (e.g. one or two doors) so floors repeat less
 - [x] Enemy Tools: Enemies dock (presets from existing movement and attack behaviours, live preview), enemy checker, headless create/check, enemy-maker skill, auto-registration in room spawns and the test arena
 - [ ] Try the Enemies dock in the editor and playtest the Tin Beetle (rooms 03, 06, 09, 10 and the test arena); tune `data/enemies/tin_beetle.tres`
@@ -83,11 +83,13 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Scale test room with Yasin's art at 640x360 and 960x540 (`scenes/dev/scale_test.tscn`) and a 32-colour palette from his PNGs (`assets/palette/`)
 - [x] Pick the resolution (640x360 stays), then write the size table in `assets/README.md`
 - [x] Tile sheet spec, 128x80 template and guides (`assets/sprites/tiles/`); palette grows to 38 colours with key older-art colours and free slots
-- [ ] Yasin draws `assets/sprites/tiles/tiles_sheet.png` from the template
+- [ ] Yasin draws `assets/sprites/tiles/tiles_sheet.png` from the template (a placeholder in that layout is in place; just replace the file)
 - [x] Put the new temporary player (32x32 canvas) into the game; hitbox kept at 6 px, reload bar moved above the head, brass pistol at 0.75 scale held at the side
 - [ ] Put the new floor and wall tiles into the game
 - [ ] Redraw the brass pistol (now 32 px, as long as the player is tall) and the blue bullets at their final size
-- [ ] Tile sheets with floor and wall variants: switch `room_base` floor and walls from tiled `Sprite2D` strips to a `TileMapLayer` painted by `RoomWalls` (plus inner walls and cover walls) from the sheet's named slots; the top wall gets a 2-tile face (FACE UP + BASE) over the floor below its cap, so check spawn areas, doors and `PlayerSpawn` near the top wall
+- [x] Tile sheets with floor and wall variants: rooms, inner walls, pillars and cover walls painted on `TileMapLayer`s from the sheet's named slots; the top wall is 3 tiles high and solid, every room grew 32 px at the top
+- [ ] Look at the tiled rooms in the editor and in game; room 11 has a pillar nested inside Pillar7 that sits outside the room, and its pillar columns now overlap (pillars went 24 -> 32 px)
+- [ ] Maybe: a doorway frame or arch art for the 3-tile-high top door gap (door art is still the old 32x16)
 
 ## February 2027: guns
 - [ ] Gun pickups during a run (GDD: 3-4 guns)
