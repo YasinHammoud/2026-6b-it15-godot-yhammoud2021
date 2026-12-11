@@ -6,7 +6,7 @@ Read `PROJECT.md` first. It maps the project and its current status. `ROADMAP.md
 - Godot 4.7, GDScript with static typing, small files (aim for under 150 lines), snake_case files and PascalCase `class_name`.
 - Viewport is 640x360, pixel-perfect. Every room and every entity is its own scene, composed in the editor.
 - **Always use real scenes, placed as instances in the `.tscn`, so everything is visible in the Godot 2D view.** Rooms contain their walls, floor, door, `PlayerSpawn`, obstacles and enemies as placed nodes. The stage contains all of its rooms, the player, the camera and the HUD. Code may only spawn dynamic things (bullets, effects, pickups, and enemies from a room's `RoomSpawns` inside its placed `SpawnAreas`) from a `PackedScene`, and it never builds levels, rooms or UI.
-- Randomness only picks among placed scenes (e.g. room order from `Rooms/Pool`) and rolls enemies within each room's rules; it never generates layouts.
+- Randomness only picks among placed scenes (e.g. room order from `Rooms/Pool`) and rolls enemies within each room's rules; it never generates rooms. The one exception is the floor grid: `FloorGenerator` picks which cells hold which kind of room, and those cells are still filled with the placed rooms.
 - Gameplay numbers go in `.tres` files under `data/`. Scripts talk to each other through signals, without long `get_parent()` chains.
 - Never draw art in code (`_draw`, `Polygon2D`). Every visual is a sprite showing a PNG from `assets/`. The art spec is `assets/README.md`.
 

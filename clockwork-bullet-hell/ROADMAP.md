@@ -30,7 +30,10 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Playtest enemy pathfinding in the pillar rooms (07, 09) and tune `FEEL_AHEAD`/agent radius if they still scrape corners
 - [x] Branching floor: 4 placed floor plans, rooms with 1 to 4 door spots, walking back through cleared rooms
 - [x] Minimap uncovered as you explore, icons for start, shop, treasure, rest and boss, big map on Tab
-- [ ] Playtest the floor plans (length, where the boss sits) and draw more plans so layouts repeat less
+- [x] Random floor generator (`FloorGenerator` + `data/floors/floor_recipe.tres`, 75% of runs) plus 3 more hand-made plans (06 ring, 07 long gallery, 08 two wings); minimap scrolls when a floor is bigger than its grid
+- [ ] Playtest random floors and plans (length, where the boss sits) and tune `floor_recipe.tres` (fights, junctions, straightness, loops, generated vs hand-made chance)
+- [ ] Fight rooms with all 4 doors (only 01, 06, 09) and three-door rooms are what random floors run short of first: add a few before raising `max_junctions`
+- [ ] Maybe: shop/special dead ends could also hang off the start room (half of the random tries get stuck placing them; retries are cheap)
 - [ ] Minimap art (cells, links, icons in `assets/ui/minimap/`)
 - [ ] Decide if the boss door should stay locked until every fight room is cleared
 - [ ] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
@@ -65,7 +68,10 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
 - [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
-- [ ] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)- [ ] Breakable boss pieces (child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential
+- [ ] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)
+- [x] Fittings 5-6: Windlass Ratchet (Barrel, 30% wind kept) and Cannon Differential (Gear Train, every 4th shot splits into 3), in the treasure/shop/test arena pools for now
+- [ ] Move Windlass Ratchet and Cannon Differential out of the treasure and shop pools once their boss pieces drop them
+- [ ] Breakable boss pieces (child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential
 
 ## February 2027: guns
 - [ ] Gun pickups during a run (GDD: 3-4 guns)
@@ -133,5 +139,5 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Gamepad support
 - [ ] The Mechanical Knight (stage 3 boss, rides the self-propelled cart in phase 2)
 - [ ] Extra bosses beyond the GDD
-- [ ] (optional) Gear ring: 4 rooms around a hub that rotate one step per lever/clear, minimap rotates too (see GDD)
+- [ ] (optional) Gear ring: 4 rooms around a hub that rotate one step per lever/clear, minimap rotates too (see GDD). With random floors it would be a 3x3 block the generator reserves first (hub in the middle, ring cells around it) and grows the rest from; the ring rooms need doors on the hub side plus one outward
 - [ ] (maybe) Hazard timer follows the music, only if the game ever leans on rhythm
