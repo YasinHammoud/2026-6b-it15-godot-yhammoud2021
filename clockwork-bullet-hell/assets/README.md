@@ -121,6 +121,7 @@ Only used by `scenes/dev/scale_test.tscn`: `player.png` (32x32 canvas, figure 16
 | `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest once opened. |
 | `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench in the rest room. |
 | `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting (dimmer). |
+| `rooms/stage_lift.png` | 32x32 | centre | `scenes/rooms/stage_lift.tscn` (in both boss rooms under `Props/Lift`) | Lift hatch that appears in the boss room after the kill; stand on it and press E to leave. Seen from above, the player walks over it (placeholder: a generated grate). |
 | `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Sealed watch case holding a codex folio (a watch blueprint); bobs slowly. Placed in rooms or thrown out by a treasure chest. |
 
 ## Wristwatch HUD (`assets/ui/wristwatch/`)
@@ -200,6 +201,7 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | `link_h.png` | 2x3 | top-left | Door link between two rooms side by side. |
 | `link_v.png` | 3x2 | top-left | Door link between two rooms above each other. |
 | `icon_start.png`, `icon_shop.png`, `icon_treasure.png`, `icon_rest.png`, `icon_boss.png` | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. |
+| `icon_exit.png` | 7x7 | top-left | Replaces the boss icon once the boss is dead and the lift is open (set as `map_icon` on `stage_lift.tscn`; placeholder: an up arrow). |
 
 ## Main menu (`assets/ui/menu/`)
 | File | Size | Pivot | Used by | Notes |

@@ -196,6 +196,7 @@ func note_boss_started() -> void:
 
 func note_boss_killed(boss: BossData) -> void:
 	stats.bosses_beaten += 1
+	_in_boss = false  # hits while exploring afterwards don't count for the boss
 	if _boss_hits == 0:
 		_check(WatchUnlock.Condition.BOSS_NO_HIT, 0.0)
 	if boss:

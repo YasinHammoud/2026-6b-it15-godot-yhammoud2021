@@ -34,6 +34,8 @@ var room: Room
 var cell: Vector2i
 var _floor: Dictionary[Vector2i, Room] = {}
 var _busy: bool = false
+## True once the boss is dead: the run goes on until the player rides the lift.
+var boss_beaten: bool = false
 ## Seconds since the current room was entered (for the fast-clear challenge).
 var _room_time: float = 0.0
 
@@ -56,6 +58,9 @@ func _ready() -> void:
 		r.exited.connect(_on_room_exited)
 		r.enemy_killed.connect(_on_enemy_killed)
 		r.wave_started.connect(func(n: int, total: int) -> void: _hud.flash_message("WAVE %d / %d" % [n, total], 1.0))
+		var lift := _lift_of(r)
+		if lift:
+			lift.used.connect(go_to_next_stage)
 	GameState.rooms_total = _floor.values().filter(_is_fight).size()
 	_hud.bind(_player)
 	floor_built.connect(_hud.set_floor)
@@ -178,8 +183,12 @@ func _on_room_cleared() -> void:
 	_player.health.heal(clear_refill_ticks)
 	GameState.rooms_cleared += 1
 	_update_room_label()
-	if room.get_parent() == $Rooms/Pool and _last_fight_cleared():
-		_hud.flash_message("STAGE CLEAR  +%d tick\nOnly the boss is left" % clear_refill_ticks, 2.5)
+	if room.get_parent() == $Rooms/BossRooms:
+		_open_lift()
+		_hud.flash_message("BOSS DEFEATED  +%d tick\nRide the lift when you are ready" % clear_refill_ticks, 3.0)
+	elif room.get_parent() == $Rooms/Pool and _last_fight_cleared():
+		var next_step := "The lift is waiting" if boss_beaten else "Only the boss is left"
+		_hud.flash_message("STAGE CLEAR  +%d tick\n%s" % [clear_refill_ticks, next_step], 2.5)
 	else:
 		_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
 	if _drop_rng.randf() < clear_drop_chance:
@@ -188,12 +197,34 @@ func _on_room_cleared() -> void:
 		Unlocks.note_room_cleared(_room_time)
 
 
-## Score for every kill; beating a boss wins the run.
+## The boss room's lift (its `Props/Lift`), or null for other rooms.
+func _lift_of(r: Room) -> StageLift:
+	return r.get_node_or_null(^"Props/Lift") as StageLift
+
+
+## Shows the boss room's lift and its exit icon on the minimap.
+func _open_lift() -> void:
+	var lift := _lift_of(room)
+	if lift == null:
+		return
+	lift.open()
+	if lift.map_icon:
+		room.map_icon = lift.map_icon
+	_hud.visit_room(cell)  # redraws both maps with the new icon
+
+
+## The lift was used. For now this ends the run as a win; later it loads the next stage.
+func go_to_next_stage() -> void:
+	GameState.win()
+
+
+## Score for every kill. A boss kill rewards once (the boss never comes back);
+## its room then clears like any other and opens the lift (`_on_room_cleared`).
 func _on_enemy_killed(enemy: Node) -> void:
 	if enemy is Boss:
+		boss_beaten = true
 		GameState.add_score((enemy as Boss).data.score)
 		Unlocks.note_boss_killed((enemy as Boss).data)  # also drops its boss part
-		GameState.win()
 	elif enemy is Enemy:
 		var data: EnemyData = (enemy as Enemy).data
 		GameState.add_score(data.score)

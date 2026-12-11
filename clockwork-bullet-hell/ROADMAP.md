@@ -36,6 +36,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Maybe: shop/special dead ends could also hang off the start room (half of the random tries get stuck placing them; retries are cheap)
 - [ ] Minimap art (cells, links, icons in `assets/ui/minimap/`)
 - [ ] Decide if the boss door should stay locked until every fight room is cleared
+- [x] Boss kill opens the boss room and a lift (`stage_lift.tscn`) instead of ending the run; skipped rooms can still be explored, riding the lift wins (later: next stage)
+- [ ] Playtest the boss exit: lift spot in both boss rooms, should dying after the boss still count as a death (banks half the cogs)?
+- [ ] Art: stage lift (`assets/sprites/rooms/stage_lift.png`) and minimap exit icon (`icon_exit.png`)
 - [ ] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
 - [x] Room Tools: Rooms dock to create, place and check rooms (doors, cover, spawn areas, nav) plus a floor plan check, headless commands and the room-maker skill
 - [ ] Try the Rooms dock in the editor and playtest room 10 (gear yard)
