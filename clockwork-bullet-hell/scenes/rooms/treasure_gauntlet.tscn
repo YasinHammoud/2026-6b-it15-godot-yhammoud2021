@@ -150,20 +150,27 @@ position = Vector2(392, 216)
 size = Vector2(16, 144)
 
 [node name="MouthVent" parent="Hazards" index="0" unique_id=1380124984 instance=ExtResource("11_vent")]
-position = Vector2(352, 274)
-
-[node name="LowPendulum" parent="Hazards" index="1" unique_id=1174195135 instance=ExtResource("10_pendulum")]
-position = Vector2(319, 240)
-rotation = -1.5707964
+position = Vector2(336, 274)
+every_n_beats = 3
 beat_offset = 1
+
+[node name="MouthVent2" parent="Hazards" index="1" instance=ExtResource("11_vent")]
+position = Vector2(368, 274)
+every_n_beats = 3
+beat_offset = 1
+
+[node name="LowPendulum" parent="Hazards" index="2" unique_id=1174195135 instance=ExtResource("10_pendulum")]
+position = Vector2(352, 184)
+every_n_beats = 3
 active_beats = 0.6
 danger_radius = 32.0
 
-[node name="HighPendulum" parent="Hazards" index="2" unique_id=2060045814 instance=ExtResource("10_pendulum")]
-position = Vector2(385, 176)
-rotation = 1.5707964
+[node name="HighPendulum" parent="Hazards" index="3" unique_id=2060045814 instance=ExtResource("10_pendulum")]
+position = Vector2(352, 120)
+every_n_beats = 3
 active_beats = 0.6
 danger_radius = 32.0
+opposite = true
 
 [node name="Props" type="Node2D" parent="." index="9" unique_id=421404064]
 

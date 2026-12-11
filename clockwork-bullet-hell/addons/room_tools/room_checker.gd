@@ -118,6 +118,15 @@ func _check_hazards() -> void:
 	if parent == null:
 		return
 	var spawn := _room.get_node_or_null(^"PlayerSpawn") as Node2D
+	var first: Node = null  # pendulums must swing in step: same every_n_beats and beat_offset
+	for node in parent.get_children():
+		if node.get(&"swing_degrees") == null:
+			continue
+		if first == null:
+			first = node
+		elif node.every_n_beats != first.every_n_beats or node.beat_offset % node.every_n_beats != first.beat_offset % first.every_n_beats:
+			_add(WARN, "%s swings out of step with %s: give pendulums the same every_n_beats and beat_offset (use `opposite` to mirror)"
+				% [node.name, first.name], node)
 	for node in parent.get_children():
 		if not node.has_method(&"danger_offset"):
 			continue

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="RoomSpawns" format=3]
+[gd_resource type="Resource" script_class="RoomSpawns" format=3 uid="uid://cu4upw14c1pe5"]
 
 [ext_resource type="Script" uid="uid://cmsiag8hs6m58" path="res://scripts/rooms/room_spawns.gd" id="1_spawns"]
 [ext_resource type="Script" uid="uid://gbf5tpipbokt" path="res://scripts/rooms/spawn_rule.gd" id="2_rule"]

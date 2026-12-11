@@ -50,7 +50,7 @@ danger_radius = 32.0
 [node name="PendulumSouth" parent="Hazards" instance=ExtResource("30_pendulum")]
 position = Vector2(344, 420)
 rotation = -1.5707964
-beat_offset = 1
+opposite = true
 active_beats = 0.6
 danger_radius = 32.0
 
