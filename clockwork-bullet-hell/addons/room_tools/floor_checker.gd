@@ -10,6 +10,8 @@ const WARN := 1
 const ERROR := 2
 const MAX_PLAN := Vector2i(5, 5)
 const SIDE_NAMES: Array[String] = ["top", "bottom", "left", "right"]
+const RECIPE := "res://data/floors/floor_recipe.tres"
+const GENERATOR_RUNS := 300
 
 var issues: Array[Dictionary] = []
 
@@ -23,6 +25,7 @@ func check(rooms: Array[Dictionary], info: Dictionary) -> Array[Dictionary]:
 		(pools[room.kind] as Array).append(int(info[room.scene].doors))
 	for plan in Registry.floor_plans():
 		_check_plan(plan, pools)
+	_check_generator(pools)
 	_check_overlaps(rooms, info)
 	var placed := rooms.map(func(r: Dictionary) -> String: return r.scene)
 	for path in Registry.room_scenes():
@@ -55,6 +58,42 @@ func _check_plan(plan: Dictionary, pools: Dictionary) -> void:
 		_add(INFO, "%s fills fine" % plan.name)
 	else:
 		_add(INFO, "%s fills, but only one fight room fits slot %s" % [plan.name, ", ".join(thin)])
+
+
+## Makes GENERATOR_RUNS random layouts (fixed seed) and counts how many the rooms can fill.
+## Gaps name the door combinations no fight room (or not enough of them) has.
+func _check_generator(pools: Dictionary) -> void:
+	var recipe := load(RECIPE) as FloorRecipe
+	if recipe == null:
+		_add(WARN, "No %s: runs only use the placed floor plans" % RECIPE)
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12345
+	var stuck := 0
+	var unfilled := 0
+	var gaps: Dictionary = {}
+	for i in GENERATOR_RUNS:
+		var roles := FloorGenerator.generate(recipe, rng)
+		if roles.is_empty():
+			stuck += 1
+			continue
+		var slots: Dictionary = {}
+		for cell: Vector2i in roles:
+			slots[cell] = Registry.KIND_OF_ROLE[roles[cell]]
+		var order: Array = slots.keys()
+		order.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+			return _fitting(pools.get(slots[a], []), _needed(a, slots)).size() < _fitting(pools.get(slots[b], []), _needed(b, slots)).size())
+		if not _fill(order, 0, slots, pools, {}):
+			unfilled += 1
+			for cell: Vector2i in slots:
+				if _fitting(pools.get(slots[cell], []), _needed(cell, slots)).size() <= 1:
+					var key := "%s %s" % [slots[cell], _sides(_needed(cell, slots))]
+					gaps[key] = int(gaps.get(key, 0)) + 1
+	var level := INFO if unfilled * 10 <= GENERATOR_RUNS else WARN
+	_add(level, "Random floors: %d of %d layouts fill (%d got stuck and are retried, %d don't fit the rooms)" % [
+			GENERATOR_RUNS - stuck - unfilled, GENERATOR_RUNS, stuck, unfilled])
+	for key: String in gaps:
+		_add(WARN, "Random floors: only 0-1 rooms for %s (%d layouts); a room with those doors would help" % [key, gaps[key]])
 
 
 ## Same rule as FloorBuilder: each slot gets a different room with a door to every neighbour.

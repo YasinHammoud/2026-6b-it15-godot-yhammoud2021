@@ -12,7 +12,7 @@
 script = ExtResource("1_plan")
 
 [node name="Boss" type="Sprite2D" parent="." unique_id=1050689788]
-position = Vector2(296, 127)
+position = Vector2(256, 128)
 scale = Vector2(4, 4)
 texture = ExtResource("3_cell")
 script = ExtResource("2_slot")
@@ -22,25 +22,25 @@ role = 4
 texture = ExtResource("6_B")
 
 [node name="Fight1" type="Sprite2D" parent="." unique_id=70165115]
-position = Vector2(241, 127)
+position = Vector2(192, 128)
 scale = Vector2(4, 4)
 texture = ExtResource("3_cell")
 script = ExtResource("2_slot")
 
 [node name="Fight2" type="Sprite2D" parent="." unique_id=1463827523]
-position = Vector2(187, 170)
+position = Vector2(128, 192)
 scale = Vector2(4, 4)
 texture = ExtResource("3_cell")
 script = ExtResource("2_slot")
 
 [node name="Fight3" type="Sprite2D" parent="." unique_id=1673823145]
-position = Vector2(187, 128)
+position = Vector2(128, 128)
 scale = Vector2(4, 4)
 texture = ExtResource("3_cell")
 script = ExtResource("2_slot")
 
 [node name="Special" type="Sprite2D" parent="." unique_id=935066029]
-position = Vector2(187, 84)
+position = Vector2(128, 64)
 scale = Vector2(4, 4)
 texture = ExtResource("3_cell")
 script = ExtResource("2_slot")
@@ -50,7 +50,7 @@ role = 2
 texture = ExtResource("4_T")
 
 [node name="Start" type="Sprite2D" parent="." unique_id=1676663933]
-position = Vector2(0, 128)
+position = Vector2(0, 64)
 scale = Vector2(4, 4)
 texture = ExtResource("3_cell")
 script = ExtResource("2_slot")
@@ -60,19 +60,19 @@ role = 0
 texture = ExtResource("5_S")
 
 [node name="Fight4" type="Sprite2D" parent="." unique_id=949960870]
-position = Vector2(64, 128)
+position = Vector2(0, 128)
 scale = Vector2(4, 4)
 texture = ExtResource("3_cell")
 script = ExtResource("2_slot")
 
 [node name="Fight5" type="Sprite2D" parent="." unique_id=279397204]
-position = Vector2(128, 128)
+position = Vector2(64, 128)
 scale = Vector2(4, 4)
 texture = ExtResource("3_cell")
 script = ExtResource("2_slot")
 
 [node name="Shop" type="Sprite2D" parent="." unique_id=1651407815]
-position = Vector2(188, 211)
+position = Vector2(128, 256)
 scale = Vector2(4, 4)
 texture = ExtResource("3_cell")
 script = ExtResource("2_slot")

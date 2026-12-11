@@ -25,6 +25,8 @@ signal room_entered(cell: Vector2i)
 @export var clear_drop_chance: float = 0.5
 ## Brass cog pickup dropped by enemies (how many is `cogs` in their EnemyData).
 @export var cog_scene: PackedScene
+## Random floor layouts (`data/floors/floor_recipe.tres`). Empty = only the placed FloorPlans.
+@export var floor_recipe: FloorRecipe
 
 var _drop_rng := RandomNumberGenerator.new()
 
@@ -79,7 +81,8 @@ func make_rng() -> RandomNumberGenerator:
 	return rng
 
 
-## Picks one placed FloorPlan and fills it with rooms (another plan if one can't be filled).
+## Makes a random layout (FloorGenerator, `floor_recipe.generated_chance` of runs) or
+## picks one placed FloorPlan, then fills it with rooms (another try if one can't be filled).
 func build_floor(rng: RandomNumberGenerator) -> Dictionary[Vector2i, Room]:
 	var pools := {
 		FloorSlot.Role.START: [$Rooms/StartRoom as Room],
@@ -88,10 +91,19 @@ func build_floor(rng: RandomNumberGenerator) -> Dictionary[Vector2i, Room]:
 		FloorSlot.Role.SHOP: _rooms_under($Rooms/Shops),
 		FloorSlot.Role.BOSS: _rooms_under($Rooms/BossRooms),
 	}
+	if floor_recipe != null and rng.randf() < floor_recipe.generated_chance:
+		for i in floor_recipe.attempts:
+			var roles := FloorGenerator.generate(floor_recipe, rng)
+			if roles.is_empty():
+				continue
+			var generated := FloorBuilder.build(roles, pools, rng)
+			if not generated.is_empty():
+				return generated
+		push_warning("No random layout fit the rooms' door spots; using a placed floor plan")
 	var plans: Array = $FloorPlans.get_children().filter(func(n: Node) -> bool: return n is FloorPlan)
 	RngUtil.shuffle(plans, rng)
 	for plan: FloorPlan in plans:
-		var built := FloorBuilder.build(plan, pools, rng)
+		var built := FloorBuilder.build(plan.roles(), pools, rng)
 		if not built.is_empty():
 			return built
 		push_warning("Floor plan %s can't be filled with the rooms' door spots" % plan.name)

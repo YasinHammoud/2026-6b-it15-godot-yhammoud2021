@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_hud"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_04.tscn" id="9_r4"]
-[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_01.tscn" id="80_fp1"]
+[ext_resource type="PackedScene" uid="uid://ca377obicw1gy" path="res://scenes/floors/floor_plan_01.tscn" id="80_fp1"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_02.tscn" id="81_fp2"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_03.tscn" id="82_fp3"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_04.tscn" id="83_fp4"]
@@ -30,11 +30,16 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_12.tscn" id="rt_room_12"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_13.tscn" id="rt_room_13"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/treasure_gauntlet.tscn" id="rt_treasure_gauntlet"]
+[ext_resource type="Resource" path="res://data/floors/floor_recipe.tres" id="fl_recipe"]
+[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_06.tscn" id="fl_fp6"]
+[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_07.tscn" id="fl_fp7"]
+[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_08.tscn" id="fl_fp8"]
 
 [node name="Stage" type="Node2D" unique_id=806686931]
 script = ExtResource("1_stage")
 drop_table = ExtResource("90_drops")
 cog_scene = ExtResource("92_cog")
+floor_recipe = ExtResource("fl_recipe")
 
 [node name="Rooms" type="Node2D" parent="." unique_id=2147116236]
 
@@ -75,10 +80,10 @@ position = Vector2(10800, 0)
 [node name="Room11" parent="Rooms/Pool" unique_id=691198904 instance=ExtResource("rt_room_11")]
 position = Vector2(12000, 0)
 
-[node name="Room12" parent="Rooms/Pool" instance=ExtResource("rt_room_12")]
+[node name="Room12" parent="Rooms/Pool" unique_id=2124855320 instance=ExtResource("rt_room_12")]
 position = Vector2(13200, 0)
 
-[node name="Room13" parent="Rooms/Pool" instance=ExtResource("rt_room_13")]
+[node name="Room13" parent="Rooms/Pool" unique_id=444510526 instance=ExtResource("rt_room_13")]
 position = Vector2(14400, 0)
 
 [node name="BossRooms" type="Node2D" parent="Rooms" unique_id=543850547]
@@ -102,7 +107,7 @@ position = Vector2(0, -3200)
 [node name="RestRoom" parent="Rooms/Special" unique_id=1605001777 instance=ExtResource("94b_rest")]
 position = Vector2(1200, 0)
 
-[node name="TreasureGauntlet" parent="Rooms/Special" instance=ExtResource("rt_treasure_gauntlet")]
+[node name="TreasureGauntlet" parent="Rooms/Special" unique_id=323995191 instance=ExtResource("rt_treasure_gauntlet")]
 position = Vector2(2400, 0)
 
 [node name="FloorPlans" type="Node2D" parent="." unique_id=7899631]
@@ -118,6 +123,15 @@ position = Vector2(0, 800)
 
 [node name="FloorPlan04" parent="FloorPlans" unique_id=954105350 instance=ExtResource("83_fp4")]
 position = Vector2(0, 1200)
+
+[node name="FloorPlan06" parent="FloorPlans" instance=ExtResource("fl_fp6")]
+position = Vector2(400, 0)
+
+[node name="FloorPlan07" parent="FloorPlans" instance=ExtResource("fl_fp7")]
+position = Vector2(400, 400)
+
+[node name="FloorPlan08" parent="FloorPlans" instance=ExtResource("fl_fp8")]
+position = Vector2(400, 800)
 
 [node name="Player" parent="." unique_id=2066492512 instance=ExtResource("7_player")]
 position = Vector2(320, 316)

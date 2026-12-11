@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FloorRecipe" format=3]
+
+[ext_resource type="Script" path="res://scripts/stages/floor_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+generated_chance = 0.75
+min_fights = 5
+max_fights = 7
+specials = 1
+shops = 1
+min_boss_distance = 4
+max_junctions = 2
+max_crossings = 1
+straightness = 0.6
+loop_chance = 0.15
+attempts = 30

@@ -8,6 +8,8 @@ var _rooms: Dictionary = {}  # Vector2i -> Room
 var _visited: Dictionary[Vector2i, bool] = {}
 var _current: Vector2i
 var _offset: Vector2i
+var _low: Vector2i
+var _span: Vector2i
 
 @onready var _cells: GridContainer = $Cells
 
@@ -21,15 +23,28 @@ func set_floor(rooms: Dictionary) -> void:
 	for c: Vector2i in rooms:
 		low = low.min(c)
 		high = high.max(c)
-	var grid := Vector2i(_cells.columns, _cells.get_child_count() / _cells.columns)
-	_offset = (grid - (high - low + Vector2i.ONE)) / 2 - low
+	_low = low
+	_span = high - low + Vector2i.ONE
+	_place()
 	_refresh()
 
 
 func visit(cell: Vector2i) -> void:
 	_visited[cell] = true
 	_current = cell
+	_place()
 	_refresh()
+
+
+## Centres the floor in the grid. A floor wider or taller than the grid can't fit,
+## so on that axis the map scrolls to keep the current room in the middle.
+func _place() -> void:
+	var grid := Vector2i(_cells.columns, _cells.get_child_count() / _cells.columns)
+	_offset = (grid - _span) / 2 - _low
+	if _span.x > grid.x:
+		_offset.x = grid.x / 2 - _current.x
+	if _span.y > grid.y:
+		_offset.y = grid.y / 2 - _current.y
 
 
 func _refresh() -> void:

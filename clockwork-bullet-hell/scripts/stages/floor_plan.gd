@@ -25,3 +25,12 @@ func slots() -> Dictionary[Vector2i, FloorSlot]:
 		if child is FloorSlot:
 			found[(child as FloorSlot).cell() - low] = child
 	return found
+
+
+## FloorSlot.Role per grid cell (what FloorBuilder fills).
+func roles() -> Dictionary[Vector2i, int]:
+	var found: Dictionary[Vector2i, int] = {}
+	var slots := slots()
+	for c in slots:
+		found[c] = slots[c].role
+	return found
