@@ -115,7 +115,9 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Enemy sprites (all 7, clockwork/Renaissance theme)
 - [ ] Boss sprites (all bosses, plus the breakable pieces as separate sprites)
 - [ ] Fitting icons (6) and slot frames on the wristwatch HUD
-- [ ] Bullets and effects
+- [x] Bullets: player (normal + charged), enemy, boss (own `boss_bullet.tscn`), ballista bolt; brass pistol (start gun) sprite
+- [ ] Effects (death puff, pickup flash, mine blast, watch bursts)
+- [ ] Playtest the new bullet sizes (13-17 px art, hitboxes now 4 px radius, 5 px for boss bullets) and the 32 px brass pistol next to the 16 px player
 - [ ] Room tiles: floors, walls, doors, pillars, cover walls
 - [ ] Pickups, watch icons, wristwatch HUD art
 - [ ] Menu and UI art, title screen

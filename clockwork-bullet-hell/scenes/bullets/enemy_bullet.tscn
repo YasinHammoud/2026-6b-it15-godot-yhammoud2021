@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/bullets/enemy_bullet.png" id="2_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
-radius = 2.5
+radius = 4.0
 
 [node name="EnemyBullet" type="Area2D" groups=["enemy_bullets"]]
 collision_layer = 16

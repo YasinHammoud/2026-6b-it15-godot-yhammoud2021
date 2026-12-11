@@ -19,7 +19,7 @@ and Godot will pick it up. No code or scene changes are needed.
 | `player/shield.png` | 24x24 | centre | `scenes/player/player.tscn` (Shield) | Ring around the player while a Brass Shield is active. |
 | `player/reload_bar_under.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Empty reload bar, shown above the player only while reloading (75% opacity). |
 | `player/reload_bar_fill.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Fill; cropped from the right as the reload progresses. |
-| `guns/brass_pistol.png` | 16x10 | left edge, 4 px from top | `scenes/guns/gun.tscn` | Draw it pointing **right**. The pivot is the hand; the muzzle is at x=16. The game flips it when aiming left. |
+| `guns/brass_pistol.png` | 32x21 | 4 px from left, 4 px from top (the barrel line) | `scenes/guns/gun.tscn` | The start gun (Yasin's art). Draw it pointing **right**, barrel centre 4 px from the top. The pivot sits on the player; the `Muzzle` marker is at x=28 (the right edge). The game flips it when aiming left. A different size needs the Sprite2D `offset` and `Muzzle` moved. |
 | `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Slowly spins in game. |
 | `enemies/spring_hopper.png` | 16x16 | centre | `scenes/enemies/spring_hopper.tscn` (Body) | Small fast chaser. Does not spin. Hitbox radius is 7 px. |
 | `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Slow and tanky. Spins very slowly. Hitbox radius is 13 px. |
@@ -32,10 +32,11 @@ and Godot will pick it up. No code or scene changes are needed.
 | `enemies/ballista_aim.png` | 64x2 | left-centre | `scenes/enemies/ballista.tscn` (AimLine) | Telegraph line, stretched along x up to the first wall. Blinks just before the shot. |
 | `enemies/windup_soldier.png` | 16x16 | centre | `scenes/enemies/windup_soldier.tscn` (Body) | Tin soldier. Squashes a little while winding. Hitbox radius is 7 px. |
 | `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Key on its back, 9 px above the centre. Spins slowly, fast while winding. |
-| `bullets/ballista_bolt.png` | 12x4 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Same hitbox as the normal enemy bullet. |
-| `bullets/player_bullet.png` | 6x6 | centre | `scenes/bullets/player_bullet.tscn` | Rotated to face its flight direction (right = forward). |
-| `bullets/player_bullet_charged.png` | 8x8 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Used for Gearheart shots, which pierce and deal double damage. |
-| `bullets/enemy_bullet.png` | 8x8 | centre | `scenes/bullets/enemy_bullet.tscn` | Same as above. Tinted blue while time is slowed. |
+| `bullets/ballista_bolt.png` | 26x7 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Same hitbox as the normal enemy bullet. |
+| `bullets/player_bullet.png` | 13x13 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (blue). Rotated to face its flight direction (right = forward). Hitbox radius 4 px. |
+| `bullets/player_bullet_charged.png` | 15x15 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Powered-up shot: Gearheart shots, which pierce and deal double damage. |
+| `bullets/enemy_bullet.png` | 13x13 | centre | `scenes/bullets/enemy_bullet.tscn` | Normal enemy shot. Tinted blue while time is slowed. Hitbox radius 4 px. |
+| `bullets/boss_bullet.png` | 17x17 | centre | `scenes/bullets/boss_bullet.tscn` (inherits the enemy bullet) | Used by both bosses' attacks. Hitbox radius 5 px. |
 | `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |
 | `watches/tempo_regulator_pulse.png` | 64x64 | centre | `scenes/watches/tempo_regulator.tscn` | Pulses once per second around the player while time is slowed. |
 | `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Short burst on the player when Gearheart is used. |
