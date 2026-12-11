@@ -32,10 +32,10 @@ and Godot will pick it up. No code or scene changes are needed.
 | `enemies/ballista_aim.png` | 64x2 | left-centre | `scenes/enemies/ballista.tscn` (AimLine) | Telegraph line, stretched along x up to the first wall. Blinks just before the shot. |
 | `enemies/windup_soldier.png` | 16x16 | centre | `scenes/enemies/windup_soldier.tscn` (Body) | Tin soldier. Squashes a little while winding. Hitbox radius is 7 px. |
 | `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Key on its back, 9 px above the centre. Spins slowly, fast while winding. |
-| `bullets/ballista_bolt.png` | 26x7 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Shown at half size like the enemy bullet (it inherits its scale and hitbox). |
+| `bullets/ballista_bolt.png` | 26x7 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Shown at half size (Sprite2D `scale` 0.5); same hitbox as the enemy bullet. |
 | `bullets/player_bullet.png` | 15x15 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (blue). Shown at **half size** (Sprite2D `scale` 0.5, so about 7 px); if you draw bullets at their real size, set the scale back to 1. Rotated to face its flight direction. Hitbox radius 2.5 px. |
 | `bullets/player_bullet_charged.png` | 13x13 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Powered-up shot: Gearheart shots, which pierce and deal double damage. Same half-size scale. |
-| `bullets/enemy_bullet.png` | 17x17 | centre | `scenes/bullets/enemy_bullet.tscn` | Every enemy and boss shot. Shown at half size (about 8 px). Tinted blue while time is slowed. Hitbox radius 2.5 px. |
+| `bullets/enemy_bullet.png` | 11x11 | centre | `scenes/bullets/enemy_bullet.tscn` | Every enemy and boss shot, drawn at real size (scale 1). Tinted blue while time is slowed. Hitbox radius 3.5 px. |
 | `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |
 | `watches/tempo_regulator_pulse.png` | 64x64 | centre | `scenes/watches/tempo_regulator.tscn` | Pulses once per second around the player while time is slowed. |
 | `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Short burst on the player when Gearheart is used. |
