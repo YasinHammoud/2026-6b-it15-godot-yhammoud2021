@@ -53,7 +53,8 @@ func use() -> void:
 		failed.emit()
 		return
 	_cooldown = watch.cooldown
-	wind = 0.0
+	# Windlass Ratchet keeps a share of the wind it had (none from an empty spring).
+	wind *= fittings.wind_kept() if fittings else 0.0
 	wind_changed.emit(wind)
 	var power: float = fittings.strength() if fittings else 1.0
 	_fire(power)

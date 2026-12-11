@@ -108,7 +108,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `grasshopper_lever.png`, `strike_hammer.png`, `fusee.png`, `crown_wheel.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Later also `windlass_ratchet.png` and `cannon_differential.png`. Placeholders are simple generated shapes. |
+| `grasshopper_lever.png`, `strike_hammer.png`, `fusee.png`, `crown_wheel.png`, `windlass_ratchet.png`, `cannon_differential.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Placeholders are simple generated shapes. |
 | `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
 | `slot_closed.png` | 16x16 | top-left | same | The Gear Train slot on a Brass watch (closed). |
 

@@ -27,5 +27,10 @@ enum Slot {
 @export var echo_strength: float = 0.5
 ## Spring winding speed multiplier.
 @export var wind_multiplier: float = 1.0
+## Share of the wind (0..1) that stays in the spring after using the ability.
+@export_range(0.0, 1.0) var wind_kept: float = 0.0
 ## Wall bounces per gun shot.
 @export var bounces: int = 0
+## Every this many gun shots, one splits into `split_count` bullets (0 = off).
+@export var split_every: int = 0
+@export var split_count: int = 3

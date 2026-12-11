@@ -51,6 +51,11 @@ func fit(fitting: FittingData) -> FittingData:
 	_fitted[fitting.slot] = fitting
 	if gun:
 		gun.bounces = _sum_bounces()
+		gun.split_every = 0
+		for f: FittingData in _fitted.values():
+			if f.split_every > 0:
+				gun.split_every = f.split_every
+				gun.split_count = f.split_count
 	fitted.emit(fitting)
 	changed.emit()
 	return old
@@ -69,6 +74,14 @@ func wind_multiplier() -> float:
 	for f: FittingData in _fitted.values():
 		m *= f.wind_multiplier
 	return m
+
+
+## Share of the wind kept after a use (Windlass Ratchet), 0..1.
+func wind_kept() -> float:
+	var kept := 0.0
+	for f: FittingData in _fitted.values():
+		kept = maxf(kept, f.wind_kept)
+	return kept
 
 
 ## The fitting that makes the ability fire again, or null.

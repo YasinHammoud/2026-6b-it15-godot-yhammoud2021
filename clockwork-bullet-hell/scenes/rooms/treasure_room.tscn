@@ -11,6 +11,8 @@
 [ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="15_fusee"]
 [ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="16_crown"]
 [ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="17_fdata"]
+[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="18_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="19_diff"]
 
 [node name="TreasureRoom" instance=ExtResource("1_base")]
 map_icon = ExtResource("mm_icon")
@@ -43,7 +45,7 @@ position = Vector2(352, 176)
 [node name="FittingOffer" type="Node2D" parent="Props"]
 position = Vector2(352, 250)
 script = ExtResource("11_offer")
-pool = Array[ExtResource("17_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown")])
+pool = Array[ExtResource("17_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown"), ExtResource("18_ratchet"), ExtResource("19_diff")])
 
 [node name="ChoiceA" parent="Props/FittingOffer" instance=ExtResource("12_fitting")]
 position = Vector2(-40, 0)

@@ -17,6 +17,8 @@
 [ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="14_hammer"]
 [ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="15_fusee"]
 [ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="16_crown"]
+[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="17_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="18_diff"]
 
 [node name="ShopRoom" instance=ExtResource("1_base")]
 map_icon = ExtResource("mm_icon")
@@ -61,5 +63,5 @@ icon = ExtResource("9_kit_tex")
 [node name="Fitting" parent="Props" instance=ExtResource("3_pedestal")]
 position = Vector2(192, 200)
 price = 12
-fittings = Array[ExtResource("11_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown")])
+fittings = Array[ExtResource("11_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown"), ExtResource("17_ratchet"), ExtResource("18_diff")])
 fitting_drop_scene = ExtResource("12_fitting")

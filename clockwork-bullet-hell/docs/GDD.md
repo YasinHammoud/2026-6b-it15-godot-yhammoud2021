@@ -44,9 +44,9 @@ The run's one watch has slots for **fittings**: small clock pieces found during 
   | Grasshopper Lever | Balance | ability 40% stronger (longer, wider or more bullets) | treasure, shop |
   | Strike Hammer | Balance | ability fires again 1.5 s later at half strength | treasure, shop |
   | Fusee | Barrel | spring winds 35% faster | treasure, shop |
-  | Windlass Ratchet | Barrel | 30% of the wind stays after using the ability | Giant Crossbow: break the windlass |
+  | Windlass Ratchet | Barrel | 30% of the wind stays after using the ability | Giant Crossbow: break the windlass (treasure, shop until that boss exists) |
   | Crown Wheel | Gear Train | shots bounce once off walls | treasure, shop |
-  | Cannon Differential | Gear Train | every 4th shot splits into 3 | Da Vinci Tank: tear off the cannon |
+  | Cannon Differential | Gear Train | every 4th shot splits into 3 | Da Vinci Tank: tear off the cannon (treasure, shop until the cannon breaks off) |
 
 ## Boss roster: Da Vinci inventions (design, not built yet)
 Two bosses per stage, one picked per run. At most **one boss per stage has breakable pieces**: targets on its body with their own HP; breaking one removes an attack and drops a fixed fitting. The others just fight and drop the normal reward. Every boss drops its **boss part** (for Gold crafting) when killed, as now.

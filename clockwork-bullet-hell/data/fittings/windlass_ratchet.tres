@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/windlass_ratchet.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"windlass_ratchet"
+display_name = "Windlass Ratchet"
+slot = 1
+icon = ExtResource("2_icon")
+description = "30% of the wind stays after using the ability."
+wind_kept = 0.3

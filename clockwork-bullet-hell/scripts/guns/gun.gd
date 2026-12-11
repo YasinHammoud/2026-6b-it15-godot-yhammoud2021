@@ -16,6 +16,11 @@ var charged_shots: int = 0
 var ammo: int = 0
 ## Wall bounces per shot (Crown Wheel fitting, set by FittingSlots).
 var bounces: int = 0
+## Every `split_every`th shot fires `split_count` bullets (Cannon Differential; 0 = off).
+var split_every: int = 0
+var split_count: int = 3
+const SPLIT_ANGLE: float = 0.21  # ~12 degrees between split bullets
+var _shots: int = 0
 var _reload_left: float = 0.0
 var _charge_multiplier: float = 2.0
 var _cooldown: float = 0.0
@@ -103,12 +108,23 @@ func try_fire() -> void:
 	_cooldown = data.fire_interval
 	var spread: float = deg_to_rad(randf_range(-data.spread_degrees, data.spread_degrees))
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
+	_spawn(direction, charged_shots > 0)
+	if charged_shots > 0:
+		charged_shots -= 1
+		charged_shots_changed.emit(charged_shots)
+	_shots += 1
+	if split_every > 0 and _shots % split_every == 0:
+		# Cannon Differential: plain extra bullets either side (a charge is never copied).
+		for i in range(1, split_count):
+			var side: float = SPLIT_ANGLE * ceili(i / 2.0) * (1 if i % 2 == 1 else -1)
+			_spawn(direction.rotated(side), false)
+	AudioManager.play(&"shoot", -4.0)
+
+
+func _spawn(direction: Vector2, charged: bool) -> void:
 	var bullet: Bullet = data.bullet_scene.instantiate()
 	bullet.setup(_muzzle.global_position, direction * data.bullet_speed, roundi(data.damage * _boost))
 	bullet.bounces = bounces
-	if charged_shots > 0:
+	if charged:
 		bullet.charge(_charge_multiplier)
-		charged_shots -= 1
-		charged_shots_changed.emit(charged_shots)
 	get_tree().current_scene.add_child(bullet)
-	AudioManager.play(&"shoot", -4.0)
