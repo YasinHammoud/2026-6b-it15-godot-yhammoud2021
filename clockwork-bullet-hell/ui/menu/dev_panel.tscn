@@ -23,6 +23,7 @@
 [ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="f_crown"]
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="f_ratchet"]
 [ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="f_diff"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/tin_beetle.tscn" id="e_tin_beetle"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -62,53 +63,63 @@ theme_override_font_sizes/font_size = 18
 text = "Test arena (dev builds only)"
 horizontal_alignment = 1
 
-[node name="Enemies" type="VBoxContainer" parent="."]
+[node name="EnemyList" type="ScrollContainer" parent="."]
 layout_mode = 0
 offset_left = 84.0
 offset_top = 50.0
-offset_right = 300.0
+offset_right = 314.0
 offset_bottom = 300.0
+horizontal_scroll_mode = 0
+
+[node name="Enemies" type="VBoxContainer" parent="EnemyList"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 2
 
-[node name="Header" type="Label" parent="Enemies"]
+[node name="Header" type="Label" parent="EnemyList/Enemies"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
 text = "Enemies (how many)"
 
-[node name="CogTurret" parent="Enemies" instance=ExtResource("3_row")]
+[node name="CogTurret" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("e_cog_turret")
 label_text = "Cog Turret"
 
-[node name="SpringHopper" parent="Enemies" instance=ExtResource("3_row")]
+[node name="SpringHopper" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("e_spring_hopper")
 label_text = "Spring Hopper"
 
-[node name="SteamMortar" parent="Enemies" instance=ExtResource("3_row")]
+[node name="SteamMortar" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("e_steam_mortar")
 label_text = "Steam Mortar"
 
-[node name="Cuckoo" parent="Enemies" instance=ExtResource("3_row")]
+[node name="Cuckoo" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("e_cuckoo")
 label_text = "Cuckoo"
 
-[node name="SpringMine" parent="Enemies" instance=ExtResource("3_row")]
+[node name="SpringMine" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("e_spring_mine")
 label_text = "Spring Mine"
 
-[node name="Ballista" parent="Enemies" instance=ExtResource("3_row")]
+[node name="Ballista" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("e_ballista")
 label_text = "Ballista"
 
-[node name="WindupSoldier" parent="Enemies" instance=ExtResource("3_row")]
+[node name="WindupSoldier" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("e_windup_soldier")
 label_text = "Wind-up Soldier"
+
+[node name="TinBeetle" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_tin_beetle")
+label_text = "Tin Beetle"
 
 [node name="Bosses" type="VBoxContainer" parent="."]
 layout_mode = 0
