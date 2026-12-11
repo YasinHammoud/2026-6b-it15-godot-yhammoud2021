@@ -11,8 +11,8 @@ data = ExtResource("2_data")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("3_tex")
 centered = false
-scale = Vector2(0.5, 0.5)
-offset = Vector2(-4, -4)
+scale = Vector2(0.75, 0.75)
+offset = Vector2(4, -4)
 
 [node name="Muzzle" type="Marker2D" parent="."]
-position = Vector2(14, 0)
+position = Vector2(27, 0)

@@ -76,11 +76,11 @@ Only used by `scenes/dev/scale_test.tscn`: `player.png` (32x32 canvas, figure 16
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `player/player.png` | 16x16 | centre | `scenes/player/player.tscn` (Body) | Top-down, does not rotate. |
+| `player/player.png` | 32x32 (figure 16x26) | centre | `scenes/player/player.tscn` (Body) | Temporary character from the scale test (copy of `scale_test/player.png`). Does not rotate. Hitbox stays a 6 px radius circle at the centre; the reload bar sits above the head. |
 | `player/shield.png` | 24x24 | centre | `scenes/player/player.tscn` (Shield) | Ring around the player while a Brass Shield is active. |
 | `player/reload_bar_under.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Empty reload bar, shown above the player only while reloading (75% opacity). |
 | `player/reload_bar_fill.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Fill; cropped from the right as the reload progresses. |
-| `guns/brass_pistol.png` | 32x21 | 4 px from left, 4 px from top (the barrel line) | `scenes/guns/gun.tscn` | The start gun (Yasin's art). Draw it pointing **right**, barrel centre 4 px from the top. Shown at **half size** for now (Sprite2D `scale` 0.5, so 16 px long); redraw it at about 16x10 and set the scale back to 1. The pivot sits on the player; the `Muzzle` marker is at x=14 (the right edge at half size). The game flips it when aiming left. A different size needs the Sprite2D `offset` and `Muzzle` moved. |
+| `guns/brass_pistol.png` | 32x21 | left edge, 4 px from top (the barrel line) | `scenes/guns/gun.tscn` | The start gun (Yasin's art). Draw it pointing **right**, barrel centre 4 px from the top. Shown at **0.75 size** for now (Sprite2D `scale` 0.75, so 24 px long, `offset` (4, -4) so the grip sits 3 px out from the player's centre); redraw it at about 24x16 and set the scale back to 1. The Gun node sits 3 px below the player's centre; the `Muzzle` marker is at x=27 (the right edge). The game flips it when aiming left. A different size needs the Sprite2D `offset` and `Muzzle` moved. |
 | `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Slowly spins in game. |
 | `enemies/spring_hopper.png` | 16x16 | centre | `scenes/enemies/spring_hopper.tscn` (Body) | Small fast chaser. Does not spin. Hitbox radius is 7 px. |
 | `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Slow and tanky. Spins very slowly. Hitbox radius is 13 px. |
@@ -92,7 +92,8 @@ Only used by `scenes/dev/scale_test.tscn`: `player.png` (32x32 canvas, figure 16
 | `enemies/ballista.png` | 24x24 | centre | `scenes/enemies/ballista.tscn` (Body) | Draw it pointing **right**; it turns to aim. Hitbox radius is 10 px. |
 | `enemies/ballista_aim.png` | 64x2 | left-centre | `scenes/enemies/ballista.tscn` (AimLine) | Telegraph line, stretched along x up to the first wall. Blinks just before the shot. |
 | `enemies/windup_soldier.png` | 16x16 | centre | `scenes/enemies/windup_soldier.tscn` (Body) | Tin soldier. Squashes a little while winding. Hitbox radius is 7 px. |
-| `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Key on its back, 9 px above the centre. Spins slowly, fast while winding. |
+| `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Key on its back, 9 px above the centre. Spins slowly, fast while winding. Also used by the Tin Beetle. |
+| `enemies/tin_beetle.png` | 20-24 (small) | centre | `scenes/enemies/tin_beetle.tscn` (Body) | **Not drawn yet** (the scene shows `spring_hopper.png` as a placeholder; set the Body texture once it exists). Clockwork wind-up beetle seen from above, does not spin. Hitbox radius is 7 px; its key sits 9 px above the centre. |
 | `bullets/ballista_bolt.png` | 26x7 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Shown at half size (Sprite2D `scale` 0.5); same hitbox as the enemy bullet. |
 | `bullets/player_bullet.png` | 15x15 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (blue). Shown at **half size** (Sprite2D `scale` 0.5, so about 7 px); if you draw bullets at their real size, set the scale back to 1. Rotated to face its flight direction. Hitbox radius 2.5 px. |
 | `bullets/player_bullet_charged.png` | 13x13 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Powered-up shot: Gearheart shots, which pierce and deal double damage. Same half-size scale. |

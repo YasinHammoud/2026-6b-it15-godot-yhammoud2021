@@ -45,7 +45,10 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Rooms dock: build walls (any size), pillars and cover walls in the open room from a live map
 - [ ] Try the dock's "Build in open room" part in the editor and give wall pieces their own art (they reuse `wall_tile.png`)
 - [ ] Use the dock to add rooms for door combinations with few rooms (e.g. one or two doors) so floors repeat less
-- [ ] Tools like the Rooms dock for enemies, then watches, then bosses (one at a time)
+- [x] Enemy Tools: Enemies dock (presets from existing movement and attack behaviours, live preview), enemy checker, headless create/check, enemy-maker skill, auto-registration in room spawns and the test arena
+- [ ] Try the Enemies dock in the editor and playtest the Tin Beetle (rooms 03, 06, 09, 10 and the test arena); tune `data/enemies/tin_beetle.tres`
+- [ ] Draw `assets/sprites/enemies/tin_beetle.png` (small, 20-24 px); the hopper, mine and soldier placeholders are 16 px, below the small range (the enemy checker warns)
+- [ ] Tools like the Rooms dock for watches, then bosses (one at a time)
 - [x] Dev test arena: pick enemies, bosses, counts and watch from the menu and fight them (god mode, refill, restart), hidden in release builds
 - [ ] Try the test arena; add a waves count or a room picker to it if needed
 
@@ -81,7 +84,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Pick the resolution (640x360 stays), then write the size table in `assets/README.md`
 - [x] Tile sheet spec, 128x80 template and guides (`assets/sprites/tiles/`); palette grows to 38 colours with key older-art colours and free slots
 - [ ] Yasin draws `assets/sprites/tiles/tiles_sheet.png` from the template
-- [ ] Put the new player (32x32 canvas), floor and wall tiles into the game; player hitbox and reload bar to match
+- [x] Put the new temporary player (32x32 canvas) into the game; hitbox kept at 6 px, reload bar moved above the head, brass pistol at 0.75 scale held at the side
+- [ ] Put the new floor and wall tiles into the game
 - [ ] Redraw the brass pistol (now 32 px, as long as the player is tall) and the blue bullets at their final size
 - [ ] Tile sheets with floor and wall variants: switch `room_base` floor and walls from tiled `Sprite2D` strips to a `TileMapLayer` painted by `RoomWalls` (plus inner walls and cover walls) from the sheet's named slots; the top wall gets a 2-tile face (FACE UP + BASE) over the floor below its cap, so check spawn areas, doors and `PlayerSpawn` near the top wall
 
@@ -130,7 +134,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [x] Bullets: player (normal + charged), enemy, ballista bolt; brass pistol (start gun) sprite
 - [ ] Effects (death puff, pickup flash, mine blast, watch bursts)
 - [ ] Playtest the bullet size (player bullets shown at half scale, about 7-8 px)
-- [ ] Redraw the brass pistol at about 16x10 (the 32x21 art is shown at half scale for now), then set its Sprite2D scale to 1 and the Muzzle to the new right edge
+- [ ] Redraw the brass pistol at about 24x16 (the 32x21 art is shown at 0.75 scale for now), then set its Sprite2D scale to 1 and the Muzzle to the new right edge
 - [ ] Room tiles: floors, walls, doors, pillars, cover walls
 - [ ] Pickups, watch icons, wristwatch HUD art
 - [ ] Menu and UI art, title screen
