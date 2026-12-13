@@ -31,18 +31,15 @@ position = Vector2(632, 376)
 position = Vector2(56, 408)
 
 [node name="Pillar" type="StaticBody2D" parent="Obstacles" index="0" unique_id=344073834 instance=ExtResource("3_m1e0a")]
-position = Vector2(164, 304)
+position = Vector2(160, 308)
 collision_mask = 0
 
 [node name="LowWallH" type="StaticBody2D" parent="Obstacles" index="1" unique_id=1714616814 instance=ExtResource("4_s45o2")]
 position = Vector2(224, 284)
 collision_mask = 0
 
-[node name="LowWallH" parent="Obstacles/LowWallH" index="2" unique_id=724008570 instance=ExtResource("4_s45o2")]
-position = Vector2(96, 0)
-
 [node name="Pillar2" type="StaticBody2D" parent="Obstacles" index="2" unique_id=458264558 instance=ExtResource("3_m1e0a")]
-position = Vector2(476, 304)
+position = Vector2(480, 308)
 collision_mask = 0
 
 [node name="LowWallH2" type="StaticBody2D" parent="Obstacles" index="3" unique_id=1355804540 instance=ExtResource("4_s45o2")]
@@ -50,30 +47,35 @@ position = Vector2(416, 284)
 collision_mask = 0
 
 [node name="Pillar3" type="StaticBody2D" parent="Obstacles" index="4" unique_id=1883344397 instance=ExtResource("3_m1e0a")]
-position = Vector2(164, 328)
+position = Vector2(160, 340)
 collision_mask = 0
 
 [node name="Pillar4" type="StaticBody2D" parent="Obstacles" index="5" unique_id=484318030 instance=ExtResource("3_m1e0a")]
-position = Vector2(476, 328)
+position = Vector2(480, 340)
 collision_mask = 0
 
 [node name="Pillar5" type="StaticBody2D" parent="Obstacles" index="6" unique_id=1057316234 instance=ExtResource("3_m1e0a")]
-position = Vector2(164, 352)
+position = Vector2(160, 372)
 collision_mask = 0
 
 [node name="Pillar6" type="StaticBody2D" parent="Obstacles" index="7" unique_id=2082922126 instance=ExtResource("3_m1e0a")]
-position = Vector2(476, 352)
+position = Vector2(480, 372)
 collision_mask = 0
 
 [node name="Pillar7" type="StaticBody2D" parent="Obstacles" index="8" unique_id=514341936 instance=ExtResource("3_m1e0a")]
 position = Vector2(225, 529)
 collision_mask = 0
 
-[node name="Pillar7" parent="Obstacles/Pillar7" index="2" unique_id=854183410 instance=ExtResource("3_m1e0a")]
-position = Vector2(225, 497)
-
 [node name="Pillar8" type="StaticBody2D" parent="Obstacles" index="9" unique_id=1709807986 instance=ExtResource("3_m1e0a")]
 position = Vector2(419, 532)
+collision_mask = 0
+
+[node name="LowWallH3" type="StaticBody2D" parent="Obstacles" index="10" instance=ExtResource("4_s45o2")]
+position = Vector2(320, 284)
+collision_mask = 0
+
+[node name="Pillar9" type="StaticBody2D" parent="Obstacles" index="11" instance=ExtResource("3_m1e0a")]
+position = Vector2(225, 497)
 collision_mask = 0
 
 [node name="Area1" type="Area2D" parent="SpawnAreas" index="0" unique_id=1346196015]

@@ -71,7 +71,13 @@ func _on_option(_index: int, field: StringName) -> void:
 	var move_box: OptionButton = _f.get_node(^"Move")
 	if not attack.moves:
 		move_box.select(Kinds.MOVES.keys().find("stationary"))
+	elif move_box.disabled:
+		move_box.select(Kinds.MOVES.keys().find("skirmisher"))  # was locked by popout/mine
 	move_box.disabled = not attack.moves
+	if field == &"Attack":
+		_f.get_node(^"Count").value = attack.count
+		_f.get_node(^"Windup").value = attack.windup
+		_f.get_node(^"Cooldown").value = attack.cooldown
 	if field == &"Move" or field == &"Attack":
 		var move: Dictionary = Kinds.MOVES[_value("Move")]
 		_f.get_node(^"Speed").value = move.move_speed

@@ -39,22 +39,24 @@ const MOVES := {
 }
 
 ## Attack behaviours: the enemy script, the pattern it really uses (null = any list),
-## whether it moves at all, and the extra nodes (name, png, position) its script needs.
+## whether it moves at all, the extra nodes (name, png, position) its script needs, and the
+## starting Count / Wind-up / Cooldown the dock fills in (copied from the enemy in `like`).
 const ATTACKS := {
 	"shooter": {like = "Cog Turret / Hopper / Mortar: fires its patterns in a loop while it sees you",
-		script = "res://scripts/enemies/enemy.gd", pattern = null, moves = true, nodes = []},
+		script = "res://scripts/enemies/enemy.gd", pattern = null, moves = true, nodes = [],
+		count = 5, windup = 0.8, cooldown = 2.0},
 	"burst": {like = "Wind-up Soldier: stops, winds its key (double damage), then an aimed burst (salvo)",
 		script = "res://scripts/enemies/windup_soldier.gd", pattern = 4, moves = true, timed = true,
-		nodes = [["Key", "windup_key.png", "key"]]},
+		nodes = [["Key", "windup_key.png", "key"]], count = 4, windup = 1.0, cooldown = 2.2},
 	"popout": {like = "Cuckoo: hidden (bullets pass), pops out and fires one aimed fan",
 		script = "res://scripts/enemies/cuckoo.gd", pattern = 2, moves = false, timed = true,
-		nodes = [["Bird", "cuckoo_bird.png", "bird"]]},
+		nodes = [["Bird", "cuckoo_bird.png", "bird"]], count = 1, windup = 0.5, cooldown = 2.2},
 	"sniper": {like = "Ballista: aim line follows you, locks, blinks, one fast bolt",
 		script = "res://scripts/enemies/ballista.gd", pattern = 2, moves = true, timed = true,
-		nodes = [["AimLine", "ballista_aim.png", "aim"]]},
+		nodes = [["AimLine", "ballista_aim.png", "aim"]], count = 1, windup = 1.2, cooldown = 1.8},
 	"mine": {like = "Spring Mine: winds up when you come close, then explodes (no bullets)",
 		script = "res://scripts/enemies/spring_mine.gd", pattern = 0, moves = false, timed = true,
-		nodes = [["BlastRadius", "mine_blast_radius.png", "blast"]]},
+		nodes = [["BlastRadius", "mine_blast_radius.png", "blast"]], count = 8, windup = 0.8, cooldown = 2.0},
 }
 
 ## Which AttackData field the dock's "count" sets, per BulletEmitter.Pattern.

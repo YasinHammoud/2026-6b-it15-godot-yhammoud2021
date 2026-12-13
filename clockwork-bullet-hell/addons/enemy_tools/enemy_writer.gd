@@ -71,7 +71,7 @@ func data_text(id: String, p: Dictionary, size: int, attack: String, move: Strin
 	a.append("bullet_speed = %s" % _num(p.get("bullet_speed", 110.0)))
 	a.append("bullet_damage = %d" % int(p.get("damage", 1)))
 	a.append("lead_target = %s" % _num(p.get("lead", 0.0)))
-	var count := int(p.get("count", 1 if attack in ["popout", "sniper"] else 5))
+	var count := int(p.get("count", Kinds.ATTACKS[attack].count))
 	for pattern in patterns:
 		a.append("%s = %d" % [Kinds.COUNT_FIELD[pattern], count])
 	a.append("fan_spread_degrees = %s" % _num(p.get("spread", 40.0)))
@@ -111,10 +111,10 @@ func _timed_lines(p: Dictionary, attack: String) -> PackedStringArray:
 	var out := PackedStringArray()
 	if not Kinds.ATTACKS[attack].get("timed", false):
 		return out
-	var defaults := {"burst": [0.8, 2.0], "popout": [0.5, 2.2], "sniper": [1.2, 1.8], "mine": [0.8, 2.0]}
-	out.append("windup_time = %s" % _num(p.get("windup", defaults[attack][0])))
+	var kind: Dictionary = Kinds.ATTACKS[attack]
+	out.append("windup_time = %s" % _num(p.get("windup", kind.windup)))
 	out.append("recover_time = %s" % ("0.2" if attack == "mine" else "0.5"))
-	out.append("cooldown = %s" % _num(p.get("cooldown", defaults[attack][1])))
+	out.append("cooldown = %s" % _num(p.get("cooldown", kind.cooldown)))
 	match attack:
 		"burst":
 			out.append("windup_damage_multiplier = 2.0")

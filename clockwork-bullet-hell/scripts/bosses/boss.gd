@@ -43,7 +43,9 @@ func _process(delta: float) -> void:
 	if _pause_left > 0.0:
 		_pause_left -= delta
 		health.invincible = _pause_left > 0.0
-	_body.modulate = Fx.hit_flash_color() if fmod(_flash, 0.1) > 0.05 else Color.WHITE
+	# A hit shows solid white; the phase-change pause blinks.
+	var white: bool = fmod(_flash, 0.1) > 0.05 if _pause_left > 0.0 else _flash > 0.0
+	_body.modulate = Fx.hit_flash_color() if white else Color.WHITE
 
 
 func current_phase() -> BossPhase:
@@ -56,8 +58,8 @@ func take_hit(amount: int) -> bool:
 	if landed:
 		AudioManager.play(&"hit_enemy", -3.0)
 		Fx.shake(self, &"boss_hit")
-	if landed and _flash <= 0.0:
-		_flash = 0.06
+	if landed and _pause_left <= 0.0:
+		_flash = 0.08
 	return landed
 
 
