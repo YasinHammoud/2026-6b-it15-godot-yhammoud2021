@@ -13,7 +13,7 @@
 [resource]
 script = ExtResource("1_watch")
 display_name = "Gearheart"
-description = "Next 5 shots pierce and deal double damage"
+description = "Next 12 shots pierce and deal double damage"
 wind_needed = 80.0
 tick_cost = 3
 ability_scene = ExtResource("2_scene")

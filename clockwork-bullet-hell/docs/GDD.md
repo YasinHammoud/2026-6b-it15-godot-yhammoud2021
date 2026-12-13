@@ -17,7 +17,7 @@ Fight through a clockwork tower room by room. Your health is a wristwatch, and e
 - **One watch per run**, picked at the workshop rack before the run (variety later also comes from guns).
 - **Winding:** each watch's spring winds up as you deal damage. Fully wound, the ability is free. Used early, you **overwind** it and pay ticks for the missing part (up to the watch's tick cost when the spring is empty). Health for power stays the emergency option, and defensive watches don't cost the hit they save you from.
 - Spent HP does **not** regenerate. Restored by pickups plus a small refill after each cleared room.
-- Not all watches are time based. Examples: **Stopwatch** (freeze enemy bullets for 2 s), **Pocket Bellows** (steam blast clears nearby bullets), **Gearheart** (next 5 shots pierce, double damage).
+- Not all watches are time based. Examples: **Stopwatch** (freeze enemy bullets for 2 s), **Pocket Bellows** (steam blast clears nearby bullets), **Gearheart** (next 12 shots pierce, double damage).
 
 ## Unlocking watches
 Stronger watches need more pieces. Hints are cryptic and clockwork-flavoured, never grind counters.

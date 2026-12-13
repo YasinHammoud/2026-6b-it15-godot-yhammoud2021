@@ -9,7 +9,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] 3 watches: Pocket Bellows, Tempo Regulator, Gearheart
 - [x] 7 enemy types: Cog Turret, Spring Hopper, Steam Mortar, Cuckoo, Spring Mine, Ballista, Wind-up Soldier
 - [x] Smarter enemy AI (flanking, strafing, spacing, line of sight, dodging, leading shots)
-- [x] Room flow: start room, random rooms out of 9, locked doors, boss room
+- [x] Room flow: start room, random rooms out of 9, locked doors, boss room (now: 13 fight rooms, random floors, see below)
 - [x] Random enemy spawns with per-room rules and waves
 - [x] 2 bosses: The Mainspring, The Da Vinci Tank
 - [x] Pickups: Tick Refill, Power Spring, Brass Shield, room-clear refill and drop
@@ -46,6 +46,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Try the dock's "Build in open room" part in the editor (wall pieces are painted from the tile sheet now)
 - [ ] Use the dock to add rooms for door combinations with few rooms (e.g. one or two doors) so floors repeat less
 - [x] Enemy Tools: Enemies dock (presets from existing movement and attack behaviours, live preview), enemy checker, headless create/check, enemy-maker skill, auto-registration in room spawns and the test arena
+- [ ] Enemies dock: picking an attack doesn't reset Count/Wind-up/Cooldown (a popout or sniper made in the dock gets a 5-bullet fan and soldier timings), and switching back from popout/mine leaves Movement on stationary; Rooms dock still labels the pillar 24x24
 - [ ] Try the Enemies dock in the editor and playtest the Tin Beetle (rooms 03, 06, 09, 10 and the test arena); tune `data/enemies/tin_beetle.tres`
 - [ ] Draw `assets/sprites/enemies/tin_beetle.png` (small, 20-24 px); the hopper, mine and soldier placeholders are 16 px, below the small range (the enemy checker warns)
 - [ ] Tools like the Rooms dock for watches, then bosses (one at a time)
@@ -57,6 +58,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] One watch per run (picked at the workshop rack) with a winding spring: free when wound, overwind costs ticks
 - [x] 4th watch: Mainspring Heart (tier 3, ring of bullets) and the CLEAN_ROOMS challenge
 - [ ] Playtest winding (`wind_needed`, tick costs), cog banking, recipe cog costs and folio chance
+- [x] Gearheart text matches the code: 12 piercing double-damage shots (Yasin kept 12)
 - [ ] Art: workshop props and room, wind gauge, Mainspring Heart icon and burst, Coiled Mainspring icon
 - [ ] Boss part for the Da Vinci Tank (Turret Ring) and the tier 3 watch that uses it (Orrery, orbiting shields)
 - [ ] More watches from the design (Stopwatch, Pendulum, Orrery), one at a time
@@ -78,6 +80,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Fittings 5-6: Windlass Ratchet (Barrel, 30% wind kept) and Cannon Differential (Gear Train, every 4th shot splits into 3), in the treasure/shop/test arena pools for now
 - [ ] Move Windlass Ratchet and Cannon Differential out of the treasure and shop pools once their boss pieces drop them
 - [ ] Breakable boss pieces (child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential
+- [ ] Boss hit flash barely shows (white only ~1 frame per hit in `boss.gd`)
+- [ ] Decide: a Spring Mine that blows itself up counts as a kill (score, cogs, drop roll) even if never shot
 
 ## December 2026: art scale
 - [x] Scale test room with Yasin's art at 640x360 and 960x540 (`scenes/dev/scale_test.tscn`) and a 32-colour palette from his PNGs (`assets/palette/`)
@@ -90,6 +94,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Tile sheets with floor and wall variants: rooms, inner walls, pillars and cover walls painted on `TileMapLayer`s from the sheet's named slots; the top wall is 3 tiles high and solid, every room grew 32 px at the top
 - [ ] Look at the tiled rooms in the editor and in game; room 11 has a pillar nested inside Pillar7 that sits outside the room, and its pillar columns now overlap (pillars went 24 -> 32 px)
 - [ ] Maybe: a doorway frame or arch art for the 3-tile-high top door gap (door art is still the old 32x16)
+- [ ] Room 11 also has a LowWallH nested inside another LowWallH instance; un-nest it with the Pillar7 fix
 
 ## February 2027: guns
 - [ ] Gun pickups during a run (GDD: 3-4 guns)
