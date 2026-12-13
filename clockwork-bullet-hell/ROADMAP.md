@@ -23,65 +23,77 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Room size and door side set on `Walls` (doors can be on any side)
 - [x] Trial rooms resized: start room, room 06, room 07
 - [x] Follow camera works in every room
-- [ ] Approve the feel of the bigger rooms and camera
+- [x] Approve the feel of the bigger rooms and camera
 - [x] Resize rooms 01-05, 08, 09 and move their doors off the top wall
 - [x] Resize both boss rooms
 - [x] Enemy pathfinding: enemies walk around walls and cover (navigation baked per room)
-- [ ] Playtest enemy pathfinding in the pillar rooms (07, 09) and tune `FEEL_AHEAD`/agent radius if they still scrape corners
+- [x] Playtest enemy pathfinding in the pillar rooms (07, 09) and tune `FEEL_AHEAD`/agent radius if they still scrape corners
 - [x] Branching floor: 4 placed floor plans, rooms with 1 to 4 door spots, walking back through cleared rooms
 - [x] Minimap uncovered as you explore, icons for start, shop, treasure, rest and boss, big map on Tab
 - [x] Random floor generator (`FloorGenerator` + `data/floors/floor_recipe.tres`, 75% of runs) plus 3 more hand-made plans (06 ring, 07 long gallery, 08 two wings); minimap scrolls when a floor is bigger than its grid
-- [ ] Playtest random floors and plans (length, where the boss sits) and tune `floor_recipe.tres` (fights, junctions, straightness, loops, generated vs hand-made chance)
+- [x] Playtest random floors and plans (length, where the boss sits) and tune `floor_recipe.tres` (fights, junctions, straightness, loops, generated vs hand-made chance)
 - [ ] Fight rooms with all 4 doors (only 01, 06, 09) and three-door rooms are what random floors run short of first: add a few before raising `max_junctions`
 - [ ] Maybe: shop/special dead ends could also hang off the start room (half of the random tries get stuck placing them; retries are cheap)
 - [ ] Minimap art (cells, links, icons in `assets/ui/minimap/`)
 - [ ] Decide if the boss door should stay locked until every fight room is cleared
 - [x] Boss kill opens the boss room and a lift (`stage_lift.tscn`) instead of ending the run; skipped rooms can still be explored, riding the lift wins (later: next stage)
-- [ ] Playtest the boss exit: lift spot in both boss rooms, should dying after the boss still count as a death (banks half the cogs)?
+- [x] Playtest the boss exit: lift spot in both boss rooms, should dying after the boss still count as a death (banks half the cogs)?
 - [ ] Art: stage lift (`assets/sprites/rooms/stage_lift.png`) and minimap exit icon (`icon_exit.png`)
-- [ ] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
+- [x] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
 - [x] Room Tools: Rooms dock to create, place and check rooms (doors, cover, spawn areas, nav) plus a floor plan check, headless commands and the room-maker skill
-- [ ] Try the Rooms dock in the editor and playtest room 10 (gear yard)
+- [x] Try the Rooms dock in the editor and playtest room 10 (gear yard)
 - [x] Rooms dock: build walls (any size), pillars and cover walls in the open room from a live map
-- [ ] Try the dock's "Build in open room" part in the editor (wall pieces are painted from the tile sheet now)
+- [x] Try the dock's "Build in open room" part in the editor (wall pieces are painted from the tile sheet now)
 - [ ] Use the dock to add rooms for door combinations with few rooms (e.g. one or two doors) so floors repeat less
 - [x] Enemy Tools: Enemies dock (presets from existing movement and attack behaviours, live preview), enemy checker, headless create/check, enemy-maker skill, auto-registration in room spawns and the test arena
-- [ ] Enemies dock: picking an attack doesn't reset Count/Wind-up/Cooldown (a popout or sniper made in the dock gets a 5-bullet fan and soldier timings), and switching back from popout/mine leaves Movement on stationary; Rooms dock still labels the pillar 24x24
-- [ ] Try the Enemies dock in the editor and playtest the Tin Beetle (rooms 03, 06, 09, 10 and the test arena); tune `data/enemies/tin_beetle.tres`
+- [x] Enemies dock: picking an attack doesn't reset Count/Wind-up/Cooldown (a popout or sniper made in the dock gets a 5-bullet fan and soldier timings), and switching back from popout/mine leaves Movement on stationary; Rooms dock still labels the pillar 24x24
+- [x] Try the Enemies dock in the editor and playtest the Tin Beetle (rooms 03, 06, 09, 10 and the test arena); tune `data/enemies/tin_beetle.tres`
 - [ ] Draw `assets/sprites/enemies/tin_beetle.png` (small, 20-24 px); the hopper, mine and soldier placeholders are 16 px, below the small range (the enemy checker warns)
 - [ ] Tools like the Rooms dock for watches, then bosses (one at a time)
 - [x] Dev test arena: pick enemies, bosses, counts and watch from the menu and fight them (god mode, refill, restart), hidden in release builds
-- [ ] Try the test arena; add a waves count or a room picker to it if needed
+- [x] Try the test arena; add a waves count or a room picker to it if needed
 
 ## January 2027: more run content
 - [x] Watch unlocking v2: tiered recipes (challenges, codex folios, boss parts, banked cogs), workshop hub with bench, watch rack and codex lectern
 - [x] One watch per run (picked at the workshop rack) with a winding spring: free when wound, overwind costs ticks
 - [x] 4th watch: Mainspring Heart (tier 3, ring of bullets) and the CLEAN_ROOMS challenge
-- [ ] Playtest winding (`wind_needed`, tick costs), cog banking, recipe cog costs and folio chance
+- [x] Playtest winding (`wind_needed`, tick costs), cog banking, recipe cog costs and folio chance
 - [x] Gearheart text matches the code: 12 piercing double-damage shots (Yasin kept 12)
 - [ ] Art: workshop props and room, wind gauge, Mainspring Heart icon and burst, Coiled Mainspring icon
 - [ ] Boss part for the Da Vinci Tank (Turret Ring) and the tier 3 watch that uses it (Orrery, orbiting shields)
 - [ ] More watches from the design (Stopwatch, Pendulum, Orrery), one at a time
 - [x] Fix the missing `scenes/rooms/hallway.tscn` referenced by `stage.tscn`
 - [x] Mainspring Heart bullets home in slightly
-- [ ] Playtest Mainspring Heart homing (`homing` 75 deg/s in `data/watches/mainspring_heart.tres`) and the ballista's new `keep_distance` 260
+- [x] Playtest Mainspring Heart homing (`homing` 75 deg/s in `data/watches/mainspring_heart.tres`) and the ballista's new `keep_distance` 260
 - [ ] 5th watch (e.g. Stopwatch: freeze enemy bullets)
 - [ ] Use the ABILITY_USES challenge for a watch unlock
 - [x] 1-2 more challenges (CLEAN_ROOMS)
 - [x] Non-combat rooms: item (treasure) room and rest room
 - [x] Brass cog currency dropped by enemies, shop room before the boss
-- [ ] Playtest cog income vs shop prices and tune them
+- [x] Playtest cog income vs shop prices and tune them
 - [ ] More shop stock: random items per run, watches or permanent upgrades for sale
 - [ ] Boss reward choice after a boss kill (pick 1 of 2 fittings; the boss part still drops)
 - [ ] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
 - [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
-- [ ] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)
+- [x] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)
 - [x] Fittings 5-6: Windlass Ratchet (Barrel, 30% wind kept) and Cannon Differential (Gear Train, every 4th shot splits into 3), in the treasure/shop/test arena pools for now
 - [ ] Move Windlass Ratchet and Cannon Differential out of the treasure and shop pools once their boss pieces drop them
 - [ ] Breakable boss pieces (child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential
-- [ ] Boss hit flash barely shows (white only ~1 frame per hit in `boss.gd`)
+- [x] Boss hit flash barely shows (white only ~1 frame per hit in `boss.gd`)
 - [ ] Decide: a Spring Mine that blows itself up counts as a kill (score, cogs, drop roll) even if never shot
+
+## December 2026: quality of life
+- [x] Press E (`interact`) to take pickups, fit fittings, open sealed cases and chests, buy at shop pedestals and rest at the bench: one `Interactor` on the Player with an "[E] ..." prompt over the nearest thing (the workshop stations and the lift use it too); cogs are still taken by touch
+- [x] Cogs left on the floor fly to you when a room is cleared
+- [x] Room-clear chime (`sfx/room_clear`) and doors squash and glow when they open
+- [x] Death and win screen: the Retry button names the restart key (R works the moment the run ends)
+- [x] Pause menu lists the worn watch's fittings and what they do
+- [x] Fitting pickups show their effect under them while you stand on them
+- [ ] Playtest the E pickups: reach (pickups 12 px radius), prompt spots; drops still vanish after 12 s, maybe longer now that taking needs a key press
+- [ ] Replace the placeholder `room_clear.wav` chime (made in code as a stand-in)
+- [ ] Interact prompt art (a key icon instead of "[E]" text) in the UI art pass
+- [ ] The HUD controls hint is getting long (now with "use"): maybe show it only in the first rooms, or move it to the controls screen
 
 ## December 2026: art scale
 - [x] Scale test room with Yasin's art at 640x360 and 960x540 (`scenes/dev/scale_test.tscn`) and a 32-colour palette from his PNGs (`assets/palette/`)
@@ -92,9 +104,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Put the new floor and wall tiles into the game
 - [ ] Redraw the brass pistol (now 32 px, as long as the player is tall) and the blue bullets at their final size
 - [x] Tile sheets with floor and wall variants: rooms, inner walls, pillars and cover walls painted on `TileMapLayer`s from the sheet's named slots; the top wall is 3 tiles high and solid, every room grew 32 px at the top
-- [ ] Look at the tiled rooms in the editor and in game; room 11 has a pillar nested inside Pillar7 that sits outside the room, and its pillar columns now overlap (pillars went 24 -> 32 px)
+- [x] Look at the tiled rooms in the editor and in game; room 11 has a pillar nested inside Pillar7 that sits outside the room, and its pillar columns now overlap (pillars went 24 -> 32 px)
 - [ ] Maybe: a doorway frame or arch art for the 3-tile-high top door gap (door art is still the old 32x16)
-- [ ] Room 11 also has a LowWallH nested inside another LowWallH instance; un-nest it with the Pillar7 fix
+- [x] Room 11 also has a LowWallH nested inside another LowWallH instance; un-nest it with the Pillar7 fix
 
 ## February 2027: guns
 - [ ] Gun pickups during a run (GDD: 3-4 guns)
@@ -107,7 +119,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Approve the moving rooms design (hazard list, shared hazard timer; no music or rhythm system)
 - [x] `TowerClock` autoload: shared hazard timer (fixed steps), pauses with the game
 - [x] First 2 hazards as placed scenes under a room's `Hazards` node: Steam Vent, Pendulum (1-step telegraph, hurt player and enemies)
-- [ ] Playtest the clock rooms (06 Pendulum Hall, 12 Pendulum Corridor, 13 Steam Lane, Guarded Vault treasure room): timer speed, telegraph readability, damage to enemies
+- [x] Playtest the clock rooms (06 Pendulum Hall, 12 Pendulum Corridor, 13 Steam Lane, Guarded Vault treasure room): timer speed, telegraph readability, damage to enemies
 - [ ] Pendulum readability in open spaces: the blade swings all the time but only hurts near the bottom (in corridors it now hurts whenever it is inside the corridor, `active_beats` 0.6)
 - [ ] Hazard sound cues (warn tick, steam hiss, blade swish) through `AudioManager`
 - [ ] Hazards in the test arena (a placed vent and pendulum, or a dev pick)
@@ -140,7 +152,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Fitting icons (6) and slot frames on the wristwatch HUD
 - [x] Bullets: player (normal + charged), enemy, ballista bolt; brass pistol (start gun) sprite
 - [ ] Effects (death puff, pickup flash, mine blast, watch bursts)
-- [ ] Playtest the bullet size (player bullets shown at half scale, about 7-8 px)
+- [x] Playtest the bullet size (player bullets shown at half scale, about 7-8 px)
 - [ ] Redraw the brass pistol at about 24x16 (the 32x21 art is shown at 0.75 scale for now), then set its Sprite2D scale to 1 and the Muzzle to the new right edge
 - [ ] Room tiles: floors, walls, doors, pillars, cover walls
 - [ ] Pickups, watch icons, wristwatch HUD art
@@ -152,6 +164,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Stop the `Music` player on quit (Godot reports `theme.wav` still in use at exit; harmless)
 - [ ] Balance pass: enemy HP, damage, spawn counts, watch costs
 - [ ] Difficulty curve over the run
+- [ ] Controller support (gamepad): everything already reads input actions, so add pad events to the actions, a pad column in the Controls tab and pad button names in the prompts
 - [ ] Tutorial or controls screen for first-time players
 - [ ] Credits screen
 
@@ -164,7 +177,6 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 
 ## Stretch
 - [ ] Stage 3
-- [ ] Gamepad support
 - [ ] The Mechanical Knight (stage 3 boss, rides the self-propelled cart in phase 2)
 - [ ] Extra bosses beyond the GDD
 - [ ] (optional) Gear ring: 4 rooms around a hub that rotate one step per lever/clear, minimap rotates too (see GDD). With random floors it would be a 3x3 block the generator reserves first (hub in the middle, ring cells around it) and grows the rest from; the ring rooms need doors on the hub side plus one outward

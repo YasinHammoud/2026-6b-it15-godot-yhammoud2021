@@ -239,6 +239,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/watch_ability` | A watch ability is used |
 | `sfx/pickup` | A pickup is collected |
 | `sfx/door_open` | A room's exit door unlocks |
+| `sfx/room_clear` | The last enemy of a room dies (short rising chime; placeholder) |
 | `sfx/boss_phase` | A boss enters a new phase (and when it dies) |
 | `sfx/ram` | The Da Vinci Tank starts its ram |
 | `sfx/menu_click` | Any main menu button |
