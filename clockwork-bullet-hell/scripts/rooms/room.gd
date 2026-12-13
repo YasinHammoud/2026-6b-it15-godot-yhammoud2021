@@ -136,7 +136,7 @@ func _next_wave() -> void:
 	is_cleared = true
 	for side in 4:
 		if _walls.has_door(side):
-			_door_node(side).open()
+			_door_node(side).open(not _enemies_list.is_empty())
 	if not _enemies_list.is_empty():
 		cleared.emit()
 

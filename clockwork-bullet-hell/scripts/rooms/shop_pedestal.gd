@@ -3,7 +3,8 @@ class_name ShopPedestal
 extends Area2D
 ## One item for sale in a shop room, placed in the editor. Set `item`, `price`
 ## and `icon` in the Inspector; the item sprite and price tag follow live.
-## Walking onto it buys the item if you have the cogs and can use it right now.
+## Standing on it shows the item's name; `interact` (E) buys it if you have the
+## cogs and can use it right now.
 
 @export var item: PickupData:
 	set(value):
@@ -47,9 +48,27 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	_name_label.hide()
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(func(body: Node) -> void: if body is Player: _name_label.hide())
+	add_to_group(Interactor.GROUP)
+	body_entered.connect(func(body: Node) -> void: if body is Player and not sold: _name_label.show())
+	body_exited.connect(func(body: Node) -> void: if body is Player: _hide_name())
 	GameState.cogs_changed.connect(func(_c: int) -> void: _refresh())
+
+
+func interact_prompt() -> String:
+	return "" if sold else "Buy (%d cogs)" % price
+
+
+func interact_offset() -> Vector2:
+	return Vector2(0, -42)  # above the item name
+
+
+func interact(player: Player) -> void:
+	_buy(player)
+
+
+func _hide_name() -> void:
+	_name_label.hide()
+	_refresh()  # resets a refusal back to the item's name
 
 
 func _process(delta: float) -> void:
@@ -59,9 +78,8 @@ func _process(delta: float) -> void:
 	_item_sprite.position.y = -4.0 + sin(_time * 3.0) * 1.5
 
 
-func _on_body_entered(body: Node) -> void:
-	var player := body as Player
-	if player == null or sold:
+func _buy(player: Player) -> void:
+	if sold:
 		return
 	_name_label.show()
 	if GameState.cogs < price:

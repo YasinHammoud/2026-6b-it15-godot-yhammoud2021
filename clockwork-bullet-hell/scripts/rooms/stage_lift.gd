@@ -12,17 +12,13 @@ signal used
 @export var map_icon: Texture2D
 
 var is_open: bool = false
-var _near: bool = false
-
-@onready var _label: Label = $Prompt
+var _used: bool = false
 
 
 func _ready() -> void:
 	hide()
 	monitoring = false
-	_label.hide()
-	body_entered.connect(_on_body.bind(true))
-	body_exited.connect(_on_body.bind(false))
+	add_to_group(Interactor.GROUP)
 
 
 func open() -> void:
@@ -33,17 +29,10 @@ func open() -> void:
 	set_deferred(&"monitoring", true)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if is_open and _near and event.is_action_pressed(&"interact"):
-		get_viewport().set_input_as_handled()
-		_near = false
-		_label.hide()
-		used.emit()
+func interact_prompt() -> String:
+	return prompt if is_open and not _used else ""
 
 
-func _on_body(body: Node2D, entered: bool) -> void:
-	if not body is Player:
-		return
-	_near = entered
-	_label.text = "[%s] %s" % [Settings.event_label(Settings.primary_event(&"interact")), prompt]
-	_label.visible = entered
+func interact(_player: Player) -> void:
+	_used = true
+	used.emit()

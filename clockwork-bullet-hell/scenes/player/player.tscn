@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/player/shield.png" id="10_shield"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/reload_bar_under.png" id="11_under"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/reload_bar_fill.png" id="12_fill"]
+[ext_resource type="Script" path="res://scripts/player/interactor.gd" id="13_interact"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 6.0
@@ -63,3 +64,18 @@ fittings = NodePath("../Fittings")
 script = ExtResource("8_fittings")
 watch_slot = NodePath("../WatchSlot")
 gun = NodePath("../Gun")
+
+[node name="Interactor" type="Node2D" parent="."]
+script = ExtResource("13_interact")
+
+[node name="Prompt" type="Label" parent="Interactor"]
+visible = false
+z_index = 20
+offset_right = 140.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "[E] Use"
+horizontal_alignment = 1

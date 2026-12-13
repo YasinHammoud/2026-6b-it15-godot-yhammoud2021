@@ -59,6 +59,7 @@ func bind(player: Player) -> void:
 	player.health.shield_changed.connect(func(s: int) -> void: _shield = s; _update_buffs())
 	player.picked_up.connect(func(p: PickupData) -> void: flash_message(p.display_name.to_upper(), 0.8))
 	$FittingIcons.bind(player.fittings)
+	$PauseFittings.bind(player.fittings)
 	player.fittings.fitted.connect(func(f: FittingData) -> void: flash_message("%s\n%s" % [f.display_name.to_upper(), f.description], 1.6))
 	player.fittings.refused.connect(func(_f: FittingData) -> void: flash_message("NEEDS A SILVER OR GOLD WATCH", 1.2))
 	_update_buffs()
@@ -170,13 +171,14 @@ func _on_score_changed(new_score: int) -> void:
 ## The hint at the bottom follows the player's key bindings.
 func _update_controls_hint() -> void:
 	var k := func(action: StringName) -> String: return Settings.event_label(Settings.primary_event(action))
-	$Controls.text = "%s%s%s%s move   %s shoot   %s reload   %s dash   %s watch   %s map   %s pause   %s restart (paused)" % [
+	$Controls.text = "%s%s%s%s move   %s shoot   %s reload   %s dash   %s watch   %s use   %s map   %s pause   %s restart (paused)" % [
 		k.call(&"move_up"), k.call(&"move_left"), k.call(&"move_down"), k.call(&"move_right"), k.call(&"shoot"), k.call(&"reload"), k.call(&"dash"),
-		k.call(&"watch_ability"), k.call(&"map"), k.call(&"pause"), k.call(&"restart")]
+		k.call(&"watch_ability"), k.call(&"interact"), k.call(&"map"), k.call(&"pause"), k.call(&"restart")]
 
 
 func _open_settings() -> void:
 	_pause_menu.hide()
+	$PauseFittings.hide()
 	_state_label.hide()
 	_settings_panel.open()
 
@@ -185,11 +187,13 @@ func _on_settings_closed() -> void:
 	if GameState.state == GameState.State.PAUSED:
 		_state_label.show()
 		_pause_menu.show()
+		$PauseFittings.show()
 		$PauseMenu/Resume.grab_focus()
 
 
 func _on_state_changed(new_state: int) -> void:
 	_pause_menu.visible = new_state == GameState.State.PAUSED
+	$PauseFittings.visible = _pause_menu.visible
 	if _pause_menu.visible:
 		$PauseMenu/Resume.grab_focus()
 	match new_state:

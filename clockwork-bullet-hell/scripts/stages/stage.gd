@@ -180,6 +180,8 @@ func _on_room_exited(side: int) -> void:
 
 func _on_room_cleared() -> void:
 	_clear_bullets()
+	AudioManager.play(&"room_clear")
+	_call_cogs.call_deferred()  # deferred: the last kill's cogs join the room a frame later
 	_player.health.heal(clear_refill_ticks)
 	GameState.rooms_cleared += 1
 	_update_room_label()
@@ -254,6 +256,13 @@ func _drop_cogs(count: int, at: Vector2) -> void:
 		var offset := Vector2.from_angle(_drop_rng.randf() * TAU) * _drop_rng.randf_range(4.0, 14.0)
 		cog.position = at + offset - room.global_position
 		room.add_child.call_deferred(cog)
+
+
+## After a clear every cog left on the floor flies to the player.
+func _call_cogs() -> void:
+	for node in get_tree().get_nodes_in_group(&"pickups"):
+		if node is Pickup and not (node as Pickup).press_to_take:
+			(node as Pickup).fly_to_player()
 
 
 func _clear_bullets(and_pickups: bool = false) -> void:

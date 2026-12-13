@@ -1,10 +1,13 @@
 class_name Pickup
 extends Area2D
-## Something lying on the floor that the player collects by touching it.
-## It bobs, blinks before it vanishes, and stays if the player can't use it
-## (e.g. a tick refill at full health).
+## Something lying on the floor. With `press_to_take` the player stands on it and
+## presses `interact` (E, through the player's `Interactor`); without it (cogs)
+## touching it collects it. It bobs, blinks before it vanishes, and stays if the
+## player can't use it (e.g. a tick refill at full health).
 
 @export var data: PickupData
+## Taken with the interact key instead of by touch.
+@export var press_to_take: bool = true
 ## Seconds before it disappears (0 = never).
 @export var lifetime: float = 12.0
 ## Flies to the player once it is this close (0 = never). Used by cogs.
@@ -18,6 +21,27 @@ var _time: float = 0.0
 
 func _ready() -> void:
 	add_to_group(&"pickups")
+	if press_to_take:
+		add_to_group(Interactor.GROUP)
+
+
+## Flies to the player from anywhere and no longer vanishes (cogs after a room clear).
+func fly_to_player() -> void:
+	magnet_range = INF
+	magnet_speed = maxf(magnet_speed, 360.0)
+	lifetime = 0.0
+	_sprite.visible = true
+
+
+func interact_prompt() -> String:
+	return "Take %s" % data.display_name if data else ""
+
+
+func interact(player: Player) -> void:
+	if player.apply_pickup(data):
+		queue_free()
+	else:
+		AudioManager.play(&"menu_click")  # no use right now (e.g. full health)
 
 
 func _physics_process(delta: float) -> void:
@@ -33,6 +57,8 @@ func _physics_process(delta: float) -> void:
 		var player := get_tree().get_first_node_in_group(&"player") as Node2D
 		if player and player.visible and global_position.distance_to(player.global_position) < magnet_range:
 			global_position = global_position.move_toward(player.global_position, magnet_speed * delta)
+	if press_to_take:
+		return
 	for body in get_overlapping_bodies():
 		if body.has_method("apply_pickup") and body.apply_pickup(data):
 			queue_free()

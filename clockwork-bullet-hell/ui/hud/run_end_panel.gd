@@ -36,5 +36,7 @@ func _open(title: String, subtitle: String) -> void:
 	var seconds: int = int(GameState.run_time)
 	_stats.text = "Score  %d\nRooms cleared  %d / %d\nTime  %d:%02d\nCogs banked  %d" % [
 		GameState.score, GameState.rooms_cleared, GameState.rooms_total, seconds / 60, seconds % 60, Unlocks.last_banked]
+	# R (restart) works from the moment the run ends; the button names the key.
+	_retry.text = "Retry  [%s]" % Settings.event_label(Settings.primary_event(&"restart"))
 	show()
 	_retry.grab_focus()

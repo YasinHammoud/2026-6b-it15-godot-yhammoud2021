@@ -1,6 +1,6 @@
 class_name TreasureChest
 extends Area2D
-## A chest placed in a treasure room. Touching it opens it once: it spills
+## A chest placed in a treasure room. `interact` (E) next to it opens it once: it spills
 ## `cogs` brass cogs and `loot_count` pickups from `loot` around itself.
 ## Loot from a chest never vanishes (it is still cleared when you leave the room).
 ## With folio_chance it also throws out a SealedCase holding the codex folio of a
@@ -22,11 +22,15 @@ var opened: bool = false
 
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
+	add_to_group(Interactor.GROUP)
 
 
-func _on_body_entered(body: Node) -> void:
-	if opened or not body is Player:
+func interact_prompt() -> String:
+	return "" if opened else "Open chest"
+
+
+func interact(_player: Player) -> void:
+	if opened:
 		return
 	opened = true
 	_sprite.texture = open_texture

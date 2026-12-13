@@ -1,7 +1,7 @@
 class_name RestBench
 extends Area2D
-## A watchmaker's bench placed in a rest room. Touching it once rewinds the
-## wristwatch by `heal_ticks`. At full health it waits for later.
+## A watchmaker's bench placed in a rest room. `interact` (E) next to it once
+## rewinds the wristwatch by `heal_ticks`. At full health it waits for later.
 
 @export var heal_ticks: int = 4
 @export var used_texture: Texture2D
@@ -13,12 +13,19 @@ var used: bool = false
 
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
+	add_to_group(Interactor.GROUP)
 
 
-func _on_body_entered(body: Node) -> void:
-	var player := body as Player
-	if player == null or used:
+func interact_prompt() -> String:
+	return "" if used else "Rest"
+
+
+func interact_offset() -> Vector2:
+	return Vector2(0, -42)  # above the bench's own label
+
+
+func interact(player: Player) -> void:
+	if used:
 		return
 	if player.health.hp >= player.health.max_hp:
 		_label.text = "Your watch is fully wound"

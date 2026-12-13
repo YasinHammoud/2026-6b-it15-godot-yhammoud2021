@@ -8,6 +8,7 @@
 data = ExtResource("2_data")
 lifetime = 15.0
 magnet_range = 56.0
+press_to_take = false
 
 [node name="Sprite2D" parent="."]
 texture = ExtResource("3_tex")

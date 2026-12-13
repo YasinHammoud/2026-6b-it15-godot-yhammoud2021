@@ -2,9 +2,9 @@
 class_name FittingPickup
 extends Area2D
 ## A watch fitting on the floor: placed in a room (set `fitting` in the Inspector,
-## the icon follows live) or dropped by a swap. Touching it fits it to the worn
-## watch; if that slot was full, the old fitting stays here instead. It never
-## vanishes, and after a swap it waits until the player has stepped off it.
+## the icon follows live) or dropped by a swap. Standing on it shows its name and
+## effect; `interact` (E, through the player's `Interactor`) fits it to the worn
+## watch. If that slot was full, the old fitting stays here instead. It never vanishes.
 
 ## Emitted when the player fits it (treasure offers remove the other choice).
 signal taken(pickup: FittingPickup)
@@ -15,7 +15,6 @@ signal taken(pickup: FittingPickup)
 		_refresh()
 
 var _time: float = 0.0
-var _wait: bool = false
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _name: Label = $Name
@@ -23,6 +22,8 @@ var _wait: bool = false
 
 func _ready() -> void:
 	_refresh()
+	if not Engine.is_editor_hint():
+		add_to_group(Interactor.GROUP)
 
 
 func _physics_process(delta: float) -> void:
@@ -30,21 +31,19 @@ func _physics_process(delta: float) -> void:
 		return
 	_time += delta
 	_sprite.position.y = sin(_time * 4.0) * 2.0
-	if fitting == null or _time < 0.2:
-		return
-	var player: Player = null
+	var near: bool = false
 	for body in get_overlapping_bodies():
-		if body is Player:
-			player = body
-	_name.visible = player != null
-	if player == null:
-		_wait = false
-	elif not _wait:
-		_take(player)
+		near = near or body is Player
+	_name.visible = near and fitting != null
 
 
-func _take(player: Player) -> void:
-	_wait = true
+func interact_prompt() -> String:
+	if fitting == null or _time < 0.2:
+		return ""
+	return "Fit %s" % fitting.display_name
+
+
+func interact(player: Player) -> void:
 	if not player.fittings.can_fit(fitting):
 		player.fittings.fit(fitting)  # refused: the HUD says why
 		return
@@ -62,4 +61,5 @@ func _refresh() -> void:
 	if not is_node_ready():
 		return
 	_sprite.texture = fitting.icon if fitting else null
-	_name.text = fitting.display_name if fitting else "?"
+	# Under the pickup while you stand on it: what it does (the prompt names it).
+	_name.text = (fitting.description if fitting.description != "" else fitting.display_name) if fitting else "?"
