@@ -78,8 +78,11 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
 - [x] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)
 - [x] Fittings 5-6: Windlass Ratchet (Barrel, 30% wind kept) and Cannon Differential (Gear Train, every 4th shot splits into 3), in the treasure/shop/test arena pools for now
-- [ ] Move Windlass Ratchet and Cannon Differential out of the treasure and shop pools once their boss pieces drop them
-- [ ] Breakable boss pieces (child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential
+- [x] Move Cannon Differential out of the treasure and shop pools (only the Tank's cannon drops it now)
+- [ ] Move Windlass Ratchet out of the treasure and shop pools once the Giant Crossbow's windlass drops it
+- [x] Breakable boss pieces (`BossPiece`, child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential fitting
+- [ ] Playtest the breakable cannon: 40 HP (`data/bosses/davinci_cannon.tres`), barrel hitboxes, faster rams after (`broken_ram_factor` 0.6); phase 1 has no attack left but rams, is that too easy?
+- [ ] Art: broken cannon stumps (`broken_texture` on `Turret/Cannon`, empty = the cannons vanish)
 - [x] Boss hit flash barely shows (white only ~1 frame per hit in `boss.gd`)
 - [ ] Decide: a Spring Mine that blows itself up counts as a kill (score, cogs, drop roll) even if never shot
 
@@ -143,6 +146,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] (only if watches stay at 6 or fewer) Vitruvian Gyro watch from the Ornithopter Wing
 - [ ] Stage 2 enemy mix and spawn rules
 - [ ] 5th-6th watch (GDD: 4-6 watches)
+- [ ] Tutorial: a practice room off the workshop hub with signs (move, shoot, dash, reload, watch, E to use) and a dummy target, plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring, first boss piece); remembered in the save file
 
 ## April 2027: art pass
 Yasin draws all art; see `assets/README.md` for sizes and names.

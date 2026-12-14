@@ -13,7 +13,6 @@
 [ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="17_crown"]
 [ext_resource type="Script" uid="uid://ie1juutyes2j" path="res://scripts/fittings/fitting_data.gd" id="18_fdata"]
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="19_ratchet"]
-[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="20_diff"]
 [ext_resource type="Texture2D" uid="uid://cnvrp7d1wvcrv" path="res://assets/ui/minimap/icon_treasure.png" id="mm_icon"]
 
 [node name="TreasureGauntlet" unique_id=1293510539 instance=ExtResource("1_base")]
@@ -89,7 +88,7 @@ position = Vector2(352, 88)
 [node name="FittingOffer" type="Node2D" parent="Props" index="1" unique_id=843281477]
 position = Vector2(352, 136)
 script = ExtResource("12_offer")
-pool = Array[ExtResource("18_fdata")]([ExtResource("14_lever"), ExtResource("15_hammer"), ExtResource("16_fusee"), ExtResource("17_crown"), ExtResource("19_ratchet"), ExtResource("20_diff")])
+pool = Array[ExtResource("18_fdata")]([ExtResource("14_lever"), ExtResource("15_hammer"), ExtResource("16_fusee"), ExtResource("17_crown"), ExtResource("19_ratchet")])
 
 [node name="ChoiceA" parent="Props/FittingOffer" index="0" unique_id=141372084 instance=ExtResource("13_fitting")]
 position = Vector2(-56, 0)

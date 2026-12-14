@@ -4,14 +4,19 @@ extends Boss
 ## its turret of cannons turns and fires (see the phases' AttackData), and
 ## every `ram_interval` seconds it stops, shows where it will charge
 ## (RamWarning), and rams in a straight line. Hitting a wall stuns it.
+## The cannon turret (Turret/Cannon, a BossPiece) can be shot off: then the
+## turret stops firing for good and the tank rams more often.
 
 enum Mode { ROLL, TELEGRAPH, RAM, STUNNED }
 
 ## The tank keeps about this distance while rolling.
 @export var keep_distance: float = 130.0
 @export var stun_time: float = 1.2
+## Once the cannon is broken, the phase's ram_interval is multiplied by this.
+@export var broken_ram_factor: float = 0.6
 
 var mode: Mode = Mode.ROLL
+var cannon_broken: bool = false
 var _mode_left: float = 0.0
 var _ram_timer: float = 0.0
 var _ram_dir: Vector2 = Vector2.DOWN
@@ -22,7 +27,10 @@ var _ram_dir: Vector2 = Vector2.DOWN
 func _ready() -> void:
 	super._ready()
 	_warning.hide()
-	_ram_timer = current_phase().ram_interval
+	_ram_timer = _ram_interval()
+	var cannon := get_node_or_null(^"Turret/Cannon") as BossPiece
+	if cannon:
+		cannon.broken.connect(_on_cannon_broken)
 
 
 func _physics_process(delta: float) -> void:
@@ -53,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	if mode == Mode.RAM and get_slide_collision_count() > 0:
 		_set_mode(Mode.STUNNED, stun_time)
 		Fx.shake(self, &"ram_stun")
-	emitter.active = alive and mode == Mode.ROLL
+	emitter.active = alive and mode == Mode.ROLL and not cannon_broken
 
 
 func _process(delta: float) -> void:
@@ -93,4 +101,14 @@ func _set_mode(new_mode: Mode, time: float) -> void:
 	if mode == Mode.RAM:
 		AudioManager.play(&"ram")
 	if mode == Mode.ROLL:
-		_ram_timer = current_phase().ram_interval
+		_ram_timer = _ram_interval()
+
+
+func _ram_interval() -> float:
+	return current_phase().ram_interval * (broken_ram_factor if cannon_broken else 1.0)
+
+
+func _on_cannon_broken(_piece: BossPiece) -> void:
+	cannon_broken = true
+	emitter.active = false
+	_ram_timer = minf(_ram_timer, _ram_interval())

@@ -111,7 +111,8 @@ Only used by `scenes/dev/scale_test.tscn`: `player.png` (32x32 canvas, figure 16
 | `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Grows and fades on the player when Mainspring Heart fires its ring (placeholder: a copy of the Gearheart burst). |
 | `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Spins, faster in later phases. Hitbox is a 26 px radius circle. |
 | `bosses/davinci_tank_hull.png` | 56x56 | centre | `scenes/bosses/davinci_tank.tscn` (Body) | Round wooden war machine seen from above, drawn over the cannons. Does not rotate. Hitbox is a 28 px radius circle. |
-| `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannons) | Ring of 8 cannons pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. |
+| `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannon/Sprite2D) | Ring of 8 cannons pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. It is a breakable piece: each barrel has a 7 px radius hitbox centred 36 px out. |
+| `bosses/davinci_tank_cannons_broken.png` (not made yet) | 88x88 | centre | set as `broken_texture` on `Turret/Cannon` | Stumps left after the cannon ring is shot off. Until it exists the cannons just vanish. |
 | `bosses/ram_warning.png` | 96x12 | left-centre (offset 78,0) | `scenes/bosses/davinci_tank.tscn` (RamWarning) | Arrow pointing right; rotated to the ram direction and shown only while the tank winds up. |
 | `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
