@@ -204,8 +204,12 @@ func _lift_of(r: Room) -> StageLift:
 	return r.get_node_or_null(^"Props/Lift") as StageLift
 
 
-## Shows the boss room's lift and its exit icon on the minimap.
+## Shows the boss room's reward choice (`Props/BossReward`), its lift and the
+## lift's exit icon on the minimap.
 func _open_lift() -> void:
+	var reward := room.get_node_or_null(^"Props/BossReward") as FittingOffer
+	if reward:
+		reward.open()
 	var lift := _lift_of(room)
 	if lift == null:
 		return

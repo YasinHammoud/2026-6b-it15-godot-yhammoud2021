@@ -72,7 +72,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Brass cog currency dropped by enemies, shop room before the boss
 - [x] Playtest cog income vs shop prices and tune them
 - [ ] More shop stock: random items per run, watches or permanent upgrades for sale
-- [ ] Boss reward choice after a boss kill (pick 1 of 2 fittings; the boss part still drops)
+- [x] Boss reward choice after a boss kill (pick 1 of 2 fittings; the boss part still drops): placed `Props/BossReward` in both boss rooms
+- [ ] Playtest the boss reward: spot under the lift, same pool as the treasure room (maybe its own pool with rarer fittings later)
 - [ ] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
 - [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
