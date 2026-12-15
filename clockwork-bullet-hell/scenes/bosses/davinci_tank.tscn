@@ -7,14 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://175osqp4cmuy" path="res://assets/sprites/bosses/ram_warning.png" id="5_warning"]
 [ext_resource type="Script" uid="uid://bhrkh6qwb0nil" path="res://scripts/components/health.gd" id="6_health"]
 [ext_resource type="Script" uid="uid://i57o0ng71c3l" path="res://scripts/enemies/bullet_emitter.gd" id="7_emitter"]
-[ext_resource type="Script" path="res://scripts/bosses/boss_piece.gd" id="8_piece"]
-[ext_resource type="Resource" path="res://data/bosses/davinci_cannon.tres" id="9_piece_data"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tank"]
 radius = 28.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_barrel"]
-radius = 7.0
 
 [node name="DaVinciTank" type="CharacterBody2D" unique_id=535363204 groups=["enemies"]]
 collision_layer = 4
@@ -31,49 +26,8 @@ offset = Vector2(78, 0)
 
 [node name="Turret" type="Node2D" parent="." unique_id=137746959]
 
-[node name="Cannon" type="StaticBody2D" parent="Turret"]
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("8_piece")
-data = ExtResource("9_piece_data")
-
-[node name="Sprite2D" type="Sprite2D" parent="Turret/Cannon" unique_id=214097167]
+[node name="Cannons" type="Sprite2D" parent="Turret" unique_id=214097167]
 texture = ExtResource("4_cannons")
-
-[node name="Barrel1" type="CollisionShape2D" parent="Turret/Cannon"]
-position = Vector2(36, 0)
-shape = SubResource("CircleShape2D_barrel")
-
-[node name="Barrel2" type="CollisionShape2D" parent="Turret/Cannon"]
-position = Vector2(25.5, 25.5)
-shape = SubResource("CircleShape2D_barrel")
-
-[node name="Barrel3" type="CollisionShape2D" parent="Turret/Cannon"]
-position = Vector2(0, 36)
-shape = SubResource("CircleShape2D_barrel")
-
-[node name="Barrel4" type="CollisionShape2D" parent="Turret/Cannon"]
-position = Vector2(-25.5, 25.5)
-shape = SubResource("CircleShape2D_barrel")
-
-[node name="Barrel5" type="CollisionShape2D" parent="Turret/Cannon"]
-position = Vector2(-36, 0)
-shape = SubResource("CircleShape2D_barrel")
-
-[node name="Barrel6" type="CollisionShape2D" parent="Turret/Cannon"]
-position = Vector2(-25.5, -25.5)
-shape = SubResource("CircleShape2D_barrel")
-
-[node name="Barrel7" type="CollisionShape2D" parent="Turret/Cannon"]
-position = Vector2(0, -36)
-shape = SubResource("CircleShape2D_barrel")
-
-[node name="Barrel8" type="CollisionShape2D" parent="Turret/Cannon"]
-position = Vector2(25.5, -25.5)
-shape = SubResource("CircleShape2D_barrel")
-
-[node name="Health" type="Node" parent="Turret/Cannon"]
-script = ExtResource("6_health")
 
 [node name="BulletEmitter" type="Node2D" parent="Turret" unique_id=181501021]
 script = ExtResource("7_emitter")

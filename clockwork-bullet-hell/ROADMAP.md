@@ -60,7 +60,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Playtest winding (`wind_needed`, tick costs), cog banking, recipe cog costs and folio chance
 - [x] Gearheart text matches the code: 12 piercing double-damage shots (Yasin kept 12)
 - [ ] Art: workshop props and room, wind gauge, Mainspring Heart icon and burst, Coiled Mainspring icon
-- [ ] Boss part for the Da Vinci Tank (Turret Ring) and the tier 3 watch that uses it (Orrery, orbiting shields)
+- [x] Boss part for the Da Vinci Tank: Turret Ring, dropped on the kill
+- [ ] Orrery watch (tier 3, orbiting shields), crafted with the Turret Ring
 - [ ] More watches from the design (Stopwatch, Pendulum, Orrery), one at a time
 - [x] Fix the missing `scenes/rooms/hallway.tscn` referenced by `stage.tscn`
 - [x] Mainspring Heart bullets home in slightly
@@ -73,17 +74,15 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Playtest cog income vs shop prices and tune them
 - [ ] More shop stock: random items per run, watches or permanent upgrades for sale
 - [x] Boss reward choice after a boss kill (pick 1 of 2 fittings; the boss part still drops): placed `Props/BossReward` in both boss rooms
-- [ ] Playtest the boss reward: spot under the lift, same pool as the treasure room (maybe its own pool with rarer fittings later)
+- [ ] Playtest the boss reward: spot under the lift, the treasure pool plus the boss-only Cannon Differential
 - [ ] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
 - [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
 - [x] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)
 - [x] Fittings 5-6: Windlass Ratchet (Barrel, 30% wind kept) and Cannon Differential (Gear Train, every 4th shot splits into 3), in the treasure/shop/test arena pools for now
-- [x] Move Cannon Differential out of the treasure and shop pools (only the Tank's cannon drops it now)
-- [ ] Move Windlass Ratchet out of the treasure and shop pools once the Giant Crossbow's windlass drops it
-- [x] Breakable boss pieces (`BossPiece`, child nodes with own HP): the Da Vinci Tank's cannon turret, drops the Cannon Differential fitting
-- [ ] Playtest the breakable cannon: 40 HP (`data/bosses/davinci_cannon.tres`), barrel hitboxes, faster rams after (`broken_ram_factor` 0.6); phase 1 has no attack left but rams, is that too easy?
-- [ ] Art: broken cannon stumps (`broken_texture` on `Turret/Cannon`, empty = the cannons vanish)
+- [x] Cannon Differential is boss-only: out of the treasure and shop pools, in the boss reward pick
+- [x] Dropped: breakable boss pieces (tried on the Tank's cannon, removed: bosses must not get weaker during a fight)
+- [ ] Art: Turret Ring icon (`assets/ui/parts/turret_ring.png`, now a copy of the Crown Wheel)
 - [x] Boss hit flash barely shows (white only ~1 frame per hit in `boss.gd`)
 - [ ] Decide: a Spring Mine that blows itself up counts as a kill (score, cogs, drop roll) even if never shot
 
@@ -143,17 +142,17 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Stage 2 with its own room pool
 - [ ] Stage transition after the stage 1 boss (stage 1 → stage 2)
 - [ ] Stage 2 boss: The Ornithopter (flies, shadow landing, bomb lines, gusts)
-- [ ] Stage 2 boss: The Giant Crossbow (breakable arms and windlass, drops the Windlass Ratchet)
+- [ ] Stage 2 boss: The Giant Crossbow (bolts down lanes, fans from both arms)
 - [ ] (only if watches stay at 6 or fewer) Vitruvian Gyro watch from the Ornithopter Wing
 - [ ] Stage 2 enemy mix and spawn rules
 - [ ] 5th-6th watch (GDD: 4-6 watches)
-- [ ] Tutorial: a practice room off the workshop hub with signs (move, shoot, dash, reload, watch, E to use) and a dummy target, plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring, first boss piece); remembered in the save file
+- [ ] Tutorial: a practice room off the workshop hub with signs (move, shoot, dash, reload, watch, E to use) and a dummy target, plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
 
 ## April 2027: art pass
 Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Player sprite and animations
 - [ ] Enemy sprites (all 7, clockwork/Renaissance theme)
-- [ ] Boss sprites (all bosses, plus the breakable pieces as separate sprites)
+- [ ] Boss sprites (all bosses)
 - [ ] Fitting icons (6) and slot frames on the wristwatch HUD
 - [x] Bullets: player (normal + charged), enemy, ballista bolt; brass pistol (start gun) sprite
 - [ ] Effects (death puff, pickup flash, mine blast, watch bursts)

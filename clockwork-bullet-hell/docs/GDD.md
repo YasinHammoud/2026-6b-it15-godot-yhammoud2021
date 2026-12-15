@@ -27,7 +27,7 @@ Stronger watches need more pieces. Hints are cryptic and clockwork-flavoured, ne
 | 2 (silver) | folio + challenge + banked cogs | crafted at the workshop bench |
 | 3 (gold) | boss part + folio + hard challenge + banked cogs | crafted at the workshop bench |
 - **Codex folios** (Da Vinci-style blueprints) come from sealed cases in rooms and from treasure chests. A folio for a tier 3 watch only shows up once you own its boss part.
-- **Boss parts** drop when a boss dies (The Mainspring: Coiled Mainspring).
+- **Boss parts** drop when a boss dies (The Mainspring: Coiled Mainspring, The Da Vinci Tank: Turret Ring).
 - **The watchmaker's workshop** is the hub between runs: a room you walk around with the bench (craft), the watch rack (loadout), the codex lectern (all watches and stats) and the tower door (start a run).
 - **Kept between runs** (save file): unlocked watches, done challenges, folios, boss parts, banked cogs, the picked watch, stats. A run banks its cogs: all of them on a win, half on a death. Folios and parts are kept when picked up, even if you die.
 - Current watches: Pocket Bellows (start), Tempo Regulator (tier 1: clear a room in 20 s), Gearheart (tier 2: folio + boss without a hit + 40 cogs), Mainspring Heart (tier 3: ring of 24 bullets; Coiled Mainspring + folio + 3 rooms in a row without a hit + 80 cogs). Later ideas: Stopwatch, Pendulum (blink), Orrery (orbiting shields, part from the Da Vinci Tank), Vitruvian Gyro (ornithopter drone, part from the Ornithopter). The GDD caps watches at 6, so not all of these get made.
@@ -36,7 +36,7 @@ Stronger watches need more pieces. Hints are cryptic and clockwork-flavoured, ne
 The run's one watch has slots for **fittings**: small clock pieces found during a run that change it. Fittings are **lost when the run ends**. They are not **boss parts**: boss parts are kept forever in the parts drawer and are only used to craft Gold watches at the bench. Fittings never go in a recipe.
 - **Slots:** Balance (changes the ability), Barrel (changes the winding), Gear Train (changes your shots). Brass watches open 2 slots (Balance, Barrel); Silver and Gold open all 3, so a higher tier is also worth crafting for its slots.
 - One fitting per slot. Picking one up for a full slot swaps it; the old one drops on the floor.
-- **Where from:** treasure rooms (pick 1 of 2), the shop (cogs), a boss kill (pick 1 of 2, this is the boss reward choice) and the breakable pieces of some bosses (a fixed fitting).
+- **Where from:** treasure rooms (pick 1 of 2), the shop (cogs), a boss kill (pick 1 of 2, the boss reward choice; some fittings only come from here).
 - Fittings must work on every watch, so they change shared numbers (ability `strength`, wind, bullets), never one watch's own code.
 - **Starting six** (one 16x16 icon each, plus slot frames on the wristwatch HUD):
   | Fitting | Slot | Effect | Found |
@@ -44,21 +44,21 @@ The run's one watch has slots for **fittings**: small clock pieces found during 
   | Grasshopper Lever | Balance | ability 40% stronger (longer, wider or more bullets) | treasure, shop |
   | Strike Hammer | Balance | ability fires again 1.5 s later at half strength | treasure, shop |
   | Fusee | Barrel | spring winds 35% faster | treasure, shop |
-  | Windlass Ratchet | Barrel | 30% of the wind stays after using the ability | Giant Crossbow: break the windlass (treasure, shop until that boss exists) |
+  | Windlass Ratchet | Barrel | 30% of the wind stays after using the ability | treasure, shop |
   | Crown Wheel | Gear Train | shots bounce once off walls | treasure, shop |
-  | Cannon Differential | Gear Train | every 4th shot splits into 3 | Da Vinci Tank: tear off the cannon (treasure, shop until the cannon breaks off) |
+  | Cannon Differential | Gear Train | every 4th shot splits into 3 | boss reward only |
 
 ## Boss roster: Da Vinci inventions (design, not built yet)
-Two bosses per stage, one picked per run. At most **one boss per stage has breakable pieces**: targets on its body with their own HP; breaking one removes an attack and drops a fixed fitting. The others just fight and drop the normal reward. Every boss drops its **boss part** (for Gold crafting) when killed, as now.
-| Stage | Boss | Fight | Breakable pieces | Boss part |
-|---|---|---|---|---|
-| 1 | The Mainspring | sways, spins, rings and spirals | none | Coiled Mainspring (Mainspring Heart) |
-| 1 | The Da Vinci Tank | rolls at you, cannon volleys, telegraphed ram | cannon turret: torn off, no more volleys but it rams more often | Turret Ring (Orrery) |
-| 2 | The Ornithopter | flies over the room, its shadow shows where it lands; drops bomb lines, wing gusts bend your bullets | none | Ornithopter Wing (Vitruvian Gyro) |
-| 2 | The Giant Crossbow | huge siege crossbow at one end of the room: giant bolts down lanes, fans of small bolts from both arms | left arm, right arm (each removes half the fan), windlass (slower reloads) | Bowstring (no watch yet) |
-| 3 (stretch) | The Mechanical Knight | Da Vinci's robot knight: sword sweeps, a shield blocks shots from the front so you circle it; phase 2 rides the self-propelled cart | none | Knight's Gauntlet (no watch yet) |
+Two bosses per stage, one picked per run. A boss **never gets weaker during the fight**: no breakable pieces and no lost attacks, each phase is harder than the last. All rewards come from the kill: every boss drops its **boss part** (for Gold crafting) and a pick of 1 of 2 fittings.
+| Stage | Boss | Fight | Boss part |
+|---|---|---|---|
+| 1 | The Mainspring | sways, spins, rings and spirals | Coiled Mainspring (Mainspring Heart) |
+| 1 | The Da Vinci Tank | rolls at you, cannon volleys, telegraphed ram | Turret Ring (Orrery) |
+| 2 | The Ornithopter | flies over the room, its shadow shows where it lands; drops bomb lines, wing gusts bend your bullets | Ornithopter Wing (Vitruvian Gyro) |
+| 2 | The Giant Crossbow | huge siege crossbow at one end of the room: giant bolts down lanes, fans of small bolts from both arms | Bowstring (no watch yet) |
+| 3 (stretch) | The Mechanical Knight | Da Vinci's robot knight: sword sweeps, a shield blocks shots from the front so you circle it; phase 2 rides the self-propelled cart | Knight's Gauntlet (no watch yet) |
 - The self-propelled cart is the Knight's phase 2, not its own boss: a rolling, ramming boss would repeat the Tank.
-- Each boss is a placed scene; breakable pieces are child nodes of the boss scene (own hitbox, HP, sprite), visible in the editor.
+- Each boss is a placed scene, visible in the editor.
 
 ## Moving clockwork rooms (prototype built, Dec 2026)
 Some rooms are machines: their hazards run on one shared timer, so a room has a pattern you learn, not random noise. This is plain hazard timing, not a music or rhythm system: the game is not built around a beat.

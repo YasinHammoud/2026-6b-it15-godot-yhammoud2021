@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="9_fusee"]
 [ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="10_crown"]
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="11_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="12_diff"]
 
 [node name="BossRoom" instance=ExtResource("1_base")]
 map_icon = ExtResource("mm_icon")
@@ -34,7 +35,7 @@ position = Vector2(416, 352)
 [node name="BossReward" type="Node2D" parent="Props"]
 position = Vector2(416, 408)
 script = ExtResource("4_offer")
-pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet")])
+pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff")])
 hidden_until_open = true
 
 [node name="ChoiceA" parent="Props/BossReward" instance=ExtResource("5_fitting")]
