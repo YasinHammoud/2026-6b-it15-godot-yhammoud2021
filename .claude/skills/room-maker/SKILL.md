@@ -36,7 +36,7 @@ The tools live in `clockwork-bullet-hell/addons/room_tools/` (editor plugin "Roo
 - Room art (tiles, pillars, props) follows the pixel-art skill; floor details go on `Floor/Decor`, never on the repainted layers.
 
 ## Finding Godot
-Godot is not in the cloud container. On Yasin's PCs use the console exe (`Godot_v4.7.2-stable_win64_console.exe`); find it with `Get-ChildItem -Path $HOME -Recurse -Filter "Godot_v4*_console.exe" -ErrorAction SilentlyContinue | Select -First 1` and set `$godot` to its path. In a cloud session, edit the `.tscn`/`.tres` files carefully by hand (copy patterns from existing rooms) and ask Yasin to run the checker, or run it through a Remote Control session on his PC.
+Godot is not in the cloud container. School PC: `$godot = 'C:\Program Files\Godot\Godot_console.exe'` (4.7.2; git push works there). Home PC: `Godot_v4.7.2-stable_win64_console.exe`; find it with `Get-ChildItem -Path $HOME -Recurse -Filter "Godot_v4*_console.exe" -ErrorAction SilentlyContinue | Select -First 1` and set `$godot` to its path. In a cloud session, edit the `.tscn`/`.tres` files carefully by hand (copy patterns from existing rooms) and ask Yasin to run the checker, or run it through a Remote Control session on his PC.
 
 ## Making a room
 In the editor (what Yasin uses): the **Rooms** dock (top right). Fill in name, kind, width, height, door spots (and the spawns template, boss or title), keep "Place in stage.tscn" ticked, press **Create room**. It writes the scene (and a copy of the spawns `.tres` for fight rooms), places it in the stage pool, opens it and checks it. Then add cover with the dock's **Build in open room** part (pick a piece, click the live map; it lands under `Obstacles` and the room is re-checked) and move the spawn area by hand.
