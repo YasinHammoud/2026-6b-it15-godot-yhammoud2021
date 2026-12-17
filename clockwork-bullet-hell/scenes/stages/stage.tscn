@@ -40,6 +40,7 @@ script = ExtResource("1_stage")
 drop_table = ExtResource("90_drops")
 cog_scene = ExtResource("92_cog")
 floor_recipe = ExtResource("fl_recipe")
+next_stage = "res://scenes/main_2.tscn"
 
 [node name="Rooms" type="Node2D" parent="." unique_id=2147116236]
 

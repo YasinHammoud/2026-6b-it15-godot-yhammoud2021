@@ -17,6 +17,8 @@ const START_HEALTH: int = 12
 const MENU_SCENE: String = "res://ui/menu/main_menu.tscn"
 const GAME_SCENE: String = "res://scenes/main.tscn"
 const WORKSHOP_SCENE: String = "res://scenes/hub/workshop.tscn"
+## Ticks given back when the player rides the lift to the next stage (GDD: +4).
+const STAGE_BONUS_TICKS: int = 4
 ## Dev builds only: the test arena (see scripts/dev/).
 const ARENA_SCENE: String = "res://scenes/dev/test_arena.tscn"
 
@@ -29,6 +31,10 @@ var cogs: int = 0
 var run_time: float = 0.0
 var rooms_cleared: int = 0
 var rooms_total: int = 0
+## The stage the run is on (1 = the first). Set by start_game() and next_stage().
+var stage_number: int = 1
+## What the player brings into the next stage while its scene loads (null otherwise).
+var carry: RunCarry = null
 ## Set while a dev test fight runs: the save file is left alone. Kept by restart().
 var practice: PracticeSetup = null
 ## The last test fight picked, so the DevPanel opens with it again.
@@ -57,6 +63,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func start_game() -> void:
 	get_tree().paused = false
+	stage_number = 1
+	carry = null
 	score = 0
 	health = START_HEALTH
 	run_time = 0.0
@@ -68,6 +76,29 @@ func start_game() -> void:
 	if practice == null:
 		Unlocks.begin_run()
 	_set_state(State.PLAYING)
+
+
+## A later stage's scene is ready (its Stage has given `carry` to its Player):
+## the run goes on with the same score, cogs, time and save-file run.
+func continue_run() -> void:
+	get_tree().paused = false
+	carry = null
+	score_changed.emit(score)
+	cogs_changed.emit(cogs)
+	health_changed.emit(health)
+	_set_state(State.PLAYING)
+
+
+## The lift was ridden: keeps `next` (the Player's state, +STAGE_BONUS_TICKS) and
+## loads `scene_path`, whose main.gd then calls continue_run().
+func next_stage(next: RunCarry, scene_path: String) -> void:
+	if state != State.PLAYING:
+		return
+	next.health = mini(next.health + STAGE_BONUS_TICKS, START_HEALTH)
+	carry = next
+	stage_number += 1
+	get_tree().paused = false
+	get_tree().change_scene_to_file(scene_path)
 
 
 ## Called by the workshop's tower door.
@@ -166,10 +197,15 @@ func toggle_pause() -> void:
 		_set_state(State.PLAYING)
 
 
-## Reloads the main scene; its _ready calls start_game() again.
+## Starts the run again from stage 1 (a test fight reloads the arena).
+## The scene's _ready calls start_game() again.
 func restart() -> void:
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	carry = null
+	if practice == null and stage_number > 1:
+		get_tree().change_scene_to_file(GAME_SCENE)
+	else:
+		get_tree().reload_current_scene()
 
 
 func _set_state(new_state: State) -> void:

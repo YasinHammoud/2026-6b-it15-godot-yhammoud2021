@@ -18,8 +18,9 @@ The tools live in `clockwork-bullet-hell/addons/room_tools/` (editor plugin "Roo
 - **Fight rooms**: `spawns` = a `RoomSpawns` `.tres` in `data/rooms/` (count, waves, one `SpawnRule` per enemy type) and at least one `SpawnArea` (Area2D + `spawn_area.gd` + `RectangleShape2D`) under `SpawnAreas`, fully inside the walls. Nothing spawns within `min_player_distance` of the door the player came in by.
 - **Treasure / rest / special**: no `spawns`, a `title`, a `map_icon` (`assets/ui/minimap/icon_*.png`), props under `Props`.
 - **Shop**: like special, with a `Shopkeeper` and `ShopPedestal`s (item, price, icon per pedestal).
-- **Boss**: the boss scene from `scenes/bosses/` placed under `Enemies`, `map_icon` = `icon_boss.png`.
-- A room only shows up in runs once it is placed in `scenes/stages/stage.tscn` under its pool: `Rooms/Pool` (fight), `Rooms/Special` (treasure/rest/special), `Rooms/Shops` (shop), `Rooms/BossRooms` (boss). Rooms in a pool sit 1200 px apart along x. `Rooms/StartRoom` is the only start room.
+- **Boss**: the boss scene from `scenes/bosses/` placed under `Enemies`, `map_icon` = `icon_boss.png`, plus `Props/Lift` (`escapement_stair.tscn`, the gear stair, against the top wall beside the top door) and `Props/BossReward`. Copy them from `davinci_room.tscn`.
+- **Stage 2 rooms** (`siege_*`): set `tileset` on `Walls` to `scenes/rooms/room_tileset_siege.tres` (pillars and walls under `Obstacles` follow). Their spawn rules may use stage 2 enemies and only the guests in `data/stages/stage_2_enemies.tres` (Ballista, Steam Mortar, Wind-up Soldier); others are skipped at runtime.
+- A room only shows up in runs once it is placed in its stage (`scenes/stages/stage.tscn` for stage 1, `stage_2.tscn` for stage 2) under its pool: `Rooms/Pool` (fight), `Rooms/Special` (treasure/rest/special), `Rooms/Shops` (shop), `Rooms/BossRooms` (boss). Rooms in a pool sit 1200 px apart along x. `Rooms/StartRoom` is the only start room.
 
 ## Clock-room hazards
 - Hazards are placed instances under the room's `Hazards` node (not `Obstacles`, so the nav bake ignores them): `scenes/hazards/steam_vent.tscn` and `pendulum.tscn`. Their timing comes from the `TowerClock` autoload (0.6 s steps); it is a hidden hazard timer, **never music or BPM sync**.
@@ -36,7 +37,7 @@ The tools live in `clockwork-bullet-hell/addons/room_tools/` (editor plugin "Roo
 - Room art (tiles, pillars, props) follows the pixel-art skill; floor details go on `Floor/Decor`, never on the repainted layers.
 
 ## Finding Godot
-Godot is not in the cloud container. School PC: `$godot = 'C:\Program Files\Godot\Godot_console.exe'` (4.7.2; git push works there). Home PC: `Godot_v4.7.2-stable_win64_console.exe`; find it with `Get-ChildItem -Path $HOME -Recurse -Filter "Godot_v4*_console.exe" -ErrorAction SilentlyContinue | Select -First 1` and set `$godot` to its path. In a cloud session, edit the `.tscn`/`.tres` files carefully by hand (copy patterns from existing rooms) and ask Yasin to run the checker, or run it through a Remote Control session on his PC.
+In a cloud container Godot can be downloaded (github.com is allowed): `curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip`, unzip, run `--headless --import` once. Scripts run with `-s` can't use autoloads by name; test gameplay through a temporary scene instead. School PC: `$godot = 'C:\Program Files\Godot\Godot_console.exe'` (4.7.2; git push works there). Home PC: `Godot_v4.7.2-stable_win64_console.exe`; find it with `Get-ChildItem -Path $HOME -Recurse -Filter "Godot_v4*_console.exe" -ErrorAction SilentlyContinue | Select -First 1` and set `$godot` to its path. In a cloud session, edit the `.tscn`/`.tres` files carefully by hand (copy patterns from existing rooms) and ask Yasin to run the checker, or run it through a Remote Control session on his PC.
 
 ## Making a room
 In the editor (what Yasin uses): the **Rooms** dock (top right). Fill in name, kind, width, height, door spots (and the spawns template, boss or title), keep "Place in stage.tscn" ticked, press **Create room**. It writes the scene (and a copy of the spawns `.tres` for fight rooms), places it in the stage pool, opens it and checks it. Then add cover with the dock's **Build in open room** part (pick a piece, click the live map; it lands under `Obstacles` and the room is re-checked) and move the spawn area by hand.
@@ -46,7 +47,7 @@ Headless (what Claude uses), from `clockwork-bullet-hell/`:
 & $godot --headless --path . -s res://addons/room_tools/cli_new_room.gd -- --name room_11 --kind fight --size 896x512 --doors top,left,right --spawns room_03_spawns.tres
 & $godot --headless --path . --import
 ```
-`--kind` is fight, treasure, rest, special, shop or boss (`--boss mainspring.tscn`); `--title "TEXT"` for non-fight rooms; `--no-stage` to skip placing it. Then edit the new `.tscn` in place to add cover under `Obstacles` (copy the ext_resource + node pattern from another room) and tune the new `data/rooms/<name>_spawns.tres`. `$godot` is the Godot console exe (see "Finding Godot"). Files written from PowerShell must be UTF-8 **without BOM**, or Godot can't parse them.
+`--kind` is fight, treasure, rest, special, shop or boss (`--boss mainspring.tscn`); `--title "TEXT"` for non-fight rooms; `--stage 2` for a stage 2 room (placed in `stage_2.tscn`, siege tiles); `--no-stage` to skip placing it. Then edit the new `.tscn` in place to add cover under `Obstacles` (copy the ext_resource + node pattern from another room) and tune the new `data/rooms/<name>_spawns.tres`. `$godot` is the Godot console exe (see "Finding Godot"). Files written from PowerShell must be UTF-8 **without BOM**, or Godot can't parse them.
 
 ## Checking
 Run the check after every room change and before committing:

@@ -11,7 +11,7 @@ const LEVEL_TAGS: Array[String] = ["ok", "WARN", "ERROR"]
 
 ## Kind of the room at `scene_path` from where it is placed in the stage, else a guess.
 static func kind_of(scene_path: String, root: Node) -> String:
-	for room in Registry.rooms():
+	for room in Registry.all_rooms():
 		if room.scene == scene_path:
 			return room.kind
 	return Checker.guess_kind(root)
@@ -21,14 +21,14 @@ static func kind_of(scene_path: String, root: Node) -> String:
 static func check_room(root: Node, scene_path: String) -> Dictionary:
 	var kind := kind_of(scene_path, root)
 	var issues := Checker.new().check(root, kind)
-	if Registry.POOL_OF.has(kind) and not Registry.rooms().any(func(r: Dictionary) -> bool: return r.scene == scene_path):
-		issues.append({level = Checker.WARN, text = "Not placed in stage.tscn under %s yet" % Registry.POOL_OF[kind], node = NodePath()})
+	if Registry.POOL_OF.has(kind) and not Registry.all_rooms().any(func(r: Dictionary) -> bool: return r.scene == scene_path):
+		issues.append({level = Checker.WARN, text = "Not placed in a stage under %s yet" % Registry.POOL_OF[kind], node = NodePath()})
 	return {title = "%s (%s)" % [scene_path.get_file(), kind], scene = scene_path, issues = issues}
 
 
 static func check_all() -> Array[Dictionary]:
 	var sections: Array[Dictionary] = []
-	var rooms := Registry.rooms()
+	var rooms := Registry.all_rooms()
 	var kinds: Dictionary = {}
 	var paths := Registry.room_scenes()
 	for room in rooms:
@@ -43,8 +43,13 @@ static func check_all() -> Array[Dictionary]:
 		var kind: String = kinds.get(path, Checker.guess_kind(root))
 		sections.append({title = "%s (%s)" % [path.get_file(), kind], scene = path, issues = Checker.new().check(root, kind)})
 		root.free()
-	sections.append({title = "Floor plans and stage", scene = Registry.STAGE_PATH,
-		issues = FloorCheck.new().check(rooms, info)})
+	for stage_path in Registry.STAGES:
+		if not ResourceLoader.exists(stage_path):
+			continue
+		var own := rooms.filter(func(r: Dictionary) -> bool: return r.stage == stage_path)
+		sections.append({title = "Floor plans and %s" % stage_path.get_file(), scene = stage_path,
+			issues = FloorCheck.new().check(Array(own, TYPE_DICTIONARY, &"", null), info, stage_path)})
+	sections.append({title = "Unplaced rooms", scene = "", issues = FloorCheck.new().unplaced(rooms)})
 	return sections
 
 

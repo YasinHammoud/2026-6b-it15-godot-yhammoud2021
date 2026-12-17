@@ -6,7 +6,7 @@
 
 [node name="BrassCog" instance=ExtResource("1_base")]
 data = ExtResource("2_data")
-lifetime = 15.0
+lifetime = 0.0
 magnet_range = 56.0
 press_to_take = false
 

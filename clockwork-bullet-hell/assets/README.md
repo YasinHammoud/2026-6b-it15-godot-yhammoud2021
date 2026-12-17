@@ -13,10 +13,10 @@ and Godot will pick it up. No code or scene changes are needed.
 
 ## Palette (`assets/palette/`)
 
-42 colours. 32 come from Yasin's own PNGs (player, floor, wall, brass gun, bullets), tidied:
+47 colours. 32 come from Yasin's own PNGs (player, floor, wall, brass gun, bullets), tidied:
 near-duplicates merged, two added (`FFFFFF` shine, `D88F72` skin shadow). The "From older art"
 row keeps 6 key colours of the placeholder art (ivory watch faces, umber and iron blacks,
-gunmetal, pewter, velvet purple) plus velvet dark `3D2150` and light `7D4A94`, moss dark `3C4536` and light `84917A` (added Dec 17 for the enemy art). Rows: neutrals, brass, wood and floor, brick and cloth, skin,
+gunmetal, pewter, velvet purple) plus velvet dark `3D2150` and light `7D4A94`, moss dark `3C4536` and light `84917A` (added Dec 17 for the enemy art). Plaster `948061` and light `A8936F` (neutrals row) and terracotta dark `563229`, mid `6B3F31` and light `84523E` (wood and floor row) were added Dec 17 for the stage 2 tiles. Rows: neutrals, brass, wood and floor, brick and cloth, skin,
 older art, enemy bullets, player bullets. Each row has 8 slots; the dark dots are free slots to
 grow into (add a colour to the matching row in `palette.gpl` and `palette.hex`).
 - `palette.gpl`: GIMP palette, loads in Aseprite, GIMP, Krita, Pixelorama, LibreSprite.
@@ -74,7 +74,7 @@ from the scale-test tiles is kept as `tiles_sheet_old.png` (not used). Draw over
 replace the file) keeping the slot layout and the game picks it up as is.
 Slots, left to right as listed above. The ENDs and face ends are named after the side of the run they
 finish: END left is the left end of a horizontal run (the gap is to its left), END down the bottom
-end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles are switched off for now (`RARE_CHANCE` 0 in `room_tiles.gd`). Pillars are 2x2 tiles (cap row + BASE row), cover walls one row of caps.
+end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles are switched off for now (`RARE_CHANCE` 0 in `room_tiles.gd`). Pillars are 2x2 tiles (cap row + BASE row), cover walls one row of caps. Stage 2 (Siege Loft) rooms use `tiles_sheet_siege.png`, which has the same slot layout.
 
 ## Scale test (`assets/sprites/scale_test/`)
 
@@ -129,6 +129,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannons) | Ring of 8 iron cannons with brass muzzles pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. |
 | `bosses/ram_warning.png` | 96x12 | left-centre (offset 78,0) | `scenes/bosses/davinci_tank.tscn` (RamWarning) | Brass chevrons pointing right; rotated to the ram direction and shown only while the tank winds up. |
 | `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
+| `tiles/tiles_sheet_siege.png` | 128x80 | - | `scenes/rooms/room_tileset_siege.tres` (stage 2 rooms) | Stage 2 "Siege Loft" tile sheet, same slot layout as `tiles_sheet.png`: muted terracotta floor tiles (rare: crack, worn tile, straw, timber board patch), plaster walls in dark timber frames with a sill beam, a wall lantern and a rope coil, dark timber caps with iron joint plates. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
 | `rooms/wall_tile.png` | 16x16 | top-left | (not used any more) | The old wall, before the tile sheet. |
 | `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Door gap seen from above: stone posts at both ends, a barred oak gate with a brass lock plate between. Rotated for side and bottom doors, so the top of the image faces out of the room. |
@@ -145,7 +146,8 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest open: lid flipped back, brass glints inside. |
 | `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench with a vise, gears, a file and a lit brass lamp. |
 | `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting: tools boxed away, lamp off. |
-| `rooms/stage_lift.png` | 32x32 | centre | `scenes/rooms/stage_lift.tscn` (in both boss rooms under `Props/Lift`) | Lift hatch that appears in the boss room after the kill; stand on it and press E to leave. Brass frame, iron grate, gear hub, arrows pointing down. |
+| `rooms/stage_lift.png` | 32x32 | centre | (not used any more; replaced by `escapement_stair.png`) | Old lift hatch: brass frame, iron grate, gear hub, arrows pointing down. |
+| `rooms/escapement_stair.png` | 192x48 (4 frames 48x48, hframes 4) | centre | `scenes/rooms/escapement_stair.tscn` (in every boss room under `Props/Lift`) | The way up to the next floor: a big brass escapement wheel in an iron housing. Frame 0 jammed (dull wheel, iron pallet fork wedged in its teeth, shown during the whole fight), 1-2 unjamming (fork lifts, wheel turns a notch, teeth fan out into steps), 3 open stair (curved brass steps climbing into a lamp-lit opening). |
 | `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Brass watch case with a rust-red wax seal, holding a codex folio (a watch blueprint); bobs slowly. Placed in rooms or thrown out by a treasure chest. |
 
 ## Hazards (`assets/sprites/hazards/`)

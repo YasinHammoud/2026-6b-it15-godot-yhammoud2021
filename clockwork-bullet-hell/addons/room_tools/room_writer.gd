@@ -22,7 +22,8 @@ var _nodes := PackedStringArray()
 
 
 ## `p`: name, kind, size (Vector2), doors (RoomWalls flags), spawns_template (a .tres
-## path, fight only), boss_scene (path, boss only), title. Returns {error, scene, spawns}.
+## path, fight only), boss_scene (path, boss only), title, tileset (a TileSet path, set
+## on `Walls`; empty = stage 1 tiles). Returns {error, scene, spawns}.
 func create(p: Dictionary) -> Dictionary:
 	var file_name: String = String(p.name).strip_edges().to_snake_case()
 	var kind: String = p.kind
@@ -52,7 +53,10 @@ func create(p: Dictionary) -> Dictionary:
 	if ICON.has(kind):
 		root.append('map_icon = ExtResource("%s")' % _res("Texture2D", "res://assets/ui/minimap/%s.png" % ICON[kind], "mm_icon"))
 	_nodes.append("\n".join(root))
-	_nodes.append('[node name="Walls" parent="."]\nsize = Vector2(%d, %d)\ndoors = %d' % [size.x, size.y, int(p.doors) & 15])
+	var walls := '[node name="Walls" parent="."]\nsize = Vector2(%d, %d)\ndoors = %d' % [size.x, size.y, int(p.doors) & 15]
+	if String(p.get("tileset", "")) != "":
+		walls += '\ntileset = ExtResource("%s")' % _res("TileSet", p.tileset, "5_tiles")
+	_nodes.append(walls)
 	_nodes.append('[node name="PlayerSpawn" parent="."]\nposition = %s' % _vec(spawn_point(size, int(p.doors))))
 	_add_content(kind, size, p)
 	var text := "[gd_scene format=3]\n\n%s\n\n" % "\n".join(_ext)

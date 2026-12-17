@@ -6,6 +6,8 @@ extends RefCounted
 ## room is a normal placed instance there.
 
 const STAGE_PATH := "res://scenes/stages/stage.tscn"
+## Every stage scene, in run order (index 0 = stage 1).
+const STAGES: Array[String] = ["res://scenes/stages/stage.tscn", "res://scenes/stages/stage_2.tscn"]
 const ROOM_BASE := "res://scenes/rooms/room_base.tscn"
 const ROOMS_DIR := "res://scenes/rooms/"
 const FLOOR_SLOT := preload("res://scripts/stages/floor_slot.gd")
@@ -17,9 +19,9 @@ const ROW_STEP := 1200.0
 
 
 ## Every room placed in the stage: [{name, scene, kind, position}] (position in the stage).
-static func rooms() -> Array[Dictionary]:
+static func rooms(stage_path: String = STAGE_PATH) -> Array[Dictionary]:
 	var found: Array[Dictionary] = []
-	var state := _stage_state()
+	var state := _stage_state(stage_path)
 	var origin: Dictionary = {".": Vector2.ZERO}
 	for i in state.get_node_count():
 		var path := _clean(state.get_node_path(i))
@@ -36,14 +38,33 @@ static func rooms() -> Array[Dictionary]:
 		if parent == "Rooms" and state.get_node_name(i) == &"StartRoom":
 			kind = "start"
 		if kind != "":
-			found.append({name = String(state.get_node_name(i)), scene = scene.resource_path, kind = kind, position = pos})
+			found.append({name = String(state.get_node_name(i)), scene = scene.resource_path, kind = kind,
+				position = pos, stage = stage_path})
 	return found
 
 
+## The rooms of every stage in STAGES (each with its `stage`).
+static func all_rooms() -> Array[Dictionary]:
+	var found: Array[Dictionary] = []
+	for stage_path in STAGES:
+		if ResourceLoader.exists(stage_path):
+			found.append_array(rooms(stage_path))
+	return found
+
+
+## The stage's random floor recipe (its `floor_recipe`), or null.
+static func recipe(stage_path: String) -> FloorRecipe:
+	var state := _stage_state(stage_path)
+	for j in state.get_node_property_count(0):
+		if state.get_node_property_name(0, j) == &"floor_recipe":
+			return state.get_node_property_value(0, j) as FloorRecipe
+	return null
+
+
 ## The placed floor plans: [{name, slots: {Vector2i: kind}}], top-left slot at (0, 0).
-static func floor_plans() -> Array[Dictionary]:
+static func floor_plans(stage_path: String = STAGE_PATH) -> Array[Dictionary]:
 	var plans: Array[Dictionary] = []
-	var state := _stage_state()
+	var state := _stage_state(stage_path)
 	for i in state.get_node_count():
 		if _clean(state.get_node_path(i, true)) != "FloorPlans" or state.get_node_instance(i) == null:
 			continue
@@ -76,17 +97,17 @@ static func room_scenes() -> Array[String]:
 
 ## Places `scene_path` as `node_name` in the stage group for `kind`, right of the last
 ## room there. Returns an error text, or "" when done.
-static func register(scene_path: String, kind: String, node_name: String) -> String:
+static func register(scene_path: String, kind: String, node_name: String, stage_path: String = STAGE_PATH) -> String:
 	if not POOL_OF.has(kind):
 		return "No stage pool for kind '%s'" % kind
 	var group: String = POOL_OF[kind]
 	var x := -ROW_STEP
-	for room in rooms():
+	for room in rooms(stage_path):
 		if room.scene == scene_path:
 			return "%s is already in the stage" % scene_path
 		if POOL_OF.get(room.kind, "") == group:
-			x = maxf(x, _local_x(room.name, group))
-	var text := FileAccess.get_file_as_string(STAGE_PATH)
+			x = maxf(x, _local_x(room.name, group, stage_path))
+	var text := FileAccess.get_file_as_string(stage_path)
 	var crlf := text.contains("\r\n")
 	var lines := text.replace("\r\n", "\n").split("\n")
 	var id := "rt_" + scene_path.get_file().get_basename()
@@ -101,7 +122,7 @@ static func register(scene_path: String, kind: String, node_name: String) -> Str
 		elif lines[i].begins_with("[node") and lines[i].contains("parent=\"%s\"" % group):
 			last_child = i
 	if group_at < 0:
-		return "stage.tscn has no %s node" % group
+		return "%s has no %s node" % [stage_path.get_file(), group]
 	var block := PackedStringArray(['[node name="%s" parent="%s" instance=ExtResource("%s")]' % [node_name, group, id],
 		"position = Vector2(%d, 0)" % int(x + ROW_STEP), ""])
 	var insert_at := _block_end(lines, maxi(group_at, last_child))
@@ -109,9 +130,9 @@ static func register(scene_path: String, kind: String, node_name: String) -> Str
 		lines.insert(insert_at, block[k])
 	lines.insert(last_ext + 1, '[ext_resource type="PackedScene" path="%s" id="%s"]' % [scene_path, id])
 	var out := "\n".join(lines)
-	var file := FileAccess.open(STAGE_PATH, FileAccess.WRITE)
+	var file := FileAccess.open(stage_path, FileAccess.WRITE)
 	if file == null:
-		return "Can't write %s" % STAGE_PATH
+		return "Can't write %s" % stage_path
 	file.store_string(out.replace("\n", "\r\n") if crlf else out)
 	return ""
 
@@ -124,16 +145,16 @@ static func _block_end(lines: PackedStringArray, start: int) -> int:
 	return i
 
 
-static func _local_x(node_name: String, group: String) -> float:
-	var state := _stage_state()
+static func _local_x(node_name: String, group: String, stage_path: String) -> float:
+	var state := _stage_state(stage_path)
 	for i in state.get_node_count():
 		if _clean(state.get_node_path(i)) == group + "/" + node_name:
 			return _position(state, i).x
 	return 0.0
 
 
-static func _stage_state() -> SceneState:
-	var scene := ResourceLoader.load(STAGE_PATH, "PackedScene", ResourceLoader.CACHE_MODE_REPLACE) as PackedScene
+static func _stage_state(stage_path: String = STAGE_PATH) -> SceneState:
+	var scene := ResourceLoader.load(stage_path, "PackedScene", ResourceLoader.CACHE_MODE_REPLACE) as PackedScene
 	return scene.get_state()
 
 
