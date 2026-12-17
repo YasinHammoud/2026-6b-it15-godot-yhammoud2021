@@ -27,6 +27,12 @@ signal room_entered(cell: Vector2i)
 @export var cog_scene: PackedScene
 ## Random floor layouts (`data/floors/floor_recipe.tres`). Empty = only the placed FloorPlans.
 @export var floor_recipe: FloorRecipe
+## Which enemies this stage's rooms may spawn and the share of earlier-stage
+## guests (`data/stages/stage_2_enemies.tres`). Empty = every SpawnRule as written.
+@export var enemies: StageEnemies
+## The game scene the boss room's lift leads to (`res://scenes/main_2.tscn`).
+## Empty = riding the lift wins the run (the last stage).
+@export_file("*.tscn") var next_stage: String = ""
 
 var _drop_rng := RandomNumberGenerator.new()
 
@@ -54,6 +60,7 @@ func _ready() -> void:
 		var r: Room = _floor[c]
 		r.use_doors(FloorBuilder.needed_sides(c, _floor))
 		r.prepare(rng)  # each room gets its own seed for its spawns
+		r.enemy_pool = enemies
 		r.cleared.connect(_on_room_cleared)
 		r.exited.connect(_on_room_exited)
 		r.enemy_killed.connect(_on_enemy_killed)
@@ -61,7 +68,13 @@ func _ready() -> void:
 		var lift := _lift_of(r)
 		if lift:
 			lift.used.connect(go_to_next_stage)
-	GameState.rooms_total = _floor.values().filter(_is_fight).size()
+	var fights: int = _floor.values().filter(_is_fight).size()
+	var carried: bool = GameState.carry != null
+	if carried:  # a later stage: the run's rooms add up
+		GameState.rooms_total += fights
+		_take_carry(GameState.carry)
+	else:
+		GameState.rooms_total = fights
 	_hud.bind(_player)
 	floor_built.connect(_hud.set_floor)
 	room_entered.connect(_hud.visit_room)
@@ -70,6 +83,8 @@ func _ready() -> void:
 	_player.hit.connect(Unlocks.note_hit)
 	_player.watch_slot.used.connect(func(_w: WatchData) -> void: Unlocks.note_ability())
 	_enter_room(_floor.find_key($Rooms/StartRoom), -1)
+	if carried:
+		_hud.flash_message("%s\n+%d ticks" % [display_name.to_upper(), GameState.STAGE_BONUS_TICKS], 2.5)
 
 
 func _process(delta: float) -> void:
@@ -153,6 +168,8 @@ func _enter_room(at: Vector2i, side: int) -> void:
 	room_entered.emit(at)
 	if room.title != "" and first_visit:
 		_hud.flash_message(room.title, 1.8)
+	if room.get_parent() == $Rooms/BossRooms and room.get_enemies().is_empty():
+		_open_lift()  # a boss room without its boss yet (stage 2 placeholders)
 	for enemy in room.get_enemies():
 		if enemy is Boss:
 			_hud.show_boss(enemy)
@@ -219,9 +236,28 @@ func _open_lift() -> void:
 	_hud.visit_room(cell)  # redraws both maps with the new icon
 
 
-## The lift was used. For now this ends the run as a win; later it loads the next stage.
+## The lift was used: on to `next_stage` with the player's health, spring and
+## fittings (GameState adds the stage bonus ticks), or a win on the last stage.
+## The lift is a placeholder (GDD "Stage 2"): only this function needs to change.
 func go_to_next_stage() -> void:
-	GameState.win()
+	if next_stage == "" or GameState.practice != null:
+		GameState.win()
+		return
+	var out := RunCarry.new()
+	out.health = _player.health.hp
+	out.shield = _player.health.shield
+	out.wind = _player.watch_slot.wind
+	out.fittings = _player.fittings.all()
+	GameState.next_stage(out, next_stage)
+
+
+## Gives the new Player what it brought from the last stage.
+func _take_carry(brought: RunCarry) -> void:
+	_player.health.set_hp(brought.health)
+	if brought.shield > 0:
+		_player.health.add_shield(brought.shield)
+	_player.watch_slot.wind = brought.wind
+	_player.fittings.restore(brought.fittings)
 
 
 ## Score for every kill. A boss kill rewards once (the boss never comes back);

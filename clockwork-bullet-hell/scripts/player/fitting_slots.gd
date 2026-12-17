@@ -49,16 +49,35 @@ func fit(fitting: FittingData) -> FittingData:
 		return fitting
 	var old: FittingData = _fitted.get(fitting.slot)
 	_fitted[fitting.slot] = fitting
-	if gun:
-		gun.bounces = _sum_bounces()
-		gun.split_every = 0
-		for f: FittingData in _fitted.values():
-			if f.split_every > 0:
-				gun.split_every = f.split_every
-				gun.split_count = f.split_count
+	_update_gun()
 	fitted.emit(fitting)
 	changed.emit()
 	return old
+
+
+## Every fitted fitting (to carry them to the next stage).
+func all() -> Array[FittingData]:
+	return Array(_fitted.values(), TYPE_OBJECT, &"Resource", FittingData)
+
+
+## Fits `list` again without the "fitted" flash (a new stage's Player).
+func restore(list: Array[FittingData]) -> void:
+	for f in list:
+		if can_fit(f):
+			_fitted[f.slot] = f
+	_update_gun()
+	changed.emit()
+
+
+func _update_gun() -> void:
+	if gun == null:
+		return
+	gun.bounces = _sum_bounces()
+	gun.split_every = 0
+	for f: FittingData in _fitted.values():
+		if f.split_every > 0:
+			gun.split_every = f.split_every
+			gun.split_count = f.split_count
 
 
 ## Multiplier for the ability's duration, radius or count.

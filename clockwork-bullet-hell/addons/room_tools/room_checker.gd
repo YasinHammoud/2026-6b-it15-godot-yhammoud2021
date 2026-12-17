@@ -41,7 +41,7 @@ func check(room: Node, kind: String) -> Array[Dictionary]:
 			_check_fight()
 		"boss":
 			if room.get_node(^"Enemies").get_child_count() == 0:
-				_add(ERROR, "Boss room without a boss: place one under Enemies")
+				_add(WARN, "Boss room without a boss: its lift opens at once (placeholder until the boss is built)")
 		_:
 			if room.get(&"spawns") != null:
 				_add(WARN, "A %s room has spawns set: its doors lock until the enemies die" % kind)

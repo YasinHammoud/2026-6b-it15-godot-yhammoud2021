@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/rest_room.tscn" id="1_room"]
+[ext_resource type="TileSet" path="res://scenes/rooms/room_tileset_siege.tres" id="2_tiles"]
+
+[node name="SiegeRestRoom" instance=ExtResource("1_room")]
+
+[node name="Walls" parent="."]
+tileset = ExtResource("2_tiles")

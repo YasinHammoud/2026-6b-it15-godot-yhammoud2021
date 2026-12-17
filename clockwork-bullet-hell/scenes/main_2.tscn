@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/stages/stage_2.tscn" id="2_stage"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+first_stage = false
+
+[node name="Stage" parent="." instance=ExtResource("2_stage")]

@@ -38,6 +38,12 @@ const NO_GAP := Vector2i(-1, -1)
 	set(value):
 		tile_seed = value
 		_layout()
+## The tile set this room is painted from (also used by its pillars and walls under
+## `Obstacles`). Empty = the base room's (stage 1). Stage 2 rooms use `room_tileset_siege.tres`.
+@export var tileset: TileSet:
+	set(value):
+		tileset = value
+		_layout()
 @export_group("Door spot along each wall (0 = left/top, 1 = right/bottom)")
 @export_range(0.1, 0.9, 0.05) var door_at_top: float = 0.5:
 	set(value):
@@ -109,8 +115,28 @@ func _paint(room: Node) -> void:
 	var gaps: Array[Vector2i] = []
 	for side in 4:
 		gaps.append(door_cells(side))
+	if tileset:
+		_use_tileset(room)
 	var vseed := tile_seed if tile_seed != 0 else hash(room.scene_file_path)
 	RoomTiles.paint_room(floor_layer, shade, tiles, size, gaps, vseed)
+
+
+## Puts `tileset` on the room's tile layers and on every cover piece's `Tiles`.
+func _use_tileset(room: Node) -> void:
+	for path: NodePath in [^"Floor", ^"Floor/Shade", ^"Floor/Decor"]:
+		var layer := room.get_node_or_null(path) as TileMapLayer
+		if layer:
+			layer.tile_set = tileset
+	var own := get_node_or_null(^"Tiles") as TileMapLayer
+	if own:
+		own.tile_set = tileset
+	var obstacles := room.get_node_or_null(^"Obstacles")
+	if obstacles == null:
+		return
+	for piece in obstacles.get_children():
+		var block := piece.get_node_or_null(^"Tiles") as TileMapLayer
+		if block:
+			block.tile_set = tileset
 
 
 ## First and last+1 tile of the door gap on `side`, or NO_GAP for a closed wall.

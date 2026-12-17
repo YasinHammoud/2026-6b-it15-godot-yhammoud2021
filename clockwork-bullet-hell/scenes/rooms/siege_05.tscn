@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/rooms/siege_05_spawns.tres" id="2_spawns"]
+[ext_resource type="TileSet" path="res://scenes/rooms/room_tileset_siege.tres" id="5_tiles"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_h.tscn" id="c_low_wall_h"]
+
+[sub_resource type="RectangleShape2D" id="Rect_area1"]
+size = Vector2(512, 368)
+
+[node name="Siege05" instance=ExtResource("1_base")]
+spawns = ExtResource("2_spawns")
+
+[node name="Walls" parent="."]
+size = Vector2(640, 528)
+doors = 11
+tileset = ExtResource("5_tiles")
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(320, 472)
+
+[node name="WallH1" parent="Obstacles" instance=ExtResource("c_low_wall_h")]
+position = Vector2(192, 176)
+
+[node name="WallH2" parent="Obstacles" instance=ExtResource("c_low_wall_h")]
+position = Vector2(432, 288)
+
+[node name="WallH3" parent="Obstacles" instance=ExtResource("c_low_wall_h")]
+position = Vector2(192, 416)
+
+[node name="Area1" type="Area2D" parent="SpawnAreas"]
+position = Vector2(320, 280)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
+shape = SubResource("Rect_area1")

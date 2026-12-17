@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_boss_v2.png" id="mm_icon"]
+[ext_resource type="TileSet" path="res://scenes/rooms/room_tileset_siege.tres" id="2_tiles"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/stage_lift.tscn" id="3_lift"]
+[ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="4_offer"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="5_fitting"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="6_fdata"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="7_lever"]
+[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="8_hammer"]
+[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="9_fusee"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="10_crown"]
+[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="11_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="12_diff"]
+
+[node name="OrnithopterRoom" instance=ExtResource("1_base")]
+title = "ORNITHOPTER HANGAR"
+map_icon = ExtResource("mm_icon")
+
+[node name="Walls" parent="."]
+size = Vector2(1024, 672)
+doors = 15
+tileset = ExtResource("2_tiles")
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(512, 632)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Lift" parent="Props" instance=ExtResource("3_lift")]
+position = Vector2(512, 412)
+
+[node name="BossReward" type="Node2D" parent="Props"]
+position = Vector2(512, 468)
+script = ExtResource("4_offer")
+pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff")])
+hidden_until_open = true
+
+[node name="ChoiceA" parent="Props/BossReward" instance=ExtResource("5_fitting")]
+position = Vector2(-40, 0)
+fitting = ExtResource("7_lever")
+
+[node name="ChoiceB" parent="Props/BossReward" instance=ExtResource("5_fitting")]
+position = Vector2(40, 0)
+fitting = ExtResource("9_fusee")
