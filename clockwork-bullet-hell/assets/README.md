@@ -67,8 +67,11 @@ fit in a room. Paint over the tinted slots; leave spare slots empty.
 
 Rooms use it now: `scenes/rooms/room_tileset.tres` points at `tiles_sheet.png`, and every room,
 inner wall, pillar and cover wall is painted from it (`scripts/rooms/room_tiles.gd` names the slots).
-The `tiles_sheet.png` in the repo is a **placeholder** made from the scale-test floor and wall tiles;
-draw over it (or replace the file) keeping the slot layout and the game picks it up as is.
+The `tiles_sheet.png` in the repo is Claude's Dec 17 version: dark oak planks (rare: crack, floor grate,
+brass gear inlay, oil stain), warm stone block walls (face 2 cracked, face 3 mossy) with a brass pipe and a
+rust-red valve along the foot, and dark stone wall caps with a brass inlay line. The older placeholder made
+from the scale-test tiles is kept as `tiles_sheet_old.png` (not used). Draw over `tiles_sheet.png` (or
+replace the file) keeping the slot layout and the game picks it up as is.
 Slots, left to right as listed above. The ENDs and face ends are named after the side of the run they
 finish: END left is the left end of a horizontal run (the gap is to its left), END down the bottom
 end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles

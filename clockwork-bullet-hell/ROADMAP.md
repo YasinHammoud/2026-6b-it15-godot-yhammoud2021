@@ -153,7 +153,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 ## December 2026: graphics upgrade
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker
 - [x] Yasin liked the style test; all 8 enemies redrawn (Tin Beetle has its own art now), hopper and beetle animated, shadows on every enemy
-- [ ] Floor and wall tiles redrawn in the same style (next)
+- [x] Floor and wall tiles redrawn in the same style (dark oak floor, stone walls, brass pipe and cap inlay; old sheet kept as `tiles_sheet_old.png`)
+- [ ] Doors (still the old 32x16 art), pillars/cover checked in game, props (chest, bench, pedestal, lift), pickups
 - [ ] Juice: hit-flash shader, particles (sparks, steam, cog debris), muzzle flash, warm lighting (CanvasModulate + PointLight2D)
 - [ ] Effects, bullets, pickups, props and bosses redrawn in the same style; then tiles
 - [ ] Player coat is brown on a brown floor: give it a contrasting colour or a lighter rim (Yasin's call, it's his drawing)
