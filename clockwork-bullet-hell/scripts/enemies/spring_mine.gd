@@ -2,7 +2,9 @@ class_name SpringMine
 extends TimedEnemy
 ## Spring Mine: sits still. When the player comes within `trigger_range` it winds up
 ## (wound sprite, shakes, the blast radius shows), then explodes: the player takes
-## `attack.bullet_damage` if within `blast_radius`, and the mine is destroyed.
+## `attack.bullet_damage` and other enemies take `enemy_blast_damage` if within
+## `blast_radius`, and the mine is destroyed (counts as a kill). Any hit (a player
+## shot or another blast) sets it off at once, so mines chain.
 
 const BLAST_EFFECT: String = "res://scenes/effects/mine_blast.tscn"
 ## How far ahead (seconds) it predicts where the player runs to.
@@ -12,6 +14,10 @@ const PREDICT_TIME: float = 0.35
 @export var wound_texture: Texture2D
 ## How far the sprite shakes at the end of the wind-up, in pixels.
 @export var shake_pixels: float = 2.0
+## Damage the blast deals to other enemies and bosses in `blast_radius`.
+@export var enemy_blast_damage: int = 8
+
+var _exploded: bool = false
 
 @onready var _radius: Sprite2D = $BlastRadius
 
@@ -42,11 +48,32 @@ func _on_windup() -> void:
 
 
 func _on_attack() -> void:
+	_explode()
+
+
+## Any hit sets it off (deferred, so a chain of mines goes off one after another).
+func take_hit(_amount: int) -> bool:
+	if _exploded or health.is_invulnerable():
+		return false
+	_flash = 0.07
+	AudioManager.play(&"hit_enemy")
+	_explode.call_deferred()
+	return true
+
+
+func _explode() -> void:
+	if _exploded or not is_inside_tree():
+		return
+	_exploded = true
 	var player := _target()
 	if player and global_position.distance_to(player.global_position) <= data.blast_radius:
 		player.take_hit(data.attack.bullet_damage)
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		if node != self and node is Node2D and node.has_method("take_hit") \
+				and global_position.distance_to((node as Node2D).global_position) <= data.blast_radius:
+			node.take_hit(enemy_blast_damage)
 	Fx.spawn(self, BLAST_EFFECT, global_position)
-	health.take_damage(health.hp)  # destroyed by its own blast
+	health.take_damage(health.hp)  # destroyed by its own blast; counts as a kill
 
 
 func _update(_delta: float, _player: Node2D) -> void:

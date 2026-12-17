@@ -86,7 +86,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Dropped: breakable boss pieces (tried on the Tank's cannon, removed: bosses must not get weaker during a fight)
 - [ ] Art: Turret Ring icon (`assets/ui/parts/turret_ring.png`, now a copy of the Crown Wheel)
 - [x] Boss hit flash barely shows (white only ~1 frame per hit in `boss.gd`)
-- [ ] Decide: a Spring Mine that blows itself up counts as a kill (score, cogs, drop roll) even if never shot
+- [x] Decide: a Spring Mine that blows itself up counts as a kill (score, cogs, drop roll) even if never shot (yes; shots set it off, blast hurts enemies)
 
 ## December 2026: quality of life
 - [x] Press E (`interact`) to take pickups, fit fittings, open sealed cases and chests, buy at shop pedestals and rest at the bench: one `Interactor` on the Player with an "[E] ..." prompt over the nearest thing (the workshop stations and the lift use it too); cogs are still taken by touch
