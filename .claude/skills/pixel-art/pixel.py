@@ -25,6 +25,8 @@ PALETTE = {
     "t": "636363",  # steel dark
     "T": "8f8f8f",  # steel
     "W": "ffffff",  # shine
+    "p": "948061",  # plaster (added 12-17, stage 2 walls)
+    "l": "a8936f",  # plaster light (added 12-17)
     "b": "341e11",  # dark wood / brass shadow
     "B": "4b2b18",
     "y": "ab793f",  # brass dark
@@ -36,6 +38,9 @@ PALETTE = {
     "X": "945623",
     "f": "a2724c",  # floor
     "F": "b88256",
+    "j": "563229",  # terracotta dark (added 12-17, stage 2 floor)
+    "a": "6b3f31",  # terracotta (added 12-17)
+    "A": "84523e",  # terracotta light (added 12-17)
     "d": "732f0c",  # brick / cloth dark
     "r": "894d1d",  # cloth
     "R": "b16425",  # cloth light

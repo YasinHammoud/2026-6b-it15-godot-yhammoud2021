@@ -9,6 +9,8 @@ Columns: 8
  99  99  99	Steel dark
 143 143 143	Steel
 255 255 255	Shine (added)
+148 128  97	Plaster (added, stage 2)
+168 147 111	Plaster light (added, stage 2)
 # Brass
  52  30  17	Brass deep shadow
  75  43  24	Brass shadow
@@ -22,6 +24,9 @@ Columns: 8
 148  86  35	Floor dark
 162 114  76	Floor
 184 130  86	Floor light
+ 86  50  41	Terracotta dark (added, stage 2)
+107  63  49	Terracotta (added, stage 2)
+132  82  62	Terracotta light (added, stage 2)
 # Brick and cloth
 115  47  12	Leather / rust
 137  77  29	Brick dark
