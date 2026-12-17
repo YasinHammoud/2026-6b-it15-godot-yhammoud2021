@@ -158,6 +158,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Doors, chest, rest bench, shop pedestal, shopkeeper, stage lift, sealed case, hazards and a new start gun (brass wheel-lock, Yasin's pistol kept) redrawn Dec 17
 - [x] Bosses redrawn (Mainspring, Da Vinci Tank hull, cannons, ram warning) with shadows; steam seen from above
 - [x] Clean-rotation shader on every rotating sprite (fewer jaggies while spinning)
+- [x] UI theme for every menu (copper pipe panels, brass buttons, tabs, sliders, check boxes, pixel font), menu background, boss bar, minimap cells, fitting slot frames
+- [ ] UI: wristwatch HUD left as is for now (Yasin: not too much on the watch yet); minimap icons, fitting icons, watch icons, title logo art
 - [ ] Rare floor tiles (F5-F8) are off (`RARE_CHANCE` 0, Yasin: the gear and grate read like pickups); redesign them as flat, floor-coloured marks before turning them back on
 - [x] Pickups, bullets (new files, Yasin's kept), effects and watch bursts redrawn (Dec 17)
 - [ ] Fitting icons, shield ring around the player, reload bar

@@ -222,8 +222,8 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
 | File | Size | Pivot | Notes |
 |---|---|---|---|
-| `under.png` | 200x8 | top-left | Empty bar / frame, always shown. |
-| `fill.png` | 200x8 | top-left | Full bar. It gets cropped from the right as the boss loses HP. |
+| `under.png` | 200x8 | top-left | Empty bar: black frame, dark inside, brass end caps. Always shown. |
+| `fill.png` | 200x8 | top-left | Copper fill with segment lines. It gets cropped from the right as the boss loses HP. |
 
 ## Minimap (`assets/ui/minimap/`)
 Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel art. The floor plan scenes also show the cell and icons in the editor.
@@ -242,7 +242,24 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `panel.png` | 24x24 | 9-slice, 6 px margins | `ui/menu/settings_panel.tscn`, `watch_select_panel.tscn`, `collectibles_panel.tscn` (Frame), `ui/hud/unlock_toast.tscn` | Frame behind the settings, watch-select and Collectibles screens and the unlock banner; stretched, so keep the border within 6 px. The watch cards use the default button theme. |
-| `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background. The title is a Label for now and the buttons use the default theme. |
+| `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background: lamp-lit workshop wall, big dark gears, copper pipes (Claude, Dec 17). The title is a Label; the buttons use the project theme (see "UI theme"). |
+
+## UI theme (`assets/ui/theme/`, `assets/fonts/`)
+
+Every menu and panel is styled by one Theme, `ui/theme/clockwork_theme.tres`, set as the project's default (Project Settings > GUI > Theme > Custom). Copper pipes, brass rims and warm lamp-amber highlights; **no neon/cyan** (Yasin, and it would clash with the blue player shots). The images are 9-slice: the corners stay as drawn and the middle stretches, so keep the margin sizes when you redraw them.
+
+| File | Size | 9-slice margin | Used for |
+|---|---|---|---|
+| `panel.png`, `tab_panel.png` | 32x32 | 10 | Panel, PanelContainer, popups, tooltips; the area under the tabs. Copper pipe frame with brass corner flanges. |
+| `button_normal.png`, `button_hover.png`, `button_pressed.png`, `button_disabled.png` | 24x14 | 5 | Buttons and OptionButtons: copper plate with a brass rim; hover is brighter, pressed darker, disabled iron. |
+| `focus.png` | 24x14 | 2 | Keyboard/controller focus ring (lamp amber). |
+| `tab_selected.png`, `tab_unselected.png`, `tab_hover.png` | 24x14 | 5 | Tabs (settings). |
+| `slider_track.png`, `slider_fill.png`, `slider_grabber.png`, `slider_grabber_hover.png` | 12x6, 12x6, 9x12 | 2 | Volume sliders. |
+| `check_on.png`, `check_off.png` | 11x11 | - | Check boxes. |
+| `arrow_down.png` | 7x5 | - | OptionButton arrow. |
+| `bar_under.png`, `bar_fill.png` | 12x8 | 3 | Generic ProgressBar. |
+
+Font: `assets/fonts/PixelifySans.ttf` (SIL Open Font License, `PixelifySans_OFL.txt`), imported without antialiasing; default size 10, buttons 12. To swap it, set `default_font` in the theme.
 
 ## Effects (`assets/sprites/effects/`)
 | File | Size | Pivot | Used by | Notes |
