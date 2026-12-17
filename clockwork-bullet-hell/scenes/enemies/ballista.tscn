@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d00awli8u6d74" path="res://assets/sprites/enemies/ballista.png" id="3_tex"]
 [ext_resource type="Script" uid="uid://bhrkh6qwb0nil" path="res://scripts/components/health.gd" id="4_health"]
 [ext_resource type="Script" uid="uid://i57o0ng71c3l" path="res://scripts/enemies/bullet_emitter.gd" id="5_emitter"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="90_shadow"]
 
@@ -34,6 +35,7 @@ scale = Vector2(1.4, 1.4)
 texture = ExtResource("90_shadow")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=2006394254]
+material = ExtResource("91_rot")
 texture = ExtResource("3_tex")
 
 [node name="Health" type="Node" parent="." unique_id=163118630]

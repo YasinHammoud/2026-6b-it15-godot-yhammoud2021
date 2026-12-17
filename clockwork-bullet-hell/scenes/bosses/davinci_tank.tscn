@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://i57o0ng71c3l" path="res://scripts/enemies/bullet_emitter.gd" id="7_emitter"]
 [ext_resource type="Script" path="res://scripts/bosses/boss_piece.gd" id="8_piece"]
 [ext_resource type="Resource" path="res://data/bosses/davinci_cannon.tres" id="9_piece_data"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="90_shadow"]
 
@@ -28,6 +29,7 @@ data = ExtResource("2_data")
 shape = SubResource("CircleShape2D_tank")
 
 [node name="RamWarning" type="Sprite2D" parent="." unique_id=2125278821]
+material = ExtResource("91_rot")
 texture = ExtResource("5_warning")
 offset = Vector2(78, 0)
 
@@ -40,6 +42,7 @@ script = ExtResource("8_piece")
 data = ExtResource("9_piece_data")
 
 [node name="Sprite2D" type="Sprite2D" parent="Turret/Cannon" unique_id=214097167]
+material = ExtResource("91_rot")
 texture = ExtResource("4_cannons")
 
 [node name="Barrel1" type="CollisionShape2D" parent="Turret/Cannon"]
