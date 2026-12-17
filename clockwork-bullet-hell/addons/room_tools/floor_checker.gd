@@ -1,8 +1,9 @@
 @tool
 extends RefCounted
-## Checks the stage as a whole: can every placed floor plan be filled with the rooms'
-## door spots (same rule as FloorBuilder), do rooms overlap in stage.tscn, and are
-## there room scenes that were never placed. Returns [{level, text, node}].
+## Checks one stage as a whole: can every placed floor plan be filled with the rooms'
+## door spots (same rule as FloorBuilder), can random floors from its recipe be filled,
+## and do rooms overlap in it. `unplaced()` lists room scenes no stage uses.
+## Returns [{level, text, node}].
 
 const Registry := preload("res://addons/room_tools/stage_registry.gd")
 const INFO := 0
@@ -10,27 +11,31 @@ const WARN := 1
 const ERROR := 2
 const MAX_PLAN := Vector2i(5, 5)
 const SIDE_NAMES: Array[String] = ["top", "bottom", "left", "right"]
-const RECIPE := "res://data/floors/floor_recipe.tres"
 const GENERATOR_RUNS := 300
 
 var issues: Array[Dictionary] = []
 
 
-## `rooms` from StageRegistry.rooms(); `info` maps scene path -> {size, doors}.
-func check(rooms: Array[Dictionary], info: Dictionary) -> Array[Dictionary]:
+## `rooms` from StageRegistry.rooms(stage_path); `info` maps scene path -> {size, doors}.
+func check(rooms: Array[Dictionary], info: Dictionary, stage_path: String = Registry.STAGE_PATH) -> Array[Dictionary]:
 	var pools: Dictionary = {}
 	for room in rooms:
 		if not pools.has(room.kind):
 			pools[room.kind] = []
 		(pools[room.kind] as Array).append(int(info[room.scene].doors))
-	for plan in Registry.floor_plans():
+	for plan in Registry.floor_plans(stage_path):
 		_check_plan(plan, pools)
-	_check_generator(pools)
+	_check_generator(pools, Registry.recipe(stage_path))
 	_check_overlaps(rooms, info)
-	var placed := rooms.map(func(r: Dictionary) -> String: return r.scene)
+	return issues
+
+
+## Room scenes that no stage places (`all_rooms` from StageRegistry.all_rooms()).
+func unplaced(all_rooms: Array[Dictionary]) -> Array[Dictionary]:
+	var placed := all_rooms.map(func(r: Dictionary) -> String: return r.scene)
 	for path in Registry.room_scenes():
 		if not placed.has(path):
-			_add(WARN, "%s is not placed in stage.tscn: it never shows up in a run" % path.get_file())
+			_add(WARN, "%s is not placed in any stage: it never shows up in a run" % path.get_file())
 	return issues
 
 
@@ -62,10 +67,9 @@ func _check_plan(plan: Dictionary, pools: Dictionary) -> void:
 
 ## Makes GENERATOR_RUNS random layouts (fixed seed) and counts how many the rooms can fill.
 ## Gaps name the door combinations no fight room (or not enough of them) has.
-func _check_generator(pools: Dictionary) -> void:
-	var recipe := load(RECIPE) as FloorRecipe
+func _check_generator(pools: Dictionary, recipe: FloorRecipe) -> void:
 	if recipe == null:
-		_add(WARN, "No %s: runs only use the placed floor plans" % RECIPE)
+		_add(WARN, "No floor_recipe on the stage: runs only use the placed floor plans")
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 12345
@@ -144,7 +148,7 @@ func _check_overlaps(rooms: Array[Dictionary], info: Dictionary) -> void:
 			var a := Rect2(rooms[i].position, info[rooms[i].scene].size)
 			var b := Rect2(rooms[j].position, info[rooms[j].scene].size)
 			if a.intersects(b):
-				_add(WARN, "%s and %s overlap in stage.tscn: move one" % [rooms[i].name, rooms[j].name])
+				_add(WARN, "%s and %s overlap in the stage: move one" % [rooms[i].name, rooms[j].name])
 
 
 func _add(level: int, text: String) -> void:

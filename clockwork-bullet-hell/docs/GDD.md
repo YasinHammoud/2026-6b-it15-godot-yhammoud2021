@@ -65,11 +65,11 @@ Two bosses per stage (stage 1 gets a third), one picked per run. A boss **never 
 - **Vibe:** distinct from stage 1 but the same mood (dark, lamp-lit). Leans on Da Vinci's war and flying machine designs, less pure clockwork. Muted terracotta floor, plaster and timber walls, canvas and rope details.
 - **New enemies (4):** Aerial Screw (Da Vinci's helicopter screw: flies over cover, drops slow bullet rings), Organ Gun (multi-barrel gun: fires one row of bullets, then turns to the next), Pavise Automaton (simple shield-bearer that blocks shots from the front, so you flank it; foreshadows the Mechanical Knight but stays simple so the boss keeps its own moves), Scythed Chariot (small cart, charges in straight lines with spinning blades). Glider cut.
 - **Enemy direction from now on:** bullet-hell shooters first (patterns, rings, rows); keep charging and melee rare so the bosses stay unique.
-- **Stage 1 enemies in stage 2:** only a few, and only ones that fit the siege theme (e.g. Ballista, Steam Mortar).
+- **Stage 1 enemies in stage 2 (decided Dec 17):** Ballista, Steam Mortar and Wind-up Soldier (the garrison) only; no Cog Turret, Spring Mine, Cuckoo, Spring Hopper or Tin Beetle. Mix: about 75% new stage 2 enemies, 25% stage 1 (one number in `data/stages/stage_2_enemies.tres`).
 - **Bosses:** The Ornithopter and The Giant Crossbow (see the roster). The Bowstring unlocks a **crossbow gun** (a gun, not a watch).
 - **Fittings:** Remontoire (Barrel, the spring winds slowly on its own), Fletched Rounds (Gear Train, shots pierce 1 enemy); boss-only Feather Vane (Ornithopter, shots curve slightly toward enemies) and Tiller Latch (Crossbow, every 6th shot is a heavy bolt). Later: more unique fittings that change how you play, not just numbers.
 - **Hazards:** undecided (Clock Hand, Gear Conveyor, Escapement Gate not planned yet).
-- **Getting there:** the boss lift is a **placeholder** (too close to Enter the Gungeon); replacement options (gear stair, pendulum, clock hand) are under Story.
+- **Getting there:** the gear stair (option A under Story, picked Dec 17) carries HP (+4 ticks), watch, spring, fittings and cogs to stage 2.
 - **In the story:** floor 2 of the tower, the Renaissance floor.
 
 ## Moving clockwork rooms (prototype built, Dec 2026; kept as is, no gear ring)
@@ -124,7 +124,7 @@ Cut order if behind schedule: stage 3, then gun variety, then extra watches. Bos
 | Top | Master mechanism | final boss, if there is time |
 
 **Climbing between floors** (replaces the Gungeon-like lift; same job: carries HP, watch, fittings and cogs over):
-- **A. Gear stair (recommended):** killing the boss stops the floor's drive; a giant escapement wheel in the boss room jams and its teeth become a stair up. One placed scene swapped in for `stage_lift.tscn`, same E prompt. Cheapest.
+- **A. Gear stair (picked and built Dec 17):** the wheel stands in the boss room against the wall next to the top door, visibly jammed during the fight (as if the boss holds the key, but there is no key to pick up). After the kill, walking up to it unjams it and its teeth fold into a stair; E climbs. Only visuals and lore, no gameplay change. Killing the boss stops the floor's drive; a giant escapement wheel in the boss room jams and its teeth become a stair up (`escapement_stair.tscn`).
 - **B. Pendulum ride:** the tower's great pendulum swings through a shaft in the boss room; grab it and it flings you up to the next landing. Needs a short swing animation.
 - **C. Clock hand:** climb out onto the tower face and ride the giant minute hand up. Shows the clockwork outside once per stage; needs an outside backdrop and a short transition.
 

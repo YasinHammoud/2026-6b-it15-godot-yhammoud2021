@@ -26,6 +26,8 @@ const ENEMY_SPACING: float = 28.0
 ## Icon on the minimap (shop, treasure, boss...). Empty = a plain room.
 @export var map_icon: Texture2D
 
+## The stage's enemy mix (set by the Stage; null = every SpawnRule as written).
+var enemy_pool: StageEnemies
 ## Where the player comes in this time (keeps spawned enemies away from it).
 var entry: Vector2
 ## True once every wave has died (or at once for rooms without enemies).
@@ -143,7 +145,7 @@ func _next_wave() -> void:
 
 func _spawn_wave() -> void:
 	var taken: Array[Vector2] = []
-	for scene in spawns.roll_wave(_rng):
+	for scene in spawns.roll_wave(_rng, enemy_pool):
 		var at: Variant = _find_spot(taken)
 		if at == null:
 			continue  # no free spot; skip rather than spawn inside cover
