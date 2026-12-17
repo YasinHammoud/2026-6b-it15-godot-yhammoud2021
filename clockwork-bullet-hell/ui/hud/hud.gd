@@ -1,21 +1,19 @@
 class_name Hud
 extends CanvasLayer
-## In-game HUD: wristwatch health, equipped watch, room counter, score,
-## boss bar, messages and the PAUSED label. RunEndPanel is the win and death screen.
+## In-game HUD, kept free of words: wristwatch health, watch icon + spring gauge,
+## up to 3 fitting icons, buffs, ammo, cogs, minimap, boss bar and short messages.
+## Everything else (menu, stats, fitting list, controls) is the PauseScreen.
+## RunEndPanel is the win and death screen.
 
 @onready var _wristwatch: Wristwatch = $Wristwatch
-@onready var _watch_label: Label = $WatchLabel
-@onready var _room_label: Label = $RoomLabel
 @onready var _message: Label = $Message
 @onready var _boss_bar: Control = $BossBar
 @onready var _boss_name: Label = $BossBar/Name
 @onready var _boss_hp: TextureProgressBar = $BossBar/Bar
-@onready var _score_label: Label = $ScoreLabel
-@onready var _cog_label: Label = $CogLabel
-@onready var _state_label: Label = $StateLabel
-@onready var _buff_label: Label = $BuffLabel
+@onready var _cogs: Label = $Cogs/Count
+@onready var _charges: Label = $Charges
 @onready var _ammo_label: Label = $AmmoLabel
-@onready var _pause_menu: Control = $PauseMenu
+@onready var _pause: PauseScreen = $PauseScreen
 @onready var _settings_panel: Control = $SettingsPanel
 
 @onready var _watch_icon: TextureRect = $WatchIcon
@@ -25,32 +23,23 @@ extends CanvasLayer
 @onready var _big_map: Minimap = $BigMap
 
 var _message_tween: Tween
-var _watch: WatchData
-var _slot: WatchSlot
-var _charged_shots: int = 0
 var _shield: int = 0
 var _boost: float = 1.0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # stays readable while paused
-	GameState.score_changed.connect(_on_score_changed)
 	GameState.state_changed.connect(_on_state_changed)
-	_on_score_changed(GameState.score)
-	GameState.cogs_changed.connect(func(c: int) -> void: _cog_label.text = "COGS %d" % c)
-	$PauseMenu/Resume.pressed.connect(GameState.toggle_pause)
-	$PauseMenu/Settings.pressed.connect(_open_settings)
-	$PauseMenu/MainMenu.pressed.connect(GameState.go_to_menu)
+	GameState.cogs_changed.connect(func(c: int) -> void: _cogs.text = str(c))
+	_cogs.text = str(GameState.cogs)
+	_pause.settings_requested.connect(_open_settings)
 	_settings_panel.closed.connect(_on_settings_closed)
-	Settings.changed.connect(_update_controls_hint)
-	_update_controls_hint()
 
 
 func bind(player: Player) -> void:
 	_wristwatch.bind(player.health)
 	player.watch_slot.failed.connect(_on_watch_failed)
-	_slot = player.watch_slot
-	_slot.wind_changed.connect(_on_wind_changed)
+	player.watch_slot.wind_changed.connect(func(w: float) -> void: _wind_gauge.value = w)
 	player.gun.charged_shots_changed.connect(_on_charged_shots_changed)
 	player.gun.ammo_changed.connect(_on_ammo_changed)
 	if player.gun.data:
@@ -59,45 +48,29 @@ func bind(player: Player) -> void:
 	player.health.shield_changed.connect(func(s: int) -> void: _shield = s; _update_buffs())
 	player.picked_up.connect(func(p: PickupData) -> void: flash_message(p.display_name.to_upper(), 0.8))
 	$FittingIcons.bind(player.fittings)
-	$PauseFittings.bind(player.fittings)
-	player.fittings.fitted.connect(func(f: FittingData) -> void: flash_message("%s\n%s" % [f.display_name.to_upper(), f.description], 1.6))
+	_pause.bind(player.fittings)
+	player.fittings.fitted.connect(func(f: FittingData) -> void: flash_message(f.display_name.to_upper(), 1.2))
 	player.fittings.refused.connect(func(_f: FittingData) -> void: flash_message("NEEDS A SILVER OR GOLD WATCH", 1.2))
 	_update_buffs()
-	_on_watch_changed(_slot.watch)
-	_on_wind_changed(_slot.wind)
+	_on_watch_changed(player.watch_slot.watch)
+	_wind_gauge.value = player.watch_slot.wind
 	_message.hide()
 
 
 func _on_watch_changed(watch: WatchData) -> void:
-	_watch = watch
 	_wristwatch.apply_watch(watch)
-	_update_watch_label()
-
-
-func _on_wind_changed(wind: float) -> void:
-	_wind_gauge.value = wind
-	_update_watch_label()
+	_watch_icon.texture = watch.icon if watch else null
+	_pause.set_watch(watch)
 
 
 func _on_charged_shots_changed(count: int) -> void:
-	_charged_shots = count
-	_update_watch_label()
+	_charges.visible = count > 0
+	_charges.text = str(count)
 
 
-func _update_watch_label() -> void:
-	if _watch == null:
-		return
-	_watch_icon.texture = _watch.icon
-	var price: int = _slot.cost() if _slot else _watch.tick_cost
-	var cost_text: String = "WOUND" if price == 0 else "-%d tick" % price
-	var text := "[Q] %s  %s\n%s" % [_watch.display_name, cost_text, _watch.description]
-	if _charged_shots > 0:
-		text += "\nCharged shots: %d" % _charged_shots
-	_watch_label.text = text
-
-
+## The stage name and rooms cleared, shown on the pause screen.
 func set_room_label(text: String) -> void:
-	_room_label.text = text
+	_pause.set_room_text(text)
 
 
 ## The stage's floor (room per grid cell) for both maps.
@@ -143,64 +116,43 @@ func show_boss(boss: Boss) -> void:
 	_boss_bar.show()
 
 
+## The watch icon flashes red when the ability can't be used.
 func _on_watch_failed() -> void:
 	var tween := create_tween()
-	_watch_label.modulate = Color(1.0, 0.3, 0.2)
-	tween.tween_property(_watch_label, "modulate", Color.WHITE, 0.4)
+	_watch_icon.modulate = Color(1.0, 0.3, 0.2)
+	tween.tween_property(_watch_icon, "modulate", Color.WHITE, 0.4)
 
 
-## Active pickup effects under the watch label.
+## Active pickup effects as icons with a number.
 func _update_buffs() -> void:
-	var parts: PackedStringArray = []
-	if _shield > 0:
-		parts.append("Shield x%d" % _shield)
-	if _boost > 1.0:
-		parts.append("Damage x%s" % _boost)
-	_buff_label.text = "   ".join(parts)
+	for n: String in ["ShieldIcon", "Shield"]:
+		get_node("Buffs/" + n).visible = _shield > 0
+	for n: String in ["BoostIcon", "Boost"]:
+		get_node("Buffs/" + n).visible = _boost > 1.0
+	$Buffs/Shield.text = str(_shield)
+	$Buffs/Boost.text = "x%s" % _boost
 
 
+## Rounds left; dimmed while reloading.
 func _on_ammo_changed(ammo: int, magazine_size: int, reloading: bool) -> void:
 	_ammo_label.visible = magazine_size > 0
-	_ammo_label.text = "RELOADING..." if reloading else "AMMO %d / %d" % [ammo, magazine_size]
-
-
-func _on_score_changed(new_score: int) -> void:
-	_score_label.text = "SCORE %d" % new_score
-
-
-## The hint at the bottom follows the player's key bindings.
-func _update_controls_hint() -> void:
-	var k := func(action: StringName) -> String: return Settings.event_label(Settings.primary_event(action))
-	$Controls.text = "%s%s%s%s move   %s shoot   %s reload   %s dash   %s watch   %s use   %s map   %s pause   %s restart (paused)" % [
-		k.call(&"move_up"), k.call(&"move_left"), k.call(&"move_down"), k.call(&"move_right"), k.call(&"shoot"), k.call(&"reload"), k.call(&"dash"),
-		k.call(&"watch_ability"), k.call(&"interact"), k.call(&"map"), k.call(&"pause"), k.call(&"restart")]
+	_ammo_label.text = "%d/%d" % [ammo, magazine_size]
+	_ammo_label.modulate.a = 0.4 if reloading else 1.0
 
 
 func _open_settings() -> void:
-	_pause_menu.hide()
-	$PauseFittings.hide()
-	_state_label.hide()
+	_pause.hide()
 	_settings_panel.open()
 
 
 func _on_settings_closed() -> void:
 	if GameState.state == GameState.State.PAUSED:
-		_state_label.show()
-		_pause_menu.show()
-		$PauseFittings.show()
-		$PauseMenu/Resume.grab_focus()
+		_pause.open()
 
 
 func _on_state_changed(new_state: int) -> void:
-	_pause_menu.visible = new_state == GameState.State.PAUSED
-	$PauseFittings.visible = _pause_menu.visible
-	if _pause_menu.visible:
-		$PauseMenu/Resume.grab_focus()
-	match new_state:
-		GameState.State.PAUSED:
-			_state_label.text = "PAUSED"
-		_:
-			_state_label.hide()
-			return
-	_message.hide()
-	_state_label.show()
+	if new_state == GameState.State.PAUSED:
+		_message.hide()
+		_pause.open()
+	else:
+		_pause.hide()

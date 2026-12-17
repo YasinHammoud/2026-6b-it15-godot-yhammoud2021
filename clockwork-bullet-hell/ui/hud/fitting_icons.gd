@@ -1,19 +1,16 @@
 class_name FittingIcons
 extends Control
-## The worn watch's fitting slots under the wristwatch: one placed frame per slot
-## (Balance, Barrel, GearTrain) with an Icon child. A slot the watch doesn't open
-## shows `closed_frame`.
+## The worn watch's fittings under the wristwatch, no text: at most 3 placed
+## frames (Slot1..Slot3, each with an Icon). Fitted ones first, then empty open
+## slots; frames past the watch's slot count hide. More than 3 fittings (Gold)
+## shows "+N" in `Extra`. The full list with names is on the pause screen.
 
-@export var open_frame: Texture2D
-@export var closed_frame: Texture2D
+const SHOWN := 3
 
 var _fittings: FittingSlots
 
-@onready var _frames: Dictionary[int, TextureRect] = {
-	FittingData.Slot.BALANCE: $Balance,
-	FittingData.Slot.BARREL: $Barrel,
-	FittingData.Slot.GEAR_TRAIN: $GearTrain,
-}
+@onready var _frames: Array[TextureRect] = [$Slot1, $Slot2, $Slot3]
+@onready var _extra: Label = $Extra
 
 
 func bind(fittings: FittingSlots) -> void:
@@ -25,9 +22,13 @@ func bind(fittings: FittingSlots) -> void:
 func refresh() -> void:
 	if _fittings == null:
 		return
-	for slot: int in _frames:
-		var frame: TextureRect = _frames[slot]
-		var fitting: FittingData = _fittings.get_fitting(slot)
-		frame.texture = open_frame if _fittings.is_open(slot) else closed_frame
-		(frame.get_node("Icon") as TextureRect).texture = fitting.icon if fitting else null
-		frame.tooltip_text = fitting.display_name if fitting else ""
+	var held: Array[FittingData] = _fittings.all()
+	var slots := 0
+	for slot: int in FittingData.Slot.values():
+		slots += _fittings.capacity(slot)
+	for i in _frames.size():
+		var fitting: FittingData = held[i] if i < held.size() else null
+		_frames[i].visible = i < slots
+		(_frames[i].get_node("Icon") as TextureRect).texture = fitting.icon if fitting else null
+	_extra.visible = held.size() > SHOWN
+	_extra.text = "+%d" % (held.size() - SHOWN)

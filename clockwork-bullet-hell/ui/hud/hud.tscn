@@ -19,8 +19,10 @@
 [ext_resource type="PackedScene" path="res://ui/hud/minimap.tscn" id="23_minimap"]
 [ext_resource type="Script" path="res://ui/hud/fitting_icons.gd" id="24_fittings"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/slot_frame.png" id="25_slot"]
-[ext_resource type="Texture2D" path="res://assets/ui/fittings/slot_closed.png" id="26_closed"]
-[ext_resource type="Script" path="res://ui/hud/pause_fittings.gd" id="27_pausefit"]
+[ext_resource type="PackedScene" path="res://ui/hud/pause_screen.tscn" id="27_pause"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_cog.png" id="28_cog"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_shield.png" id="29_shield"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/power_spring.png" id="30_boost"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -170,23 +172,21 @@ offset_right = 62.0
 offset_bottom = 82.0
 mouse_filter = 2
 script = ExtResource("24_fittings")
-open_frame = ExtResource("25_slot")
-closed_frame = ExtResource("26_closed")
 
-[node name="Balance" type="TextureRect" parent="FittingIcons"]
+[node name="Slot1" type="TextureRect" parent="FittingIcons"]
 layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("25_slot")
 
-[node name="Icon" type="TextureRect" parent="FittingIcons/Balance"]
+[node name="Icon" type="TextureRect" parent="FittingIcons/Slot1"]
 layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 mouse_filter = 2
 
-[node name="Barrel" type="TextureRect" parent="FittingIcons"]
+[node name="Slot2" type="TextureRect" parent="FittingIcons"]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 36.0
@@ -194,46 +194,46 @@ offset_bottom = 16.0
 mouse_filter = 2
 texture = ExtResource("25_slot")
 
-[node name="Icon" type="TextureRect" parent="FittingIcons/Barrel"]
+[node name="Icon" type="TextureRect" parent="FittingIcons/Slot2"]
 layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 mouse_filter = 2
 
-[node name="GearTrain" type="TextureRect" parent="FittingIcons"]
+[node name="Slot3" type="TextureRect" parent="FittingIcons"]
 layout_mode = 0
 offset_left = 40.0
 offset_right = 56.0
 offset_bottom = 16.0
 mouse_filter = 2
-texture = ExtResource("26_closed")
+texture = ExtResource("25_slot")
 
-[node name="Icon" type="TextureRect" parent="FittingIcons/GearTrain"]
+[node name="Icon" type="TextureRect" parent="FittingIcons/Slot3"]
 layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 mouse_filter = 2
 
-[node name="WatchLabel" type="Label" parent="."]
-offset_left = 88.0
-offset_top = 18.0
-offset_right = 250.0
-offset_bottom = 60.0
-theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+[node name="Extra" type="Label" parent="FittingIcons"]
+visible = false
+layout_mode = 0
+offset_left = 58.0
+offset_top = 2.0
+offset_right = 80.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 10
-text = "[Q] Watch"
+text = "+1"
 
-[node name="Controls" type="Label" parent="."]
-offset_left = 20.0
-offset_top = 340.0
-offset_right = 620.0
-offset_bottom = 356.0
-theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 0.7)
-theme_override_font_sizes/font_size = 8
-text = "WASD move   Mouse aim + shoot   Space / Right click dash   Q watch   1-3 switch watch   Esc/P pause   R restart"
-horizontal_alignment = 1
+[node name="Charges" type="Label" parent="."]
+visible = false
+offset_left = 88.0
+offset_top = 22.0
+offset_right = 110.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_constants/outline_size = 4
+text = "5"
 
 [node name="Message" type="Label" parent="."]
 visible = false
@@ -246,17 +246,6 @@ theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="RoomLabel" type="Label" parent="."]
-offset_left = 440.0
-offset_top = 2.0
-offset_right = 620.0
-offset_bottom = 16.0
-theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 0.8)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 8
-horizontal_alignment = 2
 
 [node name="BossBar" type="VBoxContainer" parent="."]
 visible = false
@@ -282,97 +271,71 @@ value = 100.0
 texture_under = ExtResource("9_bar_under")
 texture_progress = ExtResource("10_bar_fill")
 
-[node name="ScoreLabel" type="Label" parent="."]
-offset_left = 440.0
-offset_top = 16.0
-offset_right = 620.0
-offset_bottom = 30.0
-theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
-text = "SCORE 0"
-horizontal_alignment = 2
-
-[node name="CogLabel" type="Label" parent="."]
-offset_left = 440.0
+[node name="Cogs" type="HBoxContainer" parent="."]
+offset_left = 564.0
 offset_top = 30.0
-offset_right = 620.0
+offset_right = 634.0
 offset_bottom = 44.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 2
+
+[node name="Icon" type="TextureRect" parent="Cogs"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("28_cog")
+
+[node name="Count" type="Label" parent="Cogs"]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.66, 0.28, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
-text = "COGS 0"
-horizontal_alignment = 2
+text = "0"
 
-[node name="StateLabel" type="Label" parent="."]
-visible = false
-offset_top = 120.0
-offset_right = 640.0
-offset_bottom = 240.0
-theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 28
-text = "PAUSED"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BuffLabel" type="Label" parent="."]
-offset_left = 4.0
+[node name="Buffs" type="HBoxContainer" parent="."]
+offset_left = 6.0
 offset_top = 86.0
-offset_right = 240.0
+offset_right = 120.0
 offset_bottom = 98.0
-theme_override_colors/font_color = Color(0.55, 0.8, 0.95, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="ShieldIcon" type="TextureRect" parent="Buffs"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("29_shield")
+
+[node name="Shield" type="Label" parent="Buffs"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 10
+text = "1"
+
+[node name="BoostIcon" type="TextureRect" parent="Buffs"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("30_boost")
+
+[node name="Boost" type="Label" parent="Buffs"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
+theme_override_constants/outline_size = 4
+text = "x2"
 
 [node name="AmmoLabel" type="Label" parent="."]
-offset_left = 4.0
-offset_top = 98.0
-offset_right = 240.0
-offset_bottom = 110.0
+offset_left = 6.0
+offset_top = 100.0
+offset_right = 120.0
+offset_bottom = 112.0
 theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 10
-text = "AMMO 7 / 7"
-
-[node name="PauseMenu" type="VBoxContainer" parent="."]
-visible = false
-offset_left = 260.0
-offset_top = 220.0
-offset_right = 380.0
-offset_bottom = 320.0
-theme_override_constants/separation = 6
-
-[node name="Resume" type="Button" parent="PauseMenu"]
-layout_mode = 2
-text = "Resume"
-
-[node name="Settings" type="Button" parent="PauseMenu"]
-layout_mode = 2
-text = "Settings"
-
-[node name="MainMenu" type="Button" parent="PauseMenu"]
-layout_mode = 2
-text = "Main menu"
-
-[node name="PauseFittings" type="Label" parent="."]
-visible = false
-offset_left = 396.0
-offset_top = 220.0
-offset_right = 632.0
-offset_bottom = 352.0
-theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
-theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 10
-text = "FITTINGS"
-autowrap_mode = 3
-script = ExtResource("27_pausefit")
+text = "7/7"
 
 [node name="Minimap" parent="." instance=ExtResource("23_minimap")]
 offset_left = 564.0
@@ -392,6 +355,9 @@ scale = Vector2(3, 3)
 visible = false
 
 [node name="UnlockToast" parent="." instance=ExtResource("21_toast")]
+visible = false
+
+[node name="PauseScreen" parent="." instance=ExtResource("27_pause")]
 visible = false
 
 [node name="SettingsPanel" parent="." instance=ExtResource("20_settings")]

@@ -1,7 +1,8 @@
 class_name PauseFittings
-extends Label
-## Placed hidden in the HUD next to the pause menu: the worn watch's fitting
-## slots and what each fitting does. The HUD shows it while paused.
+extends PanelContainer
+## The pause screen's fitting list: one placed `Rows/RowN` per slot the worn watch
+## has (Balance, Barrel, Gear Train, in that order; Gold has 4), each with a
+## Frame (+ Icon), a Name and what it does. `Closed` names slots this watch lacks.
 
 const SLOT_NAMES: Dictionary[int, String] = {
 	FittingData.Slot.BALANCE: "Balance",
@@ -10,6 +11,9 @@ const SLOT_NAMES: Dictionary[int, String] = {
 }
 
 var _fittings: FittingSlots
+
+@onready var _rows: Array[Node] = $List/Rows.get_children()
+@onready var _closed: Label = $List/Closed
 
 
 func bind(fittings: FittingSlots) -> void:
@@ -21,15 +25,28 @@ func bind(fittings: FittingSlots) -> void:
 func refresh() -> void:
 	if _fittings == null:
 		return
-	var lines: PackedStringArray = ["FITTINGS"]
+	var i := 0
+	var closed: PackedStringArray = []
 	for slot: int in SLOT_NAMES:
-		if not _fittings.is_open(slot):
-			continue
-		var fitting: FittingData = _fittings.get_fitting(slot)
-		if fitting == null:
-			lines.append("%s: empty" % SLOT_NAMES[slot])
-		else:
-			lines.append("%s: %s" % [SLOT_NAMES[slot], fitting.display_name])
-			if fitting.description != "":
-				lines.append("   " + fitting.description.replace("\n", " "))
-	text = "\n".join(lines)
+		var held: Array[FittingData] = _fittings.fittings_in(slot)
+		var cap: int = _fittings.capacity(slot)
+		if cap == 0:
+			closed.append(SLOT_NAMES[slot])
+		for n in cap:
+			if i < _rows.size():
+				_fill(_rows[i], SLOT_NAMES[slot], held[n] if n < held.size() else null)
+			i += 1
+	for r in range(i, _rows.size()):
+		_rows[r].hide()
+	_closed.visible = not closed.is_empty()
+	_closed.text = "%s slot: Silver or Gold watch" % ", ".join(closed)
+
+
+func _fill(row: Node, slot_name: String, fitting: FittingData) -> void:
+	row.show()
+	(row.get_node("Frame/Icon") as TextureRect).texture = fitting.icon if fitting else null
+	(row.get_node("Text/Name") as Label).text = fitting.display_name if fitting else "%s: empty" % slot_name
+	var desc: Label = row.get_node("Text/Desc")
+	desc.text = fitting.description.replace("\n", " ") if fitting else ""
+	desc.visible = fitting != null and desc.text != ""
+	row.modulate.a = 1.0 if fitting else 0.6
