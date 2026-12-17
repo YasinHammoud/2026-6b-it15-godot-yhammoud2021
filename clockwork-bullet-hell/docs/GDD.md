@@ -61,6 +61,11 @@ Two bosses per stage (stage 1 gets a third), one picked per run. A boss **never 
 - The self-propelled cart is the Knight's phase 2, not its own boss: a rolling, ramming boss would repeat the Tank.
 - Each boss is a placed scene, visible in the editor.
 
+## Stage 2: the Siege Loft (design, Dec 17, not built)
+- **Vibe:** distinct from stage 1 but the same mood (dark, lamp-lit). Leans on Da Vinci's war and flying machine designs, less pure clockwork. Muted terracotta floor, plaster and timber walls, canvas and rope details.
+- **New enemies (3):** Aerial Screw (Da Vinci's helicopter screw: flies over cover, drops slow bullet rings), Organ Gun (multi-barrel gun: fires one row of bullets, then turns to the next), Pavise Automaton (simple shield-bearer that blocks shots from the front, so you flank it; foreshadows the Mechanical Knight but stays simple so the boss keeps its own moves). Glider cut. Stage 1 enemies still mix in.
+- **Bosses:** The Ornithopter and The Giant Crossbow (see the roster).
+
 ## Moving clockwork rooms (prototype built, Dec 2026; kept as is, no gear ring)
 Some rooms are machines: their hazards run on one shared timer, so a room has a pattern you learn, not random noise. This is plain hazard timing, not a music or rhythm system: the game is not built around a beat.
 - **Hazard timer:** one `TowerClock` autoload counts fixed steps (0.6 s each; the code calls them beats). It pauses with the game and restarts with a short calm lead-in when a room starts. Every hazard acts every `every_n_beats` steps, shifted by `beat_offset`, so two pendulums can swing in turn.
