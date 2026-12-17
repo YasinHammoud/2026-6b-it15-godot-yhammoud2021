@@ -213,3 +213,30 @@ func _on_enemy_died(enemy: Node) -> void:
 		get_tree().create_timer(spawns.wave_delay, false).timeout.connect(_next_wave)
 	else:
 		_next_wave()
+
+## A spot for a dropped item near `at`: inside the floor (not in a wall) and
+## off pillars and other cover, searching outward in rings if `at` is blocked.
+func free_drop_point(at: Vector2) -> Vector2:
+	var inner: Rect2 = _walls.inner_rect()
+	var floor_rect := Rect2(global_position + inner.position, inner.size).grow(-10.0)
+	var start := at.clamp(floor_rect.position, floor_rect.end)
+	for ring_i in 12:
+		var steps := 1 if ring_i == 0 else 8 * ring_i
+		for k in steps:
+			var p := start + Vector2.from_angle(TAU * k / steps) * 12.0 * ring_i
+			if floor_rect.has_point(p) and not _in_obstacle(p, 8.0):
+				return p
+	return start
+
+
+func _in_obstacle(point: Vector2, margin: float) -> bool:
+	for node in _obstacles.find_children("*", "CollisionShape2D", true, false):
+		var shape := node as CollisionShape2D
+		var rect_shape := shape.shape as RectangleShape2D
+		if rect_shape == null:
+			continue
+		var size: Vector2 = rect_shape.size
+		if Rect2(shape.global_position - size / 2.0, size).grow(margin).has_point(point):
+			return true
+	return false
+
