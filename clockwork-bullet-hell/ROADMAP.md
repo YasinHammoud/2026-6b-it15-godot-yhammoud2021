@@ -159,7 +159,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Bosses redrawn (Mainspring, Da Vinci Tank hull, cannons, ram warning) with shadows; steam seen from above
 - [x] Clean-rotation shader on every rotating sprite (fewer jaggies while spinning)
 - [ ] Rare floor tiles (F5-F8) are off (`RARE_CHANCE` 0, Yasin: the gear and grate read like pickups); redesign them as flat, floor-coloured marks before turning them back on
-- [ ] Pickups (cog, tick refill, power spring, shield, repair kit), fitting icons, effects (death puff, pickup flash, mine blast), bullets
+- [x] Pickups, bullets (new files, Yasin's kept), effects and watch bursts redrawn (Dec 17)
+- [ ] Fitting icons, shield ring around the player, reload bar
 - [ ] Juice: muzzle flash, hit sparks, screen-space warm lighting
 - [ ] Juice: hit-flash shader, particles (sparks, steam, cog debris), muzzle flash, warm lighting (CanvasModulate + PointLight2D)
 - [ ] Effects, bullets, pickups, props and bosses redrawn in the same style; then tiles

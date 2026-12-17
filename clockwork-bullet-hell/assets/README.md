@@ -112,14 +112,18 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `enemies/windup_soldier.png` | 96x48 (4x2 frames of 24x24) | centre | `scenes/enemies/windup_soldier.tscn` (Body, `Anim`) | Tin soldier, velvet coat. Row 0 idle, row 1 walk. Squashes a little while winding. Hitbox radius is 7 px. |
 | `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Brass key on its back, 11 px above the centre (9 on the Tin Beetle), behind the body. Spins slowly, fast while winding. Also used by the Tin Beetle. |
 | `enemies/tin_beetle.png` | 88x44 (4x2 frames of 22x22) | centre | `scenes/enemies/tin_beetle.tscn` (Body, `Anim`) | Moss-green tin beetle, front view, its key behind the shell. Row 0 idle, row 1 walk (legs in two tripods). Does not spin. Hitbox radius is 7 px. |
-| `bullets/ballista_bolt.png` | 26x7 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Shown at half size (Sprite2D `scale` 0.5); same hitbox as the enemy bullet. |
-| `bullets/player_bullet.png` | 15x15 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (blue). Shown at **half size** (Sprite2D `scale` 0.5, so about 7 px); if you draw bullets at their real size, set the scale back to 1. Rotated to face its flight direction. Hitbox radius 2.5 px. |
-| `bullets/player_bullet_charged.png` | 13x13 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Powered-up shot: Gearheart shots, which pierce and deal double damage. Same half-size scale. |
-| `bullets/enemy_bullet.png` | 11x11 | centre | `scenes/bullets/enemy_bullet.tscn` | Every enemy and boss shot, drawn at real size (scale 1). Tinted blue while time is slowed. Hitbox radius 3.5 px. |
-| `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |
-| `watches/tempo_regulator_pulse.png` | 64x64 | centre | `scenes/watches/tempo_regulator.tscn` | Pulses once per second around the player while time is slowed. |
-| `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Short burst on the player when Gearheart is used. |
-| `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Grows and fades on the player when Mainspring Heart fires its ring (placeholder: a copy of the Gearheart burst). |
+| `bullets/player_shot.png` | 10x7 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (Claude, Dec 17): blue slug with a white tip, pointing right, scale 1. Rotated to face its flight direction. Hitbox radius 2.5 px. |
+| `bullets/player_shot_charged.png` | 11x8 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Gearheart shot: violet slug, pierces and deals double damage. |
+| `bullets/enemy_shot.png` | 11x11 | centre | `scenes/bullets/enemy_bullet.tscn` | Every enemy and boss shot: red-orange orb with a hot core and a glint. Tinted blue while time is slowed. Hitbox radius 3.5 px. |
+| `bullets/ballista_bolt_shot.png` | 16x5 | centre | `scenes/bullets/ballista_bolt.tscn` | Oak bolt with an iron head and red-orange fletching, pointing right, scale 1. |
+| `bullets/ballista_bolt.png` | 26x7 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
+| `bullets/player_bullet.png` | 15x15 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
+| `bullets/player_bullet_charged.png` | 13x13 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
+| `bullets/enemy_bullet.png` | 11x11 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
+| `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Gust ring with swirl streaks; scaled up to the blast radius and faded out. |
+| `watches/tempo_regulator_pulse.png` | 64x64 | centre | `scenes/watches/tempo_regulator.tscn` | Blue clock-dial ring; pulses once per second around the player while time is slowed. |
+| `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Violet gear burst on the player when Gearheart is used. |
+| `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Blue spiral burst; grows and fades when Mainspring Heart fires its ring. |
 | `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Brass barrel with ratchet teeth around a coiled steel mainspring and an arbor 'eye'. Spins, faster in later phases (the saw teeth show the direction). Hitbox is a 26 px radius circle. |
 | `bosses/davinci_tank_hull.png` | 56x56 | centre | `scenes/bosses/davinci_tank.tscn` (Body) | Da Vinci's round war machine seen from above: plank cone, brass band, iron-plated rim, lookout cupola. Drawn over the cannons. Does not rotate. Hitbox is a 28 px radius circle. |
 | `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannon/Sprite2D) | Ring of 8 iron cannons with brass muzzles pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. Each barrel has a 7 px radius hitbox centred 36 px out. |
@@ -131,11 +135,11 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Door gap seen from above: stone posts at both ends, a barred oak gate with a brass lock plate between. Rotated for side and bottom doors, so the top of the image faces out of the room. |
 | `rooms/door_open.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Same posts with the gate gone; only a brass threshold rail. The player walks through. |
 | `rooms/pillar.png` | 24x24 | centre | (not used any more) | Pillars are painted from the tile sheet. |
-| `pickups/tick_refill.png` | 12x12 | centre | `scenes/pickups/tick_refill.tscn` | Restores 1 tick. Bobs up and down in game. |
-| `pickups/power_spring.png` | 12x12 | centre | `scenes/pickups/power_spring.tscn` | Damage boost. |
-| `pickups/brass_shield.png` | 12x12 | centre | `scenes/pickups/brass_shield.tscn` | Blocks the next hit. |
-| `pickups/brass_cog.png` | 8x8 | centre | `scenes/pickups/brass_cog.tscn`, HUD has a text counter | Currency dropped by enemies. Bobs and flies to the player. |
-| `pickups/repair_kit.png` | 12x12 | centre | `scenes/pickups/repair_kit.tscn`, shop pedestal icon | Restores 3 ticks. |
+| `pickups/tick_refill.png` | 12x12 | centre | `scenes/pickups/tick_refill.tscn` | Restores 1 tick: little pocket-watch face with one lit tick. Bobs up and down in game. |
+| `pickups/power_spring.png` | 12x12 | centre | `scenes/pickups/power_spring.tscn` | Damage boost: compressed brass coil between iron plates. |
+| `pickups/brass_shield.png` | 12x12 | centre | `scenes/pickups/brass_shield.tscn` | Blocks the next hit: brass buckler with an iron boss. |
+| `pickups/brass_cog.png` | 8x8 | centre | `scenes/pickups/brass_cog.tscn`, HUD has a text counter | Currency dropped by enemies: tiny brass cog. Bobs and flies to the player. |
+| `pickups/repair_kit.png` | 12x12 | centre | `scenes/pickups/repair_kit.tscn`, shop pedestal icon | Restores 3 ticks: brass oil can. |
 | `rooms/shopkeeper.png` | 24x24 | centre | `scenes/rooms/shopkeeper.tscn` | Clockwork merchant automaton: brass clock-face head with a winding stem, velvet robe. Solid (blocks walking and bullets). |
 | `rooms/shop_pedestal.png` | 20x20 | centre | `scenes/rooms/shop_pedestal.tscn` (Base) | Stone column with a brass top plate that an item for sale floats on; price tag below. |
 | `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Oak chest with brass bands and a clockwork dial lock. |
@@ -244,9 +248,9 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `shadow_small.png` | 14x5 | centre | `Shadow` node in the player and enemy scenes | Drop shadow at the feet. Draw it solid; the node makes it 40% see-through. Every enemy has one (scaled up to 1.8x on the big round ones). |
-| `death_puff.png` | 24x24 | centre | `scenes/effects/death_puff.tscn` | Grows and fades when an enemy or boss dies. |
-| `mine_blast.png` | 64x64 | centre | `scenes/effects/mine_blast.tscn` | Spring Mine explosion; grows to the blast radius and fades. |
-| `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Grows and fades when a pickup is collected. |
+| `death_puff.png` | 24x24 | centre | `scenes/effects/death_puff.tscn` | Smoke puff with flying brass bits; grows and fades when an enemy or boss dies. |
+| `mine_blast.png` | 64x64 | centre | `scenes/effects/mine_blast.tscn` | Spring Mine explosion (ragged fire ring, reserved bullet oranges); grows to the blast radius and fades. |
+| `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Brass sparkle; grows and fades when a pickup is collected. |
 
 ## Audio (`assets/audio/`)
 Played by the `AudioManager` autoload by file name. To replace a sound, drop in a file with the same name as `.ogg`, `.wav` or `.mp3` (`.ogg` wins if both exist) and delete the placeholder. A missing file is simply silent. Volumes are on the `Sfx` (-6 dB) and `Music` (-12 dB) buses in `default_bus_layout.tres`. Placeholders are 22 kHz mono and quiet.
