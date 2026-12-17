@@ -50,7 +50,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Claude skills: pixel-art (palette rule, style, sheets, art checker), floor-maker, room-maker and enemy-maker extended (hazards, design rules, animation)
 - [x] Enemies dock: picking an attack doesn't reset Count/Wind-up/Cooldown (a popout or sniper made in the dock gets a 5-bullet fan and soldier timings), and switching back from popout/mine leaves Movement on stationary; Rooms dock still labels the pillar 24x24
 - [x] Try the Enemies dock in the editor and playtest the Tin Beetle (rooms 03, 06, 09, 10 and the test arena); tune `data/enemies/tin_beetle.tres`
-- [ ] Draw `assets/sprites/enemies/tin_beetle.png` (small, 20-24 px); the hopper, mine and soldier placeholders are 16 px, below the small range (the enemy checker warns)
+- [x] Draw `assets/sprites/enemies/tin_beetle.png` (small, 20-24 px); the hopper, mine and soldier placeholders are 16 px, below the small range (the enemy checker warns)
 - [ ] Tools like the Rooms dock for watches, then bosses (one at a time)
 - [x] Dev test arena: pick enemies, bosses, counts and watch from the menu and fight them (god mode, refill, restart), hidden in release builds
 - [x] Try the test arena; add a waves count or a room picker to it if needed
@@ -145,9 +145,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Stage transition after the stage 1 boss (stage 1 → stage 2)
 - [ ] Stage 2 boss: The Ornithopter (flies, shadow landing, bomb lines, gusts)
 - [ ] Stage 2 boss: The Giant Crossbow (bolts down lanes, fans from both arms)
-- [ ] (only if watches stay at 6 or fewer) Vitruvian Gyro watch from the Ornithopter Wing
+- [ ] Vitruvian Gyro watch from the Ornithopter Wing
 - [ ] Stage 2 enemy mix and spawn rules
-- [ ] 5th-6th watch (GDD: 4-6 watches)
+- [ ] 5th-6th watch (no watch cap)
 - [ ] Tutorial: a practice room off the workshop hub with signs (move, shoot, dash, reload, watch, E to use) and a dummy target, plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
 
 ## December 2026: graphics upgrade

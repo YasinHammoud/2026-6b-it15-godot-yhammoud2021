@@ -30,7 +30,7 @@ Stronger watches need more pieces. Hints are cryptic and clockwork-flavoured, ne
 - **Boss parts** drop when a boss dies (The Mainspring: Coiled Mainspring, The Da Vinci Tank: Turret Ring).
 - **The watchmaker's workshop** is the hub between runs: a room you walk around with the bench (craft), the watch rack (loadout), the codex lectern (all watches and stats) and the tower door (start a run).
 - **Kept between runs** (save file): unlocked watches, done challenges, folios, boss parts, banked cogs, the picked watch, stats. A run banks its cogs: all of them on a win, half on a death. Folios and parts are kept when picked up, even if you die.
-- Current watches: Pocket Bellows (start), Tempo Regulator (tier 1: clear a room in 20 s), Gearheart (tier 2: folio + boss without a hit + 40 cogs), Mainspring Heart (tier 3: ring of 24 bullets; Coiled Mainspring + folio + 3 rooms in a row without a hit + 80 cogs). Later ideas: Stopwatch, Pendulum (blink), Orrery (orbiting shields, part from the Da Vinci Tank), Vitruvian Gyro (ornithopter drone, part from the Ornithopter). The GDD caps watches at 6, so not all of these get made.
+- Current watches: Pocket Bellows (start), Tempo Regulator (tier 1: clear a room in 20 s), Gearheart (tier 2: folio + boss without a hit + 40 cogs), Mainspring Heart (tier 3: ring of 24 bullets; Coiled Mainspring + folio + 3 rooms in a row without a hit + 80 cogs). Later ideas: Stopwatch, Pendulum (blink), Orrery (orbiting shields, part from the Da Vinci Tank), Vitruvian Gyro (ornithopter drone, part from the Ornithopter).
 
 ## Watch fittings (in-run mods, design, not built yet)
 The run's one watch has slots for **fittings**: small clock pieces found during a run that change it. Fittings are **lost when the run ends**. They are not **boss parts**: boss parts are kept forever in the parts drawer and are only used to craft Gold watches at the bench. Fittings never go in a recipe.
@@ -90,7 +90,7 @@ Move (WASD), aim (mouse), shoot, dodge roll with brief invincibility, use watch 
 | Stages | 2 (stretch: 3) |
 | Bosses | 2 per stage |
 | Normal enemy types | 3 to 4 |
-| Watches | 4 to 6 |
+| Watches | 4+ (no cap) |
 | Guns | 3 to 4 |
 
 Cut order if behind schedule: stage 3, then gun variety, then extra watches. Bosses are never cut.
