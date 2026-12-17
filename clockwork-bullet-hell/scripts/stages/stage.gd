@@ -30,8 +30,8 @@ signal room_entered(cell: Vector2i)
 ## Which enemies this stage's rooms may spawn and the share of earlier-stage
 ## guests (`data/stages/stage_2_enemies.tres`). Empty = every SpawnRule as written.
 @export var enemies: StageEnemies
-## The game scene the boss room's lift leads to (`res://scenes/main_2.tscn`).
-## Empty = riding the lift wins the run (the last stage).
+## The game scene the boss room's gear stair leads to (`res://scenes/main_2.tscn`).
+## Empty = climbing it wins the run (the last stage).
 @export_file("*.tscn") var next_stage: String = ""
 
 var _drop_rng := RandomNumberGenerator.new()
@@ -40,7 +40,7 @@ var room: Room
 var cell: Vector2i
 var _floor: Dictionary[Vector2i, Room] = {}
 var _busy: bool = false
-## True once the boss is dead: the run goes on until the player rides the lift.
+## True once the boss is dead: the run goes on until the player climbs the gear stair.
 var boss_beaten: bool = false
 ## Seconds since the current room was entered (for the fast-clear challenge).
 var _room_time: float = 0.0
@@ -204,9 +204,9 @@ func _on_room_cleared() -> void:
 	_update_room_label()
 	if room.get_parent() == $Rooms/BossRooms:
 		_open_lift()
-		_hud.flash_message("BOSS DEFEATED  +%d tick\nRide the lift when you are ready" % clear_refill_ticks, 3.0)
+		_hud.flash_message("BOSS DEFEATED  +%d tick\nThe gear stair is free: climb it when you are ready" % clear_refill_ticks, 3.0)
 	elif room.get_parent() == $Rooms/Pool and _last_fight_cleared():
-		var next_step := "The lift is waiting" if boss_beaten else "Only the boss is left"
+		var next_step := "The gear stair is waiting" if boss_beaten else "Only the boss is left"
 		_hud.flash_message("STAGE CLEAR  +%d tick\n%s" % [clear_refill_ticks, next_step], 2.5)
 	else:
 		_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
@@ -216,13 +216,13 @@ func _on_room_cleared() -> void:
 		Unlocks.note_room_cleared(_room_time)
 
 
-## The boss room's lift (its `Props/Lift`), or null for other rooms.
-func _lift_of(r: Room) -> StageLift:
-	return r.get_node_or_null(^"Props/Lift") as StageLift
+## The boss room's way up (its `Props/Lift`, a gear stair), or null for other rooms.
+func _lift_of(r: Room) -> StageExit:
+	return r.get_node_or_null(^"Props/Lift") as StageExit
 
 
-## Shows the boss room's reward choice (`Props/BossReward`), its lift and the
-## lift's exit icon on the minimap.
+## Shows the boss room's reward choice (`Props/BossReward`), unlocks its gear
+## stair and shows the stair's exit icon on the minimap.
 func _open_lift() -> void:
 	var reward := room.get_node_or_null(^"Props/BossReward") as FittingOffer
 	if reward:
@@ -236,9 +236,8 @@ func _open_lift() -> void:
 	_hud.visit_room(cell)  # redraws both maps with the new icon
 
 
-## The lift was used: on to `next_stage` with the player's health, spring and
+## The gear stair was climbed: on to `next_stage` with the player's health, spring and
 ## fittings (GameState adds the stage bonus ticks), or a win on the last stage.
-## The lift is a placeholder (GDD "Stage 2"): only this function needs to change.
 func go_to_next_stage() -> void:
 	if next_stage == "" or GameState.practice != null:
 		GameState.win()
@@ -261,7 +260,7 @@ func _take_carry(brought: RunCarry) -> void:
 
 
 ## Score for every kill. A boss kill rewards once (the boss never comes back);
-## its room then clears like any other and opens the lift (`_on_room_cleared`).
+## its room then clears like any other and unlocks the gear stair (`_on_room_cleared`).
 func _on_enemy_killed(enemy: Node) -> void:
 	if enemy is Boss:
 		boss_beaten = true

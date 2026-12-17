@@ -144,18 +144,22 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Hazard art spec in `assets/README.md` and hazard sprites (pendulum pivot/rod/blade, steam vent grate and puff, Dec 17)
 
 ## March 2027: stage 2
-- [ ] Stage 2 with its own room pool
-- [ ] Stage transition after the stage 1 boss (stage 1 → stage 2): lift for now, run state (HP, watch, fittings, cogs) moves into `GameState`
+- [x] Stage 2 with its own room pool (`stage_2.tscn`: 9 siege fight rooms, start/shop/treasure/rest reskins, 2 boss rooms waiting for their bosses, Dec 17)
+- [x] Stage transition after the stage 1 boss (stage 1 → stage 2): run state (HP +4, shield, spring, fittings, cogs, score) carried by `GameState.next_stage()` (Dec 17)
 - [ ] Stage 2 boss: The Ornithopter (flies, shadow landing, bomb lines, gusts)
 - [ ] Stage 2 boss: The Giant Crossbow (bolts down lanes, fans from both arms)
 - [ ] Vitruvian Gyro watch from the Ornithopter Wing
-- [ ] Stage 2 tiles: muted terracotta floor, plaster and timber walls (pixel-art skill)
+- [x] Stage 2 tiles: muted terracotta floor, plaster and timber walls (`tiles_sheet_siege.png`, `RoomWalls.tileset`, Dec 17)
 - [ ] Stage 2 enemies: Aerial Screw, Organ Gun, Pavise Automaton (simple), Scythed Chariot
-- [ ] Stage 2 enemy mix and spawn rules (only a few stage 1 enemies that fit, e.g. Ballista, Steam Mortar)
+- [ ] Stage 2 enemy mix and spawn rules: pool done (`stage_2_enemies.tres`: guests Ballista, Steam Mortar, Wind-up Soldier at 25%, Yasin Dec 17); add each new enemy to `natives` and to the siege rooms' spawn rules as it is built
 - [ ] Crossbow gun, unlocked by the Bowstring (Giant Crossbow's part)
 - [ ] Stage 2 fittings: Remontoire, Fletched Rounds, boss-only Feather Vane and Tiller Latch
 - [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
-- [ ] Replace the boss lift with a less Gungeon-like way to the next stage: pick gear stair, pendulum ride or clock hand (GDD Story); gear stair is cheapest
+- [x] Replace the boss lift: jammed escapement-wheel gear stair in every boss room, unjams when you walk up after the kill (Yasin picked A, Dec 17)
+- [ ] Playtest stage 2: transition, +4 ticks, siege rooms and tiles (is the terracotta grid too busy?), gear stair spot
+- [ ] Rooms dock: pick the stage when creating a room (the headless `--stage 2` works; the dock only places in stage 1)
+- [ ] Stage 2 door art (timber door) and boss rewards from the stage 2 fittings once they exist
+- [ ] Stage 2 rooms: give them more siege identity once its enemies exist (hazards, props like crates, ropes, canvas)
 - [ ] Later: more unique fittings that change how you play
 - [ ] 5th-6th watch (no watch cap)
 - [ ] Tutorial as a flashback (GDD Story): the master trains you in his workshop (move, shoot practice automata, dodge his slow test shots, reload, wind and use a watch, E to use), ends with the clock striking and him gone; plays on first launch, replayable from the menu. Plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file

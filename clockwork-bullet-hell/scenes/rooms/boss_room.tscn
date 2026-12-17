@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_boss_v2.png" id="mm_icon"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/mainspring.tscn" id="2_boss"]
-[ext_resource type="PackedScene" path="res://scenes/rooms/stage_lift.tscn" id="3_lift"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/escapement_stair.tscn" id="3_lift"]
 [ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="4_offer"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="5_fitting"]
 [ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="6_fdata"]
@@ -30,7 +30,7 @@ position = Vector2(416, 188)
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Lift" parent="Props" instance=ExtResource("3_lift")]
-position = Vector2(416, 352)
+position = Vector2(608, 72)
 
 [node name="BossReward" type="Node2D" parent="Props"]
 position = Vector2(416, 408)

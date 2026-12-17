@@ -146,7 +146,8 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest open: lid flipped back, brass glints inside. |
 | `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench with a vise, gears, a file and a lit brass lamp. |
 | `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting: tools boxed away, lamp off. |
-| `rooms/stage_lift.png` | 32x32 | centre | `scenes/rooms/stage_lift.tscn` (in both boss rooms under `Props/Lift`) | Lift hatch that appears in the boss room after the kill; stand on it and press E to leave. Brass frame, iron grate, gear hub, arrows pointing down. |
+| `rooms/stage_lift.png` | 32x32 | centre | (not used any more; replaced by `escapement_stair.png`) | Old lift hatch: brass frame, iron grate, gear hub, arrows pointing down. |
+| `rooms/escapement_stair.png` | 192x48 (4 frames 48x48, hframes 4) | centre | `scenes/rooms/escapement_stair.tscn` (in every boss room under `Props/Lift`) | The way up to the next floor: a big brass escapement wheel in an iron housing. Frame 0 jammed (dull wheel, iron pallet fork wedged in its teeth, shown during the whole fight), 1-2 unjamming (fork lifts, wheel turns a notch, teeth fan out into steps), 3 open stair (curved brass steps climbing into a lamp-lit opening). |
 | `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Brass watch case with a rust-red wax seal, holding a codex folio (a watch blueprint); bobs slowly. Placed in rooms or thrown out by a treasure chest. |
 
 ## Hazards (`assets/sprites/hazards/`)
