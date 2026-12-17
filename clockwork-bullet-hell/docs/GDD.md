@@ -69,7 +69,8 @@ Two bosses per stage (stage 1 gets a third), one picked per run. A boss **never 
 - **Bosses:** The Ornithopter and The Giant Crossbow (see the roster). The Bowstring unlocks a **crossbow gun** (a gun, not a watch).
 - **Fittings:** Remontoire (Barrel, the spring winds slowly on its own), Fletched Rounds (Gear Train, shots pierce 1 enemy); boss-only Feather Vane (Ornithopter, shots curve slightly toward enemies) and Tiller Latch (Crossbow, every 6th shot is a heavy bolt). Later: more unique fittings that change how you play, not just numbers.
 - **Hazards:** undecided (Clock Hand, Gear Conveyor, Escapement Gate not planned yet).
-- **Getting there:** the boss lift is a **placeholder** (too close to Enter the Gungeon); it carries HP, watch, fittings and cogs to stage 2 until Yasin finds a better idea.
+- **Getting there:** the boss lift is a **placeholder** (too close to Enter the Gungeon); replacement options (gear stair, pendulum, clock hand) are under Story.
+- **In the story:** floor 2 of the tower, the Renaissance floor.
 
 ## Moving clockwork rooms (prototype built, Dec 2026; kept as is, no gear ring)
 Some rooms are machines: their hazards run on one shared timer, so a room has a pattern you learn, not random noise. This is plain hazard timing, not a music or rhythm system: the game is not built around a beat.
@@ -106,8 +107,30 @@ Move (WASD), aim (mouse), shoot, dodge roll with brief invincibility, use watch 
 
 Cut order if behind schedule: stage 3, then gun variety, then extra watches. Bosses are never cut.
 
-## Story (light)
-A clockmaker's tower has started running on its own. You climb it to stop the master mechanism. No time-travel "kill your past" plot.
+## Story (light, Dec 17)
+**Keep it light:** no cutscenes or dialogue trees. Story lives in a short opening card, the flashback tutorial, floor title cards, item and watch text, and the ending. A few lines each, skippable.
+- **Setup:** you are the **apprentice of a master inventor** who vanished inside his own tower. Since then his machines run on their own, and the great tower clock keeps winding them tighter, so they attack anything that moves. You climb the tower to stop it.
+- **Watches:** each watch is one of the master's timepieces; its spring holds the wearer's life. That is why your HP is a watch and why winding powers it.
+- **The tower:** clockwork on the outside (the master's own work). Inside, he stored the machines he collected and rebuilt **floor by floor, sorted by era**. Each stage = one floor = one era with its own look, enemies and bosses.
+- **Era rule:** pre-industrial only (no electricity, no factories, no robots beyond automata), so it never turns into a sci-fi mix. Machines are based on real history but can be exaggerated: unrealistic but grounded, like the Da Vinci Tank.
+- **At the top:** the master mechanism that drives the tower clock. Maybe the master wound himself into it (final boss). No time-travel "kill your past" plot, nothing taken from Enter the Gungeon's story.
+
+| Floor | Stage | Era and look |
+|---|---|---|
+| Base | Workshop hub | the apprentice's bench at the foot of the tower: watch rack, unlocks |
+| 1 | Clockworks | the master's own floor: his clocks, springs and unfinished prototypes (why the Da Vinci Tank is already here) |
+| 2 | Siege Loft | Renaissance: Da Vinci's war and flying machines |
+| 3 (stretch) | to pick | **Antiquity** (Heron's steam toys and temple automata, Antikythera gears; bronze and marble) or **Medieval Islamic** (al-Jazari's water clocks, elephant clock, musician automata; tiles and water) or **Baroque / Enlightenment** (Vaucanson's duck, Jaquet-Droz's writing automata; gilded rococo) |
+| Top | Master mechanism | final boss, if there is time |
+
+**Climbing between floors** (replaces the Gungeon-like lift; same job: carries HP, watch, fittings and cogs over):
+- **A. Gear stair (recommended):** killing the boss stops the floor's drive; a giant escapement wheel in the boss room jams and its teeth become a stair up. One placed scene swapped in for `stage_lift.tscn`, same E prompt. Cheapest.
+- **B. Pendulum ride:** the tower's great pendulum swings through a shaft in the boss room; grab it and it flings you up to the next landing. Needs a short swing animation.
+- **C. Clock hand:** climb out onto the tower face and ride the giant minute hand up. Shows the clockwork outside once per stage; needs an outside backdrop and a short transition.
+
+**Tutorial as a flashback:** before he vanished, the master trains you in his workshop. He talks you through move, aim and shoot (at his practice automata), dodge (he fires slow test shots), reload, winding a watch and using it, and E to interact. It ends with the tower clock striking and him gone, then cut to now. Plays on first launch, replayable from the menu. Contextual first-time prompts in runs stay.
+
+**Open questions:** stage 1's name (Clockworks?), which era is stage 3 (the Mechanical Knight is Renaissance, so it may move to stage 2 or get swapped for that era's boss), is the master a villain, a victim or both, which climb option, and the ending (stop the clock / free or fight the master).
 
 ## Milestones
 - **Jan:** player movement, shooting, dodge, watch HP bar, one room.
