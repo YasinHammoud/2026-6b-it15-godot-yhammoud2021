@@ -10,6 +10,7 @@ What is still to do, by milestone up to the June 2027 hand-in, is the checklist 
 - Gameplay numbers live in `.tres` files under `data/`, not in scripts.
 - All art is PNGs in `assets/` (see `assets/README.md`). Nothing is drawn in code.
 - Collision layers: 1 world, 2 player, 3 enemies, 4 player bullets, 5 enemy bullets.
+- Repo root holds only this game, `.claude/skills/` and the untouched school template (root `project.godot`, `icon.svg`, `README.md`, empty `task-01-basics/`, `squash_the_creeps_3d/`, `build_web/`). Old prototypes and tutorials were deleted 2026-12-17 (still in git history).
 - Input: WASD/arrows move, mouse aims, LMB shoots, R reloads, Space/RMB dashes, Q uses the watch, E (`interact`) picks up and uses things (see "Interaction"), Tab (hold) shows the big map, Esc/P pauses, R restarts and M goes to the menu (both only when paused or after a run).
 
 ## Game state
