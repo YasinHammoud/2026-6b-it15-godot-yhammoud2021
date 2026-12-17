@@ -9,4 +9,5 @@ move_speed = 120.0
 dash_speed = 330.0
 dash_time = 0.18
 dash_cooldown = 0.45
+dash_iframes_extra = 0.14
 hit_invuln_time = 0.9
