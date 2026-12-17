@@ -21,6 +21,23 @@ The tools live in `clockwork-bullet-hell/addons/room_tools/` (editor plugin "Roo
 - **Boss**: the boss scene from `scenes/bosses/` placed under `Enemies`, `map_icon` = `icon_boss.png`.
 - A room only shows up in runs once it is placed in `scenes/stages/stage.tscn` under its pool: `Rooms/Pool` (fight), `Rooms/Special` (treasure/rest/special), `Rooms/Shops` (shop), `Rooms/BossRooms` (boss). Rooms in a pool sit 1200 px apart along x. `Rooms/StartRoom` is the only start room.
 
+## Clock-room hazards
+- Hazards are placed instances under the room's `Hazards` node (not `Obstacles`, so the nav bake ignores them): `scenes/hazards/steam_vent.tscn` and `pendulum.tscn`. Their timing comes from the `TowerClock` autoload (0.6 s steps); it is a hidden hazard timer, **never music or BPM sync**.
+- Numbers are exports on the instance: `every_n_beats`, `beat_offset`, `active_beats` (0.6 for a pendulum crossing a corridor), `player_damage`, `enemy_damage`, `danger_radius`; pendulums add `swing_degrees`, `arm_length`, `opposite`.
+- Put hazards in **narrow places** (corridors 48-64 px, lanes, gaps in a divider wall) where they block the way; a hazard in open floor is just avoided. Pendulums in one room keep the **same** `every_n_beats` and `beat_offset` and differ only by `opposite` (the checker warns otherwise). Several vents in a lane fire one after another via `beat_offset`.
+- Never on a door space, PlayerSpawn or spawn area, and there must always be a moment when the way through is safe. Hazards are not in the dock's build palette yet: copy the ext_resource + node pattern from `room_12.tscn` (pendulums) or `room_13.tscn` (vents).
+
+## Designing a good room
+- One screen is 640x368 of room (the camera clamps to the walls). Rooms up to 1152x784 scroll: give big rooms a shape (lanes, chambers, a divider) instead of an empty hall.
+- Cover is for breaking lines of fire, not for hiding forever: 2-6 pieces, gaps of at least 48 px so the player can dash through, nothing that makes a dead-end pocket the player can be trapped in.
+- Keep spawn areas away from the doors (the checker warns) and from cover edges; ranged enemies want long sightlines, chasers want a short path. Match the room's `SpawnRule`s to its shape (snipers in long rooms, hoppers in small ones).
+- Each room should have one idea (bunker, lanes, pillar field, corridor of pendulums). Give it a `title` only when the idea is worth announcing.
+- Door spots: a new room is most useful if it has a door combination the checker says random floors run short of (often fight rooms with 3-4 doors). See the floor-maker skill.
+- Room art (tiles, pillars, props) follows the pixel-art skill; floor details go on `Floor/Decor`, never on the repainted layers.
+
+## Finding Godot
+Godot is not in the cloud container. On Yasin's PCs use the console exe (`Godot_v4.7.2-stable_win64_console.exe`); find it with `Get-ChildItem -Path $HOME -Recurse -Filter "Godot_v4*_console.exe" -ErrorAction SilentlyContinue | Select -First 1` and set `$godot` to its path. In a cloud session, edit the `.tscn`/`.tres` files carefully by hand (copy patterns from existing rooms) and ask Yasin to run the checker, or run it through a Remote Control session on his PC.
+
 ## Making a room
 In the editor (what Yasin uses): the **Rooms** dock (top right). Fill in name, kind, width, height, door spots (and the spawns template, boss or title), keep "Place in stage.tscn" ticked, press **Create room**. It writes the scene (and a copy of the spawns `.tres` for fight rooms), places it in the stage pool, opens it and checks it. Then add cover with the dock's **Build in open room** part (pick a piece, click the live map; it lands under `Obstacles` and the room is re-checked) and move the spawn area by hand.
 
@@ -29,7 +46,7 @@ Headless (what Claude uses), from `clockwork-bullet-hell/`:
 & $godot --headless --path . -s res://addons/room_tools/cli_new_room.gd -- --name room_11 --kind fight --size 896x512 --doors top,left,right --spawns room_03_spawns.tres
 & $godot --headless --path . --import
 ```
-`--kind` is fight, treasure, rest, special, shop or boss (`--boss mainspring.tscn`); `--title "TEXT"` for non-fight rooms; `--no-stage` to skip placing it. Then edit the new `.tscn` in place to add cover under `Obstacles` (copy the ext_resource + node pattern from another room) and tune the new `data/rooms/<name>_spawns.tres`. `$godot` is the Godot console exe (see the local setup memory: `Godot_v4.7.2-stable_win64_console.exe`). Files written from PowerShell must be UTF-8 **without BOM**, or Godot can't parse them.
+`--kind` is fight, treasure, rest, special, shop or boss (`--boss mainspring.tscn`); `--title "TEXT"` for non-fight rooms; `--no-stage` to skip placing it. Then edit the new `.tscn` in place to add cover under `Obstacles` (copy the ext_resource + node pattern from another room) and tune the new `data/rooms/<name>_spawns.tres`. `$godot` is the Godot console exe (see "Finding Godot"). Files written from PowerShell must be UTF-8 **without BOM**, or Godot can't parse them.
 
 ## Checking
 Run the check after every room change and before committing:
