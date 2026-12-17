@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://scripts/bosses/boss_piece.gd" id="8_piece"]
 [ext_resource type="Resource" path="res://data/bosses/davinci_cannon.tres" id="9_piece_data"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="90_shadow"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_tank"]
 radius = 28.0
 
@@ -77,6 +79,12 @@ script = ExtResource("6_health")
 
 [node name="BulletEmitter" type="Node2D" parent="Turret" unique_id=181501021]
 script = ExtResource("7_emitter")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(0, 26)
+scale = Vector2(4, 4)
+texture = ExtResource("90_shadow")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1896320904]
 texture = ExtResource("3_hull")
