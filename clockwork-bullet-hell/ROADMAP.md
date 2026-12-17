@@ -38,7 +38,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Decide if the boss door should stay locked until every fight room is cleared
 - [x] Boss kill opens the boss room and a lift (`stage_lift.tscn`) instead of ending the run; skipped rooms can still be explored, riding the lift wins (later: next stage)
 - [x] Playtest the boss exit: lift spot in both boss rooms, should dying after the boss still count as a death (banks half the cogs)?
-- [ ] Art: stage lift (`assets/sprites/rooms/stage_lift.png`) and minimap exit icon (`icon_exit.png`)
+- [x] Art: stage lift (Dec 17)
+- [ ] Art: minimap exit icon (`icon_exit.png`)
 - [x] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
 - [x] Room Tools: Rooms dock to create, place and check rooms (doors, cover, spawn areas, nav) plus a floor plan check, headless commands and the room-maker skill
 - [x] Try the Rooms dock in the editor and playtest room 10 (gear yard)
@@ -138,7 +139,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Treasure room variant with the chest behind hazards (`treasure_gauntlet.tscn`, "Guarded Vault")
 - [ ] Room checker: check that props (chest, fitting offer) are reachable, not only doors and spawn areas
 - [ ] Clock-room challenge used in a watch recipe
-- [ ] Hazard art spec in `assets/README.md`, then hazard sprites in the April art pass (the prototype reuses mine, puff, cog and bolt PNGs; the vent grate looks like the mine's blast circle)
+- [x] Hazard art spec in `assets/README.md` and hazard sprites (pendulum pivot/rod/blade, steam vent grate and puff, Dec 17)
 
 ## March 2027: stage 2
 - [ ] Stage 2 with its own room pool
@@ -154,7 +155,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker
 - [x] Yasin liked the style test; all 8 enemies redrawn (Tin Beetle has its own art now), hopper and beetle animated, shadows on every enemy
 - [x] Floor and wall tiles redrawn in the same style (dark oak floor, stone walls, brass pipe and cap inlay; old sheet kept as `tiles_sheet_old.png`)
-- [ ] Doors (still the old 32x16 art), pillars/cover checked in game, props (chest, bench, pedestal, lift), pickups
+- [x] Doors, chest, rest bench, shop pedestal, shopkeeper, stage lift, sealed case, hazards and a new start gun (brass wheel-lock, Yasin's pistol kept) redrawn Dec 17
+- [ ] Pickups (cog, tick refill, power spring, shield, repair kit), fitting icons, effects (death puff, pickup flash, mine blast), bullets
+- [ ] Juice: muzzle flash, hit sparks, screen-space warm lighting
 - [ ] Juice: hit-flash shader, particles (sparks, steam, cog debris), muzzle flash, warm lighting (CanvasModulate + PointLight2D)
 - [ ] Effects, bullets, pickups, props and bosses redrawn in the same style; then tiles
 - [ ] Player coat is brown on a brown floor: give it a contrasting colour or a lighter rim (Yasin's call, it's his drawing)

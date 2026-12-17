@@ -98,7 +98,8 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `player/shield.png` | 24x24 | centre | `scenes/player/player.tscn` (Shield) | Ring around the player while a Brass Shield is active. |
 | `player/reload_bar_under.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Empty reload bar, shown above the player only while reloading (75% opacity). |
 | `player/reload_bar_fill.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Fill; cropped from the right as the reload progresses. |
-| `guns/brass_pistol.png` | 32x21 | left edge, 4 px from top (the barrel line) | `scenes/guns/gun.tscn` | The start gun (Yasin's art). Draw it pointing **right**, barrel centre 4 px from the top. Shown at **0.75 size** for now (Sprite2D `scale` 0.75, so 24 px long, `offset` (4, -4) so the grip sits 3 px out from the player's centre); redraw it at about 24x16 and set the scale back to 1. The Gun node sits 3 px below the player's centre; the `Muzzle` marker is at x=27 (the right edge). The game flips it when aiming left. A different size needs the Sprite2D `offset` and `Muzzle` moved. |
+| `guns/brass_wheellock.png` | 24x16 | top-left (`centered` off), barrel centre 4 px from the top | `scenes/guns/gun.tscn` | Start gun (Claude, Dec 17): a brass wheel-lock pistol with an oak grip and a small gear lock. Pointing **right**, grip at the left. Shown at scale 1 with `offset` (3, -4); the `Muzzle` marker is at x=27 (the right edge). The game flips it when aiming left. |
+| `guns/brass_pistol.png` | 32x21 | left edge, 4 px from top | (not used any more) | Yasin's start gun drawing, kept. To use it again: point `scenes/guns/gun.tscn` back at it with Sprite2D `scale` 0.75 and `offset` (4, -4).
 | `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Brass cog with an ivory face and iron bore, seen from above. Slowly spins in game. |
 | `enemies/spring_hopper.png` | 80x40 (4x2 frames of 20x20) | centre | `scenes/enemies/spring_hopper.tscn` (Body, `Anim`) | Steel dome with one eye on a brass spring. Row 0 idle (bob, blink), row 1 walk (hop: crouch, stretch, air, land). Does not spin. Hitbox radius is 7 px. |
 | `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Iron drum with brass bands and three steam pipes, seen from above. Spins very slowly. Hitbox radius is 13 px. |
@@ -128,22 +129,32 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
 | `rooms/wall_tile.png` | 16x16 | top-left | (not used any more) | The old wall, before the tile sheet. |
-| `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Exit door in the top wall while enemies are alive. |
-| `rooms/door_open.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Same door once the room is cleared. The player walks up through it. |
-| `rooms/pillar.png` | 24x24 | centre | `scenes/hazards/pendulum.tscn` (blade placeholder) | Pillars themselves are painted from the tile sheet now (32x32). |
+| `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Door gap seen from above: stone posts at both ends, a barred oak gate with a brass lock plate between. Rotated for side and bottom doors, so the top of the image faces out of the room. |
+| `rooms/door_open.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Same posts with the gate gone; only a brass threshold rail. The player walks through. |
+| `rooms/pillar.png` | 24x24 | centre | (not used any more) | Pillars are painted from the tile sheet. |
 | `pickups/tick_refill.png` | 12x12 | centre | `scenes/pickups/tick_refill.tscn` | Restores 1 tick. Bobs up and down in game. |
 | `pickups/power_spring.png` | 12x12 | centre | `scenes/pickups/power_spring.tscn` | Damage boost. |
 | `pickups/brass_shield.png` | 12x12 | centre | `scenes/pickups/brass_shield.tscn` | Blocks the next hit. |
 | `pickups/brass_cog.png` | 8x8 | centre | `scenes/pickups/brass_cog.tscn`, HUD has a text counter | Currency dropped by enemies. Bobs and flies to the player. |
 | `pickups/repair_kit.png` | 12x12 | centre | `scenes/pickups/repair_kit.tscn`, shop pedestal icon | Restores 3 ticks. |
-| `rooms/shopkeeper.png` | 24x24 | centre | `scenes/rooms/shopkeeper.tscn` | Shop owner behind the pedestals. Solid (blocks walking and bullets). |
-| `rooms/shop_pedestal.png` | 20x20 | centre | `scenes/rooms/shop_pedestal.tscn` (Base) | Stand an item for sale floats on; price tag below. |
-| `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Closed chest in the treasure room. |
-| `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest once opened. |
-| `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench in the rest room. |
-| `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting (dimmer). |
-| `rooms/stage_lift.png` | 32x32 | centre | `scenes/rooms/stage_lift.tscn` (in both boss rooms under `Props/Lift`) | Lift hatch that appears in the boss room after the kill; stand on it and press E to leave. Seen from above, the player walks over it (placeholder: a generated grate). |
-| `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Sealed watch case holding a codex folio (a watch blueprint); bobs slowly. Placed in rooms or thrown out by a treasure chest. |
+| `rooms/shopkeeper.png` | 24x24 | centre | `scenes/rooms/shopkeeper.tscn` | Clockwork merchant automaton: brass clock-face head with a winding stem, velvet robe. Solid (blocks walking and bullets). |
+| `rooms/shop_pedestal.png` | 20x20 | centre | `scenes/rooms/shop_pedestal.tscn` (Base) | Stone column with a brass top plate that an item for sale floats on; price tag below. |
+| `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Oak chest with brass bands and a clockwork dial lock. |
+| `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest open: lid flipped back, brass glints inside. |
+| `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench with a vise, gears, a file and a lit brass lamp. |
+| `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting: tools boxed away, lamp off. |
+| `rooms/stage_lift.png` | 32x32 | centre | `scenes/rooms/stage_lift.tscn` (in both boss rooms under `Props/Lift`) | Lift hatch that appears in the boss room after the kill; stand on it and press E to leave. Brass frame, iron grate, gear hub, arrows pointing down. |
+| `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Brass watch case with a rust-red wax seal, holding a codex folio (a watch blueprint); bobs slowly. Placed in rooms or thrown out by a treasure chest. |
+
+## Hazards (`assets/sprites/hazards/`)
+
+| File | Size | Pivot | Used by | Notes |
+|---|---|---|---|---|
+| `pendulum_pivot.png` | 14x14 | centre | `scenes/hazards/pendulum.tscn` (PivotCap) | Brass gear hub the pendulum hangs from. |
+| `pendulum_rod.png` | 4x56 | centre | `scenes/hazards/pendulum.tscn` (Pivot/Arm) | Iron rod with brass collars, one arm long; stretched if `arm_length` isn't 56. |
+| `pendulum_blade.png` | 28x16 | centre | `scenes/hazards/pendulum.tscn` (Pivot/Art) | Brass crescent blade with a steel edge. Hitbox 24x12. Tinted red while it hurts. |
+| `steam_vent.png` | 36x36 | centre | `scenes/hazards/steam_vent.tscn` (Art) | Round iron floor grate in a brass ring. Danger radius 18. |
+| `steam_puff.png` | 40x40 | centre | `scenes/hazards/steam_vent.tscn` (Steam) | Steam cloud, shown while the vent hurts (85% opacity). |
 
 ## Wristwatch HUD (`assets/ui/wristwatch/`)
 

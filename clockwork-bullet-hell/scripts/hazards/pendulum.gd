@@ -43,6 +43,8 @@ func _place_blade() -> void:
 		var node := _pivot.get_node_or_null(NodePath(part)) as Node2D
 		if node:
 			node.position.y = arm_length * (0.5 if part == &"Arm" else 1.0)
+			if part == &"Arm" and node is Sprite2D and (node as Sprite2D).texture:
+				node.scale.y = arm_length / (node as Sprite2D).texture.get_height()  # the rod art is one arm long
 
 
 func _draw() -> void:
