@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullets/player_bullet.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bullets/player_bolt.png" id="2_tex"]
+
+[node name="PlayerBolt" instance=ExtResource("1_base")]
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_tex")

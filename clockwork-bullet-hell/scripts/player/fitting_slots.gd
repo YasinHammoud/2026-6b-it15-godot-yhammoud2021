@@ -110,11 +110,17 @@ func _update_gun() -> void:
 		return
 	gun.bounces = 0
 	gun.split_every = 0
+	gun.homing = 0.0
+	gun.heavy_every = 0
 	for f: FittingData in all():
 		gun.bounces += f.bounces
 		if f.split_every > 0:
 			gun.split_every = f.split_every
 			gun.split_count = f.split_count
+		gun.homing = maxf(gun.homing, f.homing)
+		if f.heavy_every > 0:
+			gun.heavy_every = f.heavy_every
+			gun.heavy_multiplier = f.heavy_multiplier
 
 
 ## Multiplier for the ability's duration, radius or count.

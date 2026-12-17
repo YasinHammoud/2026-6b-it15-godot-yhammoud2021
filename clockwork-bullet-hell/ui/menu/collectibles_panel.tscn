@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/unlocks/tempo_regulator.tres" id="5_tempo"]
 [ext_resource type="Resource" path="res://data/unlocks/gearheart.tres" id="6_gearheart"]
 [ext_resource type="Resource" path="res://data/unlocks/mainspring_heart.tres" id="7_heart"]
+[ext_resource type="Resource" path="res://data/unlocks/vitruvian_gyro.tres" id="20_gyro"]
 
 [node name="CollectiblesPanel" type="Control"]
 layout_mode = 3
@@ -70,6 +71,10 @@ unlock = ExtResource("6_gearheart")
 [node name="MainspringHeart" parent="Grid" instance=ExtResource("3_card")]
 layout_mode = 2
 unlock = ExtResource("7_heart")
+
+[node name="VitruvianGyro" parent="Grid" instance=ExtResource("3_card")]
+layout_mode = 2
+unlock = ExtResource("20_gyro")
 
 [node name="Stats" type="Label" parent="."]
 layout_mode = 0

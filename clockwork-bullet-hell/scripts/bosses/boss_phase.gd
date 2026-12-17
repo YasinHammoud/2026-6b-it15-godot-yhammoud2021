@@ -16,5 +16,32 @@ extends Resource
 @export var ram_telegraph: float = 0.9
 @export var ram_speed: float = 260.0
 @export var ram_time: float = 1.0
-## Damage when the boss runs into the player while ramming.
+## Damage when the boss runs into the player while ramming (or lands on them).
 @export var contact_damage: int = 1
+@export_group("Second attack")
+## Fired at the same time by the boss's extra emitters (the Giant Crossbow's arm tips).
+@export var extra_attack: AttackData
+@export_group("Flight")
+## Ornithopter: seconds in the air per flight (0 = never takes off).
+@export var fly_time: float = 0.0
+@export var fly_speed: float = 120.0
+## Seconds between two bombs dropped while flying.
+@export var bomb_interval: float = 0.6
+## Bullets in the ring each bomb bursts into.
+@export var bomb_ring: int = 6
+## Seconds the shadow marks the landing spot before it lands.
+@export var land_telegraph: float = 0.9
+## Seconds on the ground (firing `attack`) before it takes off again.
+@export var ground_time: float = 3.0
+## How hard wing gusts bend player bullets while landed (0 = no gusts).
+@export var gust_strength: float = 0.0
+@export_group("Lane bolts")
+## Giant Crossbow: seconds between giant bolts (0 = none).
+@export var bolt_interval: float = 0.0
+## Bolts per shot, one per lane, spread `bolt_spread_degrees` apart.
+@export var bolt_count: int = 1
+@export var bolt_spread_degrees: float = 18.0
+@export var bolt_speed: float = 420.0
+@export var bolt_damage: int = 2
+## Seconds the lanes show before the bolts fly.
+@export var bolt_telegraph: float = 1.0

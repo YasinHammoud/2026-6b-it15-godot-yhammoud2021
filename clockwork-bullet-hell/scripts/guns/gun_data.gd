@@ -8,6 +8,12 @@ extends Resource
 @export var bullet_speed: float = 300.0
 @export var damage: int = 1
 @export var spread_degrees: float = 4.0
+## Shots fly on through enemies (walls still stop them).
+@export var pierce: bool = false
+## Held-gun art (24x16, pointing right, like brass_wheellock.png). Empty = keep the scene's.
+@export var sprite: Texture2D
+## Boss part that unlocks this gun (Unlocks); empty = always owned.
+@export var unlock_part: PartData
 @export_group("Ammo")
 ## Shots before a reload (0 = never reloads).
 @export var magazine_size: int = 7

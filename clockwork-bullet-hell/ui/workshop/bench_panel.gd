@@ -5,7 +5,7 @@ extends Control
 
 signal closed
 
-@onready var _grid: Container = $Grid
+@onready var _grid: Container = $Scroll/Grid
 @onready var _back: Button = $Back
 @onready var _drawer: Label = $Drawer
 

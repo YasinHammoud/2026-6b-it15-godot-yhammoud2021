@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://tgnxyk02ql0w" path="res://scripts/guns/gun_data.gd" id="1_gun"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/player_bullet.tscn" id="2_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/guns/brass_wheellock.png" id="3_sprite"]
 
 [resource]
 script = ExtResource("1_gun")
+display_name = "Brass Wheellock"
 bullet_scene = ExtResource("2_bullet")
 magazine_size = 12
+sprite = ExtResource("3_sprite")

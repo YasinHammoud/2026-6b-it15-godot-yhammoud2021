@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WatchUnlock" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/watch_unlock.gd" id="1_unlock"]
+[ext_resource type="Resource" path="res://data/watches/vitruvian_gyro.tres" id="2_watch"]
+[ext_resource type="Resource" path="res://data/parts/ornithopter_wing.tres" id="3_part"]
+
+[resource]
+script = ExtResource("1_unlock")
+id = &"vitruvian_gyro"
+watch = ExtResource("2_watch")
+tier = 3
+condition = 3
+amount = 8.0
+needs_folio = true
+part = ExtResource("3_part")
+cog_cost = 90
+hint = "Let the spring go eight times before the tower lets you go."

@@ -18,12 +18,17 @@ const SAVE_PATH: String = "user://save.cfg"
 const LIST: UnlockList = preload("res://data/unlocks/unlock_list.tres")
 ## Share of the run's cogs banked when the run is lost (a win banks them all).
 const DEATH_BANK_SHARE: float = 0.5
+## Every gun; one with an `unlock_part` is owned once that boss part is (Bowstring → crossbow).
+const GUNS: Array[GunData] = [
+	preload("res://data/guns/brass_pistol.tres"), preload("res://data/guns/crossbow.tres")]
 
 var stats: Dictionary = {
 	"runs": 0, "wins": 0, "best_score": 0, "bosses_beaten": 0,
 	"abilities_used": 0, "fastest_room": 0.0,
 }
 var selected_id: StringName = &""
+## The gun carried next run (picked at the workshop gun rack), by its .tres path.
+var selected_gun_path: String = ""
 ## Cogs kept between runs (the workshop's parts drawer), spent at the bench.
 var banked: int = 0
 ## Cogs banked at the end of the last run (for the run-end screen).
@@ -103,6 +108,27 @@ func tier_of(watch: WatchData) -> int:
 		if u.watch == watch:
 			return u.tier
 	return 1
+
+
+func owns_gun(gun: GunData) -> bool:
+	return gun.unlock_part == null or gun.unlock_part.id in _parts
+
+
+func owned_guns() -> Array[GunData]:
+	return Array(GUNS.filter(owns_gun), TYPE_OBJECT, &"Resource", GunData)
+
+
+## The gun picked at the rack if it is owned, else `fallback` (the scene's gun).
+func selected_gun(fallback: GunData) -> GunData:
+	for gun: GunData in GUNS:
+		if gun.resource_path == selected_gun_path and owns_gun(gun):
+			return gun
+	return fallback
+
+
+func select_gun(gun: GunData) -> void:
+	selected_gun_path = gun.resource_path
+	save()
 
 
 func select(u: WatchUnlock) -> void:
@@ -231,6 +257,7 @@ func save() -> void:
 	cfg.set_value("unlocks", "folios", _ids(_folios))
 	cfg.set_value("unlocks", "parts", _ids(_parts))
 	cfg.set_value("unlocks", "selected", String(selected_id))
+	cfg.set_value("unlocks", "gun", selected_gun_path)
 	cfg.set_value("unlocks", "banked_cogs", banked)
 	for key: String in stats:
 		cfg.set_value("stats", key, stats[key])
@@ -246,6 +273,7 @@ func _load() -> void:
 	_read_ids(cfg, "folios", _folios)
 	_read_ids(cfg, "parts", _parts)
 	selected_id = StringName(cfg.get_value("unlocks", "selected", ""))
+	selected_gun_path = cfg.get_value("unlocks", "gun", "")
 	banked = cfg.get_value("unlocks", "banked_cogs", 0)
 	for key: String in stats:
 		stats[key] = cfg.get_value("stats", key, stats[key])

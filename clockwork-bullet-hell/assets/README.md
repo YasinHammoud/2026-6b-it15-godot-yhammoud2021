@@ -98,6 +98,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `player/reload_bar_under.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Empty reload bar, shown above the player only while reloading (75% opacity). |
 | `player/reload_bar_fill.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Fill; cropped from the right as the reload progresses. |
 | `guns/brass_wheellock.png` | 24x16 | top-left (`centered` off), barrel centre 4 px from the top | `scenes/guns/gun.tscn` | Start gun (Claude, Dec 17): a brass wheel-lock pistol with an oak grip and a small gear lock. Pointing **right**, grip at the left. Shown at scale 1 with `offset` (3, -4); the `Muzzle` marker is at x=27 (the right edge). The game flips it when aiming left. |
+| `guns/crossbow.png` | 24x16 | top-left (`centered` off), barrel centre 4 px from the top | `data/guns/crossbow.tres` (gun sprite) | Claude, Dec 17: compact oak hand crossbow with a brass latch and band, a small brass prod at the front and a bolt loaded. Same layout as `brass_wheellock.png` (pointing **right**, grip at the left, shown with `offset` (3, -4)). |
 | `guns/brass_pistol.png` | 32x21 | left edge, 4 px from top | (not used any more) | Yasin's start gun drawing, kept. To use it again: point `scenes/guns/gun.tscn` back at it with Sprite2D `scale` 0.75 and `offset` (4, -4).
 | `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Brass cog with an ivory face and iron bore, seen from above. Slowly spins in game. |
 | `enemies/spring_hopper.png` | 80x40 (4x2 frames of 20x20) | centre | `scenes/enemies/spring_hopper.tscn` (Body, `Anim`) | Steel dome with one eye on a brass spring. Row 0 idle (bob, blink), row 1 walk (hop: crouch, stretch, air, land). Does not spin. Hitbox radius is 7 px. |
@@ -123,6 +124,8 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bullets/player_shot_charged_v2.png` | 13x7 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Gearheart shot: bigger violet comet with brass gear teeth; pierces, double damage. First pass `player_shot_charged.png` kept. |
 | `bullets/enemy_shot_v2.png` | 9x9 | centre | `scenes/bullets/enemy_bullet.tscn` | Every enemy and boss shot: round red orb, orange core, white glint, dark outline (smaller than before, Yasin 12-17). Tinted blue while time is slowed. Hitbox radius 3.0. First pass `enemy_shot.png` kept. |
 | `bullets/ballista_bolt_shot_v2.png` | 17x5 | centre | `scenes/bullets/ballista_bolt.tscn` | Oak bolt with a brass band, iron head and red-orange fletching, pointing right, scale 1. First pass `ballista_bolt_shot.png` kept. |
+| `bullets/giant_bolt.png` | 40x9 | centre | `scenes/bullets/giant_bolt.tscn` | Claude, Dec 17: Giant Crossbow siege bolt pointing right: iron head, oak shaft, brass bands, red-orange fletching. |
+| `bullets/player_bolt.png` | 13x5 | centre | `scenes/bullets/player_bolt.tscn` | Claude, Dec 17: crossbow gun shot, slim player-blue bolt with a white head, violet fletching, dark outline, pointing right. |
 | `bullets/ballista_bolt.png` | 26x7 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
 | `bullets/player_bullet.png` | 15x15 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
 | `bullets/player_bullet_charged.png` | 13x13 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
@@ -131,10 +134,18 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `watches/tempo_regulator_pulse.png` | 64x64 | centre | `scenes/watches/tempo_regulator.tscn` | Blue clock-dial ring; pulses once per second around the player while time is slowed. |
 | `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Violet gear burst on the player when Gearheart is used. |
 | `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Blue spiral burst; grows and fades when Mainspring Heart fires its ring. |
+| `watches/gyro_drone.png` | 32x16 (2 frames of 16x16, hframes 2) | centre | `scenes/watches/vitruvian_gyro.tscn` | Claude, Dec 17: tiny gold ornithopter companion drone from above, nose up; frame 0 wings spread, frame 1 wings raised. Small player-blue glint on the hub. |
 | `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Brass barrel with ratchet teeth around a coiled steel mainspring and an arbor 'eye'. Spins, faster in later phases (the saw teeth show the direction). Hitbox is a 26 px radius circle. |
 | `bosses/davinci_tank_hull.png` | 56x56 | centre | `scenes/bosses/davinci_tank.tscn` (Body) | Da Vinci's round war machine seen from above: plank cone, brass band, iron-plated rim, lookout cupola. Drawn over the cannons. Does not rotate. Hitbox is a 28 px radius circle. |
 | `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannons) | Ring of 8 iron cannons with brass muzzles pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. |
 | `bosses/ram_warning.png` | 96x12 | left-centre (offset 78,0) | `scenes/bosses/davinci_tank.tscn` (RamWarning) | Brass chevrons pointing right; rotated to the ram direction and shown only while the tank winds up. |
+| `bosses/ornithopter.png` | 192x80 (2 frames of 96x80, hframes 2) | centre | `scenes/bosses/ornithopter.tscn` (Body) | Claude, Dec 17: Da Vinci's flapping machine from above, nose **up**: oak hull with iron ribs, brass crank gears in the middle, ribbed canvas batwings on wooden spars, canvas tail fan. Frame 0 wings spread, frame 1 wings raised (flap). |
+| `bosses/ornithopter_gust.png` | 64x32 | centre | Ornithopter Gust | Claude, Dec 17: pale curled wind streaks blowing **right**, sparse dashed tails. |
+| `bosses/ornithopter_bomb.png` | 12x12 | centre | `scenes/bosses/ornithopter_bomb.tscn` | Claude, Dec 17: round iron bomb with a brass cap and a lit fuse spark (spark uses the reserved orange on purpose; `art_check` flags it). |
+| `bosses/bomb_warning.png` | 48x48 | centre | `scenes/bosses/ornithopter_bomb.tscn` | Claude, Dec 17: thin dashed blast-radius ring, 2 px, reserved red/orange (on purpose, telegraph), empty inside. |
+| `bosses/giant_crossbow_carriage.png` | 112x64 | centre | `scenes/bosses/giant_crossbow.tscn` (Body) | Claude, Dec 17: wheeled oak siege carriage from above: plank deck, heavy beams with iron bands and corner plates, 4 iron-tyred wheels, brass turntable in the middle, rope windlass with cranks at the back (top). Does not rotate. |
+| `bosses/giant_crossbow_bow.png` | 96x128 | centre | `giant_crossbow.tscn` (Bow/Sprite) | Claude, Dec 17: the crossbow from above pointing **right** (rotates to aim): oak tiller x 8-88, laminated prod at x~70-80 with iron tips at about (+22, -58) / (+22, +58) from the centre, bowstring drawn back to a brass latch at x~30, giant bolt loaded. |
+| `bosses/lane_warning.png` | 32x12 | centre (region repeats it along x) | `giant_crossbow.tscn` (Bow/Lanes, repeated with region) | Claude, Dec 17: lane telegraph, red/orange chevrons pointing right between black lines; tiles seamlessly along x (reserved colours on purpose). |
 | `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
 | `tiles/tiles_sheet_siege.png` | 128x80 | - | `scenes/rooms/room_tileset_siege.tres` (stage 2 rooms) | Stage 2 "Siege Loft" tile sheet, same slot layout as `tiles_sheet.png`: muted terracotta floor tiles (rare: crack, worn tile, straw, timber board patch), plaster walls in dark timber frames with a sill beam, a wall lantern and a rope coil, dark timber caps with iron joint plates. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
@@ -156,6 +167,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `rooms/stage_lift.png` | 32x32 | centre | (not used any more; replaced by `escapement_stair.png`) | Old lift hatch: brass frame, iron grate, gear hub, arrows pointing down. |
 | `rooms/escapement_stair.png` | 192x48 (4 frames 48x48, hframes 4) | centre | `scenes/rooms/escapement_stair.tscn` (in every boss room under `Props/Lift`) | The way up to the next floor: a big brass escapement wheel in an iron housing. Frame 0 jammed (dull wheel, iron pallet fork wedged in its teeth, shown during the whole fight), 1-2 unjamming (fork lifts, wheel turns a notch, teeth fan out into steps), 3 open stair (curved brass steps climbing into a lamp-lit opening). |
 | `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Brass watch case with a rust-red wax seal, holding a codex folio (a watch blueprint); bobs slowly. Placed in rooms or thrown out by a treasure chest. |
+| `rooms/gun_rack.png` | 32x32 | centre | `scenes/hub/workshop.tscn` (Props/GunRack) | Claude, Dec 17: dark oak wall rack with brass corners and pegs, holding a brass pistol (top) and the hand crossbow (bottom). |
 
 ## Hazards (`assets/sprites/hazards/`)
 
@@ -200,6 +212,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `tempo_regulator_v2.png` | 16x16 | top-left | Same (brass pocket watch). |
 | `gearheart_v2.png` | 16x16 | top-left | Same (gear with a velvet heart). |
 | `mainspring_heart_v2.png` | 16x16 | top-left | Same (coiled spring in a velvet heart). |
+| `vitruvian_gyro.png` | 16x16 | top-left | `data/watches/vitruvian_gyro.tres`. Claude, Dec 17: gold (tier 3) pocket watch with an ivory dial and a tiny rotor on top. |
 
 ## Watch spring and boss parts (`assets/ui/`)
 
@@ -209,12 +222,16 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `wind_gauge_fill.png` | 16x3 | top-left | same | Fills left to right as the spring winds; full = the ability is free. |
 | `parts/turret_ring.png` | 16x16 | top-left | `data/parts/turret_ring.tres` | Boss part from The Da Vinci Tank, shown in the unlock banner (placeholder: copy of the Crown Wheel icon). |
 | `parts/coiled_mainspring.png` | 16x16 | top-left | `data/parts/coiled_mainspring.tres` | Boss part from The Mainspring, shown in the unlock banner (placeholder: copy of the Tempo Regulator icon). One PNG per boss part. |
+| `parts/ornithopter_wing.png` | 16x16 | top-left | `data/parts/ornithopter_wing.tres` | Claude, Dec 17: boss part from The Ornithopter: folded pleated canvas batwing on a wooden spar. |
+| `parts/bowstring.png` | 16x16 | top-left | `data/parts/bowstring.tres` | Claude, Dec 17: boss part from The Giant Crossbow: coiled thick bowstring with a brass loop. |
 
 ## Watch fittings (`assets/ui/fittings/`)
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `<name>_icon.png` / `<name>.png` for `grasshopper_lever`, `strike_hammer`, `fusee`, `crown_wheel`, `windlass_ratchet`, `cannon_differential` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Redrawn Dec 17 as `<name>_icon.png` (what the .tres uses); Yasin's originals `<name>.png` are kept. |
+| `feather_vane_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/feather_vane.tres` `icon` | Claude, Dec 17: brass weather vane with a feather tail (shots curve toward enemies). No Yasin original. |
+| `tiller_latch_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/tiller_latch.tres` `icon` | Claude, Dec 17: brass crossbow trigger latch (nut and lever) under a bolt (every 6th shot is a heavy bolt). No Yasin original. |
 | `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
 | `slot_closed.png` | 16x16 | top-left | same | The Gear Train slot on a Brass watch (closed). |
 

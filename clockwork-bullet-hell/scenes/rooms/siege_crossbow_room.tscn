@@ -13,6 +13,8 @@
 [ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="10_crown"]
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="11_ratchet"]
 [ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="12_diff"]
+[ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="13_latch"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/giant_crossbow.tscn" id="14_boss"]
 
 [node name="CrossbowRoom" instance=ExtResource("1_base")]
 title = "CROSSBOW GALLERY"
@@ -26,6 +28,9 @@ tileset = ExtResource("2_tiles")
 [node name="PlayerSpawn" parent="."]
 position = Vector2(512, 632)
 
+[node name="GiantCrossbow" parent="Enemies" instance=ExtResource("14_boss")]
+position = Vector2(512, 150)
+
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Lift" parent="Props" instance=ExtResource("3_lift")]
@@ -34,7 +39,7 @@ position = Vector2(704, 72)
 [node name="BossReward" type="Node2D" parent="Props"]
 position = Vector2(512, 468)
 script = ExtResource("4_offer")
-pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff")])
+pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff"), ExtResource("13_latch")])
 hidden_until_open = true
 
 [node name="ChoiceA" parent="Props/BossReward" instance=ExtResource("5_fitting")]

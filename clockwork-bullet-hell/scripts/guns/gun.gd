@@ -20,6 +20,11 @@ var bounces: int = 0
 var split_every: int = 0
 var split_count: int = 3
 const SPLIT_ANGLE: float = 0.21  # ~12 degrees between split bullets
+## Shots curve toward enemies ahead, degrees per second (Feather Vane; 0 = off).
+var homing: float = 0.0
+## Every `heavy_every`th shot is a heavy bolt: pierces, `heavy_multiplier` damage (Tiller Latch; 0 = off).
+var heavy_every: int = 0
+var heavy_multiplier: float = 3.0
 var _shots: int = 0
 var _reload_left: float = 0.0
 var _charge_multiplier: float = 2.0
@@ -31,6 +36,9 @@ var _boost_left: float = 0.0
 
 
 func _ready() -> void:
+	data = Unlocks.selected_gun(data)
+	if data and data.sprite:
+		$Sprite2D.texture = data.sprite
 	if data:
 		ammo = data.magazine_size
 
@@ -108,7 +116,8 @@ func try_fire() -> void:
 	_cooldown = data.fire_interval
 	var spread: float = deg_to_rad(randf_range(-data.spread_degrees, data.spread_degrees))
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
-	_spawn(direction, charged_shots > 0)
+	var heavy: bool = heavy_every > 0 and (_shots + 1) % heavy_every == 0
+	_spawn(direction, charged_shots > 0, heavy)
 	if charged_shots > 0:
 		charged_shots -= 1
 		charged_shots_changed.emit(charged_shots)
@@ -121,10 +130,15 @@ func try_fire() -> void:
 	AudioManager.play(&"shoot", -4.0)
 
 
-func _spawn(direction: Vector2, charged: bool) -> void:
+func _spawn(direction: Vector2, charged: bool, heavy: bool = false) -> void:
 	var bullet: Bullet = data.bullet_scene.instantiate()
 	bullet.setup(_muzzle.global_position, direction * data.bullet_speed, roundi(data.damage * _boost))
 	bullet.bounces = bounces
+	bullet.pierce = data.pierce
+	bullet.homing = deg_to_rad(homing)
 	if charged:
 		bullet.charge(_charge_multiplier)
+	if heavy:
+		bullet.charge(heavy_multiplier)  # Tiller Latch: heavy bolt (pierces, big sprite)
+		bullet.scale *= 1.4
 	get_tree().current_scene.add_child(bullet)

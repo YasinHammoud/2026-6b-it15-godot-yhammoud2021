@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GunData" format=3]
+
+[ext_resource type="Script" path="res://scripts/guns/gun_data.gd" id="1_gun"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/player_bolt.tscn" id="2_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/guns/crossbow.png" id="3_sprite"]
+[ext_resource type="Resource" path="res://data/parts/bowstring.tres" id="4_part"]
+
+[resource]
+script = ExtResource("1_gun")
+display_name = "Crossbow"
+bullet_scene = ExtResource("2_bullet")
+fire_interval = 0.5
+bullet_speed = 420.0
+damage = 3
+spread_degrees = 1.0
+pierce = true
+magazine_size = 5
+reload_time = 1.3
+sprite = ExtResource("3_sprite")
+unlock_part = ExtResource("4_part")

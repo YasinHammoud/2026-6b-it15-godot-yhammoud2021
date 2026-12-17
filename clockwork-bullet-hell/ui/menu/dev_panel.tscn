@@ -12,6 +12,11 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/windup_soldier.tscn" id="e_windup_soldier"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/mainspring.tscn" id="b_mainspring"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/davinci_tank.tscn" id="b_davinci_tank"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/ornithopter.tscn" id="b_ornithopter"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/giant_crossbow.tscn" id="b_giant_crossbow"]
+[ext_resource type="Resource" path="res://data/watches/vitruvian_gyro.tres" id="w_vitruvian_gyro"]
+[ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="f_vane"]
+[ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="f_latch"]
 [ext_resource type="Resource" path="res://data/watches/pocket_bellows.tres" id="w_pocket_bellows"]
 [ext_resource type="Resource" path="res://data/watches/tempo_regulator.tres" id="w_tempo_regulator"]
 [ext_resource type="Resource" path="res://data/watches/gearheart.tres" id="w_gearheart"]
@@ -24,6 +29,10 @@
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="f_ratchet"]
 [ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="f_diff"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/tin_beetle.tscn" id="e_tin_beetle"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/aerial_screw.tscn" id="e_aerial_screw"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/organ_gun.tscn" id="e_organ_gun"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pavise_automaton.tscn" id="e_pavise_automaton"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scythed_chariot.tscn" id="e_scythed_chariot"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -31,8 +40,8 @@ anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_panel")
-watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart")])
-fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff")])
+watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro")])
+fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch")])
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0
@@ -121,6 +130,26 @@ layout_mode = 2
 scene = ExtResource("e_tin_beetle")
 label_text = "Tin Beetle"
 
+[node name="AerialScrew" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_aerial_screw")
+label_text = "Aerial Screw"
+
+[node name="OrganGun" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_organ_gun")
+label_text = "Organ Gun"
+
+[node name="PaviseAutomaton" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_pavise_automaton")
+label_text = "Pavise Automaton"
+
+[node name="ScythedChariot" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_scythed_chariot")
+label_text = "Scythed Chariot"
+
 [node name="Bosses" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 330.0
@@ -146,23 +175,35 @@ scene = ExtResource("b_davinci_tank")
 label_text = "The Da Vinci Tank"
 boss = true
 
+[node name="TheOrnithopter" parent="Bosses" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("b_ornithopter")
+label_text = "The Ornithopter"
+boss = true
+
+[node name="TheGiantCrossbow" parent="Bosses" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("b_giant_crossbow")
+label_text = "The Giant Crossbow"
+boss = true
+
 [node name="WatchLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 330.0
-offset_top = 140.0
+offset_top = 166.0
 offset_right = 560.0
-offset_bottom = 158.0
+offset_bottom = 184.0
 theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
 text = "Watch"
 
 [node name="Watch" type="OptionButton" parent="."]
 layout_mode = 0
 offset_left = 330.0
-offset_top = 160.0
+offset_top = 186.0
 offset_right = 520.0
-offset_bottom = 184.0
+offset_bottom = 210.0
 selected = 0
-item_count = 5
+item_count = 6
 popup/item_0/text = "Workshop pick"
 popup/item_0/id = 0
 popup/item_1/text = "Pocket Bellows"
@@ -173,15 +214,17 @@ popup/item_3/text = "Gearheart"
 popup/item_3/id = 3
 popup/item_4/text = "Mainspring Heart"
 popup/item_4/id = 4
+popup/item_5/text = "Vitruvian Gyro"
+popup/item_5/id = 5
 
 [node name="Fitting" type="OptionButton" parent="."]
 layout_mode = 0
 offset_left = 330.0
-offset_top = 190.0
+offset_top = 216.0
 offset_right = 520.0
-offset_bottom = 214.0
+offset_bottom = 240.0
 selected = 0
-item_count = 8
+item_count = 10
 popup/item_0/text = "No fittings"
 popup/item_0/id = 0
 popup/item_1/text = "Grasshopper Lever"
@@ -196,23 +239,27 @@ popup/item_5/text = "Windlass Ratchet"
 popup/item_5/id = 5
 popup/item_6/text = "Cannon Differential (Silver+)"
 popup/item_6/id = 6
-popup/item_7/text = "All: Hammer, Ratchet, Differential"
+popup/item_7/text = "Feather Vane (Silver+)"
 popup/item_7/id = 7
+popup/item_8/text = "Tiller Latch (Silver+)"
+popup/item_8/id = 8
+popup/item_9/text = "All (as many as the watch holds)"
+popup/item_9/id = 9
 
 [node name="GodMode" type="CheckBox" parent="."]
 layout_mode = 0
 offset_left = 330.0
-offset_top = 220.0
+offset_top = 246.0
 offset_right = 520.0
-offset_bottom = 244.0
+offset_bottom = 270.0
 text = "God mode (F1 in the arena)"
 
 [node name="Hint" type="Label" parent="."]
 layout_mode = 0
 offset_left = 330.0
-offset_top = 250.0
+offset_top = 274.0
 offset_right = 566.0
-offset_bottom = 300.0
+offset_bottom = 306.0
 theme_override_font_sizes/font_size = 8
 text = "In the arena: F1 god mode, F2 refill HP,
 F3 wind the watch, F5 restart the fight,

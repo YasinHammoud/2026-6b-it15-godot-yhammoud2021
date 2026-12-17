@@ -34,3 +34,8 @@ enum Slot {
 ## Every this many gun shots, one splits into `split_count` bullets (0 = off).
 @export var split_every: int = 0
 @export var split_count: int = 3
+## Gun shots curve toward enemies ahead, degrees per second (Feather Vane; 0 = straight).
+@export var homing: float = 0.0
+## Every this many gun shots is a heavy bolt: pierces, `heavy_multiplier` damage (0 = off).
+@export var heavy_every: int = 0
+@export var heavy_multiplier: float = 3.0
