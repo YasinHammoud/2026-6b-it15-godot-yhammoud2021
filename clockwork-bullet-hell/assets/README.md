@@ -74,8 +74,7 @@ from the scale-test tiles is kept as `tiles_sheet_old.png` (not used). Draw over
 replace the file) keeping the slot layout and the game picks it up as is.
 Slots, left to right as listed above. The ENDs and face ends are named after the side of the run they
 finish: END left is the left end of a horizontal run (the gap is to its left), END down the bottom
-end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles
-cover about 3.5% of the floor. Pillars are 2x2 tiles (cap row + BASE row), cover walls one row of caps.
+end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles are switched off for now (`RARE_CHANCE` 0 in `room_tiles.gd`). Pillars are 2x2 tiles (cap row + BASE row), cover walls one row of caps.
 
 ## Scale test (`assets/sprites/scale_test/`)
 
@@ -153,8 +152,8 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `pendulum_pivot.png` | 14x14 | centre | `scenes/hazards/pendulum.tscn` (PivotCap) | Brass gear hub the pendulum hangs from. |
 | `pendulum_rod.png` | 4x56 | centre | `scenes/hazards/pendulum.tscn` (Pivot/Arm) | Iron rod with brass collars, one arm long; stretched if `arm_length` isn't 56. |
 | `pendulum_blade.png` | 28x16 | centre | `scenes/hazards/pendulum.tscn` (Pivot/Art) | Brass crescent blade with a steel edge. Hitbox 24x12. Tinted red while it hurts. |
-| `steam_vent.png` | 36x36 | centre | `scenes/hazards/steam_vent.tscn` (Art) | Round iron floor grate in a brass ring. Danger radius 18. |
-| `steam_puff.png` | 40x40 | centre | `scenes/hazards/steam_vent.tscn` (Steam) | Steam cloud, shown while the vent hurts (85% opacity). |
+| `steam_vent.png` | 36x36 | centre | `scenes/hazards/steam_vent.tscn` (Art) | Flush floor vent: dark iron rosette with 8 slots in a thin brass ring. Danger radius 18. |
+| `steam_puff.png` | 160x40 (4 frames of 40x40) | centre | `scenes/hazards/steam_vent.tscn` (Steam, `Anim` "puff" 0.1 s per frame) | Rising steam column, looping; shown while the vent hurts at 60% opacity (Steam `self_modulate`). |
 
 ## Wristwatch HUD (`assets/ui/wristwatch/`)
 

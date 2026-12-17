@@ -156,6 +156,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Yasin liked the style test; all 8 enemies redrawn (Tin Beetle has its own art now), hopper and beetle animated, shadows on every enemy
 - [x] Floor and wall tiles redrawn in the same style (dark oak floor, stone walls, brass pipe and cap inlay; old sheet kept as `tiles_sheet_old.png`)
 - [x] Doors, chest, rest bench, shop pedestal, shopkeeper, stage lift, sealed case, hazards and a new start gun (brass wheel-lock, Yasin's pistol kept) redrawn Dec 17
+- [ ] Rare floor tiles (F5-F8) are off (`RARE_CHANCE` 0, Yasin: the gear and grate read like pickups); redesign them as flat, floor-coloured marks before turning them back on
 - [ ] Pickups (cog, tick refill, power spring, shield, repair kit), fitting icons, effects (death puff, pickup flash, mine blast), bullets
 - [ ] Juice: muzzle flash, hit sparks, screen-space warm lighting
 - [ ] Juice: hit-flash shader, particles (sparks, steam, cog debris), muzzle flash, warm lighting (CanvasModulate + PointLight2D)
