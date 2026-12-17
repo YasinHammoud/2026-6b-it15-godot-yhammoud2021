@@ -13,10 +13,10 @@ and Godot will pick it up. No code or scene changes are needed.
 
 ## Palette (`assets/palette/`)
 
-38 colours. 32 come from Yasin's own PNGs (player, floor, wall, brass gun, bullets), tidied:
+40 colours. 32 come from Yasin's own PNGs (player, floor, wall, brass gun, bullets), tidied:
 near-duplicates merged, two added (`FFFFFF` shine, `D88F72` skin shadow). The "From older art"
 row keeps 6 key colours of the placeholder art (ivory watch faces, umber and iron blacks,
-gunmetal, pewter, velvet purple). Rows: neutrals, brass, wood and floor, brick and cloth, skin,
+gunmetal, pewter, velvet purple) plus velvet dark `3D2150` and light `7D4A94` (added Dec 17 for the Wind-up Soldier's coat). Rows: neutrals, brass, wood and floor, brick and cloth, skin,
 older art, enemy bullets, player bullets. Each row has 8 slots; the dark dots are free slots to
 grow into (add a colour to the matching row in `palette.gpl` and `palette.hex`).
 - `palette.gpl`: GIMP palette, loads in Aseprite, GIMP, Krita, Pixelorama, LibreSprite.
@@ -79,11 +79,19 @@ cover about 3.5% of the floor. Pillars are 2x2 tiles (cap row + BASE row), cover
 Only used by `scenes/dev/scale_test.tscn`: `player.png` (32x32 canvas, figure 16x26),
 `floor_tile.png` and `wall_tile.png` (16x16), Yasin's first versions.
 
+## Animations (sprite sheets)
+
+An animated thing is **one PNG sheet**: each row is an animation, each column a frame, no gaps, every frame the canvas size from the table above. Row 0 = idle, row 1 = walk (later: shoot, hurt, death). 4 frames per row for now.
+- To swap art: draw the sheet in Pixil with the same frame size and layout and overwrite the PNG.
+- More or fewer frames: change `hframes`/`vframes` on the `Body` Sprite2D and the keys in the `Anim` AnimationPlayer (Animation panel).
+- Timing lives in the `Anim` node: idle 0.3 s per frame, walk 0.12-0.14 s.
+
 ## Sprites (`assets/sprites/`)
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `player/player.png` | 32x32 (figure 16x26) | centre | `scenes/player/player.tscn` (Body) | Temporary character from the scale test (copy of `scale_test/player.png`). Does not rotate. Hitbox stays a 6 px radius circle at the centre; the reload bar sits above the head. |
+| `player/player_sheet.png` | 128x64 (4x2 frames of 32x32) | centre | `scenes/player/player.tscn` (Body, `Anim`) | Row 0 idle (4 frames), row 1 walk (4 frames). Made from `player.png` by moving the body and legs; redraw the frames to improve them. Flips toward the mouse. Hitbox stays a 6 px radius circle at the centre; the reload bar sits above the head. |
+| `player/player.png` | 32x32 (figure 16x26) | centre | (source for the sheet) | Yasin's temporary character from the scale test. Not used by the game any more. |
 | `player/shield.png` | 24x24 | centre | `scenes/player/player.tscn` (Shield) | Ring around the player while a Brass Shield is active. |
 | `player/reload_bar_under.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Empty reload bar, shown above the player only while reloading (75% opacity). |
 | `player/reload_bar_fill.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Fill; cropped from the right as the reload progresses. |
@@ -98,8 +106,8 @@ Only used by `scenes/dev/scale_test.tscn`: `player.png` (32x32 canvas, figure 16
 | `enemies/mine_blast_radius.png` | 64x64 | centre | `scenes/enemies/spring_mine.tscn` (BlastRadius) | Circle filling the whole image; scaled to the blast radius and shown (fading in) during the wind-up. |
 | `enemies/ballista.png` | 24x24 | centre | `scenes/enemies/ballista.tscn` (Body) | Draw it pointing **right**; it turns to aim. Hitbox radius is 10 px. |
 | `enemies/ballista_aim.png` | 64x2 | left-centre | `scenes/enemies/ballista.tscn` (AimLine) | Telegraph line, stretched along x up to the first wall. Blinks just before the shot. |
-| `enemies/windup_soldier.png` | 16x16 | centre | `scenes/enemies/windup_soldier.tscn` (Body) | Tin soldier. Squashes a little while winding. Hitbox radius is 7 px. |
-| `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Key on its back, 9 px above the centre. Spins slowly, fast while winding. Also used by the Tin Beetle. |
+| `enemies/windup_soldier.png` | 96x48 (4x2 frames of 24x24) | centre | `scenes/enemies/windup_soldier.tscn` (Body, `Anim`) | Tin soldier, velvet coat. Row 0 idle, row 1 walk. Squashes a little while winding. Hitbox radius is 7 px. |
+| `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Key on its back, 11 px above the centre (9 on the Tin Beetle), behind the body. Spins slowly, fast while winding. Also used by the Tin Beetle. |
 | `enemies/tin_beetle.png` | 20-24 (small) | centre | `scenes/enemies/tin_beetle.tscn` (Body) | **Not drawn yet** (the scene shows `spring_hopper.png` as a placeholder; set the Body texture once it exists). Clockwork wind-up beetle seen from above, does not spin. Hitbox radius is 7 px; its key sits 9 px above the centre. |
 | `bullets/ballista_bolt.png` | 26x7 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Shown at half size (Sprite2D `scale` 0.5); same hitbox as the enemy bullet. |
 | `bullets/player_bullet.png` | 15x15 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (blue). Shown at **half size** (Sprite2D `scale` 0.5, so about 7 px); if you draw bullets at their real size, set the scale back to 1. Rotated to face its flight direction. Hitbox radius 2.5 px. |
@@ -222,6 +230,7 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 ## Effects (`assets/sprites/effects/`)
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
+| `shadow_small.png` | 14x5 | centre | `Shadow` node in the player and Wind-up Soldier scenes | Drop shadow at the feet. Draw it solid; the node makes it 40% see-through. |
 | `death_puff.png` | 24x24 | centre | `scenes/effects/death_puff.tscn` | Grows and fades when an enemy or boss dies. |
 | `mine_blast.png` | 64x64 | centre | `scenes/effects/mine_blast.tscn` | Spring Mine explosion; grows to the blast radius and fades. |
 | `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Grows and fades when a pickup is collected. |

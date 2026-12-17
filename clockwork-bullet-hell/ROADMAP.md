@@ -149,6 +149,14 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] 5th-6th watch (GDD: 4-6 watches)
 - [ ] Tutorial: a practice room off the workshop hub with signs (move, shoot, dash, reload, watch, E to use) and a dummy target, plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring, first boss piece); remembered in the save file
 
+## December 2026: graphics upgrade
+- [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker
+- [ ] Yasin judges the style test, then the same treatment for the other 7 enemies (Tin Beetle needs its own art)
+- [ ] Juice: hit-flash shader, particles (sparks, steam, cog debris), muzzle flash, warm lighting (CanvasModulate + PointLight2D)
+- [ ] Effects, bullets, pickups, props and bosses redrawn in the same style; then tiles
+- [ ] Player coat is brown on a brown floor: give it a contrasting colour or a lighter rim (Yasin's call, it's his drawing)
+- [ ] Regenerate `assets/palette/palette_swatch.png` with the 2 new velvet colours
+
 ## April 2027: art pass
 Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Player sprite and animations

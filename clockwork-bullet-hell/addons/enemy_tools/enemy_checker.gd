@@ -92,7 +92,7 @@ func _check_body(enemy: Node, data: EnemyData, radius: float, path: String) -> v
 		_add(ERROR, "Needs a Body Sprite2D with a PNG", ^"Body")
 		return
 	var art := body.texture.resource_path.get_file()
-	var px := maxf(body.texture.get_width() * body.scale.x, body.texture.get_height() * body.scale.y)
+	var px := maxf(float(body.texture.get_width()) / body.hframes * body.scale.x, float(body.texture.get_height()) / body.vframes * body.scale.y)
 	var size: Dictionary = Kinds.SIZES[data.size_class]
 	if not art.begins_with(path.get_file().get_basename()):
 		_add(WARN, "Placeholder art (%s): draw %s%s.png (%s, %d-%d px)" % [art, Kinds.ENEMY_ART.trim_prefix("res://"),

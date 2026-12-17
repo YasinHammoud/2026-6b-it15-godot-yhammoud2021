@@ -37,6 +37,8 @@ Columns: 8
  56  56  63	Gunmetal
 160 152 142	Pewter
  90  50 110	Velvet purple
+ 61  33  80	Velvet dark (added)
+125  74 148	Velvet light (added)
 # Enemy bullets (reserved)
 177   0   0	Enemy bullet rim
 255   0   0	Enemy bullet red

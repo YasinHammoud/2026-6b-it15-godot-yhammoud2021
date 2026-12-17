@@ -59,6 +59,8 @@ Dev tests (headless, never loaded by the game): `scripts/dev/hazard_sync_test.gd
 - `AudioManager` autoload (`scripts/audio/audio_manager.gd`): `AudioManager.play(&"name")` plays `assets/audio/sfx/<name>` on the `Sfx` bus (12 voices, small pitch jitter, the same sound at most every 35 ms); `music/theme` loops on the `Music` bus. Win and game over sounds come from `GameState.state_changed`.
 - `ShakeCamera` (the stage's Camera2D): `Fx.shake(self, &"player_hit")` shakes by a named strength exported on the camera (player_hit, enemy_death, boss_hit, boss_phase, boss_death, ram_stun, volley, watch_ability). `ShakeCamera.shake_scale` (set by Settings) scales every shake.
 - Flashes: enemies and bosses flash white when hit, the player flashes red, and `Fx.spawn()` adds the death puff and pickup flash scenes from `scenes/effects/` (`burst.gd`: grow and fade).
+- Animation (Dec 17 style test): a sprite sheet per entity, rows = animations (0 idle, 1 walk), columns = frames. `Body` stays a `Sprite2D` with `hframes`/`vframes`; an `AnimationPlayer` named `Anim` on the root (library saved in the scene) keys `Body:frame`. `Enemy` plays walk/idle by velocity whenever an `Anim` node exists (speed follows `TimeWarp`, flips by direction); the player flips toward the mouse. So far: player (`player_sheet.png`, from Yasin's `player.png`) and the Wind-up Soldier. A `Shadow` Sprite2D (`effects/shadow_small.png`, alpha 0.4) sits under both at the feet.
+- Art helper for Claude: `.claude/skills/pixel-art/pixel.py` (text grid to PNG with palette keys, auto outline, frame shifting, sheet saving, palette check, upscaled preview).
 
 ## How a stage plays
 Everything is a real scene placed in the editor, so you can see the whole stage in the 2D view.

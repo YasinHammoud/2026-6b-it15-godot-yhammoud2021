@@ -112,6 +112,8 @@ texture = ExtResource("9_hopper")
 [node name="Soldier" type="Sprite2D" parent="Enemies"]
 position = Vector2(600, 336)
 texture = ExtResource("10_soldier")
+hframes = 4
+vframes = 2
 
 [node name="Ballista" type="Sprite2D" parent="Enemies"]
 position = Vector2(656, 192)
