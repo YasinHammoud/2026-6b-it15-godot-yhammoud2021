@@ -35,6 +35,10 @@ window/stretch/scale_mode="integer"
 
 enabled=PackedStringArray("res://addons/enemy_tools/plugin.cfg", "res://addons/room_tools/plugin.cfg")
 
+[gui]
+
+theme/custom="res://ui/theme/clockwork_theme.tres"
+
 [input]
 
 move_left={

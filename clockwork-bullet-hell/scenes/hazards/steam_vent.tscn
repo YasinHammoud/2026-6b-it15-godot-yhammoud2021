@@ -1,11 +1,34 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/hazards/steam_vent.gd" id="1_vent"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/mine_blast_radius.png" id="2_grate"]
-[ext_resource type="Texture2D" path="res://assets/sprites/effects/mine_blast.png" id="3_steam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hazards/steam_vent.png" id="2_grate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hazards/steam_puff.png" id="3_steam"]
 
 [sub_resource type="CircleShape2D" id="Circle_hit"]
 radius = 18.0
+
+[sub_resource type="Animation" id="Animation_puff"]
+resource_name = "puff"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Steam:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_steam"]
+_data = {
+&"puff": SubResource("Animation_puff")
+}
 
 [node name="SteamVent" type="Node2D"]
 z_index = -5
@@ -13,15 +36,13 @@ script = ExtResource("1_vent")
 danger_radius = 18.0
 
 [node name="Art" type="Sprite2D" parent="."]
-self_modulate = Color(0.55, 0.45, 0.3, 1)
-scale = Vector2(0.5625, 0.5625)
 texture = ExtResource("2_grate")
 
 [node name="Steam" type="Sprite2D" parent="."]
 visible = false
-self_modulate = Color(0.9, 0.9, 0.95, 0.8)
-scale = Vector2(0.625, 0.625)
+self_modulate = Color(1, 1, 1, 0.6)
 texture = ExtResource("3_steam")
+hframes = 4
 
 [node name="HitArea" type="Area2D" parent="."]
 collision_layer = 0
@@ -30,3 +51,9 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
 shape = SubResource("Circle_hit")
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_steam")
+}
+autoplay = &"puff"

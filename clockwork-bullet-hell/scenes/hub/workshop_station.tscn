@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/hub/workshop_station.gd" id="1_station"]
-[ext_resource type="Texture2D" path="res://assets/sprites/workshop/bench.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/bench_v2.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="Rect_reach"]
 size = Vector2(64, 52)

@@ -247,7 +247,7 @@ func _drop_pickup(at: Vector2) -> void:
 	if scene == null:
 		return
 	var pickup: Node2D = scene.instantiate()
-	pickup.position = at - room.global_position
+	pickup.position = room.free_drop_point(at) - room.global_position
 	room.add_child.call_deferred(pickup)
 
 
@@ -258,7 +258,7 @@ func _drop_cogs(count: int, at: Vector2) -> void:
 	for i in count:
 		var cog: Node2D = cog_scene.instantiate()
 		var offset := Vector2.from_angle(_drop_rng.randf() * TAU) * _drop_rng.randf_range(4.0, 14.0)
-		cog.position = at + offset - room.global_position
+		cog.position = room.free_drop_point(at + offset) - room.global_position
 		room.add_child.call_deferred(cog)
 
 

@@ -3,9 +3,12 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/hub/workshop.gd" id="2_script"]
 [ext_resource type="PackedScene" path="res://scenes/hub/workshop_station.tscn" id="3_station"]
-[ext_resource type="Texture2D" path="res://assets/sprites/workshop/watch_rack.png" id="4_rack"]
-[ext_resource type="Texture2D" path="res://assets/sprites/workshop/codex_lectern.png" id="5_lectern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/watch_rack_v2.png" id="4_rack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/codex_lectern_v2.png" id="5_lectern"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/rug.png" id="11_rug"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/wall_clock.png" id="12_clock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/wall_shelf.png" id="13_shelf"]
 [ext_resource type="PackedScene" path="res://ui/workshop/bench_panel.tscn" id="7_bench"]
 [ext_resource type="PackedScene" path="res://ui/menu/watch_select_panel.tscn" id="8_rack"]
 [ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="9_codex"]
@@ -20,6 +23,29 @@ doors = 1
 
 [node name="PlayerSpawn" parent="." index="3"]
 position = Vector2(320, 300)
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="Rug" type="Sprite2D" parent="Decor"]
+z_index = -6
+position = Vector2(320, 200)
+texture = ExtResource("11_rug")
+
+[node name="WallClock" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(390, 24)
+texture = ExtResource("12_clock")
+
+[node name="WallShelf" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(470, 30)
+texture = ExtResource("13_shelf")
+
+[node name="WallShelf2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(570, 30)
+texture = ExtResource("13_shelf")
+flip_h = true
 
 [node name="Props" type="Node2D" parent="."]
 

@@ -13,7 +13,7 @@ const BULLETS := {"enemy_bullet": "res://scenes/bullets/enemy_bullet.tscn",
 ## Size classes (EnemyData.SizeClass order): sprite size range in px, default hitbox radius
 ## and the placeholder PNG used until the enemy's own art exists.
 const SIZES: Array[Dictionary] = [
-	{name = "small", low = 20, high = 24, hitbox = 7.0, placeholder = "spring_hopper.png"},
+	{name = "small", low = 20, high = 24, hitbox = 7.0, placeholder = "spring_mine.png"},
 	{name = "medium", low = 24, high = 32, hitbox = 10.0, placeholder = "steam_mortar.png"},
 	{name = "big", low = 32, high = 48, hitbox = 13.0, placeholder = "cog_turret.png"},
 ]

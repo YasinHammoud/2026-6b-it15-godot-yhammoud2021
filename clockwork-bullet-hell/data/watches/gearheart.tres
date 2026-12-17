@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bf5ogqot61pj3" path="res://scripts/watches/watch_data.gd" id="1_watch"]
 [ext_resource type="PackedScene" path="res://scenes/watches/gearheart.tscn" id="2_scene"]
-[ext_resource type="Texture2D" uid="uid://bxo651yhna0b1" path="res://assets/ui/watches/gearheart.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/watches/gearheart_v2.png" id="3_icon"]
 [ext_resource type="Texture2D" uid="uid://dnl1wvwxenoa7" path="res://assets/ui/wristwatch/gearheart/face.png" id="10_face"]
 [ext_resource type="Texture2D" uid="uid://dgrqias7dprn2" path="res://assets/ui/wristwatch/gearheart/tick_lit.png" id="11_tick_lit"]
 [ext_resource type="Texture2D" uid="uid://b24uw8ar8gtm3" path="res://assets/ui/wristwatch/gearheart/tick_dim.png" id="12_tick_dim"]

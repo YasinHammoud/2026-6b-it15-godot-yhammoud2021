@@ -13,6 +13,7 @@ signal hit
 @export var armed: bool = true
 
 var _dash_left: float = 0.0
+var _dash_iframes_left: float = 0.0
 var _dash_cooldown: float = 0.0
 var _dash_dir: Vector2 = Vector2.ZERO
 ## Seconds left of the red "got hit" flash.
@@ -23,6 +24,7 @@ var _hurt_flash: float = 0.0
 @onready var watch_slot: WatchSlot = $WatchSlot
 @onready var fittings: FittingSlots = $Fittings
 @onready var _body: Node2D = $Body
+@onready var _anim: AnimationPlayer = $Anim
 @onready var _shield: Sprite2D = $Shield
 @onready var _reload_bar: TextureProgressBar = $ReloadBar
 
@@ -41,12 +43,14 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_dash_cooldown = maxf(_dash_cooldown - delta, 0.0)
+	if _dash_iframes_left > 0.0:
+		_dash_iframes_left -= delta
+		if _dash_iframes_left <= 0.0:
+			health.invincible = false
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if is_dashing():
 		_dash_left -= delta
 		velocity = _dash_dir * stats.dash_speed
-		if _dash_left <= 0.0:
-			health.invincible = false
 	else:
 		velocity = input * stats.move_speed
 		if Input.is_action_just_pressed("dash") and _dash_cooldown <= 0.0:
@@ -107,12 +111,15 @@ func apply_pickup(pickup: PickupData) -> bool:
 func _start_dash(input: Vector2) -> void:
 	_dash_dir = input if input != Vector2.ZERO else global_position.direction_to(get_global_mouse_position())
 	_dash_left = stats.dash_time
+	_dash_iframes_left = stats.dash_time + stats.dash_iframes_extra
 	_dash_cooldown = stats.dash_time + stats.dash_cooldown
 	health.invincible = true
 	AudioManager.play(&"dash", -3.0)
 
 
 func _update_look() -> void:
+	_anim.play(&"walk" if velocity.length() > 1.0 and not is_dashing() else &"idle")
+	(_body as Sprite2D).flip_h = get_global_mouse_position().x > global_position.x  # the art faces left
 	_hurt_flash = maxf(_hurt_flash - get_process_delta_time(), 0.0)
 	if _hurt_flash > 0.0:
 		_body.modulate = Color(1.0, 0.65, 0.6) if Fx.reduce_flashes else Color(1.0, 0.3, 0.25)

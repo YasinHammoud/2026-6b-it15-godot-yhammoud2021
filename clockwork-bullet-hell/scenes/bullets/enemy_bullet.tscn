@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/bullets/bullet.gd" id="1_bullet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/bullets/enemy_bullet.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bullets/enemy_shot_v2.png" id="2_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
-radius = 3.5
+radius = 3.0
 
 [node name="EnemyBullet" type="Area2D" groups=["enemy_bullets"]]
 collision_layer = 16

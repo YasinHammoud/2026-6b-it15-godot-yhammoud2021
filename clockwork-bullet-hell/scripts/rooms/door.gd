@@ -43,4 +43,4 @@ func _show_opening() -> void:
 
 func _on_trigger_body_entered(body: Node2D) -> void:
 	if is_open and body.is_in_group("player"):
-		entered.emit()
+		entered.emit.call_deferred()  # listeners may change scene or free bodies; not inside a physics callback
