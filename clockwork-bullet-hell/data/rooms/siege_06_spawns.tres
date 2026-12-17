@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/windup_soldier.tscn" id="3_W"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="3_M"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/ballista.tscn" id="3_B"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/aerial_screw.tscn" id="3_AS"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/organ_gun.tscn" id="3_OG"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pavise_automaton.tscn" id="3_PA"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scythed_chariot.tscn" id="3_SC"]
 
 [sub_resource type="Resource" id="Rule_W"]
 script = ExtResource("2_rule")
@@ -22,9 +26,33 @@ script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_B")
 max_per_wave = 1
 
+[sub_resource type="Resource" id="Rule_AS"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_AS")
+weight = 3.0
+max_per_wave = 2
+
+[sub_resource type="Resource" id="Rule_OG"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_OG")
+weight = 1.0
+max_per_wave = 1
+
+[sub_resource type="Resource" id="Rule_PA"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_PA")
+weight = 2.0
+max_per_wave = 2
+
+[sub_resource type="Resource" id="Rule_SC"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_SC")
+weight = 1.0
+max_per_wave = 1
+
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 2
 max_enemies = 4
 waves = 2
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_W"), SubResource("Rule_M"), SubResource("Rule_B")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_W"), SubResource("Rule_M"), SubResource("Rule_B"), SubResource("Rule_AS"), SubResource("Rule_OG"), SubResource("Rule_PA"), SubResource("Rule_SC")])

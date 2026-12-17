@@ -65,8 +65,10 @@ func _check(root: Node, path: String) -> void:
 		_add(WARN, "Its EnemyData isn't a .tres in data/enemies/")
 	if not enemy.is_in_group(&"enemies"):
 		_add(ERROR, "The root isn't in the group `enemies` (bullets, spacing and room counts use it)")
-	if enemy.collision_layer != 4 or enemy.collision_mask != 3:
-		_add(ERROR, "Collision layer must be 3 (enemies, value 4) and mask world + player (value 3)")
+	var attack := Kinds.attack_of_script(enemy.get_script().resource_path)
+	var flies: bool = attack != "" and Kinds.ATTACKS[attack].get("flies", false)
+	if enemy.collision_layer != 4 or enemy.collision_mask != (2 if flies else 3):
+		_add(ERROR, "Collision layer must be 3 (enemies, value 4) and mask %s" % ("player only (value 2): it flies" if flies else "world + player (value 3)"))
 	var shape := enemy.get_node_or_null(^"CollisionShape2D") as CollisionShape2D
 	var radius := 0.0
 	if shape == null or not shape.shape is CircleShape2D:
@@ -77,7 +79,6 @@ func _check(root: Node, path: String) -> void:
 		if enemy.get_node_or_null(node) == null:
 			_add(ERROR, "Missing the %s node" % node)
 	_check_body(enemy, data, radius, path)
-	var attack := Kinds.attack_of_script(enemy.get_script().resource_path)
 	_check_behaviour(enemy, data, attack)
 	_check_attack(data.attack, attack)
 	if Registry.rooms_with(path).is_empty():
@@ -124,6 +125,12 @@ func _check_behaviour(enemy: Node, data: EnemyData, attack: String) -> void:
 		_add(ERROR, "lock_time must be shorter than windup_time")
 	if attack == "mine" and (data.blast_radius <= 0.0 or data.trigger_range <= 0.0):
 		_add(ERROR, "A mine needs blast_radius and trigger_range above 0")
+	if attack == "charge" and (data.charge_speed <= 0.0 or data.charge_time <= 0.0 or data.recover_time < data.charge_time):
+		_add(ERROR, "A charger needs charge_speed and charge_time above 0, and recover_time at least charge_time")
+	if attack == "shield" and (data.shield_arc_degrees <= 0.0 or data.shield_turn_speed <= 0.0):
+		_add(ERROR, "A shield bearer needs shield_arc_degrees and shield_turn_speed above 0")
+	if attack in ["rings", "rows", "shield"] and (data.attack == null or data.attack.repeat_count < 1):
+		_add(ERROR, "attack.repeat_count must be 1 or more")
 	if attack == "mine" and enemy.get(&"wound_texture") == null:
 		_add(WARN, "No wound_texture on the root (shown while it winds up)")
 

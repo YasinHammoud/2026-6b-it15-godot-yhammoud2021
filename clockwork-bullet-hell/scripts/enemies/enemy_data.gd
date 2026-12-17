@@ -57,3 +57,11 @@ enum SizeClass { SMALL, MEDIUM, BIG }
 @export var blast_radius: float = 0.0
 ## Damage taken is multiplied by this during the wind-up.
 @export var windup_damage_multiplier: float = 1.0
+@export_group("Charge and shield")
+## Scythed Chariot: speed and longest time of its straight charge (a wall ends it sooner).
+@export var charge_speed: float = 0.0
+@export var charge_time: float = 0.0
+## Pavise Automaton: player bullets coming in within this arc of the shield are blocked,
+## and the shield turns towards the player this fast (radians per second) while it walks.
+@export var shield_arc_degrees: float = 0.0
+@export var shield_turn_speed: float = 0.0

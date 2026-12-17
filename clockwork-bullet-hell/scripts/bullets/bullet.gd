@@ -101,6 +101,9 @@ func _bounce_or_free(hit: Dictionary) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if body.has_method("blocks_bullet") and body.blocks_bullet(self):
+		queue_free()  # a shield took it (Pavise Automaton): no damage, no winding
+		return
 	if body.has_method("take_hit"):
 		# A target that ignores the hit (e.g. mid-dash) lets the bullet fly on.
 		if not body.take_hit(damage):

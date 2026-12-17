@@ -98,6 +98,12 @@ func get_rect() -> Rect2:
 	return Rect2(global_position, _walls.size)
 
 
+## The floor inside the walls in world space (flying enemies stay in it).
+func floor_rect() -> Rect2:
+	var inner: Rect2 = _walls.inner_rect()
+	return Rect2(global_position + inner.position, inner.size)
+
+
 ## Enemies (and bosses) fighting in this room right now.
 func get_enemies() -> Array[Node]:
 	var alive: Array[Node] = []

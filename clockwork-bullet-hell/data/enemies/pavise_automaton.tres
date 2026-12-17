@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+
+[sub_resource type="Resource" id="Attack_main"]
+script = ExtResource("2_attack")
+bullet_scene = ExtResource("3_bullet")
+patterns = Array[int]([2])
+bullet_speed = 92.0
+fan_count = 5
+fan_spread_degrees = 50.0
+repeat_count = 2
+repeat_interval = 0.5
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Pavise Automaton"
+max_hp = 18
+score = 160
+cogs = 2
+spin_speed = 0.0
+move_speed = 26.0
+keep_distance = 120.0
+strafe = 0.5
+flank_angle_degrees = 20.0
+min_attack_distance = 50.0
+windup_time = 0.6
+recover_time = 0.8
+cooldown = 1.8
+shield_arc_degrees = 110.0
+shield_turn_speed = 2.2
+attack = SubResource("Attack_main")

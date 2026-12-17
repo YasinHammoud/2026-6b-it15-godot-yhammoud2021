@@ -37,3 +37,13 @@ extends Resource
 ## SALVO: single aimed shots in quick succession.
 @export var salvo_shots: int = 5
 @export var salvo_interval: float = 0.15
+@export_group("Repeats and rows")
+## Timed enemies that repeat their attack (Aerial Screw rings, Organ Gun rows, Pavise fans):
+## how many times, and the pause between two (Scythed Chariot: time between blade shots).
+@export var repeat_count: int = 1
+@export var repeat_interval: float = 0.3
+## Organ Gun: parallel bullets per row, their spacing in px, and how far the barrel bank
+## turns between two rows.
+@export var row_bullets: int = 5
+@export var row_spacing: float = 10.0
+@export var row_turn_degrees: float = 20.0

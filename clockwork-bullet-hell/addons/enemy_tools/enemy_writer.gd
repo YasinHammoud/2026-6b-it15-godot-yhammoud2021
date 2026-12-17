@@ -77,6 +77,12 @@ func data_text(id: String, p: Dictionary, size: int, attack: String, move: Strin
 	a.append("fan_spread_degrees = %s" % _num(p.get("spread", 40.0)))
 	if attack == "burst":
 		a.append("salvo_interval = 0.12")
+	var repeats: Dictionary = {"rings": [3, 0.45], "rows": [3, 0.32], "shield": [2, 0.5], "charge": [1, 0.1]}
+	if repeats.has(attack):
+		a.append("repeat_count = %d" % repeats[attack][0])
+		a.append("repeat_interval = %s" % _num(repeats[attack][1]))
+	if attack == "rows":
+		a.append("row_bullets = %d" % count)
 	var r := PackedStringArray(["[resource]", 'script = ExtResource("1_enemy")'])
 	r.append('display_name = "%s"' % String(p.get("name", id.capitalize())).replace("\"", "'"))
 	r.append("size_class = %d" % size)
@@ -93,7 +99,7 @@ func data_text(id: String, p: Dictionary, size: int, attack: String, move: Strin
 				brain[key] = float(p[key])
 	for key: String in brain:
 		r.append("%s = %s" % [key, str(brain[key]) if brain[key] is bool else _num(brain[key])])
-	if attack == "mine":
+	if attack == "mine" or attack == "rings":
 		r.append("needs_line_of_sight = false")
 	if attack == "burst":
 		r.append("min_attack_distance = %s" % _num(roundf(float(brain.get("keep_distance", 100.0)) * 0.5)))
@@ -123,6 +129,15 @@ func _timed_lines(p: Dictionary, attack: String) -> PackedStringArray:
 		"mine":
 			out.append("trigger_range = 80.0")
 			out.append("blast_radius = 56.0")
+		"rows":
+			out.append("lock_time = 0.3")
+		"shield":
+			out.append("shield_arc_degrees = 110.0")
+			out.append("shield_turn_speed = 2.2")
+		"charge":
+			out.append("lock_time = 0.25")
+			out.append("charge_speed = 240.0")
+			out.append("charge_time = 0.75")
 	return out
 
 
@@ -136,7 +151,7 @@ func scene_text(id: String, p: Dictionary, size: int, attack: String, data_path:
 	_res("Resource", data_path, "2_data")
 	_res("Texture2D", sprite, "3_tex")
 	var root := PackedStringArray(['[node name="%s" type="CharacterBody2D" groups=["enemies"]]' % id.to_pascal_case(),
-		"collision_layer = 4", "collision_mask = 3", "motion_mode = 1", 'script = ExtResource("1_enemy")', 'data = ExtResource("2_data")'])
+		"collision_layer = 4", "collision_mask = %d" % (2 if info.get("flies", false) else 3), "motion_mode = 1", 'script = ExtResource("1_enemy")', 'data = ExtResource("2_data")'])
 	var before := PackedStringArray()  # drawn under the Body
 	var after := PackedStringArray()  # drawn over it
 	for node: Array in info.nodes:
@@ -152,6 +167,10 @@ func scene_text(id: String, p: Dictionary, size: int, attack: String, data_path:
 			"blast":
 				before.append('%s\nmodulate = Color(1, 1, 1, 0.4)\nscale = Vector2(1.75, 1.75)\ntexture = ExtResource("%s")' % [head, tex_id])
 				root.append('wound_texture = ExtResource("%s")' % _res("Texture2D", Kinds.ENEMY_ART + "spring_mine_wound.png", "3_wound"))
+			"arrow":
+				before.append('%s\ntexture = ExtResource("%s")\ncentered = false\noffset = Vector2(4, -4)' % [head, tex_id])
+			_:  # barrels, shield: over the body, centred, turned by the script
+				after.append('%s\ntexture = ExtResource("%s")' % [head, tex_id])
 	_res("Script", "res://scripts/components/health.gd", "4_health")
 	_res("Script", "res://scripts/enemies/bullet_emitter.gd", "5_emitter")
 	var nodes := PackedStringArray(["\n".join(root),

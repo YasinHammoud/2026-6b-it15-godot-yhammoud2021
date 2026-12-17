@@ -57,6 +57,18 @@ const ATTACKS := {
 	"mine": {like = "Spring Mine: winds up when you come close, then explodes (no bullets)",
 		script = "res://scripts/enemies/spring_mine.gd", pattern = 0, moves = false, timed = true,
 		nodes = [["BlastRadius", "mine_blast_radius.png", "blast"]], count = 8, windup = 0.8, cooldown = 2.0},
+	"rings": {like = "Aerial Screw: flies over cover (mask player only), hovers, drops slow rings",
+		script = "res://scripts/enemies/aerial_screw.gd", pattern = 0, moves = true, timed = true,
+		flies = true, nodes = [], count = 10, windup = 0.7, cooldown = 2.4},
+	"rows": {like = "Organ Gun: barrels aim, lock, then sweeping rows of parallel bullets",
+		script = "res://scripts/enemies/organ_gun.gd", pattern = 0, moves = true, timed = true,
+		nodes = [["Barrels", "organ_gun_barrels.png", "barrels"]], count = 5, windup = 0.9, cooldown = 2.6},
+	"shield": {like = "Pavise Automaton: shield blocks shots from the front, plants it to fire fans",
+		script = "res://scripts/enemies/pavise_automaton.gd", pattern = 2, moves = true, timed = true,
+		nodes = [["Shield", "pavise_shield.png", "shield"]], count = 5, windup = 0.6, cooldown = 1.8},
+	"charge": {like = "Scythed Chariot: aims an arrow, charges straight, blades shed bullets sideways",
+		script = "res://scripts/enemies/scythed_chariot.gd", pattern = 0, moves = true, timed = true,
+		nodes = [["Arrow", "chariot_arrow.png", "arrow"]], count = 1, windup = 0.8, cooldown = 2.0},
 }
 
 ## Which AttackData field the dock's "count" sets, per BulletEmitter.Pattern.
