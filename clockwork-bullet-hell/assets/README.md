@@ -213,9 +213,12 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `bench.png` | 48x24 | centre | `scenes/hub/workshop_station.tscn` (Bench in `workshop.tscn`) | Watchmaker's bench: crafting tier 2 and 3 watches. |
-| `watch_rack.png` | 36x28 | centre | `workshop.tscn` (Props/Rack) | Rack of watches: pick the one watch for the run. |
-| `codex_lectern.png` | 24x30 | centre | `workshop.tscn` (Props/Lectern) | Lectern with the open codex: every watch, hints and stats. |
+| `bench_v2.png` | 48x32 | centre | `scenes/hub/workshop_station.tscn` (Bench in `workshop.tscn`) | Watchmaker's bench: crafting tier 2 and 3 watches (Claude, Dec 17: velvet mat, watch, vise, lamp). Yasin's `bench.png` kept. |
+| `watch_rack_v2.png` | 36x32 | centre | `workshop.tscn` (Props/Rack) | Glass cabinet with 4 watches: pick the one watch for the run. Yasin's `watch_rack.png` kept. |
+| `codex_lectern_v2.png` | 24x32 | centre | `workshop.tscn` (Props/Lectern) | Lectern with the open codex and a candle: every watch, hints and stats. Yasin's `codex_lectern.png` kept. |
+| `rug.png` | 112x64 | centre | `workshop.tscn` (Decor/Rug, z -6) | Velvet rug with a brass border and gear, centre of the floor. |
+| `wall_clock.png` | 24x28 | centre | `workshop.tscn` (Decor/WallClock, z -4) | Hangs on the top wall. |
+| `wall_shelf.png` | 40x20 | centre | `workshop.tscn` (Decor/WallShelf, WallShelf2 flipped) | Shelf with jars, a gear and a spring on the top wall. Keep wall decor right of x 300: the HUD text covers the left. |
  workshop floor, walls and tower door reuse the room tiles.
 
 ## Boss health bar (`assets/ui/boss_bar/`)
