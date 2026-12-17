@@ -56,15 +56,20 @@ Two bosses per stage (stage 1 gets a third), one picked per run. A boss **never 
 | 1 | The Da Vinci Tank | rolls at you, cannon volleys, telegraphed ram | Turret Ring (Orrery) |
 | 1 | (3rd boss, to pick) | candidates: Mechanical Lion (prowls, shadow-telegraphed pounce, roar ring, chest opens into a bullet bloom) or Self-Propelled Drum (rolls on a track, drum strikes send out shockwave rings) | (to pick) |
 | 2 | The Ornithopter | flies over the room, its shadow shows where it lands; drops bomb lines, wing gusts bend your bullets | Ornithopter Wing (Vitruvian Gyro) |
-| 2 | The Giant Crossbow | huge siege crossbow at one end of the room: giant bolts down lanes, fans of small bolts from both arms | Bowstring (no watch yet) |
+| 2 | The Giant Crossbow | huge siege crossbow at one end of the room: giant bolts down lanes, fans of small bolts from both arms | Bowstring (crossbow gun) |
 | 3 (stretch) | The Mechanical Knight | Da Vinci's robot knight: sword sweeps, a shield blocks shots from the front so you circle it; phase 2 rides the self-propelled cart | Knight's Gauntlet (no watch yet) |
 - The self-propelled cart is the Knight's phase 2, not its own boss: a rolling, ramming boss would repeat the Tank.
 - Each boss is a placed scene, visible in the editor.
 
 ## Stage 2: the Siege Loft (design, Dec 17, not built)
 - **Vibe:** distinct from stage 1 but the same mood (dark, lamp-lit). Leans on Da Vinci's war and flying machine designs, less pure clockwork. Muted terracotta floor, plaster and timber walls, canvas and rope details.
-- **New enemies (3):** Aerial Screw (Da Vinci's helicopter screw: flies over cover, drops slow bullet rings), Organ Gun (multi-barrel gun: fires one row of bullets, then turns to the next), Pavise Automaton (simple shield-bearer that blocks shots from the front, so you flank it; foreshadows the Mechanical Knight but stays simple so the boss keeps its own moves). Glider cut. Stage 1 enemies still mix in.
-- **Bosses:** The Ornithopter and The Giant Crossbow (see the roster).
+- **New enemies (4):** Aerial Screw (Da Vinci's helicopter screw: flies over cover, drops slow bullet rings), Organ Gun (multi-barrel gun: fires one row of bullets, then turns to the next), Pavise Automaton (simple shield-bearer that blocks shots from the front, so you flank it; foreshadows the Mechanical Knight but stays simple so the boss keeps its own moves), Scythed Chariot (small cart, charges in straight lines with spinning blades). Glider cut.
+- **Enemy direction from now on:** bullet-hell shooters first (patterns, rings, rows); keep charging and melee rare so the bosses stay unique.
+- **Stage 1 enemies in stage 2:** only a few, and only ones that fit the siege theme (e.g. Ballista, Steam Mortar).
+- **Bosses:** The Ornithopter and The Giant Crossbow (see the roster). The Bowstring unlocks a **crossbow gun** (a gun, not a watch).
+- **Fittings:** Remontoire (Barrel, the spring winds slowly on its own), Fletched Rounds (Gear Train, shots pierce 1 enemy); boss-only Feather Vane (Ornithopter, shots curve slightly toward enemies) and Tiller Latch (Crossbow, every 6th shot is a heavy bolt). Later: more unique fittings that change how you play, not just numbers.
+- **Hazards:** undecided (Clock Hand, Gear Conveyor, Escapement Gate not planned yet).
+- **Getting there:** the boss lift is a **placeholder** (too close to Enter the Gungeon); it carries HP, watch, fittings and cogs to stage 2 until Yasin finds a better idea.
 
 ## Moving clockwork rooms (prototype built, Dec 2026; kept as is, no gear ring)
 Some rooms are machines: their hazards run on one shared timer, so a room has a pattern you learn, not random noise. This is plain hazard timing, not a music or rhythm system: the game is not built around a beat.

@@ -145,11 +145,18 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 
 ## March 2027: stage 2
 - [ ] Stage 2 with its own room pool
-- [ ] Stage transition after the stage 1 boss (stage 1 → stage 2)
+- [ ] Stage transition after the stage 1 boss (stage 1 → stage 2): lift for now, run state (HP, watch, fittings, cogs) moves into `GameState`
 - [ ] Stage 2 boss: The Ornithopter (flies, shadow landing, bomb lines, gusts)
 - [ ] Stage 2 boss: The Giant Crossbow (bolts down lanes, fans from both arms)
 - [ ] Vitruvian Gyro watch from the Ornithopter Wing
-- [ ] Stage 2 enemy mix and spawn rules
+- [ ] Stage 2 tiles: muted terracotta floor, plaster and timber walls (pixel-art skill)
+- [ ] Stage 2 enemies: Aerial Screw, Organ Gun, Pavise Automaton (simple), Scythed Chariot
+- [ ] Stage 2 enemy mix and spawn rules (only a few stage 1 enemies that fit, e.g. Ballista, Steam Mortar)
+- [ ] Crossbow gun, unlocked by the Bowstring (Giant Crossbow's part)
+- [ ] Stage 2 fittings: Remontoire, Fletched Rounds, boss-only Feather Vane and Tiller Latch
+- [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
+- [ ] Replace the boss lift with a less Gungeon-like way to the next stage (lift is a placeholder)
+- [ ] Later: more unique fittings that change how you play
 - [ ] 5th-6th watch (no watch cap)
 - [ ] Tutorial: a practice room off the workshop hub with signs (move, shoot, dash, reload, watch, E to use) and a dummy target, plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
 
