@@ -13,10 +13,10 @@ and Godot will pick it up. No code or scene changes are needed.
 
 ## Palette (`assets/palette/`)
 
-40 colours. 32 come from Yasin's own PNGs (player, floor, wall, brass gun, bullets), tidied:
+42 colours. 32 come from Yasin's own PNGs (player, floor, wall, brass gun, bullets), tidied:
 near-duplicates merged, two added (`FFFFFF` shine, `D88F72` skin shadow). The "From older art"
 row keeps 6 key colours of the placeholder art (ivory watch faces, umber and iron blacks,
-gunmetal, pewter, velvet purple) plus velvet dark `3D2150` and light `7D4A94` (added Dec 17 for the Wind-up Soldier's coat). Rows: neutrals, brass, wood and floor, brick and cloth, skin,
+gunmetal, pewter, velvet purple) plus velvet dark `3D2150` and light `7D4A94`, moss dark `3C4536` and light `84917A` (added Dec 17 for the enemy art). Rows: neutrals, brass, wood and floor, brick and cloth, skin,
 older art, enemy bullets, player bullets. Each row has 8 slots; the dark dots are free slots to
 grow into (add a colour to the matching row in `palette.gpl` and `palette.hex`).
 - `palette.gpl`: GIMP palette, loads in Aseprite, GIMP, Krita, Pixelorama, LibreSprite.
@@ -96,19 +96,19 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `player/reload_bar_under.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Empty reload bar, shown above the player only while reloading (75% opacity). |
 | `player/reload_bar_fill.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Fill; cropped from the right as the reload progresses. |
 | `guns/brass_pistol.png` | 32x21 | left edge, 4 px from top (the barrel line) | `scenes/guns/gun.tscn` | The start gun (Yasin's art). Draw it pointing **right**, barrel centre 4 px from the top. Shown at **0.75 size** for now (Sprite2D `scale` 0.75, so 24 px long, `offset` (4, -4) so the grip sits 3 px out from the player's centre); redraw it at about 24x16 and set the scale back to 1. The Gun node sits 3 px below the player's centre; the `Muzzle` marker is at x=27 (the right edge). The game flips it when aiming left. A different size needs the Sprite2D `offset` and `Muzzle` moved. |
-| `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Slowly spins in game. |
-| `enemies/spring_hopper.png` | 16x16 | centre | `scenes/enemies/spring_hopper.tscn` (Body) | Small fast chaser. Does not spin. Hitbox radius is 7 px. |
-| `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Slow and tanky. Spins very slowly. Hitbox radius is 13 px. |
-| `enemies/cuckoo_house.png` | 24x24 | centre | `scenes/enemies/cuckoo.tscn` (Body) | Clock house, always shown. Bullets pass through while the bird is hidden. Hitbox radius is 10 px. |
-| `enemies/cuckoo_bird.png` | 12x8 | centre | `scenes/enemies/cuckoo.tscn` (Bird) | Shown only while the bird is out (then it can be hit). Sits 2 px below the house centre, in front of the door. |
-| `enemies/spring_mine.png` | 16x16 | centre | `scenes/enemies/spring_mine.tscn` (Body) | Resting mine. Hitbox radius is 7 px. |
-| `enemies/spring_mine_wound.png` | 16x16 | centre | `scenes/enemies/spring_mine.tscn` (`wound_texture`) | Shown while it winds up before the burst (the sprite also shakes). Make it look tense/dangerous. |
+| `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Brass cog with an ivory face and iron bore, seen from above. Slowly spins in game. |
+| `enemies/spring_hopper.png` | 80x40 (4x2 frames of 20x20) | centre | `scenes/enemies/spring_hopper.tscn` (Body, `Anim`) | Steel dome with one eye on a brass spring. Row 0 idle (bob, blink), row 1 walk (hop: crouch, stretch, air, land). Does not spin. Hitbox radius is 7 px. |
+| `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Iron drum with brass bands and three steam pipes, seen from above. Spins very slowly. Hitbox radius is 13 px. |
+| `enemies/cuckoo_house.png` | 24x24 | centre | `scenes/enemies/cuckoo.tscn` (Body) | Timber-framed clock house with a shingle roof and a clock in the gable, always shown. Bullets pass through while the bird is hidden. Hitbox radius is 10 px. |
+| `enemies/cuckoo_bird.png` | 12x8 | centre | `scenes/enemies/cuckoo.tscn` (Bird) | Brass bird, shown only while it is out (then it can be hit). Sits 2 px below the house centre, in front of the door. |
+| `enemies/spring_mine.png` | 20x20 | centre | `scenes/enemies/spring_mine.tscn` (Body) | Resting mine: iron disc with a brass coil, seen from above. Hitbox radius is 7 px. Also the small-enemy placeholder in the Enemy Tools. |
+| `enemies/spring_mine_wound.png` | 20x20 | centre | `scenes/enemies/spring_mine.tscn` (`wound_texture`) | Shown while it winds up before the burst (the sprite also shakes): brighter, tighter coil and brass spikes. |
 | `enemies/mine_blast_radius.png` | 64x64 | centre | `scenes/enemies/spring_mine.tscn` (BlastRadius) | Circle filling the whole image; scaled to the blast radius and shown (fading in) during the wind-up. |
-| `enemies/ballista.png` | 24x24 | centre | `scenes/enemies/ballista.tscn` (Body) | Draw it pointing **right**; it turns to aim. Hitbox radius is 10 px. |
+| `enemies/ballista.png` | 24x24 | centre | `scenes/enemies/ballista.tscn` (Body) | Oak crossbow on an iron turntable, seen from above. Draw it pointing **right**; it turns to aim. Hitbox radius is 10 px. |
 | `enemies/ballista_aim.png` | 64x2 | left-centre | `scenes/enemies/ballista.tscn` (AimLine) | Telegraph line, stretched along x up to the first wall. Blinks just before the shot. |
 | `enemies/windup_soldier.png` | 96x48 (4x2 frames of 24x24) | centre | `scenes/enemies/windup_soldier.tscn` (Body, `Anim`) | Tin soldier, velvet coat. Row 0 idle, row 1 walk. Squashes a little while winding. Hitbox radius is 7 px. |
-| `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Key on its back, 11 px above the centre (9 on the Tin Beetle), behind the body. Spins slowly, fast while winding. Also used by the Tin Beetle. |
-| `enemies/tin_beetle.png` | 20-24 (small) | centre | `scenes/enemies/tin_beetle.tscn` (Body) | **Not drawn yet** (the scene shows `spring_hopper.png` as a placeholder; set the Body texture once it exists). Clockwork wind-up beetle seen from above, does not spin. Hitbox radius is 7 px; its key sits 9 px above the centre. |
+| `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Brass key on its back, 11 px above the centre (9 on the Tin Beetle), behind the body. Spins slowly, fast while winding. Also used by the Tin Beetle. |
+| `enemies/tin_beetle.png` | 88x44 (4x2 frames of 22x22) | centre | `scenes/enemies/tin_beetle.tscn` (Body, `Anim`) | Moss-green tin beetle, front view, its key behind the shell. Row 0 idle, row 1 walk (legs in two tripods). Does not spin. Hitbox radius is 7 px. |
 | `bullets/ballista_bolt.png` | 26x7 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Shown at half size (Sprite2D `scale` 0.5); same hitbox as the enemy bullet. |
 | `bullets/player_bullet.png` | 15x15 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (blue). Shown at **half size** (Sprite2D `scale` 0.5, so about 7 px); if you draw bullets at their real size, set the scale back to 1. Rotated to face its flight direction. Hitbox radius 2.5 px. |
 | `bullets/player_bullet_charged.png` | 13x13 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Powered-up shot: Gearheart shots, which pierce and deal double damage. Same half-size scale. |
@@ -230,7 +230,7 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 ## Effects (`assets/sprites/effects/`)
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `shadow_small.png` | 14x5 | centre | `Shadow` node in the player and Wind-up Soldier scenes | Drop shadow at the feet. Draw it solid; the node makes it 40% see-through. |
+| `shadow_small.png` | 14x5 | centre | `Shadow` node in the player and enemy scenes | Drop shadow at the feet. Draw it solid; the node makes it 40% see-through. Every enemy has one (scaled up to 1.8x on the big round ones). |
 | `death_puff.png` | 24x24 | centre | `scenes/effects/death_puff.tscn` | Grows and fades when an enemy or boss dies. |
 | `mine_blast.png` | 64x64 | centre | `scenes/effects/mine_blast.tscn` | Spring Mine explosion; grows to the blast radius and fades. |
 | `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Grows and fades when a pickup is collected. |

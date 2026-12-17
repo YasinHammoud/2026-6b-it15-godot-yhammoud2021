@@ -115,7 +115,7 @@ func _start_dash(input: Vector2) -> void:
 
 func _update_look() -> void:
 	_anim.play(&"walk" if velocity.length() > 1.0 and not is_dashing() else &"idle")
-	(_body as Sprite2D).flip_h = get_global_mouse_position().x < global_position.x
+	(_body as Sprite2D).flip_h = get_global_mouse_position().x > global_position.x  # the art faces left
 	_hurt_flash = maxf(_hurt_flash - get_process_delta_time(), 0.0)
 	if _hurt_flash > 0.0:
 		_body.modulate = Color(1.0, 0.65, 0.6) if Fx.reduce_flashes else Color(1.0, 0.3, 0.25)

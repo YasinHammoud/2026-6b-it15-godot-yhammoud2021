@@ -152,11 +152,12 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 
 ## December 2026: graphics upgrade
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker
-- [ ] Yasin judges the style test, then the same treatment for the other 7 enemies (Tin Beetle needs its own art)
+- [x] Yasin liked the style test; all 8 enemies redrawn (Tin Beetle has its own art now), hopper and beetle animated, shadows on every enemy
+- [ ] Floor and wall tiles redrawn in the same style (next)
 - [ ] Juice: hit-flash shader, particles (sparks, steam, cog debris), muzzle flash, warm lighting (CanvasModulate + PointLight2D)
 - [ ] Effects, bullets, pickups, props and bosses redrawn in the same style; then tiles
 - [ ] Player coat is brown on a brown floor: give it a contrasting colour or a lighter rim (Yasin's call, it's his drawing)
-- [ ] Regenerate `assets/palette/palette_swatch.png` with the 2 new velvet colours
+- [ ] Regenerate `assets/palette/palette_swatch.png` with the 4 added colours (velvet dark/light, moss dark/light)
 
 ## April 2027: art pass
 Yasin draws all art; see `assets/README.md` for sizes and names.

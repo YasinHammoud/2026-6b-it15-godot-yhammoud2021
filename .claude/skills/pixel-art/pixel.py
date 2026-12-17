@@ -39,7 +39,9 @@ PALETTE = {
     "d": "732f0c",  # brick / cloth dark
     "r": "894d1d",  # cloth
     "R": "b16425",  # cloth light
-    "g": "596551",  # olive
+    "e": "3c4536",  # moss dark (added 12-17)
+    "g": "596551",  # moss grey
+    "h": "84917a",  # moss light (added 12-17)
     "S": "fab691",  # skin
     "k": "d88f72",  # skin shadow
     "I": "efe3c4",  # ivory
