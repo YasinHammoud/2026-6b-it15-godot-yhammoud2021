@@ -155,10 +155,13 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Crossbow gun, unlocked by the Bowstring (Giant Crossbow's part)
 - [ ] Stage 2 fittings: Remontoire, Fletched Rounds, boss-only Feather Vane and Tiller Latch
 - [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
-- [ ] Replace the boss lift with a less Gungeon-like way to the next stage (lift is a placeholder)
+- [ ] Replace the boss lift with a less Gungeon-like way to the next stage: pick gear stair, pendulum ride or clock hand (GDD Story); gear stair is cheapest
 - [ ] Later: more unique fittings that change how you play
 - [ ] 5th-6th watch (no watch cap)
-- [ ] Tutorial: a practice room off the workshop hub with signs (move, shoot, dash, reload, watch, E to use) and a dummy target, plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
+- [ ] Tutorial as a flashback (GDD Story): the master trains you in his workshop (move, shoot practice automata, dodge his slow test shots, reload, wind and use a watch, E to use), ends with the clock striking and him gone; plays on first launch, replayable from the menu. Plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
+- [ ] Master inventor NPC sprite for the flashback (pixel-art skill)
+- [ ] Story text, a few lines each: opening card, floor title cards (floor name + era), watch and item descriptions, ending
+- [ ] Decide: stage 1 name, stage 3 era (antiquity, medieval Islamic or baroque), the master's role, the ending
 
 ## December 2026: graphics upgrade
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker
