@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/rooms/stage_lift.gd" id="1_lift"]
 [ext_resource type="Texture2D" path="res://assets/sprites/rooms/stage_lift.png" id="2_tex"]
-[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_exit.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_exit_v2.png" id="3_icon"]
 
 [sub_resource type="RectangleShape2D" id="Rect_reach"]
 size = Vector2(32, 32)

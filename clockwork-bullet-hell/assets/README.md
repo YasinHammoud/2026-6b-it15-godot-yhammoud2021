@@ -188,10 +188,10 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
 | File | Size | Pivot | Notes |
 |---|---|---|---|
-| `pocket_bellows.png` | 16x16 | top-left | Shown in the HUD next to the active watch's name, at 32x32 on the watch cards (watch-select and Collectibles) and in the unlock banner. Locked watches show the same icon tinted almost black as a silhouette, so give it a clear outline shape. |
-| `tempo_regulator.png` | 16x16 | top-left | Same. |
-| `gearheart.png` | 16x16 | top-left | Same. |
-| `mainspring_heart.png` | 16x16 | top-left | Same (placeholder: a copy of the Gearheart icon). |
+| `pocket_bellows_v2.png` | 16x16 | top-left | Redrawn Dec 17 (bellows); Yasin's `<name>.png` originals are kept next to each `_v2`. Shown in the HUD next to the active watch's name, at 32x32 on the watch cards (watch-select and Collectibles) and in the unlock banner. Locked watches show the same icon tinted almost black as a silhouette, so give it a clear outline shape. |
+| `tempo_regulator_v2.png` | 16x16 | top-left | Same (brass pocket watch). |
+| `gearheart_v2.png` | 16x16 | top-left | Same (gear with a velvet heart). |
+| `mainspring_heart_v2.png` | 16x16 | top-left | Same (coiled spring in a velvet heart). |
 
 ## Watch spring and boss parts (`assets/ui/`)
 
@@ -235,14 +235,15 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | `cell_current.png` | 12x9 | top-left | The room you are in (bright). |
 | `link_h.png` | 2x3 | top-left | Door link between two rooms side by side. |
 | `link_v.png` | 3x2 | top-left | Door link between two rooms above each other. |
-| `icon_start.png`, `icon_shop.png`, `icon_treasure.png`, `icon_rest.png`, `icon_boss.png` | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. |
-| `icon_exit.png` | 7x7 | top-left | Replaces the boss icon once the boss is dead and the lift is open (set as `map_icon` on `stage_lift.tscn`; placeholder: an up arrow). |
+| `icon_start_v2.png` (flag), `icon_shop_v2.png` (cog), `icon_treasure_v2.png` (chest), `icon_rest_v2.png` (moon), `icon_boss_v2.png` (skull) | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. Redrawn Dec 17; the originals without `_v2` are kept. |
+| `icon_exit_v2.png` | 7x7 | top-left | Replaces the boss icon once the boss is dead and the lift is open (set as `map_icon` on `stage_lift.tscn`; placeholder: an up arrow). |
 
 ## Main menu (`assets/ui/menu/`)
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `panel.png` | 24x24 | 9-slice, 6 px margins | `ui/menu/settings_panel.tscn`, `watch_select_panel.tscn`, `collectibles_panel.tscn` (Frame), `ui/hud/unlock_toast.tscn` | Frame behind the settings, watch-select and Collectibles screens and the unlock banner; stretched, so keep the border within 6 px. The watch cards use the default button theme. |
-| `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background: lamp-lit workshop wall, big dark gears, copper pipes (Claude, Dec 17). The title is a Label; the buttons use the project theme (see "UI theme"). |
+| `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background: lamp-lit workshop wall, big dark gears, copper pipes (Claude, Dec 17). The buttons use the project theme (see "UI theme"). |
+| `title_logo.png` | 222x63 | top-left | `ui/menu/main_menu.tscn` (Title, TextureRect) | Title logo (Claude, Dec 17): brass CLOCKWORK with gear O's over copper BULLET HELL, built from the bitmap font at 4x/3x. Keep the size or move the buttons. |
 
 ## UI theme (`assets/ui/theme/`, `assets/fonts/`)
 
