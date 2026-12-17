@@ -76,8 +76,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Playtest cog income vs shop prices and tune them
 - [ ] More shop stock: random items per run, watches or permanent upgrades for sale
 - [x] Boss reward choice after a boss kill (pick 1 of 2 fittings; the boss part still drops): placed `Props/BossReward` in both boss rooms
-- [ ] Playtest the boss reward: spot under the lift, the treasure pool plus the boss-only Cannon Differential
-- [ ] Approve the watch fittings and boss roster design in `docs/GDD.md`
+- [x] Playtest the boss reward: spot under the lift, the treasure pool plus the boss-only Cannon Differential
+- [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
+- [ ] 3rd stage 1 boss (Yasin wants one more; pick a design, see GDD boss roster)
 - [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
 - [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
 - [x] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)
@@ -86,7 +87,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Dropped: breakable boss pieces (tried on the Tank's cannon, removed: bosses must not get weaker during a fight)
 - [ ] Art: Turret Ring icon (`assets/ui/parts/turret_ring.png`, now a copy of the Crown Wheel)
 - [x] Boss hit flash barely shows (white only ~1 frame per hit in `boss.gd`)
-- [x] Decide: a Spring Mine that blows itself up counts as a kill (score, cogs, drop roll) even if never shot (yes; shots set it off, blast hurts enemies)
+- [x] Decide: a Spring Mine that blows itself up counts as a kill (score, cogs, drop roll) even if never shot (yes)
+- [x] Spring Mine as a tool: its blast also hurts enemies, and shooting it sets it off at once (chain reactions)
 
 ## December 2026: quality of life
 - [x] Press E (`interact`) to take pickups, fit fittings, open sealed cases and chests, buy at shop pedestals and rest at the bench: one `Interactor` on the Player with an "[E] ..." prompt over the nearest thing (the workshop stations and the lift use it too); cogs are still taken by touch
@@ -95,7 +97,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Death and win screen: the Retry button names the restart key (R works the moment the run ends)
 - [x] Pause menu lists the worn watch's fittings and what they do
 - [x] Fitting pickups show their effect under them while you stand on them
-- [ ] Playtest the E pickups: reach (pickups 12 px radius), prompt spots; drops still vanish after 12 s, maybe longer now that taking needs a key press
+- [x] Playtest the E pickups: reach (pickups 12 px radius), prompt spots
+- [x] Cogs get no timer: they only vanish when you leave the room; other pickups keep their 12 s timer (Yasin, Dec 17)
 - [ ] Replace the placeholder `room_clear.wav` chime (made in code as a stand-in)
 - [ ] Interact prompt art (a key icon instead of "[E]" text) in the UI art pass
 - [ ] The HUD controls hint is getting long (now with "use"): maybe show it only in the first rooms, or move it to the controls screen
@@ -121,11 +124,11 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Weapon sprites for every gun (art)
 
 ## February-March 2027: moving clockwork rooms (design in `docs/GDD.md`)
-- [ ] Approve the moving rooms design (hazard list, shared hazard timer; no music or rhythm system)
+- [x] Moving rooms design: keep the clock rooms as they are now with random layouts; no gear ring (Yasin, Dec 17)
 - [x] `TowerClock` autoload: shared hazard timer (fixed steps), pauses with the game
 - [x] First 2 hazards as placed scenes under a room's `Hazards` node: Steam Vent, Pendulum (1-step telegraph, hurt player and enemies)
 - [x] Playtest the clock rooms (06 Pendulum Hall, 12 Pendulum Corridor, 13 Steam Lane, Guarded Vault treasure room): timer speed, telegraph readability, damage to enemies
-- [ ] Pendulum readability in open spaces: the blade swings all the time but only hurts near the bottom (in corridors it now hurts whenever it is inside the corridor, `active_beats` 0.6)
+- [x] (Yasin: fine as it is) Pendulum readability in open spaces: the blade swings all the time but only hurts near the bottom (in corridors it now hurts whenever it is inside the corridor, `active_beats` 0.6)
 - [ ] Hazard sound cues (warn tick, steam hiss, blade swish) through `AudioManager`
 - [ ] Hazards in the test arena (a placed vent and pendulum, or a dev pick)
 - [ ] Clock Hand and Gear Conveyor
@@ -207,5 +210,5 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Stage 3
 - [ ] The Mechanical Knight (stage 3 boss, rides the self-propelled cart in phase 2)
 - [ ] Extra bosses beyond the GDD
-- [ ] (optional) Gear ring: 4 rooms around a hub that rotate one step per lever/clear, minimap rotates too (see GDD). With random floors it would be a 3x3 block the generator reserves first (hub in the middle, ring cells around it) and grows the rest from; the ring rooms need doors on the hub side plus one outward
+- [ ] (dropped Dec 17, Yasin: no moving rooms) Gear ring: 4 rooms around a hub that rotate one step per lever/clear, minimap rotates too (see GDD). With random floors it would be a 3x3 block the generator reserves first (hub in the middle, ring cells around it) and grows the rest from; the ring rooms need doors on the hub side plus one outward
 - [ ] (maybe) Hazard timer follows the music, only if the game ever leans on rhythm

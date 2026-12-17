@@ -49,18 +49,19 @@ The run's one watch has slots for **fittings**: small clock pieces found during 
   | Cannon Differential | Gear Train | every 4th shot splits into 3 | boss reward only |
 
 ## Boss roster: Da Vinci inventions (design, not built yet)
-Two bosses per stage, one picked per run. A boss **never gets weaker during the fight**: no breakable pieces and no lost attacks, each phase is harder than the last. All rewards come from the kill: every boss drops its **boss part** (for Gold crafting) and a pick of 1 of 2 fittings.
+Two bosses per stage (stage 1 gets a third), one picked per run. A boss **never gets weaker during the fight**: no breakable pieces and no lost attacks, each phase is harder than the last. All rewards come from the kill: every boss drops its **boss part** (for Gold crafting) and a pick of 1 of 2 fittings.
 | Stage | Boss | Fight | Boss part |
 |---|---|---|---|
 | 1 | The Mainspring | sways, spins, rings and spirals | Coiled Mainspring (Mainspring Heart) |
 | 1 | The Da Vinci Tank | rolls at you, cannon volleys, telegraphed ram | Turret Ring (Orrery) |
+| 1 | (3rd boss, to pick) | candidates: Mechanical Lion (prowls, shadow-telegraphed pounce, roar ring, chest opens into a bullet bloom) or Self-Propelled Drum (rolls on a track, drum strikes send out shockwave rings) | (to pick) |
 | 2 | The Ornithopter | flies over the room, its shadow shows where it lands; drops bomb lines, wing gusts bend your bullets | Ornithopter Wing (Vitruvian Gyro) |
 | 2 | The Giant Crossbow | huge siege crossbow at one end of the room: giant bolts down lanes, fans of small bolts from both arms | Bowstring (no watch yet) |
 | 3 (stretch) | The Mechanical Knight | Da Vinci's robot knight: sword sweeps, a shield blocks shots from the front so you circle it; phase 2 rides the self-propelled cart | Knight's Gauntlet (no watch yet) |
 - The self-propelled cart is the Knight's phase 2, not its own boss: a rolling, ramming boss would repeat the Tank.
 - Each boss is a placed scene, visible in the editor.
 
-## Moving clockwork rooms (prototype built, Dec 2026)
+## Moving clockwork rooms (prototype built, Dec 2026; kept as is, no gear ring)
 Some rooms are machines: their hazards run on one shared timer, so a room has a pattern you learn, not random noise. This is plain hazard timing, not a music or rhythm system: the game is not built around a beat.
 - **Hazard timer:** one `TowerClock` autoload counts fixed steps (0.6 s each; the code calls them beats). It pauses with the game and restarts with a short calm lead-in when a room starts. Every hazard acts every `every_n_beats` steps, shifted by `beat_offset`, so two pendulums can swing in turn.
 - **Telegraph rule:** every hazard warns exactly 1 step before it hurts (rattle, glow, steam puff, sound). Same warning length everywhere, so players learn it once.
@@ -79,7 +80,7 @@ Some rooms are machines: their hazards run on one shared timer, so a room has a 
 - **Enemy pathfinding:** hazards are not under `Obstacles`, so the baked nav floor ignores them. `EnemyBrain` asks the room "is this spot dangerous in the next step?" and steps aside, like its bullet dodge. A gate's doorway is cut out of the main bake and gets its own small nav region that turns on only while the gate is open. The conveyor just adds a push.
 - **Where:** stage 1 has 2 or 3 clock rooms with one gentle hazard each; stage 2 leans on them (its theme).
 - **Watches and unlocks:** no new currency, recipe or crafting step. Clock rooms only feed the existing systems: sealed folio cases can sit behind a gate or pendulum, and one challenge ("clear 3 clock rooms without a hazard hit") can be a tier 1 recipe or a tier 3 hard challenge. Open idea, not decided: the Stopwatch also stops the hazard timer.
-- **Gear ring (optional, not planned):** part of a floor is a ring of 4 rooms around a hub room. Pulling a lever or clearing a room turns the ring one step, so different rooms line up with the hub's doors; the minimap turns with it, so you can still plan a route. Risks: the doors must line up after every turn, and the ring must never cut you off from the boss.
+- **Gear ring (dropped Dec 17):** part of a floor is a ring of 4 rooms around a hub room. Pulling a lever or clearing a room turns the ring one step, so different rooms line up with the hub's doors; the minimap turns with it, so you can still plan a route. Risks: the doors must line up after every turn, and the ring must never cut you off from the boss.
 
 ## Player
 Move (WASD), aim (mouse), shoot, dodge roll with brief invincibility, use watch ability. One starting gun, a few gun pickups per run.
