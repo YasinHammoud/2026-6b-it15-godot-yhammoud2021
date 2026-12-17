@@ -90,7 +90,7 @@ func _buy(player: Player) -> void:
 		if not player.fittings.can_fit(_fitting):
 			_name_label.text = "Needs a Silver watch"
 			return
-		if player.fittings.get_fitting(_fitting.slot) == _fitting:
+		if player.fittings.has(_fitting):
 			_name_label.text = "Already fitted"
 			return
 		_drop(player.fittings.fit(_fitting))

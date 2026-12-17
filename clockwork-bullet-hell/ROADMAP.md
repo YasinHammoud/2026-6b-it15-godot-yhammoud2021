@@ -80,6 +80,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [ ] 3rd stage 1 boss (Yasin wants one more; pick a design, see GDD boss roster)
 - [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
+- [x] More fittings on better watches: Brass 2, Silver 3, Gold 4 (2nd Gear Train), counts in `data/fittings/slot_table.tres`; a fitting is held once at most
+- [ ] Playtest Gold's 4 fittings; if runs fill up too easily, find fewer fittings per run and make them more unique
+- [ ] HUD and pause list show Gold's 2nd Gear Train fitting (`FittingSlots.fittings_in()`)
 - [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
 - [x] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)
 - [x] Fittings 5-6: Windlass Ratchet (Barrel, 30% wind kept) and Cannon Differential (Gear Train, every 4th shot splits into 3), in the treasure/shop/test arena pools for now

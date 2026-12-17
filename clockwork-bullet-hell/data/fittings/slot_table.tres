@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="FittingSlotTable" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_slot_table.gd" id="1_table"]
+
+[resource]
+script = ExtResource("1_table")
+brass = PackedInt32Array(1, 1, 0)
+silver = PackedInt32Array(1, 1, 1)
+gold = PackedInt32Array(1, 1, 2)

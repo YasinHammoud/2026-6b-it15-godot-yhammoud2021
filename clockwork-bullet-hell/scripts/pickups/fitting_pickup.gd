@@ -47,6 +47,9 @@ func interact(player: Player) -> void:
 	if not player.fittings.can_fit(fitting):
 		player.fittings.fit(fitting)  # refused: the HUD says why
 		return
+	if player.fittings.has(fitting):
+		_name.text = "Already fitted"
+		return
 	var old: FittingData = player.fittings.fit(fitting)
 	AudioManager.play(&"pickup")
 	Fx.spawn(self, Fx.PICKUP_FLASH, global_position)

@@ -34,8 +34,14 @@ Stronger watches need more pieces. Hints are cryptic and clockwork-flavoured, ne
 
 ## Watch fittings (in-run mods, design, not built yet)
 The run's one watch has slots for **fittings**: small clock pieces found during a run that change it. Fittings are **lost when the run ends**. They are not **boss parts**: boss parts are kept forever in the parts drawer and are only used to craft Gold watches at the bench. Fittings never go in a recipe.
-- **Slots:** Balance (changes the ability), Barrel (changes the winding), Gear Train (changes your shots). Brass watches open 2 slots (Balance, Barrel); Silver and Gold open all 3, so a higher tier is also worth crafting for its slots.
-- One fitting per slot. Picking one up for a full slot swaps it; the old one drops on the floor.
+- **Slots:** Balance (changes the ability), Barrel (changes the winding), Gear Train (changes your shots). Better watches hold more fittings, so a higher tier is also worth crafting for its synergies:
+  | Tier | Fittings | Slots |
+  |---|---|---|
+  | Brass | 2 | Balance, Barrel |
+  | Silver | 3 | Balance, Barrel, Gear Train |
+  | Gold | 4 | Balance, Barrel, 2x Gear Train |
+  Why Gold gets 4, not 5, and why the extra slot is Gear Train: Gold already has the strongest ability and the hardest recipe, so a 2nd Balance (stacking ability strength) would snowball. Gear Train has the most fittings (4 by stage 2) and the best combos (split + bounce + pierce + curve). The counts are one tweakable file (`data/fittings/slot_table.tres`). If Gold runs fill up too easily, find fewer fittings per run and make each more unique instead of cutting slots.
+- A fitting is held once at most (a 2nd copy can't be fitted). Picking one up for a full slot swaps out the oldest fitting there; it drops on the floor.
 - **Where from:** treasure rooms (pick 1 of 2), the shop (cogs), a boss kill (pick 1 of 2, the boss reward choice; some fittings only come from here).
 - Fittings must work on every watch, so they change shared numbers (ability `strength`, wind, bullets), never one watch's own code.
 - **Starting six** (one 16x16 icon each, plus slot frames on the wristwatch HUD):
