@@ -205,7 +205,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `grasshopper_lever.png`, `strike_hammer.png`, `fusee.png`, `crown_wheel.png`, `windlass_ratchet.png`, `cannon_differential.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Placeholders are simple generated shapes. |
+| `<name>_icon.png` / `<name>.png` for `grasshopper_lever`, `strike_hammer`, `fusee`, `crown_wheel`, `windlass_ratchet`, `cannon_differential` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Redrawn Dec 17 as `<name>_icon.png` (what the .tres uses); Yasin's originals `<name>.png` are kept. |
 | `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
 | `slot_closed.png` | 16x16 | top-left | same | The Gear Train slot on a Brass watch (closed). |
 
@@ -259,7 +259,7 @@ Every menu and panel is styled by one Theme, `ui/theme/clockwork_theme.tres`, se
 | `arrow_down.png` | 7x5 | - | OptionButton arrow. |
 | `bar_under.png`, `bar_fill.png` | 12x8 | 3 | Generic ProgressBar. |
 
-Font: `assets/fonts/PixelifySans.ttf` (SIL Open Font License, `PixelifySans_OFL.txt`), imported without antialiasing; default size 10, buttons 12. To swap it, set `default_font` in the theme.
+Font: `assets/fonts/clockwork_font.png`, a hand-drawn bitmap font (Dec 17). 16 x 6 grid of 6x10 cells, ASCII 32-126 in order (space top-left), white 5x7 glyphs with a 1 px gap and 2 px descenders. Imported as `font_data_image` with integer scaling, so use font sizes 10, 20, 30... for crisp text. Redraw it in Pixil keeping the grid, or swap `default_font` in the theme.
 
 ## Effects (`assets/sprites/effects/`)
 | File | Size | Pivot | Used by | Notes |
