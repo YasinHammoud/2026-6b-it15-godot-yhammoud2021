@@ -27,6 +27,8 @@ Columns: 8
 137  77  29	Brick dark
 177 100  37	Brick
  89 101  81	Moss grey
+ 60  69  54	Moss dark (added)
+132 145 122	Moss light (added)
 # Skin
 250 182 145	Skin
 216 143 114	Skin shadow (added)
@@ -37,6 +39,8 @@ Columns: 8
  56  56  63	Gunmetal
 160 152 142	Pewter
  90  50 110	Velvet purple
+ 61  33  80	Velvet dark (added)
+125  74 148	Velvet light (added)
 # Enemy bullets (reserved)
 177   0   0	Enemy bullet rim
 255   0   0	Enemy bullet red

@@ -38,7 +38,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Decide if the boss door should stay locked until every fight room is cleared
 - [x] Boss kill opens the boss room and a lift (`stage_lift.tscn`) instead of ending the run; skipped rooms can still be explored, riding the lift wins (later: next stage)
 - [x] Playtest the boss exit: lift spot in both boss rooms, should dying after the boss still count as a death (banks half the cogs)?
-- [ ] Art: stage lift (`assets/sprites/rooms/stage_lift.png`) and minimap exit icon (`icon_exit.png`)
+- [x] Art: stage lift (Dec 17)
+- [ ] Art: minimap exit icon (`icon_exit.png`)
 - [x] Playtest the 4 newer enemies (Cuckoo, Spring Mine, Ballista, Wind-up Soldier) and tune their `.tres`
 - [x] Room Tools: Rooms dock to create, place and check rooms (doors, cover, spawn areas, nav) plus a floor plan check, headless commands and the room-maker skill
 - [x] Try the Rooms dock in the editor and playtest room 10 (gear yard)
@@ -46,6 +47,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Try the dock's "Build in open room" part in the editor (wall pieces are painted from the tile sheet now)
 - [ ] Use the dock to add rooms for door combinations with few rooms (e.g. one or two doors) so floors repeat less
 - [x] Enemy Tools: Enemies dock (presets from existing movement and attack behaviours, live preview), enemy checker, headless create/check, enemy-maker skill, auto-registration in room spawns and the test arena
+- [x] Claude skills: pixel-art (palette rule, style, sheets, art checker), floor-maker, room-maker and enemy-maker extended (hazards, design rules, animation)
 - [x] Enemies dock: picking an attack doesn't reset Count/Wind-up/Cooldown (a popout or sniper made in the dock gets a 5-bullet fan and soldier timings), and switching back from popout/mine leaves Movement on stationary; Rooms dock still labels the pillar 24x24
 - [x] Try the Enemies dock in the editor and playtest the Tin Beetle (rooms 03, 06, 09, 10 and the test arena); tune `data/enemies/tin_beetle.tres`
 - [ ] Draw `assets/sprites/enemies/tin_beetle.png` (small, 20-24 px); the hopper, mine and soldier placeholders are 16 px, below the small range (the enemy checker warns)
@@ -137,7 +139,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Treasure room variant with the chest behind hazards (`treasure_gauntlet.tscn`, "Guarded Vault")
 - [ ] Room checker: check that props (chest, fitting offer) are reachable, not only doors and spawn areas
 - [ ] Clock-room challenge used in a watch recipe
-- [ ] Hazard art spec in `assets/README.md`, then hazard sprites in the April art pass (the prototype reuses mine, puff, cog and bolt PNGs; the vent grate looks like the mine's blast circle)
+- [x] Hazard art spec in `assets/README.md` and hazard sprites (pendulum pivot/rod/blade, steam vent grate and puff, Dec 17)
 
 ## March 2027: stage 2
 - [ ] Stage 2 with its own room pool
@@ -148,6 +150,26 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Stage 2 enemy mix and spawn rules
 - [ ] 5th-6th watch (GDD: 4-6 watches)
 - [ ] Tutorial: a practice room off the workshop hub with signs (move, shoot, dash, reload, watch, E to use) and a dummy target, plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring, first boss piece); remembered in the save file
+
+## December 2026: graphics upgrade
+- [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker
+- [x] Yasin liked the style test; all 8 enemies redrawn (Tin Beetle has its own art now), hopper and beetle animated, shadows on every enemy
+- [x] Floor and wall tiles redrawn in the same style (dark oak floor, stone walls, brass pipe and cap inlay; old sheet kept as `tiles_sheet_old.png`)
+- [x] Doors, chest, rest bench, shop pedestal, shopkeeper, stage lift, sealed case, hazards and a new start gun (brass wheel-lock, Yasin's pistol kept) redrawn Dec 17
+- [x] Bosses redrawn (Mainspring, Da Vinci Tank hull, cannons, ram warning) with shadows; steam seen from above
+- [x] Clean-rotation shader on every rotating sprite (fewer jaggies while spinning)
+- [x] UI theme for every menu (copper pipe panels, brass buttons, tabs, sliders, check boxes, pixel font), menu background, boss bar, minimap cells, fitting slot frames
+- [x] Own bitmap font (readable when small, wider spacing) and redrawn fitting icons
+- [x] Redrawn minimap icons, watch icons and a title logo
+- [ ] UI: wristwatch HUD left as is for now (Yasin: not too much on the watch yet); minimap icons, fitting icons, watch icons, title logo art
+- [ ] Rare floor tiles (F5-F8) are off (`RARE_CHANCE` 0, Yasin: the gear and grate read like pickups); redesign them as flat, floor-coloured marks before turning them back on
+- [x] Pickups, bullets (new files, Yasin's kept), effects and watch bursts redrawn (Dec 17)
+- [ ] Fitting icons, shield ring around the player, reload bar
+- [ ] Juice: muzzle flash, hit sparks, screen-space warm lighting
+- [ ] Juice: hit-flash shader, particles (sparks, steam, cog debris), muzzle flash, warm lighting (CanvasModulate + PointLight2D)
+- [ ] Effects, bullets, pickups, props and bosses redrawn in the same style; then tiles
+- [ ] Player coat is brown on a brown floor: give it a contrasting colour or a lighter rim (Yasin's call, it's his drawing)
+- [ ] Regenerate `assets/palette/palette_swatch.png` with the 4 added colours (velvet dark/light, moss dark/light)
 
 ## April 2027: art pass
 Yasin draws all art; see `assets/README.md` for sizes and names.

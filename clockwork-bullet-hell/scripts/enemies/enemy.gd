@@ -13,6 +13,8 @@ var _brain: EnemyBrain
 @onready var health: Health = $Health
 @onready var emitter: BulletEmitter = $BulletEmitter
 @onready var _body: Node2D = $Body
+## Optional: plays "walk" while moving and "idle" otherwise (frames of the Body sprite sheet).
+@onready var _anim: AnimationPlayer = get_node_or_null(^"Anim")
 
 
 func _ready() -> void:
@@ -48,6 +50,11 @@ func _process(delta: float) -> void:
 	_body.rotation += delta * data.spin_speed * TimeWarp.enemy_scale()
 	_flash = maxf(_flash - delta, 0.0)
 	_body.modulate = Fx.hit_flash_color() if _flash > 0.0 else Color.WHITE
+	if _anim:
+		_anim.speed_scale = TimeWarp.enemy_scale()
+		_anim.play(&"walk" if velocity.length() > 5.0 else &"idle")
+		if absf(velocity.x) > 5.0 and _body is Sprite2D:
+			(_body as Sprite2D).flip_h = velocity.x < 0.0
 
 
 ## Called by player bullets. Returns false if the hit was ignored.

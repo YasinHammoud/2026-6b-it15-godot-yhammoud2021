@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bf5ogqot61pj3" path="res://scripts/watches/watch_data.gd" id="1_watch"]
 [ext_resource type="PackedScene" path="res://scenes/watches/pocket_bellows_blast.tscn" id="2_blast"]
-[ext_resource type="Texture2D" uid="uid://cgfm0yordsvwk" path="res://assets/ui/watches/pocket_bellows.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/watches/pocket_bellows_v2.png" id="3_icon"]
 [ext_resource type="Texture2D" uid="uid://cgf63hdcd66kc" path="res://assets/ui/wristwatch/pocket_bellows/face.png" id="10_face"]
 [ext_resource type="Texture2D" uid="uid://leciabxgk36p" path="res://assets/ui/wristwatch/pocket_bellows/tick_lit.png" id="11_tick_lit"]
 [ext_resource type="Texture2D" uid="uid://c255oc4c2nofj" path="res://assets/ui/wristwatch/pocket_bellows/tick_dim.png" id="12_tick_dim"]

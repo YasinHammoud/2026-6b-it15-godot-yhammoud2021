@@ -13,10 +13,10 @@ and Godot will pick it up. No code or scene changes are needed.
 
 ## Palette (`assets/palette/`)
 
-38 colours. 32 come from Yasin's own PNGs (player, floor, wall, brass gun, bullets), tidied:
+42 colours. 32 come from Yasin's own PNGs (player, floor, wall, brass gun, bullets), tidied:
 near-duplicates merged, two added (`FFFFFF` shine, `D88F72` skin shadow). The "From older art"
 row keeps 6 key colours of the placeholder art (ivory watch faces, umber and iron blacks,
-gunmetal, pewter, velvet purple). Rows: neutrals, brass, wood and floor, brick and cloth, skin,
+gunmetal, pewter, velvet purple) plus velvet dark `3D2150` and light `7D4A94`, moss dark `3C4536` and light `84917A` (added Dec 17 for the enemy art). Rows: neutrals, brass, wood and floor, brick and cloth, skin,
 older art, enemy bullets, player bullets. Each row has 8 slots; the dark dots are free slots to
 grow into (add a colour to the matching row in `palette.gpl` and `palette.hex`).
 - `palette.gpl`: GIMP palette, loads in Aseprite, GIMP, Krita, Pixelorama, LibreSprite.
@@ -67,72 +67,97 @@ fit in a room. Paint over the tinted slots; leave spare slots empty.
 
 Rooms use it now: `scenes/rooms/room_tileset.tres` points at `tiles_sheet.png`, and every room,
 inner wall, pillar and cover wall is painted from it (`scripts/rooms/room_tiles.gd` names the slots).
-The `tiles_sheet.png` in the repo is a **placeholder** made from the scale-test floor and wall tiles;
-draw over it (or replace the file) keeping the slot layout and the game picks it up as is.
+The `tiles_sheet.png` in the repo is Claude's Dec 17 version: dark oak planks (rare: crack, floor grate,
+brass gear inlay, oil stain), warm stone block walls (face 2 cracked, face 3 mossy) with a brass pipe and a
+rust-red valve along the foot, and dark stone wall caps with a brass inlay line. The older placeholder made
+from the scale-test tiles is kept as `tiles_sheet_old.png` (not used). Draw over `tiles_sheet.png` (or
+replace the file) keeping the slot layout and the game picks it up as is.
 Slots, left to right as listed above. The ENDs and face ends are named after the side of the run they
 finish: END left is the left end of a horizontal run (the gap is to its left), END down the bottom
-end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles
-cover about 3.5% of the floor. Pillars are 2x2 tiles (cap row + BASE row), cover walls one row of caps.
+end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles are switched off for now (`RARE_CHANCE` 0 in `room_tiles.gd`). Pillars are 2x2 tiles (cap row + BASE row), cover walls one row of caps.
 
 ## Scale test (`assets/sprites/scale_test/`)
 
 Only used by `scenes/dev/scale_test.tscn`: `player.png` (32x32 canvas, figure 16x26),
 `floor_tile.png` and `wall_tile.png` (16x16), Yasin's first versions.
 
+## Animations (sprite sheets)
+
+An animated thing is **one PNG sheet**: each row is an animation, each column a frame, no gaps, every frame the canvas size from the table above. Row 0 = idle, row 1 = walk (later: shoot, hurt, death). 4 frames per row for now.
+- To swap art: draw the sheet in Pixil with the same frame size and layout and overwrite the PNG.
+- More or fewer frames: change `hframes`/`vframes` on the `Body` Sprite2D and the keys in the `Anim` AnimationPlayer (Animation panel).
+- Timing lives in the `Anim` node: idle 0.3 s per frame, walk 0.12-0.14 s.
+
 ## Sprites (`assets/sprites/`)
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `player/player.png` | 32x32 (figure 16x26) | centre | `scenes/player/player.tscn` (Body) | Temporary character from the scale test (copy of `scale_test/player.png`). Does not rotate. Hitbox stays a 6 px radius circle at the centre; the reload bar sits above the head. |
+| `player/player_sheet.png` | 128x64 (4x2 frames of 32x32) | centre | `scenes/player/player.tscn` (Body, `Anim`) | Row 0 idle (4 frames), row 1 walk (4 frames). Made from `player.png` by moving the body and legs; redraw the frames to improve them. Flips toward the mouse. Hitbox stays a 6 px radius circle at the centre; the reload bar sits above the head. |
+| `player/player.png` | 32x32 (figure 16x26) | centre | (source for the sheet) | Yasin's temporary character from the scale test. Not used by the game any more. |
 | `player/shield.png` | 24x24 | centre | `scenes/player/player.tscn` (Shield) | Ring around the player while a Brass Shield is active. |
 | `player/reload_bar_under.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Empty reload bar, shown above the player only while reloading (75% opacity). |
 | `player/reload_bar_fill.png` | 16x3 | top-left | `scenes/player/player.tscn` (ReloadBar) | Fill; cropped from the right as the reload progresses. |
-| `guns/brass_pistol.png` | 32x21 | left edge, 4 px from top (the barrel line) | `scenes/guns/gun.tscn` | The start gun (Yasin's art). Draw it pointing **right**, barrel centre 4 px from the top. Shown at **0.75 size** for now (Sprite2D `scale` 0.75, so 24 px long, `offset` (4, -4) so the grip sits 3 px out from the player's centre); redraw it at about 24x16 and set the scale back to 1. The Gun node sits 3 px below the player's centre; the `Muzzle` marker is at x=27 (the right edge). The game flips it when aiming left. A different size needs the Sprite2D `offset` and `Muzzle` moved. |
-| `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Slowly spins in game. |
-| `enemies/spring_hopper.png` | 16x16 | centre | `scenes/enemies/spring_hopper.tscn` (Body) | Small fast chaser. Does not spin. Hitbox radius is 7 px. |
-| `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Slow and tanky. Spins very slowly. Hitbox radius is 13 px. |
-| `enemies/cuckoo_house.png` | 24x24 | centre | `scenes/enemies/cuckoo.tscn` (Body) | Clock house, always shown. Bullets pass through while the bird is hidden. Hitbox radius is 10 px. |
-| `enemies/cuckoo_bird.png` | 12x8 | centre | `scenes/enemies/cuckoo.tscn` (Bird) | Shown only while the bird is out (then it can be hit). Sits 2 px below the house centre, in front of the door. |
-| `enemies/spring_mine.png` | 16x16 | centre | `scenes/enemies/spring_mine.tscn` (Body) | Resting mine. Hitbox radius is 7 px. |
-| `enemies/spring_mine_wound.png` | 16x16 | centre | `scenes/enemies/spring_mine.tscn` (`wound_texture`) | Shown while it winds up before the burst (the sprite also shakes). Make it look tense/dangerous. |
+| `guns/brass_wheellock.png` | 24x16 | top-left (`centered` off), barrel centre 4 px from the top | `scenes/guns/gun.tscn` | Start gun (Claude, Dec 17): a brass wheel-lock pistol with an oak grip and a small gear lock. Pointing **right**, grip at the left. Shown at scale 1 with `offset` (3, -4); the `Muzzle` marker is at x=27 (the right edge). The game flips it when aiming left. |
+| `guns/brass_pistol.png` | 32x21 | left edge, 4 px from top | (not used any more) | Yasin's start gun drawing, kept. To use it again: point `scenes/guns/gun.tscn` back at it with Sprite2D `scale` 0.75 and `offset` (4, -4).
+| `enemies/cog_turret.png` | 32x32 | centre | `scenes/enemies/cog_turret.tscn` (Body) | Brass cog with an ivory face and iron bore, seen from above. Slowly spins in game. |
+| `enemies/spring_hopper.png` | 80x40 (4x2 frames of 20x20) | centre | `scenes/enemies/spring_hopper.tscn` (Body, `Anim`) | Steel dome with one eye on a brass spring. Row 0 idle (bob, blink), row 1 walk (hop: crouch, stretch, air, land). Does not spin. Hitbox radius is 7 px. |
+| `enemies/steam_mortar.png` | 28x28 | centre | `scenes/enemies/steam_mortar.tscn` (Body) | Iron drum with brass bands and three steam pipes, seen from above. Spins very slowly. Hitbox radius is 13 px. |
+| `enemies/cuckoo_house.png` | 24x24 | centre | `scenes/enemies/cuckoo.tscn` (Body) | Timber-framed clock house with a shingle roof and a clock in the gable, always shown. Bullets pass through while the bird is hidden. Hitbox radius is 10 px. |
+| `enemies/cuckoo_bird.png` | 12x8 | centre | `scenes/enemies/cuckoo.tscn` (Bird) | Brass bird, shown only while it is out (then it can be hit). Sits 2 px below the house centre, in front of the door. |
+| `enemies/spring_mine.png` | 20x20 | centre | `scenes/enemies/spring_mine.tscn` (Body) | Resting mine: iron disc with a brass coil, seen from above. Hitbox radius is 7 px. Also the small-enemy placeholder in the Enemy Tools. |
+| `enemies/spring_mine_wound.png` | 20x20 | centre | `scenes/enemies/spring_mine.tscn` (`wound_texture`) | Shown while it winds up before the burst (the sprite also shakes): brighter, tighter coil and brass spikes. |
 | `enemies/mine_blast_radius.png` | 64x64 | centre | `scenes/enemies/spring_mine.tscn` (BlastRadius) | Circle filling the whole image; scaled to the blast radius and shown (fading in) during the wind-up. |
-| `enemies/ballista.png` | 24x24 | centre | `scenes/enemies/ballista.tscn` (Body) | Draw it pointing **right**; it turns to aim. Hitbox radius is 10 px. |
+| `enemies/ballista.png` | 24x24 | centre | `scenes/enemies/ballista.tscn` (Body) | Oak crossbow on an iron turntable, seen from above. Draw it pointing **right**; it turns to aim. Hitbox radius is 10 px. |
 | `enemies/ballista_aim.png` | 64x2 | left-centre | `scenes/enemies/ballista.tscn` (AimLine) | Telegraph line, stretched along x up to the first wall. Blinks just before the shot. |
-| `enemies/windup_soldier.png` | 16x16 | centre | `scenes/enemies/windup_soldier.tscn` (Body) | Tin soldier. Squashes a little while winding. Hitbox radius is 7 px. |
-| `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Key on its back, 9 px above the centre. Spins slowly, fast while winding. Also used by the Tin Beetle. |
-| `enemies/tin_beetle.png` | 20-24 (small) | centre | `scenes/enemies/tin_beetle.tscn` (Body) | **Not drawn yet** (the scene shows `spring_hopper.png` as a placeholder; set the Body texture once it exists). Clockwork wind-up beetle seen from above, does not spin. Hitbox radius is 7 px; its key sits 9 px above the centre. |
-| `bullets/ballista_bolt.png` | 26x7 | centre | `scenes/bullets/ballista_bolt.tscn` | Ballista bolt, pointing right. Shown at half size (Sprite2D `scale` 0.5); same hitbox as the enemy bullet. |
-| `bullets/player_bullet.png` | 15x15 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (blue). Shown at **half size** (Sprite2D `scale` 0.5, so about 7 px); if you draw bullets at their real size, set the scale back to 1. Rotated to face its flight direction. Hitbox radius 2.5 px. |
-| `bullets/player_bullet_charged.png` | 13x13 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Powered-up shot: Gearheart shots, which pierce and deal double damage. Same half-size scale. |
-| `bullets/enemy_bullet.png` | 11x11 | centre | `scenes/bullets/enemy_bullet.tscn` | Every enemy and boss shot, drawn at real size (scale 1). Tinted blue while time is slowed. Hitbox radius 3.5 px. |
-| `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Scaled up to the blast radius and faded out, so draw one full ring. |
-| `watches/tempo_regulator_pulse.png` | 64x64 | centre | `scenes/watches/tempo_regulator.tscn` | Pulses once per second around the player while time is slowed. |
-| `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Short burst on the player when Gearheart is used. |
-| `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Grows and fades on the player when Mainspring Heart fires its ring (placeholder: a copy of the Gearheart burst). |
-| `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Spins, faster in later phases. Hitbox is a 26 px radius circle. |
-| `bosses/davinci_tank_hull.png` | 56x56 | centre | `scenes/bosses/davinci_tank.tscn` (Body) | Round wooden war machine seen from above, drawn over the cannons. Does not rotate. Hitbox is a 28 px radius circle. |
-| `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannon/Sprite2D) | Ring of 8 cannons pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. It is a breakable piece: each barrel has a 7 px radius hitbox centred 36 px out. |
+| `enemies/windup_soldier.png` | 96x48 (4x2 frames of 24x24) | centre | `scenes/enemies/windup_soldier.tscn` (Body, `Anim`) | Tin soldier, velvet coat. Row 0 idle, row 1 walk. Squashes a little while winding. Hitbox radius is 7 px. |
+| `enemies/windup_key.png` | 10x6 | centre | `scenes/enemies/windup_soldier.tscn` (Key) | Brass key on its back, 11 px above the centre (9 on the Tin Beetle), behind the body. Spins slowly, fast while winding. Also used by the Tin Beetle. |
+| `enemies/tin_beetle.png` | 88x44 (4x2 frames of 22x22) | centre | `scenes/enemies/tin_beetle.tscn` (Body, `Anim`) | Moss-green tin beetle, front view, its key behind the shell. Row 0 idle, row 1 walk (legs in two tripods). Does not spin. Hitbox radius is 7 px. |
+| `bullets/player_shot.png` | 10x7 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (Claude, Dec 17): blue slug with a white tip, pointing right, scale 1. Rotated to face its flight direction. Hitbox radius 2.5 px. |
+| `bullets/player_shot_charged.png` | 11x8 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Gearheart shot: violet slug, pierces and deals double damage. |
+| `bullets/enemy_shot.png` | 11x11 | centre | `scenes/bullets/enemy_bullet.tscn` | Every enemy and boss shot: red-orange orb with a hot core and a glint. Tinted blue while time is slowed. Hitbox radius 3.5 px. |
+| `bullets/ballista_bolt_shot.png` | 16x5 | centre | `scenes/bullets/ballista_bolt.tscn` | Oak bolt with an iron head and red-orange fletching, pointing right, scale 1. |
+| `bullets/ballista_bolt.png` | 26x7 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
+| `bullets/player_bullet.png` | 15x15 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
+| `bullets/player_bullet_charged.png` | 13x13 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
+| `bullets/enemy_bullet.png` | 11x11 | centre | (only `scenes/dev/scale_test.tscn`) | Yasin's original, kept. Point the bullet scene back at it (with the old scale) to use it again. |
+| `watches/pocket_bellows_blast.png` | 64x64 | centre | `scenes/watches/pocket_bellows_blast.tscn` | Gust ring with swirl streaks; scaled up to the blast radius and faded out. |
+| `watches/tempo_regulator_pulse.png` | 64x64 | centre | `scenes/watches/tempo_regulator.tscn` | Blue clock-dial ring; pulses once per second around the player while time is slowed. |
+| `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Violet gear burst on the player when Gearheart is used. |
+| `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Blue spiral burst; grows and fades when Mainspring Heart fires its ring. |
+| `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Brass barrel with ratchet teeth around a coiled steel mainspring and an arbor 'eye'. Spins, faster in later phases (the saw teeth show the direction). Hitbox is a 26 px radius circle. |
+| `bosses/davinci_tank_hull.png` | 56x56 | centre | `scenes/bosses/davinci_tank.tscn` (Body) | Da Vinci's round war machine seen from above: plank cone, brass band, iron-plated rim, lookout cupola. Drawn over the cannons. Does not rotate. Hitbox is a 28 px radius circle. |
+| `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannon/Sprite2D) | Ring of 8 iron cannons with brass muzzles pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. Each barrel has a 7 px radius hitbox centred 36 px out. |
 | `bosses/davinci_tank_cannons_broken.png` (not made yet) | 88x88 | centre | set as `broken_texture` on `Turret/Cannon` | Stumps left after the cannon ring is shot off. Until it exists the cannons just vanish. |
-| `bosses/ram_warning.png` | 96x12 | left-centre (offset 78,0) | `scenes/bosses/davinci_tank.tscn` (RamWarning) | Arrow pointing right; rotated to the ram direction and shown only while the tank winds up. |
+| `bosses/ram_warning.png` | 96x12 | left-centre (offset 78,0) | `scenes/bosses/davinci_tank.tscn` (RamWarning) | Brass chevrons pointing right; rotated to the ram direction and shown only while the tank winds up. |
 | `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
 | `rooms/wall_tile.png` | 16x16 | top-left | (not used any more) | The old wall, before the tile sheet. |
-| `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Exit door in the top wall while enemies are alive. |
-| `rooms/door_open.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Same door once the room is cleared. The player walks up through it. |
-| `rooms/pillar.png` | 24x24 | centre | `scenes/hazards/pendulum.tscn` (blade placeholder) | Pillars themselves are painted from the tile sheet now (32x32). |
-| `pickups/tick_refill.png` | 12x12 | centre | `scenes/pickups/tick_refill.tscn` | Restores 1 tick. Bobs up and down in game. |
-| `pickups/power_spring.png` | 12x12 | centre | `scenes/pickups/power_spring.tscn` | Damage boost. |
-| `pickups/brass_shield.png` | 12x12 | centre | `scenes/pickups/brass_shield.tscn` | Blocks the next hit. |
-| `pickups/brass_cog.png` | 8x8 | centre | `scenes/pickups/brass_cog.tscn`, HUD has a text counter | Currency dropped by enemies. Bobs and flies to the player. |
-| `pickups/repair_kit.png` | 12x12 | centre | `scenes/pickups/repair_kit.tscn`, shop pedestal icon | Restores 3 ticks. |
-| `rooms/shopkeeper.png` | 24x24 | centre | `scenes/rooms/shopkeeper.tscn` | Shop owner behind the pedestals. Solid (blocks walking and bullets). |
-| `rooms/shop_pedestal.png` | 20x20 | centre | `scenes/rooms/shop_pedestal.tscn` (Base) | Stand an item for sale floats on; price tag below. |
-| `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Closed chest in the treasure room. |
-| `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest once opened. |
-| `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench in the rest room. |
-| `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting (dimmer). |
-| `rooms/stage_lift.png` | 32x32 | centre | `scenes/rooms/stage_lift.tscn` (in both boss rooms under `Props/Lift`) | Lift hatch that appears in the boss room after the kill; stand on it and press E to leave. Seen from above, the player walks over it (placeholder: a generated grate). |
-| `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Sealed watch case holding a codex folio (a watch blueprint); bobs slowly. Placed in rooms or thrown out by a treasure chest. |
+| `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Door gap seen from above: stone posts at both ends, a barred oak gate with a brass lock plate between. Rotated for side and bottom doors, so the top of the image faces out of the room. |
+| `rooms/door_open.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Same posts with the gate gone; only a brass threshold rail. The player walks through. |
+| `rooms/pillar.png` | 24x24 | centre | (not used any more) | Pillars are painted from the tile sheet. |
+| `pickups/tick_refill.png` | 12x12 | centre | `scenes/pickups/tick_refill.tscn` | Restores 1 tick: little pocket-watch face with one lit tick. Bobs up and down in game. |
+| `pickups/power_spring.png` | 12x12 | centre | `scenes/pickups/power_spring.tscn` | Damage boost: compressed brass coil between iron plates. |
+| `pickups/brass_shield.png` | 12x12 | centre | `scenes/pickups/brass_shield.tscn` | Blocks the next hit: brass buckler with an iron boss. |
+| `pickups/brass_cog.png` | 8x8 | centre | `scenes/pickups/brass_cog.tscn`, HUD has a text counter | Currency dropped by enemies: tiny brass cog. Bobs and flies to the player. |
+| `pickups/repair_kit.png` | 12x12 | centre | `scenes/pickups/repair_kit.tscn`, shop pedestal icon | Restores 3 ticks: brass oil can. |
+| `rooms/shopkeeper.png` | 24x24 | centre | `scenes/rooms/shopkeeper.tscn` | Clockwork merchant automaton: brass clock-face head with a winding stem, velvet robe. Solid (blocks walking and bullets). |
+| `rooms/shop_pedestal.png` | 20x20 | centre | `scenes/rooms/shop_pedestal.tscn` (Base) | Stone column with a brass top plate that an item for sale floats on; price tag below. |
+| `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Oak chest with brass bands and a clockwork dial lock. |
+| `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest open: lid flipped back, brass glints inside. |
+| `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench with a vise, gears, a file and a lit brass lamp. |
+| `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting: tools boxed away, lamp off. |
+| `rooms/stage_lift.png` | 32x32 | centre | `scenes/rooms/stage_lift.tscn` (in both boss rooms under `Props/Lift`) | Lift hatch that appears in the boss room after the kill; stand on it and press E to leave. Brass frame, iron grate, gear hub, arrows pointing down. |
+| `pickups/sealed_case.png` | 16x16 | centre | `scenes/pickups/sealed_case.tscn` | Brass watch case with a rust-red wax seal, holding a codex folio (a watch blueprint); bobs slowly. Placed in rooms or thrown out by a treasure chest. |
+
+## Hazards (`assets/sprites/hazards/`)
+
+| File | Size | Pivot | Used by | Notes |
+|---|---|---|---|---|
+| `pendulum_pivot.png` | 14x14 | centre | `scenes/hazards/pendulum.tscn` (PivotCap) | Brass gear hub the pendulum hangs from. |
+| `pendulum_rod.png` | 4x56 | centre | `scenes/hazards/pendulum.tscn` (Pivot/Arm) | Iron rod with brass collars, one arm long; stretched if `arm_length` isn't 56. |
+| `pendulum_blade.png` | 28x16 | centre | `scenes/hazards/pendulum.tscn` (Pivot/Art) | Brass crescent blade with a steel edge. Hitbox 24x12. Tinted red while it hurts. |
+| `steam_vent.png` | 36x36 | centre | `scenes/hazards/steam_vent.tscn` (Art) | Flush floor vent: dark iron rosette with 8 slots in a thin brass ring. Danger radius 18. |
+| `steam_puff.png` | 160x40 (4 frames of 40x40) | centre | `scenes/hazards/steam_vent.tscn` (Steam, `Anim` "puff" 0.1 s per frame) | Rising steam column, looping; shown while the vent hurts at 60% opacity (Steam `self_modulate`). |
 
 ## Wristwatch HUD (`assets/ui/wristwatch/`)
 
@@ -163,10 +188,10 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
 | File | Size | Pivot | Notes |
 |---|---|---|---|
-| `pocket_bellows.png` | 16x16 | top-left | Shown in the HUD next to the active watch's name, at 32x32 on the watch cards (watch-select and Collectibles) and in the unlock banner. Locked watches show the same icon tinted almost black as a silhouette, so give it a clear outline shape. |
-| `tempo_regulator.png` | 16x16 | top-left | Same. |
-| `gearheart.png` | 16x16 | top-left | Same. |
-| `mainspring_heart.png` | 16x16 | top-left | Same (placeholder: a copy of the Gearheart icon). |
+| `pocket_bellows_v2.png` | 16x16 | top-left | Redrawn Dec 17 (bellows); Yasin's `<name>.png` originals are kept next to each `_v2`. Shown in the HUD next to the active watch's name, at 32x32 on the watch cards (watch-select and Collectibles) and in the unlock banner. Locked watches show the same icon tinted almost black as a silhouette, so give it a clear outline shape. |
+| `tempo_regulator_v2.png` | 16x16 | top-left | Same (brass pocket watch). |
+| `gearheart_v2.png` | 16x16 | top-left | Same (gear with a velvet heart). |
+| `mainspring_heart_v2.png` | 16x16 | top-left | Same (coiled spring in a velvet heart). |
 
 ## Watch spring and boss parts (`assets/ui/`)
 
@@ -180,7 +205,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `grasshopper_lever.png`, `strike_hammer.png`, `fusee.png`, `crown_wheel.png`, `windlass_ratchet.png`, `cannon_differential.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Placeholders are simple generated shapes. |
+| `<name>_icon.png` / `<name>.png` for `grasshopper_lever`, `strike_hammer`, `fusee`, `crown_wheel`, `windlass_ratchet`, `cannon_differential` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Redrawn Dec 17 as `<name>_icon.png` (what the .tres uses); Yasin's originals `<name>.png` are kept. |
 | `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
 | `slot_closed.png` | 16x16 | top-left | same | The Gear Train slot on a Brass watch (closed). |
 
@@ -197,8 +222,8 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
 | File | Size | Pivot | Notes |
 |---|---|---|---|
-| `under.png` | 200x8 | top-left | Empty bar / frame, always shown. |
-| `fill.png` | 200x8 | top-left | Full bar. It gets cropped from the right as the boss loses HP. |
+| `under.png` | 200x8 | top-left | Empty bar: black frame, dark inside, brass end caps. Always shown. |
+| `fill.png` | 200x8 | top-left | Copper fill with segment lines. It gets cropped from the right as the boss loses HP. |
 
 ## Minimap (`assets/ui/minimap/`)
 Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel art. The floor plan scenes also show the cell and icons in the editor.
@@ -210,21 +235,40 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | `cell_current.png` | 12x9 | top-left | The room you are in (bright). |
 | `link_h.png` | 2x3 | top-left | Door link between two rooms side by side. |
 | `link_v.png` | 3x2 | top-left | Door link between two rooms above each other. |
-| `icon_start.png`, `icon_shop.png`, `icon_treasure.png`, `icon_rest.png`, `icon_boss.png` | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. |
-| `icon_exit.png` | 7x7 | top-left | Replaces the boss icon once the boss is dead and the lift is open (set as `map_icon` on `stage_lift.tscn`; placeholder: an up arrow). |
+| `icon_start_v2.png` (flag), `icon_shop_v2.png` (cog), `icon_treasure_v2.png` (chest), `icon_rest_v2.png` (moon), `icon_boss_v2.png` (skull) | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. Redrawn Dec 17; the originals without `_v2` are kept. |
+| `icon_exit_v2.png` | 7x7 | top-left | Replaces the boss icon once the boss is dead and the lift is open (set as `map_icon` on `stage_lift.tscn`; placeholder: an up arrow). |
 
 ## Main menu (`assets/ui/menu/`)
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `panel.png` | 24x24 | 9-slice, 6 px margins | `ui/menu/settings_panel.tscn`, `watch_select_panel.tscn`, `collectibles_panel.tscn` (Frame), `ui/hud/unlock_toast.tscn` | Frame behind the settings, watch-select and Collectibles screens and the unlock banner; stretched, so keep the border within 6 px. The watch cards use the default button theme. |
-| `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background. The title is a Label for now and the buttons use the default theme. |
+| `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background: lamp-lit workshop wall, big dark gears, copper pipes (Claude, Dec 17). The buttons use the project theme (see "UI theme"). |
+| `title_logo.png` | 222x63 | top-left | `ui/menu/main_menu.tscn` (Title, TextureRect) | Title logo (Claude, Dec 17): brass CLOCKWORK with gear O's over copper BULLET HELL, built from the bitmap font at 4x/3x. Keep the size or move the buttons. |
+
+## UI theme (`assets/ui/theme/`, `assets/fonts/`)
+
+Every menu and panel is styled by one Theme, `ui/theme/clockwork_theme.tres`, set as the project's default (Project Settings > GUI > Theme > Custom). Copper pipes, brass rims and warm lamp-amber highlights; **no neon/cyan** (Yasin, and it would clash with the blue player shots). The images are 9-slice: the corners stay as drawn and the middle stretches, so keep the margin sizes when you redraw them.
+
+| File | Size | 9-slice margin | Used for |
+|---|---|---|---|
+| `panel.png`, `tab_panel.png` | 32x32 | 10 | Panel, PanelContainer, popups, tooltips; the area under the tabs. Copper pipe frame with brass corner flanges. |
+| `button_normal.png`, `button_hover.png`, `button_pressed.png`, `button_disabled.png` | 24x14 | 5 | Buttons and OptionButtons: copper plate with a brass rim; hover is brighter, pressed darker, disabled iron. |
+| `focus.png` | 24x14 | 2 | Keyboard/controller focus ring (lamp amber). |
+| `tab_selected.png`, `tab_unselected.png`, `tab_hover.png` | 24x14 | 5 | Tabs (settings). |
+| `slider_track.png`, `slider_fill.png`, `slider_grabber.png`, `slider_grabber_hover.png` | 12x6, 12x6, 9x12 | 2 | Volume sliders. |
+| `check_on.png`, `check_off.png` | 11x11 | - | Check boxes. |
+| `arrow_down.png` | 7x5 | - | OptionButton arrow. |
+| `bar_under.png`, `bar_fill.png` | 12x8 | 3 | Generic ProgressBar. |
+
+Font: `assets/fonts/clockwork_font.png`, a hand-drawn bitmap font (Dec 17). 16 x 6 grid of 6x10 cells, ASCII 32-126 in order (space top-left), white 5x7 glyphs with a 1 px gap and 2 px descenders. Imported as `font_data_image` with integer scaling, so use font sizes 10, 20, 30... for crisp text. Redraw it in Pixil keeping the grid, or swap `default_font` in the theme.
 
 ## Effects (`assets/sprites/effects/`)
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `death_puff.png` | 24x24 | centre | `scenes/effects/death_puff.tscn` | Grows and fades when an enemy or boss dies. |
-| `mine_blast.png` | 64x64 | centre | `scenes/effects/mine_blast.tscn` | Spring Mine explosion; grows to the blast radius and fades. |
-| `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Grows and fades when a pickup is collected. |
+| `shadow_small.png` | 14x5 | centre | `Shadow` node in the player and enemy scenes | Drop shadow at the feet. Draw it solid; the node makes it 40% see-through. Every enemy has one (scaled up to 1.8x on the big round ones). |
+| `death_puff.png` | 24x24 | centre | `scenes/effects/death_puff.tscn` | Smoke puff with flying brass bits; grows and fades when an enemy or boss dies. |
+| `mine_blast.png` | 64x64 | centre | `scenes/effects/mine_blast.tscn` | Spring Mine explosion (ragged fire ring, reserved bullet oranges); grows to the blast radius and fades. |
+| `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Brass sparkle; grows and fades when a pickup is collected. |
 
 ## Audio (`assets/audio/`)
 Played by the `AudioManager` autoload by file name. To replace a sound, drop in a file with the same name as `.ogg`, `.wav` or `.mp3` (`.ogg` wins if both exist) and delete the placeholder. A missing file is simply silent. Volumes are on the `Sfx` (-6 dB) and `Music` (-12 dB) buses in `default_bus_layout.tres`. Placeholders are 22 kHz mono and quiet.

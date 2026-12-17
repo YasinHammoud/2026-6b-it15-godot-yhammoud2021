@@ -13,7 +13,7 @@
 [ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="17_crown"]
 [ext_resource type="Script" uid="uid://ie1juutyes2j" path="res://scripts/fittings/fitting_data.gd" id="18_fdata"]
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="19_ratchet"]
-[ext_resource type="Texture2D" uid="uid://cnvrp7d1wvcrv" path="res://assets/ui/minimap/icon_treasure.png" id="mm_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_treasure_v2.png" id="mm_icon"]
 
 [node name="TreasureGauntlet" unique_id=1293510539 instance=ExtResource("1_base")]
 title = "GUARDED VAULT"

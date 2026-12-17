@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/cell_current.png" id="4_current"]
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/link_h.png" id="5_link_h"]
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/link_v.png" id="6_link_v"]
-[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_shop.png" id="7_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_shop_v2.png" id="7_icon"]
 
 [node name="MinimapCell" type="Control"]
 custom_minimum_size = Vector2(14, 11)
