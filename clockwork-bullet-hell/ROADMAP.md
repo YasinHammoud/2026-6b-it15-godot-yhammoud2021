@@ -176,8 +176,10 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Stage 2 rooms: give them more siege identity once its enemies exist (hazards, props like crates, ropes, canvas)
 - [ ] Later: more unique fittings that change how you play
 - [ ] 5th-6th watch (no watch cap)
-- [ ] Tutorial as a flashback (GDD Story): the master trains you in his workshop (move, shoot practice automata, dodge his slow test shots, reload, wind and use a watch, E to use), ends with the clock striking and him gone; plays on first launch, replayable from the menu. Plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
-- [ ] Master inventor NPC sprite for the flashback (pixel-art skill)
+- [x] Tutorial as a flashback (`scenes/story/flashback.tscn`): the master trains you (move, shoot, dodge, reload, wind, use the watch, E), then the clock strikes and he is gone; first launch, skippable, Tutorial button in the menu (Dec 18)
+- [ ] Playtest the flashback: lesson amounts, test shot speed, text readability
+- [ ] Contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
+- [x] Master inventor NPC sprite for the flashback (placeholder by Claude, Dec 18)
 - [x] Story text written in the GDD (Dec 18): opening card, floor title cards, watch lore, item lines, ending
 - [x] Story intro in game: 3 still pictures, then the master's note at the Bench; first launch, skippable, "Replay intro" in Collectibles (Dec 18)
 - [ ] Story text in game: watch lore in the codex, item lines under stats
@@ -234,7 +236,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Balance pass: enemy HP, damage, spawn counts, watch costs
 - [ ] Difficulty curve over the run
 - [ ] Controller support (gamepad): everything already reads input actions, so add pad events to the actions, a pad column in the Controls tab and pad button names in the prompts
-- [ ] Tutorial or controls screen for first-time players
+- [x] Tutorial or controls screen for first-time players (the flashback)
 - [ ] Credits screen
 
 ## June 2027: polish and hand-in

@@ -17,6 +17,7 @@ const START_HEALTH: int = 12
 const MENU_SCENE: String = "res://ui/menu/main_menu.tscn"
 const GAME_SCENE: String = "res://scenes/main.tscn"
 const WORKSHOP_SCENE: String = "res://scenes/hub/workshop.tscn"
+const FLASHBACK_SCENE: String = "res://scenes/story/flashback.tscn"
 const INTRO_SCENE: String = "res://ui/story/intro.tscn"
 ## Ticks given back when the player rides the lift to the next stage (GDD: +4).
 const STAGE_BONUS_TICKS: int = 4
@@ -123,10 +124,20 @@ func go_to_arena(setup: PracticeSetup) -> void:
 
 ## Menu Play: the story parts not seen yet (see Unlocks.mark_seen), then the workshop.
 func play_from_menu() -> void:
-	if not Unlocks.has_seen(&"intro"):
+	if not Unlocks.has_seen(&"flashback"):
+		go_to_flashback()
+	elif not Unlocks.has_seen(&"intro"):
 		go_to_intro()
 	else:
 		go_to_workshop()
+
+
+## The flashback tutorial (first launch, or the menu's Tutorial button); leads to the
+## intro. A practice game, so the save file's stats and unlocks are left alone.
+func go_to_flashback() -> void:
+	practice = PracticeSetup.new()
+	get_tree().paused = false
+	get_tree().change_scene_to_file(FLASHBACK_SCENE)  # flashback.gd then calls start_game()
 
 
 ## The story intro (first launch, or replayed from Collectibles); leads to the workshop.

@@ -14,7 +14,7 @@ What is still to do, by milestone up to the June 2027 hand-in, is the checklist 
 - Input: WASD/arrows move, mouse aims, LMB shoots, R reloads, Space/RMB dashes, Q uses the watch, E (`interact`) picks up and uses things (see "Interaction"), Tab (hold) shows the big map, Esc/P pauses, R restarts and M goes to the menu (both only when paused or after a run).
 
 ## Game state
-`ui/menu/main_menu.tscn` is the Main Scene: title logo (`assets/ui/menu/title_logo.png`, a TextureRect), Play, Settings, Collectibles and Quit. Play goes to the workshop (`scenes/hub/workshop.tscn`); its tower door loads `scenes/main.tscn`, which holds the stage; its `main.gd` calls `GameState.start_game()`.
+`ui/menu/main_menu.tscn` is the Main Scene: title logo (`assets/ui/menu/title_logo.png`, a TextureRect), Play, Tutorial, Settings, Collectibles and Quit. Play goes to the workshop (the first time through the flashback and intro, see "Story") (`scenes/hub/workshop.tscn`); its tower door loads `scenes/main.tscn`, which holds the stage; its `main.gd` calls `GameState.start_game()`.
 `scripts/game_state.gd` is the autoload `GameState`: `State` (MENU, PLAYING, PAUSED, GAME_OVER, WON), score, and health (`START_HEALTH` = the 12 wristwatch ticks). It emits `state_changed`, `score_changed` and `health_changed`, and handles the pause, restart and menu keys (it runs while paused). `play()`, `go_to_workshop()` and `go_to_menu()` switch scenes; `report_damage()` (from player bullets) emits `damage_dealt`, which winds the watch; the menu calls `enter_menu()`.
 - The player's `Health` reports every change to `GameState.set_health()` and follows `health_changed` back, so `damage_player()` moves the wristwatch too. 0 ticks calls `game_over()`.
 - Every kill adds its `score` from `EnemyData`/`BossData` (rooms emit `enemy_killed`). Killing the boss does not end the run: its room clears (doors open) and its gear stair unlocks; climbing it (`Stage.go_to_next_stage()`) loads the Stage's `next_stage` (stage 1 → `scenes/main_2.tscn`), or calls `win()` on the last stage (stage 2 for now).
@@ -49,6 +49,7 @@ One watch per run. The Player's `WatchSlot` wears `Unlocks.selected_watch()` (`f
 
 ## Story (light, skippable; text from the GDD)
 Nothing in the game depends on it. Menu Play calls `GameState.play_from_menu()`: story parts not seen yet first (`Unlocks.has_seen()` / `mark_seen()`, key `story_seen` in the save file), then the workshop.
+- **Flashback tutorial:** `scenes/story/flashback.tscn` (`Flashback`, inherits `room_base.tscn`, script extends `Room`): the master's workshop in the past (warm `Tint`), with the placed `Props/Master` (`MasterInventor`: speech label, slow test shots from `data/story/test_shot.tres`), three `PracticeDummy` (never break, wind the watch faster), the bench and the normal Player and HUD. Its lessons are the `TutorialStep` nodes under `Steps` (goal, amount, prompt with `{action}` key names, the master's line, test shots on/off), done top to bottom: move, shoot, dodge, reload, wind, use the watch, interact. Then the clock strikes (`sfx/clock_strike`), he is gone, and the intro follows. Runs as a practice game (`GameState.practice`: no stats or unlocks), every hit is healed, the Pocket Bellows is always lent. M skips. Replay: the main menu's Tutorial button.
 - **Intro:** `ui/story/intro.tscn` (`intro.gd`): three still pictures with a line each, then the workshop, where `GameState.note_pending` opens the placed `UI/NotePanel` (`ui/story/note_panel.tscn`: the master's note, then the apprentice's line). Both use `StoryPages` (`scripts/story/story_pages.gd`): every child of `Pages` is one page, so text and pictures are edited in the scene. E / click / Enter = next, M or Esc skips (the note too). Replay: the "Replay intro" button in Collectibles.
 
 ## Test arena (dev builds only)
@@ -106,7 +107,7 @@ Only the current room runs. The stage camera (`FollowCamera`, extends `ShakeCame
 | Path | What |
 |---|---|
 | `scenes/hub/`, `scripts/hub/`, `ui/workshop/` | The workshop hub (`workshop.tscn`, `workshop_station.tscn`), the bench panel and recipe cards. |
-| `ui/story/`, `scripts/story/` | Story: the intro, the master's note and `StoryPages`; see "Story". |
+| `ui/story/`, `scenes/story/`, `scripts/story/`, `data/story/` | Story: the flashback tutorial, the intro, the master's note and `StoryPages`; see "Story". |
 | `scenes/dev/`, `scripts/dev/` | Dev-only test arena (`test_arena.tscn`, `test_arena_room.tscn`, `TestArena`, `PracticeSetup`); see "Test arena". |
 | `ui/menu/` | Main menu (Main Scene), the dev-only `dev_panel` + `dev_pick_row`, the settings panel, the watch rack (`watch_select_panel`) and Collectibles panels and `watch_card`. `ui/fps_counter.tscn` is the FPS overlay. |
 | `scripts/unlocks/`, `data/unlocks/`, `data/parts/` | `Unlocks` autoload (save file, stats, recipes, banked cogs), `WatchUnlock` (recipe), `UnlockList`, `PartData` (boss parts); one unlock `.tres` per watch. |

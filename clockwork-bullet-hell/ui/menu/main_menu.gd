@@ -1,7 +1,7 @@
 extends Control
 ## Title screen: Play goes to the watchmaker's workshop (the hub between runs;
 ## story parts not seen yet come first),
-## Settings opens the SettingsPanel, Collectibles opens the
+## Tutorial replays the flashback, Settings opens the SettingsPanel, Collectibles opens the
 ## CollectiblesPanel, Quit closes the game.
 
 @onready var _play: Button = $Buttons/Play
@@ -10,6 +10,7 @@ extends Control
 func _ready() -> void:
 	GameState.enter_menu()
 	$Buttons/Play.pressed.connect(GameState.play_from_menu)
+	$Buttons/Tutorial.pressed.connect(GameState.go_to_flashback)
 	_link($Buttons/Settings, $SettingsPanel)
 	_link($Buttons/Collectibles, $CollectiblesPanel)
 	# The test arena (DevPanel) only exists in debug builds and the editor.

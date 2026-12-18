@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/story/flashback.gd" id="2_script"]
+[ext_resource type="Resource" path="res://data/watches/pocket_bellows.tres" id="3_watch"]
+[ext_resource type="PackedScene" path="res://scenes/story/master_inventor.tscn" id="4_master"]
+[ext_resource type="PackedScene" path="res://scenes/story/practice_dummy.tscn" id="5_dummy"]
+[ext_resource type="PackedScene" path="res://scenes/hub/workshop_station.tscn" id="6_station"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_hud"]
+[ext_resource type="Script" path="res://scripts/components/shake_camera.gd" id="9_camera"]
+[ext_resource type="Script" path="res://scripts/story/tutorial_step.gd" id="10_step"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/rug.png" id="11_rug"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/wall_clock.png" id="12_clock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/wall_shelf.png" id="13_shelf"]
+
+[node name="Flashback" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+lent_watch = ExtResource("3_watch")
+
+[node name="Walls" parent="." index="1"]
+doors = 1
+
+[node name="PlayerSpawn" parent="." index="3"]
+position = Vector2(320, 270)
+
+[node name="Tint" type="CanvasModulate" parent="."]
+color = Color(1, 0.9, 0.72, 1)
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="Rug" type="Sprite2D" parent="Decor"]
+z_index = -6
+position = Vector2(320, 200)
+texture = ExtResource("11_rug")
+
+[node name="WallClock" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(500, 24)
+texture = ExtResource("12_clock")
+
+[node name="WallShelf" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(160, 30)
+texture = ExtResource("13_shelf")
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Master" parent="Props" instance=ExtResource("4_master")]
+position = Vector2(320, 84)
+
+[node name="Bench" parent="Props" instance=ExtResource("6_station")]
+position = Vector2(110, 210)
+monitoring = false
+prompt = "Set the bench clock"
+
+[node name="Dummies" type="Node2D" parent="Props"]
+
+[node name="Dummy1" parent="Props/Dummies" instance=ExtResource("5_dummy")]
+position = Vector2(180, 130)
+
+[node name="Dummy2" parent="Props/Dummies" instance=ExtResource("5_dummy")]
+position = Vector2(470, 130)
+
+[node name="Dummy3" parent="Props/Dummies" instance=ExtResource("5_dummy")]
+position = Vector2(540, 220)
+
+[node name="Player" parent="." instance=ExtResource("7_player")]
+position = Vector2(320, 270)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 184)
+script = ExtResource("9_camera")
+
+[node name="Steps" type="Node" parent="."]
+
+[node name="Move" type="Node" parent="Steps"]
+script = ExtResource("10_step")
+goal = 0
+amount = 160.0
+prompt = "{move_up}{move_left}{move_down}{move_right}  Walk around the workshop"
+
+[node name="Shoot" type="Node" parent="Steps"]
+script = ExtResource("10_step")
+goal = 1
+amount = 5.0
+show_count = true
+prompt = "{shoot}  Shoot the practice automata, aim with the mouse"
+master_line = "Aim with your eyes, not your hands."
+
+[node name="Dodge" type="Node" parent="Steps"]
+script = ExtResource("10_step")
+goal = 2
+amount = 3.0
+show_count = true
+prompt = "{dash}  Dash through his test shots"
+master_line = "Roll. My tests don't miss twice."
+test_shots = true
+
+[node name="Reload" type="Node" parent="Steps"]
+script = ExtResource("10_step")
+goal = 3
+prompt = "{reload}  Reload"
+master_line = "Good. Again, faster."
+
+[node name="Wind" type="Node" parent="Steps"]
+script = ExtResource("10_step")
+goal = 4
+prompt = "Hit the automata until the watch is fully wound (bar next to the dial)"
+master_line = "A spring you don't wind is just wire."
+
+[node name="UseWatch" type="Node" parent="Steps"]
+script = ExtResource("10_step")
+goal = 5
+prompt = "{watch_ability}  Use the wound watch: it blows his shots away"
+master_line = "Good. Again, faster."
+test_shots = true
+
+[node name="Interact" type="Node" parent="Steps"]
+script = ExtResource("10_step")
+goal = 6
+prompt = "{interact}  Use the bench on the left"
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="UI"]
+offset_left = 90.0
+offset_top = 312.0
+offset_right = 550.0
+offset_bottom = 344.0
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="UI/Panel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "[W][A][S][D]  Walk around the workshop"
+horizontal_alignment = 1
+
+[node name="Skip" type="Label" parent="UI"]
+offset_left = 540.0
+offset_top = 345.0
+offset_right = 634.0
+offset_bottom = 357.0
+theme_override_constants/outline_size = 4
+text = "[M] Skip"
+horizontal_alignment = 2
+
+[node name="Hud" parent="." instance=ExtResource("8_hud")]
+
+[node name="End" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Dark" type="ColorRect" parent="End"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 0)
+
+[node name="Caption" type="Label" parent="End"]
+modulate = Color(1, 1, 1, 0)
+offset_left = 30.0
+offset_top = 150.0
+offset_right = 610.0
+offset_bottom = 210.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "The great clock struck. When I looked up, he was gone."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

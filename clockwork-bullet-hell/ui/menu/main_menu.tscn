@@ -43,6 +43,10 @@ theme_override_constants/separation = 8
 layout_mode = 2
 text = "Play"
 
+[node name="Tutorial" type="Button" parent="Buttons"]
+layout_mode = 2
+text = "Tutorial"
+
 [node name="Settings" type="Button" parent="Buttons" unique_id=1816998009]
 layout_mode = 2
 text = "Settings"

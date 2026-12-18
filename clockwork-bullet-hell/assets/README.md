@@ -285,6 +285,13 @@ Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x
 | `intro_machines.png` | 320x180 | top-left | `ui/story/intro.tscn` (Machines) | Intro 3: machines waking in the dark (darkened enemy sprites). |
 | `master_note.png` | 300x150 | top-left | `ui/story/note_panel.tscn` (Paper) | Pinned parchment; the text is a label on top. |
 
+Sprites for the flashback tutorial (`assets/sprites/story/`):
+
+| File | Size | Pivot | Used by | Notes |
+|---|---|---|---|---|
+| `master.png` | 128x32 (4 frames of 32x32) | centre | `scenes/story/master_inventor.tscn` (Body, `Anim`) | The master: white hair and beard, brass spectacles, moss-green coat. Idle only: 0 rest, 1-2 breathe, 3 blink. |
+| `practice_dummy.png` | 24x24 | centre | `scenes/story/practice_dummy.tscn` (Body) | Practice automaton: brass head, target on the chest, on a stand. Wobbles when hit. |
+
 ## UI theme (`assets/ui/theme/`, `assets/fonts/`)
 
 Every menu and panel is styled by one Theme, `ui/theme/clockwork_theme.tres`, set as the project's default (Project Settings > GUI > Theme > Custom). Copper pipes, brass rims and warm lamp-amber highlights; **no neon/cyan** (Yasin, and it would clash with the blue player shots). The images are 9-slice: the corners stay as drawn and the middle stretches, so keep the margin sizes when you redraw them.
@@ -330,6 +337,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/ram` | The Da Vinci Tank starts its ram |
 | `sfx/menu_click` | Any main menu button |
 | `sfx/unlock` | A watch unlocks, or a folio, boss part or feat is gained (no file yet, so it is silent) |
+| `sfx/clock_strike` | The tower clock at the end of the flashback (bell, placeholder) |
 | `sfx/win` | The run is won |
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Loops in the menu and during runs |
