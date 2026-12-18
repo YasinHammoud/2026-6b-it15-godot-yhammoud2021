@@ -18,6 +18,9 @@ signal closed
 
 func _ready() -> void:
 	_back.pressed.connect(close)
+	var replay := get_node_or_null(^"ReplayIntro") as Button  # Collectibles only
+	if replay:
+		replay.pressed.connect(GameState.go_to_intro)
 	for card: WatchCard in _cards():
 		card.picked.connect(_on_picked)
 

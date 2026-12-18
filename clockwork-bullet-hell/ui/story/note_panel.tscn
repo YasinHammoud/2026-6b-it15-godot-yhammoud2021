@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/story_pages.gd" id="1_pages"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/master_note.png" id="2_note"]
+
+[node name="NotePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("1_pages")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Pages" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Note" type="Control" parent="Pages"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Paper" type="TextureRect" parent="Pages/Note"]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 95.0
+offset_right = 470.0
+offset_bottom = 245.0
+mouse_filter = 2
+texture = ExtResource("2_note")
+
+[node name="Text" type="Label" parent="Pages/Note"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 112.0
+offset_right = 456.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(0.2, 0.12, 0.07, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_constants/line_spacing = 0
+text = "If I'm not down by morning, don't come up. If you come up anyway, take a watch and keep it wound."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Apprentice" type="Control" parent="Pages"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Pages/Apprentice"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 150.0
+offset_right = 610.0
+offset_bottom = 210.0
+theme_override_font_sizes/font_size = 20
+text = "That was forty mornings ago."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 345.0
+offset_right = 634.0
+offset_bottom = 357.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "[E] Next   [M] Skip"
+horizontal_alignment = 2

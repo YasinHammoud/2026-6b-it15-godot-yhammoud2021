@@ -17,6 +17,7 @@ const START_HEALTH: int = 12
 const MENU_SCENE: String = "res://ui/menu/main_menu.tscn"
 const GAME_SCENE: String = "res://scenes/main.tscn"
 const WORKSHOP_SCENE: String = "res://scenes/hub/workshop.tscn"
+const INTRO_SCENE: String = "res://ui/story/intro.tscn"
 ## Ticks given back when the player rides the lift to the next stage (GDD: +4).
 const STAGE_BONUS_TICKS: int = 4
 ## Dev builds only: the test arena (see scripts/dev/).
@@ -39,6 +40,8 @@ var carry: RunCarry = null
 var practice: PracticeSetup = null
 ## The last test fight picked, so the DevPanel opens with it again.
 var last_practice: PracticeSetup = null
+## The intro was just watched: the workshop opens the master's note once.
+var note_pending: bool = false
 
 
 func _ready() -> void:
@@ -116,6 +119,21 @@ func go_to_arena(setup: PracticeSetup) -> void:
 	last_practice = setup
 	get_tree().paused = false
 	get_tree().change_scene_to_file(ARENA_SCENE)  # test_arena.gd then calls start_game()
+
+
+## Menu Play: the story parts not seen yet (see Unlocks.mark_seen), then the workshop.
+func play_from_menu() -> void:
+	if not Unlocks.has_seen(&"intro"):
+		go_to_intro()
+	else:
+		go_to_workshop()
+
+
+## The story intro (first launch, or replayed from Collectibles); leads to the workshop.
+func go_to_intro() -> void:
+	practice = null
+	get_tree().paused = false
+	get_tree().change_scene_to_file(INTRO_SCENE)
 
 
 ## The watchmaker's workshop between runs (menu Play, run-end screen).

@@ -178,8 +178,18 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] 5th-6th watch (no watch cap)
 - [ ] Tutorial as a flashback (GDD Story): the master trains you in his workshop (move, shoot practice automata, dodge his slow test shots, reload, wind and use a watch, E to use), ends with the clock striking and him gone; plays on first launch, replayable from the menu. Plus contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
 - [ ] Master inventor NPC sprite for the flashback (pixel-art skill)
-- [ ] Story text, a few lines each: opening card, floor title cards (floor name + era), watch and item descriptions, ending
-- [ ] Decide: stage 1 name, stage 3 era (antiquity, medieval Islamic or baroque), the master's role, the ending
+- [x] Story text written in the GDD (Dec 18): opening card, floor title cards, watch lore, item lines, ending
+- [x] Story intro in game: 3 still pictures, then the master's note at the Bench; first launch, skippable, "Replay intro" in Collectibles (Dec 18)
+- [ ] Story text in game: watch lore in the codex, item lines under stats
+- [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch
+- [ ] Final art for the intro pictures and the note (`assets/ui/story/`, placeholders)
+- [ ] Collectibles: the 5th watch card overlaps the stats line and the Back button
+- [ ] Master's Watch: final unlock after the ending (design its ability, must feel distinct)
+- [ ] Give every watch its own HUD face and winding sound so each feels distinct
+- [x] Recommended Dec 18 (change in the GDD if you disagree): stage 1 = The Master's Workshop, stage 3 = The Castle Clock (al-Jazari), master only in the flashback, ending = wind his unfinished watch
+- [x] Decided Dec 18: the Mechanical Knight is stage 2's third boss
+- [ ] Stage 2 boss: The Mechanical Knight (turning shield, sword sweeps as bullet patterns, phase 2 on the self-propelled cart) + Knight's Gauntlet part
+- [ ] Decide: stage 3 bosses; is the master still inside the mechanism
 
 ## December 2026: graphics upgrade
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker

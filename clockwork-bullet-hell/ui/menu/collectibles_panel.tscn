@@ -94,3 +94,11 @@ offset_top = 312.0
 offset_right = 360.0
 offset_bottom = 336.0
 text = "Back"
+
+[node name="ReplayIntro" type="Button" parent="."]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 312.0
+offset_right = 564.0
+offset_bottom = 336.0
+text = "Replay intro"

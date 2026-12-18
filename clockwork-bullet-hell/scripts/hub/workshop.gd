@@ -4,10 +4,11 @@ extends Room
 ## screen lead here). A placed room you walk around in. Its stations open the
 ## placed panels: Bench (craft tier 2-3 watches), Rack (pick the one watch for
 ## the run) and Lectern (the codex: every watch, hints and stats). Walking
-## through the top door (the tower) starts a run. Esc goes back to the menu.
+## through the top door (the tower) starts a run. After the intro the master's note
+## (NotePanel) opens first. Esc goes back to the menu.
 
 @onready var _player: Player = $Player
-@onready var _panels: Array[Control] = [$UI/BenchPanel, $UI/RackPanel, $UI/CodexPanel]
+@onready var _panels: Array[Control] = [$UI/BenchPanel, $UI/RackPanel, $UI/CodexPanel, $UI/NotePanel]
 @onready var _drawer: Label = $UI/Drawer
 
 
@@ -24,6 +25,9 @@ func _ready() -> void:
 		panel.closed.connect(_update_drawer)
 	Unlocks.banked_changed.connect(func(_c: int) -> void: _update_drawer())
 	_update_drawer()
+	if GameState.note_pending:  # straight from the intro
+		GameState.note_pending = false
+		$UI/NotePanel.open()
 
 
 func _process(_delta: float) -> void:

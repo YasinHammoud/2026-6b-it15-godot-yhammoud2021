@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://ui/menu/watch_select_panel.tscn" id="8_rack"]
 [ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="9_codex"]
 [ext_resource type="PackedScene" path="res://ui/hud/unlock_toast.tscn" id="10_toast"]
+[ext_resource type="PackedScene" path="res://ui/story/note_panel.tscn" id="16_note"]
 [ext_resource type="Script" path="res://scripts/hub/gun_rack.gd" id="14_gunrack"]
 [ext_resource type="Texture2D" path="res://assets/sprites/rooms/gun_rack.png" id="15_gunrack_tex"]
 
@@ -119,6 +120,9 @@ visible = false
 visible = false
 
 [node name="CodexPanel" parent="UI" instance=ExtResource("9_codex")]
+visible = false
+
+[node name="NotePanel" parent="UI" instance=ExtResource("16_note")]
 visible = false
 
 [node name="UnlockToast" parent="UI" instance=ExtResource("10_toast")]

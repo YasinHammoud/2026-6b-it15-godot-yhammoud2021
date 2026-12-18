@@ -37,6 +37,8 @@ var _unlocked: Array[StringName] = []
 var _feats: Array[StringName] = []
 var _folios: Array[StringName] = []
 var _parts: Array[StringName] = []
+## Story parts already played (flashback, intro), so they only start by themselves once.
+var _seen: Array[StringName] = []
 
 # This run only.
 var _boss_hits: int = 0
@@ -173,6 +175,18 @@ func add_part(part: PartData) -> void:
 			_progress(u)
 
 
+# --- Story ---
+
+func has_seen(story_part: StringName) -> bool:
+	return story_part in _seen
+
+
+func mark_seen(story_part: StringName) -> void:
+	if not has_seen(story_part):
+		_seen.append(story_part)
+		save()
+
+
 # --- Run events ---
 
 func begin_run() -> void:
@@ -259,6 +273,7 @@ func save() -> void:
 	cfg.set_value("unlocks", "selected", String(selected_id))
 	cfg.set_value("unlocks", "gun", selected_gun_path)
 	cfg.set_value("unlocks", "banked_cogs", banked)
+	cfg.set_value("unlocks", "story_seen", _ids(_seen))
 	for key: String in stats:
 		cfg.set_value("stats", key, stats[key])
 	cfg.save(SAVE_PATH)
@@ -272,6 +287,7 @@ func _load() -> void:
 	_read_ids(cfg, "feats", _feats)
 	_read_ids(cfg, "folios", _folios)
 	_read_ids(cfg, "parts", _parts)
+	_read_ids(cfg, "story_seen", _seen)
 	selected_id = StringName(cfg.get_value("unlocks", "selected", ""))
 	selected_gun_path = cfg.get_value("unlocks", "gun", "")
 	banked = cfg.get_value("unlocks", "banked_cogs", 0)

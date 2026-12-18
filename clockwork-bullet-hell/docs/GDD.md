@@ -55,7 +55,7 @@ The run's one watch has slots for **fittings**: small clock pieces found during 
   | Cannon Differential | Gear Train | every 4th shot splits into 3 | boss reward only |
 
 ## Boss roster: Da Vinci inventions (design, not built yet)
-Two bosses per stage (stage 1 gets a third), one picked per run. A boss **never gets weaker during the fight**: no breakable pieces and no lost attacks, each phase is harder than the last. All rewards come from the kill: every boss drops its **boss part** (for Gold crafting) and a pick of 1 of 2 fittings.
+Two bosses per stage (stages 1 and 2 get a third), one picked per run. A boss **never gets weaker during the fight**: no breakable pieces and no lost attacks, each phase is harder than the last. All rewards come from the kill: every boss drops its **boss part** (for Gold crafting) and a pick of 1 of 2 fittings.
 | Stage | Boss | Fight | Boss part |
 |---|---|---|---|
 | 1 | The Mainspring | sways, spins, rings and spirals | Coiled Mainspring (Mainspring Heart) |
@@ -63,7 +63,8 @@ Two bosses per stage (stage 1 gets a third), one picked per run. A boss **never 
 | 1 | (3rd boss, to pick) | candidates: Mechanical Lion (prowls, shadow-telegraphed pounce, roar ring, chest opens into a bullet bloom) or Self-Propelled Drum (rolls on a track, drum strikes send out shockwave rings) | (to pick) |
 | 2 | The Ornithopter | flies over the room, its shadow shows where it lands; drops bomb lines, wing gusts bend your bullets | Ornithopter Wing (Vitruvian Gyro) |
 | 2 | The Giant Crossbow | huge siege crossbow at one end of the room: giant bolts down lanes, fans of small bolts from both arms | Bowstring (crossbow gun) |
-| 3 (stretch) | The Mechanical Knight | Da Vinci's robot knight: sword sweeps, a shield blocks shots from the front so you circle it; phase 2 rides the self-propelled cart | Knight's Gauntlet (no watch yet) |
+| 2 (3rd boss, Dec 18) | The Mechanical Knight | Da Vinci's robot knight: sword sweeps, a shield blocks shots from the front so you circle it; phase 2 rides the self-propelled cart. Must not copy the Pavise Automaton: its shield turns slowly toward you and its attacks are bullet patterns, not just melee | Knight's Gauntlet (no watch yet) |
+| 3 (stretch) | to pick | ideas: Elephant Clock, Musical Boat (see Story) | (to pick) |
 - The self-propelled cart is the Knight's phase 2, not its own boss: a rolling, ramming boss would repeat the Tank.
 - Each boss is a placed scene, visible in the editor.
 
@@ -72,7 +73,7 @@ Two bosses per stage (stage 1 gets a third), one picked per run. A boss **never 
 - **New enemies (4):** Aerial Screw (Da Vinci's helicopter screw: flies over cover, drops slow bullet rings), Organ Gun (multi-barrel gun: fires one row of bullets, then turns to the next), Pavise Automaton (simple shield-bearer that blocks shots from the front, so you flank it; foreshadows the Mechanical Knight but stays simple so the boss keeps its own moves), Scythed Chariot (small cart, charges in straight lines with spinning blades). Glider cut.
 - **Enemy direction from now on:** bullet-hell shooters first (patterns, rings, rows); keep charging and melee rare so the bosses stay unique.
 - **Stage 1 enemies in stage 2 (decided Dec 17):** Ballista, Steam Mortar and Wind-up Soldier (the garrison) only; no Cog Turret, Spring Mine, Cuckoo, Spring Hopper or Tin Beetle. Mix: about 75% new stage 2 enemies, 25% stage 1 (one number in `data/stages/stage_2_enemies.tres`).
-- **Bosses:** The Ornithopter and The Giant Crossbow (see the roster). The Bowstring unlocks a **crossbow gun** (a gun, not a watch).
+- **Bosses:** The Ornithopter, The Giant Crossbow and The Mechanical Knight (third boss, Dec 18; see the roster). The Bowstring unlocks a **crossbow gun** (a gun, not a watch).
 - **Fittings:** Remontoire (Barrel, the spring winds slowly on its own), Fletched Rounds (Gear Train, shots pierce 1 enemy); boss-only Feather Vane (Ornithopter, shots curve slightly toward enemies) and Tiller Latch (Crossbow, every 6th shot is a heavy bolt). Later: more unique fittings that change how you play, not just numbers.
 - **Hazards:** undecided (Clock Hand, Gear Conveyor, Escapement Gate not planned yet).
 - **Getting there:** the gear stair (option A under Story, picked Dec 17) carries HP (+4 ticks), watch, spring, fittings and cogs to stage 2.
@@ -113,20 +114,23 @@ Move (WASD), aim (mouse), shoot, dodge roll with brief invincibility, use watch 
 
 Cut order if behind schedule: stage 3, then gun variety, then extra watches. Bosses are never cut.
 
-## Story (light, Dec 17)
-**Keep it light:** no cutscenes or dialogue trees. Story lives in a short opening card, the flashback tutorial, floor title cards, item and watch text, and the ending. A few lines each, skippable.
+## Story (light, Dec 17, extended Dec 18)
+**Keep it light:** the game never relies on story. Short scenes with a little dialogue only in the intro, the flashback tutorial and the ending (all skippable, no dialogue trees, no voice acting needed). Everywhere else: floor title cards and one-line item and watch text.
 - **Setup:** you are the **apprentice of a master inventor** who vanished inside his own tower. Since then his machines run on their own, and the great tower clock keeps winding them tighter, so they attack anything that moves. You climb the tower to stop it.
 - **Watches:** each watch is one of the master's timepieces; its spring holds the wearer's life. That is why your HP is a watch and why winding powers it.
 - **The tower:** clockwork on the outside (the master's own work). Inside, he stored the machines he collected and rebuilt **floor by floor, sorted by era**. Each stage = one floor = one era with its own look, enemies and bosses.
 - **Era rule:** pre-industrial only (no electricity, no factories, no robots beyond automata), so it never turns into a sci-fi mix. Machines are based on real history but can be exaggerated: unrealistic but grounded, like the Da Vinci Tank.
-- **At the top:** the master mechanism that drives the tower clock. Maybe the master wound himself into it (final boss). No time-travel "kill your past" plot, nothing taken from Enter the Gungeon's story.
+- **The master:** appears **only in the flashback tutorial**. In runs he is never seen; his notes on folios and item text are all that is left of him.
+- **At the top:** the master mechanism that drives the tower clock (final boss, if there is time).
+- **Ending (closure):** past the mechanism, on the master's bench, lies his **unfinished watch**. You finish it and wind it; the tower clock slows, then stops, and the machines on every floor fall still. The watch becomes the **final unlock** (the Master's Watch, playable in later runs). No time-travel "kill your past" plot, nothing taken from Enter the Gungeon's story.
+- **Style:** clockpunk (clockwork tech in a pre-industrial world), not steampunk: steam only as small puffs and vents.
 
 | Floor | Stage | Era and look |
 |---|---|---|
-| Base | Workshop hub | the apprentice's bench at the foot of the tower: watch rack, unlocks |
-| 1 | Clockworks | the master's own floor: his clocks, springs and unfinished prototypes (why the Da Vinci Tank is already here) |
+| Base | Apprentice's Bench (hub) | your bench at the foot of the tower: watch rack, crafting, codex. Called the Bench so it doesn't clash with stage 1's name |
+| 1 | The Master's Workshop | the master's own floor: his clocks, springs and unfinished prototypes (why the Da Vinci Tank is already here) |
 | 2 | Siege Loft | Renaissance: Da Vinci's war and flying machines |
-| 3 (stretch) | to pick | **Antiquity** (Heron's steam toys and temple automata, Antikythera gears; bronze and marble) or **Medieval Islamic** (al-Jazari's water clocks, elephant clock, musician automata; tiles and water) or **Baroque / Enlightenment** (Vaucanson's duck, Jaquet-Droz's writing automata; gilded rococo) |
+| 3 (stretch) | The Castle Clock | **Medieval Islamic, after al-Jazari** (recommended Dec 18): water clocks, the elephant clock, musician automata; tiled floors, arches, water channels. Machines only, no religious imagery. (Antiquity and Baroque stay as ideas for later floors.) |
 | Top | Master mechanism | final boss, if there is time |
 
 **Climbing between floors** (replaces the Gungeon-like lift; same job: carries HP, watch, fittings and cogs over):
@@ -136,7 +140,51 @@ Cut order if behind schedule: stage 3, then gun variety, then extra watches. Bos
 
 **Tutorial as a flashback:** before he vanished, the master trains you in his workshop. He talks you through move, aim and shoot (at his practice automata), dodge (he fires slow test shots), reload, winding a watch and using it, and E to interact. It ends with the tower clock striking and him gone, then cut to now. Plays on first launch, replayable from the menu. Contextual first-time prompts in runs stay.
 
-**Open questions:** stage 1's name (Clockworks?), which era is stage 3 (the Mechanical Knight is Renaissance, so it may move to stage 2 or get swapped for that era's boss), is the master a villain, a victim or both, which climb option, and the ending (stop the clock / free or fight the master).
+**Watch lore (every watch must feel distinct):** each watch has its own kind of ability (defend, control, attack, summon), its own face and hands in the HUD, and its own winding sound. One line each, shown in the codex:
+| Watch | Lore line |
+|---|---|
+| Pocket Bellows | "The master's first watch. Breathe on it and it breathes back." |
+| Tempo Regulator | "Tuned to his own heartbeat, so the world has to keep his pace." |
+| Gearheart | "A watch with a gun's temper. He never finished the safety." |
+| Mainspring Heart | "Wound from the floor's own mainspring. Let it go all at once." |
+| Vitruvian Gyro | "A toy for the wing he never flew. It flies for you instead." |
+| Stopwatch (idea) | "Press, and the tower holds its breath." |
+| Pendulum (idea) | "Swing out, swing back. Never twice in the same place." |
+| Orrery (idea) | "His heavens in brass, set to orbit you." |
+| Master's Watch (final unlock) | "Unfinished. You finished it." |
+
+**Floor title cards** (name, era line, on entering a floor):
+- Floor I, The Master's Workshop: "His own floor. Nothing here is finished."
+- Floor II, The Siege Loft: "Renaissance. Every drawing built, every war machine wound."
+- Floor III, The Castle Clock: "After al-Jazari. Water keeps the hours here."
+- The Top: "The mechanism that winds them all."
+
+**Intro** (first launch, right after the flashback tutorial; text over a few still pictures, then in-engine at the Bench; about a minute, skippable):
+1. The tower at night. "The master never told me what was on the top floor."
+2. The clock face. "The night he went up to finish it, the great clock struck thirteen."
+3. Machines twitching in the dark. "Since then the tower winds itself. Every hour a little tighter."
+4. At the Bench, his note is pinned to the watch rack: "If I'm not down by morning, don't come up. If you come up anyway, take a watch and keep it wound."
+5. Apprentice: "That was forty mornings ago." Control starts; the watch rack is the first thing you use.
+
+**Flashback lines** (the master, a few per tutorial step): "Aim with your eyes, not your hands." / "A spring you don't wind is just wire." / "Roll. My tests don't miss twice." / "Good. Again, faster."
+
+**Item texts** (one short line under the stats):
+- Fittings: Grasshopper Lever "Jumps a tooth, gains a beat." Strike Hammer "Every strike rings twice." Fusee "A cone of chain that winds even." Windlass Ratchet "It never quite lets go." Crown Wheel "Turns your shots on their side." Cannon Differential "Taken from the Tank. Every fourth turn, a cannon." Feather Vane "Your shots feel for the wind." Tiller Latch "Hold, hold, release." Remontoire "Winds itself a little, always." Fletched Rounds "Feathered to fly through."
+- Boss parts: Coiled Mainspring "Still warm with stored force." Turret Ring "A ring that wants to turn." Ornithopter Wing "Canvas, ash wood, and one good flight." Bowstring "Taut enough to pull a wall."
+- Cogs: "Brass from broken machines. The bench takes it." Codex folio: "A page in the master's mirror-writing."
+
+**Final boss lines** (the master mechanism, one per phase, in the master's voice; works whether he is inside it or not): "You kept it wound. Good." / "It isn't finished. Neither am I." / "Then finish it."
+
+**Ending** (after the final boss; still pictures + text, about a minute, skippable):
+1. The mechanism winds down; its core opens onto the master's bench. His coat hangs on the chair. No one is there.
+2. The unfinished watch, one gear missing. Engraved in the lid: "For my apprentice, when you're ready."
+3. You set the gear and wind it. Apprentice: "I kept it wound."
+4. The great clock slows, then stops. "Floor by floor, the tower went quiet."
+5. Last picture: you at the Bench in morning light, his watch on your wrist. The Master's Watch unlocks.
+
+**Decided Dec 18:** the Mechanical Knight is stage 2's third boss.
+
+**Open questions:** the stage 3 bosses (ideas: Elephant Clock, whose hourly chime drops bullet rings; Musical Boat, four automaton musicians, each instrument a bullet pattern); is the master still inside the mechanism or just gone (the ending works either way).
 
 ## Milestones
 - **Jan:** player movement, shooting, dodge, watch HP bar, one room.

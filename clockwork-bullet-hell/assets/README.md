@@ -275,6 +275,16 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background: lamp-lit workshop wall, big dark gears, copper pipes (Claude, Dec 17). The buttons use the project theme (see "UI theme"). |
 | `title_logo.png` | 222x63 | top-left | `ui/menu/main_menu.tscn` (Title, TextureRect) | Title logo (Claude, Dec 17): brass CLOCKWORK with gear O's over copper BULLET HELL, built from the bitmap font at 4x/3x. Keep the size or move the buttons. |
 
+## Story (`assets/ui/story/`)
+Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x360 PNG works too (same shape). The text bar covers the bottom fifth (from y 145 of 180).
+
+| File | Size | Pivot | Used by | Notes |
+|---|---|---|---|---|
+| `intro_tower.png` | 320x180 | top-left | `ui/story/intro.tscn` (Tower) | Intro 1: the tower at night, clockwork on the outside. |
+| `intro_clock.png` | 320x180 | top-left | `ui/story/intro.tscn` (Clock) | Intro 2: the great clock face with a velvet thirteenth mark. |
+| `intro_machines.png` | 320x180 | top-left | `ui/story/intro.tscn` (Machines) | Intro 3: machines waking in the dark (darkened enemy sprites). |
+| `master_note.png` | 300x150 | top-left | `ui/story/note_panel.tscn` (Paper) | Pinned parchment; the text is a label on top. |
+
 ## UI theme (`assets/ui/theme/`, `assets/fonts/`)
 
 Every menu and panel is styled by one Theme, `ui/theme/clockwork_theme.tres`, set as the project's default (Project Settings > GUI > Theme > Custom). Copper pipes, brass rims and warm lamp-amber highlights; **no neon/cyan** (Yasin, and it would clash with the blue player shots). The images are 9-slice: the corners stay as drawn and the middle stretches, so keep the margin sizes when you redraw them.
