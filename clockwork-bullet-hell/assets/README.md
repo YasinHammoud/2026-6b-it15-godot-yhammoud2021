@@ -220,6 +220,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 |---|---|---|---|---|
 | `wind_gauge_under.png` | 16x3 | top-left | `ui/hud/hud.tscn` (WindGauge) | Empty spring gauge under the watch icon (placeholder: copy of the reload bar). |
 | `wind_gauge_fill.png` | 16x3 | top-left | same | Fills left to right as the spring winds; full = the ability is free. |
+| `wind_gauge_full.png` | 18x5 | top-left | `ui/hud/hud.tscn` (WindFull) | Glowing bar over the gauge (1 px bigger on every side) while the spring is fully wound. |
 | `parts/turret_ring.png` | 16x16 | top-left | `data/parts/turret_ring.tres` | Boss part from The Da Vinci Tank, shown in the unlock banner (placeholder: copy of the Crown Wheel icon). |
 | `parts/coiled_mainspring.png` | 16x16 | top-left | `data/parts/coiled_mainspring.tres` | Boss part from The Mainspring, shown in the unlock banner (placeholder: copy of the Tempo Regulator icon). One PNG per boss part. |
 | `parts/ornithopter_wing.png` | 16x16 | top-left | `data/parts/ornithopter_wing.tres` | Claude, Dec 17: boss part from The Ornithopter: folded pleated canvas batwing on a wooden spar. |

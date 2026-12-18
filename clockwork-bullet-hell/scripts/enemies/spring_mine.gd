@@ -3,8 +3,8 @@ extends TimedEnemy
 ## Spring Mine: sits still. When the player comes within `trigger_range` it winds up
 ## (wound sprite, shakes, the blast radius shows), then explodes: the player takes
 ## `attack.bullet_damage` and other enemies take `enemy_blast_damage` if within
-## `blast_radius`, and the mine is destroyed (counts as a kill). Any hit (a player
-## shot or another blast) sets it off at once, so mines chain.
+## `blast_radius`, and the mine is destroyed (counts as a kill). Shooting it dead
+## (`max_hp`) sets it off at once, and so does another blast, so mines chain.
 
 const BLAST_EFFECT: String = "res://scenes/effects/mine_blast.tscn"
 ## How far ahead (seconds) it predicts where the player runs to.
@@ -51,10 +51,12 @@ func _on_attack() -> void:
 	_explode()
 
 
-## Any hit sets it off (deferred, so a chain of mines goes off one after another).
-func take_hit(_amount: int) -> bool:
+## Only the killing hit sets it off (deferred, so a chain of mines goes off one after another).
+func take_hit(amount: int) -> bool:
 	if _exploded or health.is_invulnerable():
 		return false
+	if amount < health.hp:
+		return super(amount)
 	_flash = 0.07
 	AudioManager.play(&"hit_enemy")
 	_explode.call_deferred()

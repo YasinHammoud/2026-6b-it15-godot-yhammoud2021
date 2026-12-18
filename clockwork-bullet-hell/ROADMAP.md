@@ -93,6 +93,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Boss hit flash barely shows (white only ~1 frame per hit in `boss.gd`)
 - [x] Decide: a Spring Mine that blows itself up counts as a kill (score, cogs, drop roll) even if never shot (yes)
 - [x] Spring Mine as a tool: its blast also hurts enemies, and shooting it sets it off at once (chain reactions)
+- [x] Spring Mine takes 5 hits and only goes off when shot dead (or when you come close)
+- [x] HUD shows the tick cost while the watch is not fully wound, and a glowing bar once it is
 
 ## December 2026: quality of life
 - [x] Press E (`interact`) to take pickups, fit fittings, open sealed cases and chests, buy at shop pedestals and rest at the bench: one `Interactor` on the Player with an "[E] ..." prompt over the nearest thing (the workshop stations and the lift use it too); cogs are still taken by touch

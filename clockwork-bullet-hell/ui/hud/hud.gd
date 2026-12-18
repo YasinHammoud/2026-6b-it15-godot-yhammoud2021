@@ -18,6 +18,10 @@ extends CanvasLayer
 
 @onready var _watch_icon: TextureRect = $WatchIcon
 @onready var _wind_gauge: TextureProgressBar = $WindGauge
+## Glowing bar shown over the gauge while the spring is fully wound.
+@onready var _wind_full: TextureRect = $WindFull
+## HP ticks the ability costs right now, hidden while it is free.
+@onready var _watch_cost: Label = $WatchCost
 @onready var _minimap: Minimap = $Minimap
 ## The same map, big and centred, shown while the `map` key is held.
 @onready var _big_map: Minimap = $BigMap
@@ -39,7 +43,7 @@ func _ready() -> void:
 func bind(player: Player) -> void:
 	_wristwatch.bind(player.health)
 	player.watch_slot.failed.connect(_on_watch_failed)
-	player.watch_slot.wind_changed.connect(func(w: float) -> void: _wind_gauge.value = w)
+	player.watch_slot.wind_changed.connect(func(_w: float) -> void: _update_wind(player.watch_slot))
 	player.gun.charged_shots_changed.connect(_on_charged_shots_changed)
 	player.gun.ammo_changed.connect(_on_ammo_changed)
 	if player.gun.data:
@@ -53,7 +57,7 @@ func bind(player: Player) -> void:
 	player.fittings.refused.connect(func(_f: FittingData) -> void: flash_message("NEEDS A SILVER OR GOLD WATCH", 1.2))
 	_update_buffs()
 	_on_watch_changed(player.watch_slot.watch)
-	_wind_gauge.value = player.watch_slot.wind
+	_update_wind(player.watch_slot)
 	_message.hide()
 
 
@@ -61,6 +65,14 @@ func _on_watch_changed(watch: WatchData) -> void:
 	_wristwatch.apply_watch(watch)
 	_watch_icon.texture = watch.icon if watch else null
 	_pause.set_watch(watch)
+
+
+func _update_wind(slot: WatchSlot) -> void:
+	var price: int = slot.cost()
+	_wind_gauge.value = slot.wind
+	_wind_full.visible = slot.watch != null and price == 0
+	_watch_cost.visible = price > 0
+	_watch_cost.text = "-%d" % price
 
 
 func _on_charged_shots_changed(count: int) -> void:
