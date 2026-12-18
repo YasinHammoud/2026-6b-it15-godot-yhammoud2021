@@ -199,15 +199,16 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Stage 2 boss: The Mechanical Knight (turning shield, sword sweeps as bullet patterns, phase 2 on the self-propelled cart) + Knight's Gauntlet part
 - [x] Story bible v1 saved in the GDD (Dec 18): stolen 13th hour, the machines' order, master lost inside the hour, 13 loose pages, final boss phases; recommendations last
 - [ ] Decide: stage 3 bosses (bible suggests Elephant Clock + Musical Boat) and their attack patterns
-- [ ] Decide: stolen-hour stakes (town pays, debt compounds) or keep the tower purely mysterious
-- [ ] Decide: does the death loop cost something (thinning hour, fading pages)?
+- [x] Decided Dec 18: stolen hour stays as story only (no mechanics)
+- [x] Decided Dec 18: the death loop has no extra cost
+- [x] Decided Dec 18: the master wired himself into the clock; the final boss is his pin-barrel copy, the real master speaks after (GDD Story bible)
 - [ ] Decide: is the apprentice named?
 - [ ] Decide: extra floors 4-6, if any (bible picks 4, Antiquity)
 - [ ] Decide: recommended new enemies (GDD Recommendations) and the Master's Watch "loan" ability
 - [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
 - [ ] 13 loose pages: collectible, codex tab, placement per floor (GDD Story bible)
 - [ ] Bench over time: lamp brighter per boss, rack fills, pinned pages, coat + watch after the ending
-- [ ] Final boss: the Master Mechanism, 3 phases (GDD Story bible)
+- [ ] Final boss: the Master Mechanism (pin-barrel copy), 3 phases; the real master needs a second, plainer voice/text style for the ending
 
 ## December 2026: graphics upgrade
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker

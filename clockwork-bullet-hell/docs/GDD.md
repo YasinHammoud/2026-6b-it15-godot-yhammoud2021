@@ -120,9 +120,9 @@ Cut order if behind schedule: stage 3, then gun variety, then extra watches. Bos
 - **Watches:** each watch is one of the master's timepieces; its spring holds the wearer's life. That is why your HP is a watch and why winding powers it.
 - **The tower:** clockwork on the outside (the master's own work). Inside, he stored the machines he collected and rebuilt **floor by floor, sorted by era**. Each stage = one floor = one era with its own look, enemies and bosses.
 - **Era rule:** pre-industrial only (no electricity, no factories, no robots beyond automata), so it never turns into a sci-fi mix. Machines are based on real history but can be exaggerated: unrealistic but grounded, like the Da Vinci Tank.
-- **The master:** appears **only in the flashback tutorial**. In runs he is never seen; his notes on folios and item text are all that is left of him.
-- **At the top:** the master mechanism that drives the tower clock (final boss, if there is time).
-- **Ending (closure):** past the mechanism, on the master's bench, lies his **unfinished watch**. You finish it and wind it; the tower clock slows, then stops, and the machines on every floor fall still. The watch becomes the **final unlock** (the Master's Watch, playable in later runs). No time-travel "kill your past" plot, nothing taken from Enter the Gungeon's story.
+- **The master:** seen **only in the flashback tutorial** and at the very end. In runs he is never seen; his notes on folios and item text are all you have of him. The master in the flashback is the real one; the voice you hear at the top is not (see Story bible v1).
+- **At the top:** the master mechanism that drives the tower clock (final boss, if there is time). It speaks with a copy of his mind, not with him.
+- **Ending (closure, bittersweet):** past the mechanism, the real master is wired into the clock, too weak to move. On his bench lies his **unfinished watch**. You finish it and wind it, and the watch takes over holding the hour; the tower clock slows, then stops, and the machines on every floor fall still. He is free but too frail to leave the top. The watch becomes the **final unlock** (the Master's Watch, playable in later runs). No time-travel "kill your past" plot, nothing taken from Enter the Gungeon's story.
 - **Style:** clockpunk (clockwork tech in a pre-industrial world), not steampunk: steam only as small puffs and vents.
 
 | Floor | Stage | Era and look |
@@ -173,14 +173,14 @@ Cut order if behind schedule: stage 3, then gun variety, then extra watches. Bos
 - Boss parts: Coiled Mainspring "Still warm with stored force." Turret Ring "A ring that wants to turn." Ornithopter Wing "Canvas, ash wood, and one good flight." Bowstring "Taut enough to pull a wall."
 - Cogs: "Brass from broken machines. The bench takes it." Codex folio: "A page in the master's mirror-writing."
 
-**Final boss lines** (the master mechanism, one per phase, in the master's voice; works whether he is inside it or not): "You kept it wound. Good." / "It isn't finished. Neither am I." / "Then finish it."
+**Final boss lines** (the master mechanism, one per phase, spoken by the pin-barrel copy in the master's voice: smooth, certain, a little too calm): "You kept it wound. Good." / "It isn't finished. Neither am I." / "Then finish it."
 
 **Ending** (after the final boss; still pictures + text, about a minute, skippable):
-1. The mechanism winds down; its core opens onto the master's bench. His coat hangs on the chair. No one is there.
-2. The unfinished watch, one gear missing. Engraved in the lid: "For my apprentice, when you're ready."
-3. You set the gear and wind it. Apprentice: "I kept it wound."
-4. The great clock slows, then stops. "Floor by floor, the tower went quiet."
-5. Last picture: you at the Bench in morning light, his watch on your wrist. The Master's Watch unlocks.
+1. The mechanism winds down and the pin barrel goes quiet. Behind it, wired into the gears, sits the master: thin, grey, awake. His coat hangs on the chair next to his bench.
+2. The real master speaks for the first time, plainer and warmer than the copy, like in the flashback: "That wasn't me up there. You heard the difference, didn't you?"
+3. The unfinished watch, one gear missing. Engraved in the lid: "For my apprentice, when you're ready." You set the gear and wind it; the hour runs out of the clock and into the watch. Apprentice: "I kept it wound."
+4. The great clock slows, then stops. "Floor by floor, the tower went quiet. Down in the town, the clocks caught up."
+5. Last picture: you at the Bench in morning light, his watch on your wrist; he stays at the top, too frail for the stairs. The Master's Watch unlocks.
 
 **Decided Dec 18:** the Mechanical Knight is stage 2's third boss.
 
@@ -193,9 +193,12 @@ The one idea that explains everything: **the extra hour was stolen, and it compo
 - **The hour has a victim.** The master borrowed the thirteenth hour from the town below. Its clocks fall further behind every night. If the hour is never closed, the debt comes due all at once.
 - **The order, taken literally.** His last order to the machines was: *"Keep the tower running until I'm done."* So they stop anything that interrupts. They are not sad and not confused. They are dangerous, and you destroy them.
 - **Earlier visitors.** Forty mornings have passed. People from the town climbed before you: a lantern, a satchel, a boot on every floor. The tower does not give people back.
-- **The master is lost, not dead.** He is stuck inside the thirteenth hour. He can't walk out, and closing the hour closes it with him inside. He knew that when he stepped in. That is why the ending is bittersweet.
-- **Your death loop.** When your watch runs out, the hour rewinds you to the Bench. Optional cost: each rewind thins the hour (loose pages fade, the tick gets louder).
-- **Final boss = the order, wearing his voice.** Your three lines stay ("You kept it wound. Good." / "It isn't finished. Neither am I." / "Then finish it."). The master mechanism is the thirteenth-hour gear that keeps obeying. The voice is his echo, which is why it works whether he is inside or not.
+- **The stolen hour is story only:** it gives the climb stakes but adds no mechanics (decided Dec 18).
+- **What happened to the master (decided Dec 18).** When the hour started to run away, he wired himself into the tower clock to hold it back. Over forty days the mechanism recorded his thoughts onto its pin barrel (like a music box drum). The copy took over the machines. It is the order, and it believes it is him. The real master is still inside, weak, and can't stop it.
+- **Why it's bittersweet.** You beat the copy, the barrel goes quiet and the real master speaks for the first time. You wind his watch and the watch takes over holding the hour. He is freed but too frail to leave the top.
+- **Two voices.** The flashback master is the real one; the final boss is the copy. Same words, different delivery: the real one is plain and warm, the copy smooth and a little too calm. The player hears the difference at the end.
+- **Your death loop.** When your watch runs out, the hour rewinds you to the Bench. No extra cost (decided Dec 18).
+- **Final boss = the pin-barrel copy, the order in his voice.** Your three lines stay ("You kept it wound. Good." / "It isn't finished. Neither am I." / "Then finish it."). The copy believes it is him and fights to keep the tower running.
 
 #### Boss and enemy lore lines
 
@@ -235,7 +238,7 @@ Based on al-Jazari, 1206. Treat it as the oldest and most respected floor: real 
 
 #### The Top
 
-- **The Master Mechanism (final boss):** "The order, wearing his voice."
+- **The Master Mechanism (final boss):** "His thoughts on a pin barrel. It plays them back as orders."
 
 #### Loose pages (collectible lore)
 
@@ -248,22 +251,22 @@ Based on al-Jazari, 1206. Treat it as the oldest and most respected floor: real 
 5. "Gave the machines one order: keep the tower running until I'm done. I should have said how long."
 6. "They do not tire, they do not ask. Whoever interrupts, they stop."
 7. "A man from the village came up with a lantern, asking for his missing hour. I was too late to tell them he was a guest."
-8. "Closing the hour needs two hands. One inside it, one outside."
-9. "The inside hand is mine. I decided that the night the first lantern didn't come back down."
+8. "The hour won't close. Someone has to hold it from inside the clock. I am wiring myself in tonight."
+9. "The barrel has started pricking my thoughts into its pins. Sometimes the machines answer before I give an order."
 10. "Left the watch unfinished on the bench, one gear missing. It must not be wound by me."
 11. "My apprentice winds slowly and listens to the springs. Good. That is how it is done."
 12. "If you are reading this, you climbed anyway. I told you not to. Thank you."
-13. "It only works when someone else winds it. Obvious. I wasted years. Wind it, and don't look for me."
+13. "If the clock speaks in my voice, it is not me. Stop it, then wind the watch. It can hold the hour so I don't have to."
 
-Placement: pages 1 to 4 on floor 1, 5 to 8 on floor 2, 9 to 12 on floor 3, page 13 at the top. With more floors, spread pages 5 to 12 evenly. Pages 12 and 13 echo your note ("If you come up anyway") and your ending ("I kept it wound").
+Placement: pages 1 to 4 on floor 1, 5 to 8 on floor 2, 9 to 12 on floor 3, page 13 at the top. With more floors, spread pages 5 to 12 evenly. Page 12 echoes your note ("If you come up anyway"); page 13 warns you about the voice at the top before you hear it.
 
 #### The Master Mechanism (final boss)
 
-The tower clock's thirteenth-hour gear. A boss never gets weaker during the fight, so every phase is harder than the last. One line per phase, your canon.
+The tower clock's pin barrel, playing back the copy of his mind. A boss never gets weaker during the fight, so every phase is harder than the last. One line per phase, your canon.
 
 1. **"You kept it wound. Good."** The twelve hour figures fire from their numerals in order around the dial, clockwise. The thirteenth position at the top is empty, and bullets leave from nowhere.
 2. **"It isn't finished. Neither am I."** The minute hand and second hand sweep the room as moving lanes. Numerals fall from the dial. The empty thirteenth position starts sending rings.
-3. **"Then finish it."** The room tightens like a spring being wound: the arena slowly shrinks and rotates, and the patterns from phases 1 and 2 return faster. Beating it opens the core onto his bench.
+3. **"Then finish it."** The room tightens like a spring being wound: the arena slowly shrinks and rotates, and the patterns from phases 1 and 2 return faster. Beating it silences the barrel and opens the core onto his bench, where the real master is waiting.
 
 #### The Bench over time (hub changes)
 
@@ -321,8 +324,9 @@ Lore line stays: "Unfinished. You finished it."
 #### Decisions
 
 - Decided: bittersweet ending, all 8 bosses stay in.
-- Do you want the stolen-hour idea (town pays, debt compounds), or keep the tower purely mysterious as in your GDD?
-- Does the death loop have a cost (thinning hour, fading pages)?
+- Decided Dec 18: stolen hour stays, as story only.
+- Decided Dec 18: the death loop has no extra cost.
+- Decided Dec 18: the master wired himself into the clock; the final boss is the pin-barrel copy (replaces "stuck inside the hour").
 - Is the apprentice named? Your GDD keeps them unnamed, so I dropped my "Chiave" unless you want it.
 - Which extra floors, if any (4 Antiquity is my pick)?
 - Next: attack patterns for the Elephant Clock and the Musical Boat, if you want them.
