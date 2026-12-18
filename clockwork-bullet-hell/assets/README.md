@@ -92,7 +92,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `player/player_sheet_v2.png` | 192x96 (6x3 frames of 32x32) | centre | `scenes/player/player.tscn` (Body, `Anim`) | Redrawn Dec 18 after Yasin's `player.png` (bowler, goggles, moustache, red tie), with a light sage coat so it stands out from the brown floor. Row 0 idle (6, with a blink), row 1 walk (6), row 2 roll (dive, 4 turns, get up). Faces left, flips toward the mouse. Hitbox stays a 6 px radius circle at the centre; the reload bar sits above the head. |
+| `player/player_sheet_v2.png` | 192x96 (6x3 frames of 32x32) | centre | `scenes/player/player.tscn` (Body, `Anim`) | Redrawn Dec 18 after Yasin's `player.png` (bowler, goggles, red tie), as a young apprentice: big eyes, brown fringe, no moustache, neutral or curious look (Yasin: not angry, not old), with a light sage coat so it stands out from the brown floor. Row 0 idle (6, with a blink), row 1 walk (6), row 2 roll (dive, 4 turns, get up). Faces left, flips toward the mouse. Hitbox stays a 6 px radius circle at the centre; the reload bar sits above the head. |
 | `player/player_sheet.png` | 128x64 (4x2 frames of 32x32) | centre | unused | The older sheet with the brown coat, kept. |
 | `player/player.png` | 32x32 (figure 16x26) | centre | (source for the sheet) | Yasin's temporary character from the scale test. Not used by the game any more. |
 | `player/shield.png` | 24x24 | centre | `scenes/player/player.tscn` (Shield) | Ring around the player while a Brass Shield is active. |
