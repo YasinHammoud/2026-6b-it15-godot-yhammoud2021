@@ -1,18 +1,30 @@
-[gd_resource type="Resource" script_class="WatchData" format=3]
+[gd_resource type="Resource" script_class="WatchData" format=3 uid="uid://cvjjyn52weiqo"]
 
-[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="Script" uid="uid://bf5ogqot61pj3" path="res://scripts/watches/watch_data.gd" id="1_watch"]
 [ext_resource type="PackedScene" path="res://scenes/watches/vitruvian_gyro.tscn" id="2_scene"]
 [ext_resource type="Texture2D" path="res://assets/ui/watches/vitruvian_gyro.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/vitruvian_gyro/face_v2.png" id="10_face"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/vitruvian_gyro/tick_lit_v2.png" id="11_tick_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/vitruvian_gyro/tick_dim_v2.png" id="12_tick_dim"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/vitruvian_gyro/hand_hour_v2.png" id="13_hand_hour"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/vitruvian_gyro/hand_second_v2.png" id="14_hand_second"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/vitruvian_gyro/hub_v2.png" id="15_hub"]
 
 [resource]
 script = ExtResource("1_watch")
 display_name = "Vitruvian Gyro"
-lore = "A toy for the wing he never flew. It flies for you instead."
 description = "A mini ornithopter circles you and shoots for 8 s"
+lore = "A toy for the wing he never flew. It flies for you instead."
 wind_needed = 70.0
 tick_cost = 3
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
+face = ExtResource("10_face")
+tick_lit = ExtResource("11_tick_lit")
+tick_dim = ExtResource("12_tick_dim")
+hand_hour = ExtResource("13_hand_hour")
+hand_second = ExtResource("14_hand_second")
+hub = ExtResource("15_hub")
 radius = 30.0
 duration = 8.0
 charges = 4

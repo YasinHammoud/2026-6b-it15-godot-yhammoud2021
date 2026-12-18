@@ -8,8 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="3_M"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/spring_mine.tscn" id="3_S"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/windup_soldier.tscn" id="3_W"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/tin_beetle.tscn" id="3_tin_beetle"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/windup_soldier.tscn" id="3_W"]
 
 [sub_resource type="Resource" id="Rule_T"]
 script = ExtResource("2_rule")

@@ -3,16 +3,28 @@
 [ext_resource type="Script" uid="uid://bf5ogqot61pj3" path="res://scripts/watches/watch_data.gd" id="1_watch"]
 [ext_resource type="PackedScene" path="res://scenes/watches/mainspring_heart.tscn" id="2_scene"]
 [ext_resource type="Texture2D" path="res://assets/ui/watches/mainspring_heart_v2.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/mainspring_heart/face_v2.png" id="10_face"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/mainspring_heart/tick_lit_v2.png" id="11_tick_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/mainspring_heart/tick_dim_v2.png" id="12_tick_dim"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/mainspring_heart/hand_hour_v2.png" id="13_hand_hour"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/mainspring_heart/hand_second_v2.png" id="14_hand_second"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/mainspring_heart/hub_v2.png" id="15_hub"]
 
 [resource]
 script = ExtResource("1_watch")
 display_name = "Mainspring Heart"
-lore = "Wound from the floor's own mainspring. Let it go all at once."
 description = "Lets the spring go: a ring of 24 bullets"
+lore = "Wound from the floor's own mainspring. Let it go all at once."
 wind_needed = 75.0
 tick_cost = 3
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
+face = ExtResource("10_face")
+tick_lit = ExtResource("11_tick_lit")
+tick_dim = ExtResource("12_tick_dim")
+hand_hour = ExtResource("13_hand_hour")
+hand_second = ExtResource("14_hand_second")
+hub = ExtResource("15_hub")
 radius = 220.0
 strength = 2.0
 charges = 24

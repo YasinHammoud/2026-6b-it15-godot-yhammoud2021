@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/orrery.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/orrery_planet.png" id="2_planet"]
+
+[node name="Orrery" type="Node2D"]
+z_index = 5
+script = ExtResource("1_script")
+
+[node name="Planets" type="Node2D" parent="."]
+
+[node name="Planet1" type="Sprite2D" parent="Planets"]
+position = Vector2(26, 0)
+texture = ExtResource("2_planet")
+hframes = 2
+
+[node name="Planet2" type="Sprite2D" parent="Planets"]
+position = Vector2(-13, 22.5)
+texture = ExtResource("2_planet")
+hframes = 2
+
+[node name="Planet3" type="Sprite2D" parent="Planets"]
+position = Vector2(-13, -22.5)
+texture = ExtResource("2_planet")
+hframes = 2

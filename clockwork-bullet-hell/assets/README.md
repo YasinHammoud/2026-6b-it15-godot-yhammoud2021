@@ -202,6 +202,8 @@ under "Wristwatch art".
 | `hand_second.png` | 2x20 | bottom centre | Decorative ticking hand. Draw it pointing **up**. Any size works, like the hour hand. |
 | `hub.png` | 5x5 | centre | Cap over the centre of the hands. |
 
+**Dec 18 (Claude):** every watch now uses its own `face_v2.png`, `tick_lit_v2.png`, `tick_dim_v2.png`, `hand_hour_v2.png`, `hand_second_v2.png` and `hub_v2.png` in its folder (`pocket_bellows/`, `tempo_regulator/`, `gearheart/`, `mainspring_heart/`, `vitruvian_gyro/`), linked in its `.tres`. Pocket Bellows: brass case between leather bellows folds; Tempo Regulator: wooden metronome body, brass plinth, pendulum weight on top; Gearheart: silver gear-tooth case, dark open dial with gears; Mainspring Heart: gold heart case, velvet dial with a coiled spring; Vitruvian Gyro: canvas batwings and a rotor, parchment dial. The old placeholder copies without `_v2` are kept.
+
 The outer end of each tick sits 22 px from the dial centre. If your dial is a different size,
 move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 

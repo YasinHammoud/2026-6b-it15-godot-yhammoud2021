@@ -191,7 +191,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Intro pictures, note, Bench and master figure redrawn at 640x360 with motion (`assets/ui/story/`, Dec 18)
 - [ ] Clock strike sound on the intro's clock page
 - [x] Collectibles: the 5th watch card overlaps the stats line and the Back button (Dec 18, tabs that scroll)
-- [ ] Give every watch its own HUD face and winding sound so each feels distinct
+- [x] Give every watch its own HUD face (Dec 18: `<part>_v2.png` per watch folder)
+- [ ] Give every watch its own winding sound
 - [x] Recommended Dec 18 (change in the GDD if you disagree): stage 1 = The Master's Workshop, stage 3 = The Castle Clock (al-Jazari), master only in the flashback, ending = wind his unfinished watch
 - [x] Decided Dec 18: the Mechanical Knight is stage 2's third boss
 - [ ] Stage 2 boss: The Mechanical Knight (turning shield, sword sweeps as bullet patterns, phase 2 on the self-propelled cart) + Knight's Gauntlet part

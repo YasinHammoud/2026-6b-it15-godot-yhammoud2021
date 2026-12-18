@@ -3,18 +3,18 @@
 [ext_resource type="Script" uid="uid://bf5ogqot61pj3" path="res://scripts/watches/watch_data.gd" id="1_watch"]
 [ext_resource type="PackedScene" path="res://scenes/watches/tempo_regulator.tscn" id="2_scene"]
 [ext_resource type="Texture2D" path="res://assets/ui/watches/tempo_regulator_v2.png" id="3_icon"]
-[ext_resource type="Texture2D" uid="uid://c5fpfpw6704n" path="res://assets/ui/wristwatch/tempo_regulator/face.png" id="10_face"]
-[ext_resource type="Texture2D" uid="uid://ca3coqtr28s6h" path="res://assets/ui/wristwatch/tempo_regulator/tick_lit.png" id="11_tick_lit"]
-[ext_resource type="Texture2D" uid="uid://crm5d8entpx8" path="res://assets/ui/wristwatch/tempo_regulator/tick_dim.png" id="12_tick_dim"]
-[ext_resource type="Texture2D" uid="uid://oqqm6hsxxc25" path="res://assets/ui/wristwatch/tempo_regulator/hand_hour.png" id="13_hand_hour"]
-[ext_resource type="Texture2D" uid="uid://bto1gcglhwvx5" path="res://assets/ui/wristwatch/tempo_regulator/hand_second.png" id="14_hand_second"]
-[ext_resource type="Texture2D" uid="uid://cxo44j0b4ffuj" path="res://assets/ui/wristwatch/tempo_regulator/hub.png" id="15_hub"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/face_v2.png" id="10_face"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/tick_lit_v2.png" id="11_tick_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/tick_dim_v2.png" id="12_tick_dim"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/hand_hour_v2.png" id="13_hand_hour"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/hand_second_v2.png" id="14_hand_second"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tempo_regulator/hub_v2.png" id="15_hub"]
 
 [resource]
 script = ExtResource("1_watch")
 display_name = "Tempo Regulator"
-lore = "Tuned to his own heartbeat, so the world has to keep his pace."
 description = "Slows enemies and their bullets for 4 s"
+lore = "Tuned to his own heartbeat, so the world has to keep his pace."
 wind_needed = 75.0
 tick_cost = 2
 cooldown = 5.0

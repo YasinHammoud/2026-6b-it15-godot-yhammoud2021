@@ -1,20 +1,17 @@
-[gd_resource type="Resource" script_class="EnemyData" format=3]
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dojgmtqqbo8mo"]
 
-[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
-[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="Script" uid="uid://c0xl7aisiql3h" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://cu8ue1u1gevrb" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/tin_beetle.png" id="cx_portrait"]
+[ext_resource type="Texture2D" uid="uid://xs6piujyxidh" path="res://assets/sprites/enemies/tin_beetle.png" id="cx_portrait"]
 
 [sub_resource type="Resource" id="Attack_main"]
 script = ExtResource("2_attack")
 bullet_scene = ExtResource("3_bullet")
 patterns = Array[int]([4])
-fire_interval = 1.6
 bullet_speed = 150.0
-bullet_damage = 1
 lead_target = 0.3
 salvo_shots = 3
-fan_spread_degrees = 40.0
 salvo_interval = 0.12
 
 [resource]
@@ -27,7 +24,6 @@ size_class = 0
 max_hp = 8
 score = 110
 drop_chance = 0.15
-cogs = 1
 spin_speed = 0.0
 move_speed = 80.0
 keep_distance = 70.0

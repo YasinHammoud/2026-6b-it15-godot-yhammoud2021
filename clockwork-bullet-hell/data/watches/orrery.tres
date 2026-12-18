@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WatchData" format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="PackedScene" path="res://scenes/watches/orrery.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://assets/ui/watches/orrery.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_watch")
+display_name = "Orrery"
+lore = "His heavens in brass, set to orbit you."
+description = "3 brass planets orbit you for 8 s and swallow enemy bullets (4 each)"
+wind_needed = 70.0
+tick_cost = 3
+ability_scene = ExtResource("2_scene")
+icon = ExtResource("3_icon")
+radius = 26.0
+duration = 8.0
+charges = 3
