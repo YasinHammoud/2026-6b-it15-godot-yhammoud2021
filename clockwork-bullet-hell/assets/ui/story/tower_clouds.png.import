@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p0583dpch2fx"
-path="res://.godot/imported/intro_clock.png-33ad307597f871ded2e04cbfd1e8934f.ctex"
+uid="uid://ddogr4k2facun"
+path="res://.godot/imported/tower_clouds.png-0b66a98337f609a327265428d4e9f406.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/story/intro_clock.png"
-dest_files=["res://.godot/imported/intro_clock.png-33ad307597f871ded2e04cbfd1e8934f.ctex"]
+source_file="res://assets/ui/story/tower_clouds.png"
+dest_files=["res://.godot/imported/tower_clouds.png-0b66a98337f609a327265428d4e9f406.ctex"]
 
 [params]
 

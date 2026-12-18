@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2twbhxoj6ijb"
-path="res://.godot/imported/intro_tower.png-4ac4132969faaacc356e49a9ff92a144.ctex"
+uid="uid://cdn3tstmqalqm"
+path="res://.godot/imported/tower_gear_small.png-284731095e27582ce5cebfc345ebde86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/story/intro_tower.png"
-dest_files=["res://.godot/imported/intro_tower.png-4ac4132969faaacc356e49a9ff92a144.ctex"]
+source_file="res://assets/ui/story/tower_gear_small.png"
+dest_files=["res://.godot/imported/tower_gear_small.png-284731095e27582ce5cebfc345ebde86.ctex"]
 
 [params]
 

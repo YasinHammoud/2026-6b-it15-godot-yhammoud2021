@@ -188,7 +188,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Enemy Tools: also place the new enemy's codex slot in `collectibles_panel.tscn`
 - [ ] Short "new codex page" toast when something is found for the first time
 - [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch
-- [ ] Final art for the intro pictures and the note (`assets/ui/story/`, placeholders)
+- [x] Intro pictures, note, Bench and master figure redrawn at 640x360 with motion (`assets/ui/story/`, Dec 18)
+- [ ] Clock strike sound on the intro's clock page
+- [ ] Ending pictures in the same style (the tower layers, the dial and the Bench can be reused)
 - [x] Collectibles: the 5th watch card overlaps the stats line and the Back button (Dec 18, tabs that scroll)
 - [ ] Master's Watch: final unlock after the ending (design its ability, must feel distinct)
 - [ ] Give every watch its own HUD face and winding sound so each feels distinct

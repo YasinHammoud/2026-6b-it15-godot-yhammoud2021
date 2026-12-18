@@ -1,7 +1,55 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/story/story_pages.gd" id="1_pages"]
-[ext_resource type="Texture2D" path="res://assets/ui/story/master_note.png" id="2_note"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/master_note_v2.png" id="2_note"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/bench_night.png" id="night"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/bench_dawn.png" id="dawn"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/bench_flame.png" id="flame"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/bench_flicker.png" id="flick"]
+
+[sub_resource type="Animation" id="note_flame"]
+resource_name = "flame"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flame:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_flame"]
+_data = {
+&"flame": SubResource("note_flame")
+}
+
+[sub_resource type="Animation" id="note_flicker"]
+resource_name = "flicker"
+length = 3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flicker:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.38, 0.9, 1.05, 1.6, 1.66, 1.72, 2.5, 2.62),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_flicker"]
+_data = {
+&"flicker": SubResource("note_flicker")
+}
 
 [node name="NotePanel" type="Control"]
 layout_mode = 3
@@ -30,6 +78,29 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
+[node name="Bench" type="TextureRect" parent="Pages/Note"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("night")
+
+[node name="Flicker" type="TextureRect" parent="Pages/Note"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("flick")
+
+[node name="Flame" type="Sprite2D" parent="Pages/Note"]
+position = Vector2(101, 225)
+texture = ExtResource("flame")
+hframes = 4
+
 [node name="Paper" type="TextureRect" parent="Pages/Note"]
 layout_mode = 0
 offset_left = 170.0
@@ -53,6 +124,18 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
+[node name="FlameAnim" type="AnimationPlayer" parent="Pages/Note"]
+libraries = {
+&"": SubResource("lib_flame")
+}
+autoplay = &"flame"
+
+[node name="Lights" type="AnimationPlayer" parent="Pages/Note"]
+libraries = {
+&"": SubResource("lib_flicker")
+}
+autoplay = &"flicker"
+
 [node name="Apprentice" type="Control" parent="Pages"]
 visible = false
 layout_mode = 3
@@ -61,12 +144,29 @@ offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
+[node name="Bench" type="TextureRect" parent="Pages/Apprentice"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("dawn")
+
+[node name="Bar" type="ColorRect" parent="Pages/Apprentice"]
+layout_mode = 0
+offset_top = 290.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 1)
+
 [node name="Text" type="Label" parent="Pages/Apprentice"]
 layout_mode = 0
 offset_left = 30.0
-offset_top = 150.0
+offset_top = 294.0
 offset_right = 610.0
-offset_bottom = 210.0
+offset_bottom = 342.0
 theme_override_font_sizes/font_size = 20
 text = "That was forty mornings ago."
 horizontal_alignment = 1

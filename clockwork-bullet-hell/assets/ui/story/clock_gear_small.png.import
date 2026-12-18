@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uonj20cbobfu"
-path="res://.godot/imported/master_note.png-7c9ef162836c550d38efcd181ea9eef5.ctex"
+uid="uid://cwc0vkv16gkpt"
+path="res://.godot/imported/clock_gear_small.png-f0141b7405912cdad5b3ebeddd905369.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/story/master_note.png"
-dest_files=["res://.godot/imported/master_note.png-7c9ef162836c550d38efcd181ea9eef5.ctex"]
+source_file="res://assets/ui/story/clock_gear_small.png"
+dest_files=["res://.godot/imported/clock_gear_small.png-f0141b7405912cdad5b3ebeddd905369.ctex"]
 
 [params]
 

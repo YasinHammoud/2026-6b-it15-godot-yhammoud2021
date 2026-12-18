@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6a7p1av6mjo"
-path="res://.godot/imported/master.png-0d97d5b54e6457e02d7ae39246a24779.ctex"
+uid="uid://tjolkarv5f62"
+path="res://.godot/imported/machine_soldier.png-5527c502c5ec57c7b7e60bfb763c1190.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/story/master.png"
-dest_files=["res://.godot/imported/master.png-0d97d5b54e6457e02d7ae39246a24779.ctex"]
+source_file="res://assets/ui/story/machine_soldier.png"
+dest_files=["res://.godot/imported/machine_soldier.png-5527c502c5ec57c7b7e60bfb763c1190.ctex"]
 
 [params]
 

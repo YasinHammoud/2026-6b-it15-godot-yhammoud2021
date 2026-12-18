@@ -281,17 +281,36 @@ Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `intro_tower.png` | 320x180 | top-left | `ui/story/intro.tscn` (Tower) | Intro 1: the tower at night, clockwork on the outside. |
-| `intro_clock.png` | 320x180 | top-left | `ui/story/intro.tscn` (Clock) | Intro 2: the great clock face with a velvet thirteenth mark. |
-| `intro_machines.png` | 320x180 | top-left | `ui/story/intro.tscn` (Machines) | Intro 3: machines waking in the dark (darkened enemy sprites). |
+| `tower_sky.png` | 640x450 | top-left | `ui/story/intro.tscn` (Tower/Sky) | Night sky, moon, mountains. Moves slower than the tower. |
+| `tower_clouds.png` | 1280x260 | top-left | Tower/CloudLayer | Moonlit clouds, see-through, tile sideways without a seam (they drift). |
+| `tower.png` | 640x570 | top-left | Tower/World | The tower, town and hill, see-through sky. 1.5 screens high: the page pans up from the door to the clock. Floors from the bottom: workshop, siege loft (timber, crane with a wing), castle clock (horseshoe arches), clock, belfry. |
+| `tower_flicker.png` | 640x570 | top-left | Tower/World | Only the pixels that change when the lamps flicker; shown for moments on top of `tower.png`. Redraw it (or hide it) when `tower.png` changes. |
+| `tower_gear_big.png` | 768x64 (12 frames of 64x64) | centre | Tower/World | Gear on the wall, one spoke of turning per loop. |
+| `tower_gear_small.png` | 288x32 (9 frames of 32x32) | centre | Tower/World | Its small partner, played backwards. |
+| `clock_face.png` | 640x360 | top-left | `ui/story/intro.tscn` (Clock) | The great dial close up, centre at (320, 146), cracked at the velvet XIII. |
+| `clock_hand_hour.png` | 40x100 | (20, 78) | Clock/World | Points up; rotated by the animation. |
+| `clock_hand_minute.png` | 32x140 | (16, 114) | Clock/World | Same. |
+| `clock_gear_big.png` | 768x64 (12 frames) | centre | Clock/World | Gear in the dial's opening. |
+| `clock_gear_small.png` | 360x40 (9 frames of 40x40) | centre | Clock/World | Its partner, played backwards. |
+| `clock_flare.png` | 96x96 | centre | Clock/World/FlareHolder | Velvet flare at the XIII when the clock strikes. |
+| `machines_hall.png` | 640x360 | top-left | `ui/story/intro.tscn` (Machines) | The hall behind the dial, moon through the glass. |
+| `machine_soldier.png` | 420x232 (3 frames of 140x232) | centre | Machines | All machines: frame 0 asleep, 1 eyes lit, 2 twitch. Dark, with light only on the edges towards the dial. |
+| `machine_cuckoo.png` | 384x212 (3 of 128x212) | centre | Machines | Cuckoo. |
+| `machine_beetle.png` | 420x100 (3 of 140x100) | centre | Machines | Tin Beetle. |
+| `machine_mainspring.png` | 372x124 (3 of 124x124) | centre | Machines | The Mainspring, far back. |
+| `machine_tank.png` | 480x106 (3 of 160x106) | centre | Machines | Da Vinci's tank, far back. |
+| `bench_night.png` | 640x360 | top-left | `ui/story/note_panel.tscn` (Note) | The Bench by candlelight, behind the note. |
+| `bench_flicker.png` | 640x360 | top-left | Note | Only the pixels that change when the candle flickers. |
+| `bench_flame.png` | 64x24 (4 frames of 16x24) | centre | Note | Candle flame. |
+| `bench_dawn.png` | 640x360 | top-left | `ui/story/note_panel.tscn` (Apprentice) | Same bench at dawn: candle burned down, forty marks on the wall. |
+| `master_note_v2.png` | 300x150 | top-left | `ui/story/note_panel.tscn` (Paper) | Pinned parchment; the text is a label on top. |
 | `note_icon.png` | 16x16 | centre | `data/codex/note.tres` (picture) | Small parchment, the note's icon in the codex. |
-| `master_note.png` | 300x150 | top-left | `ui/story/note_panel.tscn` (Paper) | Pinned parchment; the text is a label on top. |
 
 Sprites for the flashback tutorial (`assets/sprites/story/`):
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `master.png` | 128x32 (4 frames of 32x32) | centre | `scenes/story/master_inventor.tscn` (Body, `Anim`) | The master: white hair and beard, brass spectacles, moss-green coat. Idle only: 0 rest, 1-2 breathe, 3 blink. |
+| `master_v2.png` | 128x32 (4 frames of 32x32) | centre | `scenes/story/master_inventor.tscn` (Body, `Anim`) | The master, redrawn Dec 18 to match the player: bald with white side hair, long beard, brass spectacles, moss-green coat, leather tool apron. Idle only: 0 rest, 1-2 breathe, 3 blink. |
 | `practice_dummy.png` | 24x24 | centre | `scenes/story/practice_dummy.tscn` (Body) | Practice automaton: brass head, target on the chest, on a stand. Wobbles when hit. |
 
 ## UI theme (`assets/ui/theme/`, `assets/fonts/`)

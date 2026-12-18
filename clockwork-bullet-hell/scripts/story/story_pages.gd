@@ -1,7 +1,8 @@
 class_name StoryPages
 extends Control
 ## Story shown page by page: every child of the placed `Pages` node is one page
-## (a still picture and its text, edited in the scene). `open()` starts at the first.
+## (a picture and its text, edited in the scene). `open()` starts at the first.
+## A page with an AnimationPlayer named `Anim` plays its `show` when it opens.
 ## Interact, shoot or Enter = next page; the menu key (M) or Esc skips the rest.
 
 signal closed
@@ -51,6 +52,10 @@ func _show_page(index: int) -> void:
 	page.modulate.a = 0.0
 	_tween = create_tween()
 	_tween.tween_property(page, ^"modulate:a", 1.0, fade_time)
+	var anim := page.get_node_or_null(^"Anim") as AnimationPlayer
+	if anim:
+		anim.play(&"show")
+		anim.advance(0.0)
 
 
 func _close() -> void:
