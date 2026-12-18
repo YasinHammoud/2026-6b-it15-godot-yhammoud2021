@@ -182,6 +182,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Master inventor NPC sprite for the flashback (placeholder by Claude, Dec 18)
 - [x] Story text written in the GDD (Dec 18): opening card, floor title cards, watch lore, item lines, ending
 - [x] Story intro in game: 3 still pictures, then the master's note at the Bench; first launch, skippable, "Replay intro" in Collectibles (Dec 18)
+- [x] Floor title cards on entering each floor (`ui/story/floor_title_card.tscn`, placed in both stages, Dec 18)
 - [ ] Story text in game: watch lore in the codex, item lines under stats
 - [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch
 - [ ] Final art for the intro pictures and the note (`assets/ui/story/`, placeholders)

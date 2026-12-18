@@ -84,7 +84,7 @@ func _ready() -> void:
 	_player.watch_slot.used.connect(func(_w: WatchData) -> void: Unlocks.note_ability())
 	_enter_room(_floor.find_key($Rooms/StartRoom), -1)
 	if carried:
-		_hud.flash_message("%s\n+%d ticks" % [display_name.to_upper(), GameState.STAGE_BONUS_TICKS], 2.5)
+		_hud.flash_message("+%d ticks" % GameState.STAGE_BONUS_TICKS, 2.5)  # the FloorTitleCard names the floor
 
 
 func _process(delta: float) -> void:
