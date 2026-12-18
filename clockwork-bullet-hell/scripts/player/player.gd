@@ -76,6 +76,11 @@ func is_dashing() -> bool:
 	return _dash_left > 0.0
 
 
+## The roll lasts as long as the dash i-frames, so what you see is what you dodge.
+func is_rolling() -> bool:
+	return _dash_iframes_left > 0.0
+
+
 ## Called by enemy bullets. Returns false if the hit was ignored.
 func take_hit(amount: int) -> bool:
 	var landed: bool = health.take_damage(amount)
@@ -118,13 +123,21 @@ func _start_dash(input: Vector2) -> void:
 
 
 func _update_look() -> void:
-	_anim.play(&"walk" if velocity.length() > 1.0 and not is_dashing() else &"idle")
-	(_body as Sprite2D).flip_h = get_global_mouse_position().x > global_position.x  # the art faces left
+	var faces_right: bool = get_global_mouse_position().x > global_position.x
+	if is_rolling():
+		if _anim.current_animation != &"roll" and _anim.assigned_animation != &"roll":
+			_anim.play(&"roll")
+		if not is_zero_approx(_dash_dir.x):
+			faces_right = _dash_dir.x > 0.0
+	else:
+		_anim.play(&"walk" if velocity.length() > 1.0 else &"idle")
+	gun.visible = armed and not is_rolling()
+	(_body as Sprite2D).flip_h = faces_right  # the art faces left
 	_hurt_flash = maxf(_hurt_flash - get_process_delta_time(), 0.0)
 	if _hurt_flash > 0.0:
 		_body.modulate = Color(1.0, 0.65, 0.6) if Fx.reduce_flashes else Color(1.0, 0.3, 0.25)
-	elif is_dashing():
-		_body.modulate = Color(0.6, 1.0, 1.0, 0.6)
+	elif is_rolling():
+		_body.modulate = Color(0.8, 1.0, 1.0, 0.85)
 	elif health.is_invulnerable():
 		var blink: bool = int(Time.get_ticks_msec() / 80.0) % 2 == 0
 		_body.modulate = Color(1, 1, 1, 0.3 if blink else 1.0)
