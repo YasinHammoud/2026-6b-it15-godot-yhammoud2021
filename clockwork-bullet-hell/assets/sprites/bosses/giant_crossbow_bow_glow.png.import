@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcgh74tynwnce"
-path="res://.godot/imported/lane_warning.png-2a9a6e5353cf2a30775042b5032f4182.ctex"
+uid="uid://pr2r3yihq28w"
+path="res://.godot/imported/giant_crossbow_bow_glow.png-f185556479c97a0d9d90c08b66bcc2a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/bosses/lane_warning.png"
-dest_files=["res://.godot/imported/lane_warning.png-2a9a6e5353cf2a30775042b5032f4182.ctex"]
+source_file="res://assets/sprites/bosses/giant_crossbow_bow_glow.png"
+dest_files=["res://.godot/imported/giant_crossbow_bow_glow.png-f185556479c97a0d9d90c08b66bcc2a3.ctex"]
 
 [params]
 

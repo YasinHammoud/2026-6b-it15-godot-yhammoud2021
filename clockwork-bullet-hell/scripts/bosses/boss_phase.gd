@@ -41,13 +41,13 @@ extends Resource
 @export var ground_time: float = 3.0
 ## How hard wing gusts bend player bullets while landed (0 = no gusts).
 @export var gust_strength: float = 0.0
-@export_group("Lane bolts")
+@export_group("Giant bolts")
 ## Giant Crossbow: seconds between giant bolts (0 = none).
 @export var bolt_interval: float = 0.0
-## Bolts per shot, one per lane, spread `bolt_spread_degrees` apart.
+## Bolts per shot, spread `bolt_spread_degrees` apart.
 @export var bolt_count: int = 1
 @export var bolt_spread_degrees: float = 18.0
 @export var bolt_speed: float = 420.0
 @export var bolt_damage: int = 2
-## Seconds the lanes show before the bolts fly.
+## Wind-up before the bolts fly: the bow stops, draws its string and glows.
 @export var bolt_telegraph: float = 1.0

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/bullets/giant_bolt.tscn" id="3_bolt"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bosses/giant_crossbow_carriage.png" id="4_carriage"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bosses/giant_crossbow_bow.png" id="5_bow"]
-[ext_resource type="Texture2D" path="res://assets/sprites/bosses/lane_warning.png" id="6_lane"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/giant_crossbow_bow_glow.png" id="6_glow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="7_shadow"]
 [ext_resource type="Script" path="res://scripts/components/health.gd" id="8_health"]
 [ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="9_emitter"]
@@ -36,41 +36,16 @@ texture = ExtResource("4_carriage")
 [node name="Bow" type="Node2D" parent="."]
 rotation = 1.5708
 
-[node name="Lanes" type="Node2D" parent="Bow"]
-
-[node name="Lane0" type="Sprite2D" parent="Bow/Lanes"]
-visible = false
-texture_repeat = 2
-position = Vector2(48, 0)
-texture = ExtResource("6_lane")
-centered = false
-offset = Vector2(0, -6)
-region_enabled = true
-region_rect = Rect2(0, 0, 720, 12)
-
-[node name="Lane1" type="Sprite2D" parent="Bow/Lanes"]
-visible = false
-texture_repeat = 2
-position = Vector2(48, 0)
-texture = ExtResource("6_lane")
-centered = false
-offset = Vector2(0, -6)
-region_enabled = true
-region_rect = Rect2(0, 0, 720, 12)
-
-[node name="Lane2" type="Sprite2D" parent="Bow/Lanes"]
-visible = false
-texture_repeat = 2
-position = Vector2(48, 0)
-texture = ExtResource("6_lane")
-centered = false
-offset = Vector2(0, -6)
-region_enabled = true
-region_rect = Rect2(0, 0, 720, 12)
-
 [node name="Sprite" type="Sprite2D" parent="Bow"]
 material = ExtResource("10_rot")
 texture = ExtResource("5_bow")
+hframes = 4
+
+[node name="Glow" type="Sprite2D" parent="Bow"]
+modulate = Color(1, 1, 1, 0)
+material = ExtResource("10_rot")
+texture = ExtResource("6_glow")
+hframes = 4
 
 [node name="Muzzle" type="Marker2D" parent="Bow"]
 position = Vector2(48, 0)

@@ -145,8 +145,8 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/ornithopter_bomb.png` | 12x12 | centre | `scenes/bosses/ornithopter_bomb.tscn` | Claude, Dec 17: round iron bomb with a brass cap and a lit fuse spark (spark uses the reserved orange on purpose; `art_check` flags it). |
 | `bosses/bomb_warning.png` | 48x48 | centre | `scenes/bosses/ornithopter_bomb.tscn` | Claude, Dec 17: thin dashed blast-radius ring, 2 px, reserved red/orange (on purpose, telegraph), empty inside. |
 | `bosses/giant_crossbow_carriage.png` | 112x64 | centre | `scenes/bosses/giant_crossbow.tscn` (Body) | Claude, Dec 17: wheeled oak siege carriage from above: plank deck, heavy beams with iron bands and corner plates, 4 iron-tyred wheels, brass turntable in the middle, rope windlass with cranks at the back (top). Does not rotate. |
-| `bosses/giant_crossbow_bow.png` | 96x128 | centre | `giant_crossbow.tscn` (Bow/Sprite) | Claude, Dec 17: the crossbow from above pointing **right** (rotates to aim): oak tiller x 8-88, laminated prod at x~70-80 with iron tips at about (+22, -58) / (+22, +58) from the centre, bowstring drawn back to a brass latch at x~30, giant bolt loaded. |
-| `bosses/lane_warning.png` | 32x12 | centre (region repeats it along x) | `giant_crossbow.tscn` (Bow/Lanes, repeated with region) | Claude, Dec 17: lane telegraph, red/orange chevrons pointing right between black lines; tiles seamlessly along x (reserved colours on purpose). |
+| `bosses/giant_crossbow_bow.png` | 384x128 (4 frames of 96x128) | centre | `giant_crossbow.tscn` (Bow/Sprite, `hframes` 4) | Claude, Dec 17, draw frames Dec 18: the crossbow from above pointing **right** (rotates to aim): oak tiller, laminated prod at x~70-80 with iron tips at about (+22, -58) / (+22, +58) from the centre. Frame 0 string slack and no bolt, 1-2 string coming back, 3 fully drawn to the brass latch at x~30 with the giant bolt loaded. |
+| `bosses/giant_crossbow_bow_glow.png` | 384x128 (4 frames of 96x128) | centre | `giant_crossbow.tscn` (Bow/Glow, `hframes` 4) | Claude, Dec 18: 2 px ivory and gold outline around each bow frame, fades in during the wind-up. Redo it when the bow changes. |
 | `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
 | `tiles/tiles_sheet_siege.png` | 128x80 | - | `scenes/rooms/room_tileset_siege.tres` (stage 2 rooms) | Stage 2 "Siege Loft" tile sheet, same slot layout as `tiles_sheet.png`: muted terracotta floor tiles (rare: crack, worn tile, straw, timber board patch), plaster walls in dark timber frames with a sill beam, a wall lantern and a rope coil, dark timber caps with iron joint plates. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
@@ -358,6 +358,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/room_clear` | The last enemy of a room dies (short rising chime; placeholder) |
 | `sfx/boss_phase` | A boss enters a new phase (and when it dies) |
 | `sfx/ram` | The Da Vinci Tank starts its ram |
+| `sfx/bow_creak` | The Giant Crossbow draws its string before the giant bolts (0.75 s, placeholder) |
 | `sfx/menu_click` | Any main menu button |
 | `sfx/unlock` | A watch unlocks, or a folio, boss part or feat is gained (no file yet, so it is silent) |
 | `sfx/clock_strike` | The tower clock at the end of the flashback (bell, placeholder) |

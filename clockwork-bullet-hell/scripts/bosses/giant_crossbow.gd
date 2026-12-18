@@ -3,9 +3,10 @@ extends Boss
 ## The Giant Crossbow: a siege crossbow on a carriage at one end of its
 ## gallery. It slides along its track while the bow turns toward the player
 ## (slowly, so you can circle it). Every `bolt_interval` s it stops,
-## shows its lanes (one per bolt) and looses giant bolts down them. While
-## aiming, the bow fires the phase's `attack` and both arm tips fire its
-## `extra_attack`. Later phases add lanes and faster arms; nothing is lost.
+## locks the bow and draws its string back (creak, glow, then a rattle just
+## before the shot), then looses giant bolts where the bow points. No aim lines:
+## the bow itself is the only warning. While aiming, the bow fires the phase's
+## `attack` and both arm tips fire its `extra_attack`. Later phases add bolts and faster arms; nothing is lost.
 
 enum Mode { AIM, TELEGRAPH, RECOIL }
 
@@ -15,6 +16,8 @@ enum Mode { AIM, TELEGRAPH, RECOIL }
 @export var track_extent: float = 340.0
 ## How fast the bow turns toward the player (radians per second).
 @export var turn_speed: float = 1.4
+## Share of the wind-up spent drawing the string; the rest it holds, fully drawn.
+@export_range(0.1, 1.0) var draw_share: float = 0.6
 ## Seconds it rests after a volley of bolts.
 @export var recoil_time: float = 0.6
 ## The bow never turns further than this from straight down (radians; PI = all
@@ -23,13 +26,15 @@ enum Mode { AIM, TELEGRAPH, RECOIL }
 
 var mode: Mode = Mode.AIM
 var _mode_left: float = 0.0
+var _mode_time: float = 1.0
 var _bolt_timer: float = 0.0
 var _home: Vector2
 var _slide: float = 1.0
 
 @onready var _bow: Node2D = $Bow
 @onready var _muzzle: Marker2D = $Bow/Muzzle
-@onready var _lanes: Node2D = $Bow/Lanes
+@onready var _bow_sprite: Sprite2D = $Bow/Sprite
+@onready var _glow: Sprite2D = $Bow/Glow
 @onready var _arms: Array[BulletEmitter] = [$Bow/ArmLeft, $Bow/ArmRight]
 
 
@@ -38,7 +43,7 @@ func _ready() -> void:
 	super._ready()
 	_home = global_position
 	_on_phase_changed(phase_index)
-	_show_lanes(0)
+	_show_draw(0.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -56,11 +61,12 @@ func _physics_process(delta: float) -> void:
 			if phase.bolt_interval > 0.0 and alive:
 				_bolt_timer -= delta
 				if _bolt_timer <= 0.0:
-					_show_lanes(phase.bolt_count)
 					_set_mode(Mode.TELEGRAPH, phase.bolt_telegraph)
+					AudioManager.play(&"bow_creak")
 		Mode.TELEGRAPH:
-			_lanes.modulate.a = 0.35 + 0.65 * float(fmod(_mode_left, 0.16) > 0.08)
-			if _tick(delta):
+			var done: bool = _tick(delta)
+			_show_draw(1.0 - maxf(_mode_left, 0.0) / _mode_time)
+			if done:
 				_loose_bolts(phase)
 				_set_mode(Mode.RECOIL, recoil_time)
 		Mode.RECOIL:
@@ -88,32 +94,30 @@ func _turn_toward(target: Vector2, delta: float) -> void:
 
 
 func _loose_bolts(phase: BossPhase) -> void:
-	_show_lanes(0)
-	for lane: Sprite2D in _lane_list(phase.bolt_count):
+	_show_draw(0.0)
+	var spread: float = deg_to_rad(phase.bolt_spread_degrees)
+	for i in phase.bolt_count:
 		var bolt: Bullet = bolt_scene.instantiate()
-		var dir := Vector2.from_angle(lane.global_rotation)
+		var dir := Vector2.from_angle(_bow.global_rotation + (i - (phase.bolt_count - 1) / 2.0) * spread)
 		bolt.setup(_muzzle.global_position, dir * phase.bolt_speed, phase.bolt_damage)
 		get_tree().current_scene.add_child(bolt)
 	AudioManager.play(&"ram")
 	Fx.shake(self, &"volley")
 
 
-## Shows the first `count` lanes, fanned `bolt_spread_degrees` apart.
-func _show_lanes(count: int) -> void:
-	var spread: float = deg_to_rad(current_phase().bolt_spread_degrees)
-	var shown := _lane_list(count)
-	for i in _lanes.get_child_count():
-		var lane := _lanes.get_child(i) as Sprite2D
-		lane.visible = lane in shown
-		lane.rotation = (i - (count - 1) / 2.0) * spread
-	_lanes.modulate.a = 1.0
-
-
-func _lane_list(count: int) -> Array[Sprite2D]:
-	var list: Array[Sprite2D] = []
-	for i in mini(count, _lanes.get_child_count()):
-		list.append(_lanes.get_child(i) as Sprite2D)
-	return list
+## The wind-up tell, `progress` 0 (string slack) to 1 (about to shoot): the string
+## comes back frame by frame while the glow rises, then the drawn bow rattles.
+func _show_draw(progress: float) -> void:
+	var last: int = _bow_sprite.hframes - 1
+	var drawn: float = minf(progress / draw_share, 1.0)
+	_bow_sprite.frame = int(drawn * last)
+	_glow.frame = _bow_sprite.frame
+	_glow.modulate.a = drawn
+	var rattle: float = 0.0
+	if drawn >= 1.0:
+		rattle = 1.0 if fmod(_mode_left, 0.08) > 0.04 else -1.0
+	_bow_sprite.position = Vector2(0.0, rattle)
+	_glow.position = _bow_sprite.position
 
 
 func _on_phase_changed(index: int) -> void:
@@ -131,5 +135,6 @@ func _tick(delta: float) -> bool:
 func _set_mode(new_mode: Mode, time: float) -> void:
 	mode = new_mode
 	_mode_left = time
+	_mode_time = maxf(time, 0.01)
 	if mode == Mode.AIM:
 		_bolt_timer = current_phase().bolt_interval
