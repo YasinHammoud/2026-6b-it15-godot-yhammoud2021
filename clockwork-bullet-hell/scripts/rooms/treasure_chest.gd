@@ -4,7 +4,8 @@ extends Area2D
 ## `cogs` brass cogs and `loot_count` pickups from `loot` around itself.
 ## Loot from a chest never vanishes (it is still cleared when you leave the room).
 ## With folio_chance it also throws out a SealedCase holding the codex folio of a
-## locked watch (Unlocks.wanted_folio()), if one can be found yet.
+## locked watch (Unlocks.wanted_folio()), if one can be found yet. With page_chance it
+## throws out another one holding the floor's next loose page (`pages`).
 
 @export var cogs: int = 10
 @export var loot: DropTable
@@ -15,6 +16,9 @@ extends Area2D
 @export var spread: float = 28.0
 @export_range(0.0, 1.0) var folio_chance: float = 0.35
 @export var case_scene: PackedScene
+## The floor's loose pages, set on the chest placed in each treasure room.
+@export var pages: PageList
+@export_range(0.0, 1.0) var page_chance: float = 0.6
 
 var opened: bool = false
 
@@ -43,6 +47,7 @@ func interact(_player: Player) -> void:
 		if scene:
 			_throw(scene, rng, spread, true)
 	_throw_folio(rng)
+	_throw_page(rng)
 	for i in cogs:
 		if cog_scene:
 			_throw(cog_scene, rng, spread * 0.7, false)
@@ -65,6 +70,20 @@ func _throw_folio(rng: RandomNumberGenerator) -> void:
 		return
 	var case_node: SealedCase = case_scene.instantiate()
 	case_node.unlock = wanted
+	_place_case(case_node, Vector2(0, -24))
+
+
+func _throw_page(rng: RandomNumberGenerator) -> void:
+	if case_scene == null or pages == null or rng.randf() >= page_chance:
+		return
+	if pages.next_missing() == null:
+		return
+	var case_node: SealedCase = case_scene.instantiate()
+	case_node.pages = pages
+	_place_case(case_node, Vector2(36, -4))
+
+
+func _place_case(case_node: SealedCase, offset: Vector2) -> void:
 	case_node.chance = 1.0
-	case_node.position = position + Vector2(0, -24)
+	case_node.position = position + offset
 	get_parent().add_child.call_deferred(case_node)

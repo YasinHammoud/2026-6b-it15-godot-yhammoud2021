@@ -187,18 +187,14 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Collectibles is a codex: 6 tabs, unfound things are ???, filled in during runs and saved (Dec 18)
 - [ ] Enemy Tools: also place the new enemy's codex slot in `collectibles_panel.tscn`
 - [ ] Short "new codex page" toast when something is found for the first time
-- [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch
 - [x] Intro pictures, note, Bench and master figure redrawn at 640x360 with motion (`assets/ui/story/`, Dec 18)
 - [ ] Clock strike sound on the intro's clock page
-- [ ] Ending pictures in the same style (the tower layers, the dial and the Bench can be reused)
 - [x] Collectibles: the 5th watch card overlaps the stats line and the Back button (Dec 18, tabs that scroll)
-- [ ] Master's Watch: final unlock after the ending (design its ability, must feel distinct)
 - [ ] Give every watch its own HUD face and winding sound so each feels distinct
 - [x] Recommended Dec 18 (change in the GDD if you disagree): stage 1 = The Master's Workshop, stage 3 = The Castle Clock (al-Jazari), master only in the flashback, ending = wind his unfinished watch
 - [x] Decided Dec 18: the Mechanical Knight is stage 2's third boss
 - [ ] Stage 2 boss: The Mechanical Knight (turning shield, sword sweeps as bullet patterns, phase 2 on the self-propelled cart) + Knight's Gauntlet part
 - [x] Story bible v1 saved in the GDD (Dec 18): stolen 13th hour, the machines' order, master lost inside the hour, 13 loose pages, final boss phases; recommendations last
-- [ ] Decide: stage 3 bosses (bible suggests Elephant Clock + Musical Boat) and their attack patterns
 - [x] Decided Dec 18: stolen hour stays as story only (no mechanics)
 - [x] Decided Dec 18: the death loop has no extra cost
 - [x] Decided Dec 18: the master wired himself into the clock; the final boss is his pin-barrel copy, the real master speaks after (GDD Story bible)
@@ -206,9 +202,24 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Decide: extra floors 4-6, if any (bible picks 4, Antiquity)
 - [ ] Decide: recommended new enemies (GDD Recommendations) and the Master's Watch "loan" ability
 - [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
-- [ ] 13 loose pages: collectible, codex tab, placement per floor (GDD Story bible)
+- [x] 13 loose pages: in chests and sealed cases, saved, read in the codex Story tab (Dec 18); 1-8 can be found now, 9-13 wait for stage 3 and the top
+- [ ] Playtest the loose pages: how often they turn up (chest `page_chance` 0.6, cases `chance` 0.4)
 - [ ] Bench over time: lamp brighter per boss, rack fills, pinned pages, coat + watch after the ending
+
+## After stage 2: stage 3, the Castle Clock
+Comes before the final boss (Yasin, Dec 18: there is enough time).
+- [ ] Decide: stage 3 bosses (bible suggests Elephant Clock + Musical Boat) and their attack patterns
+- [ ] Stage 3 tiles, rooms, shop/treasure/rest, title card and recipe (`stage_3.tscn`, `next_stage` of stage 2)
+- [ ] Stage 3 enemies and their spawn rules
+- [ ] Stage 3 bosses, parts and boss-only fittings
+- [ ] Loose pages 9-12: set `data/codex/pages/pages_floor_3.tres` on the stage 3 chest and 2 sealed cases
+
+## After stage 3: final boss and ending
 - [ ] Final boss: the Master Mechanism (pin-barrel copy), 3 phases; the real master needs a second, plainer voice/text style for the ending
+- [ ] Loose page 13 at the top, before the fight (`pages_top.tres`)
+- [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch
+- [ ] Ending pictures in the same style (the tower layers, the dial and the Bench can be reused)
+- [ ] Master's Watch: final unlock after the ending (design its ability, must feel distinct)
 
 ## December 2026: graphics upgrade
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker
@@ -266,8 +277,6 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Hand in
 
 ## Stretch
-- [ ] Stage 3
-- [ ] The Mechanical Knight (stage 3 boss, rides the self-propelled cart in phase 2)
 - [ ] Extra bosses beyond the GDD
 - [ ] (dropped Dec 17, Yasin: no moving rooms) Gear ring: 4 rooms around a hub that rotate one step per lever/clear, minimap rotates too (see GDD). With random floors it would be a 3x3 block the generator reserves first (hub in the middle, ring cells around it) and grows the rest from; the ring rooms need doors on the hub side plus one outward
 - [ ] (maybe) Hazard timer follows the music, only if the game ever leans on rhythm

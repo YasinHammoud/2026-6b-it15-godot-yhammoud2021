@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://dct30xkj1pkjy" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_m1e0a"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_h.tscn" id="4_s45o2"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/sealed_case.tscn" id="lp_case"]
+[ext_resource type="Resource" path="res://data/codex/pages/pages_floor_1.tres" id="lp_pages"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(512, 624)
@@ -89,3 +91,10 @@ script = ExtResource("3_area")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1" index="0" unique_id=542205271]
 position = Vector2(-20, -20)
 shape = SubResource("Rect_area1")
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="PageCase" parent="Props" instance=ExtResource("lp_case")]
+position = Vector2(320, 324)
+pages = ExtResource("lp_pages")
+chance = 0.4

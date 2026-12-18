@@ -10,6 +10,7 @@ signal unlocked(unlock: WatchUnlock)
 signal feat_done(unlock: WatchUnlock)
 signal folio_found(unlock: WatchUnlock)
 signal part_found(part: PartData)
+signal page_found(page: StoryEntry)
 ## Every piece of a bench recipe is owned (only the cogs may still be missing).
 signal ready_to_craft(unlock: WatchUnlock)
 signal banked_changed(cogs: int)
@@ -191,6 +192,14 @@ func mark_seen(story_part: StringName) -> void:
 	if not has_seen(story_part):
 		_seen.append(story_part)
 		save()
+
+
+## A loose page of the master's notes, kept at once (saved with the story parts).
+func add_page(page: StoryEntry) -> void:
+	if page.is_known():
+		return
+	mark_seen(page.story_part)
+	page_found.emit(page)
 
 
 ## First sight of an enemy or boss, or a fitting fitted: opens its codex page.

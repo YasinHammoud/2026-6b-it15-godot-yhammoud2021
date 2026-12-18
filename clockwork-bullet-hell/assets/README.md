@@ -305,6 +305,7 @@ Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x
 | `bench_dawn.png` | 640x360 | top-left | `ui/story/note_panel.tscn` (Apprentice) | Same bench at dawn: candle burned down, forty marks on the wall. |
 | `master_note_v2.png` | 300x150 | top-left | `ui/story/note_panel.tscn` (Paper) | Pinned parchment; the text is a label on top. |
 | `note_icon.png` | 16x16 | centre | `data/codex/note.tres` (picture) | Small parchment, the note's icon in the codex. |
+| `pages/page_01.png` .. `page_13.png` | 24x32 | centre | `data/codex/pages/page_XX.tres` (picture), also in the toast | The 13 loose pages: torn parchment, one ink sketch each (dial, unowned hour, spring, village, gear, automaton, lantern, man in the clock, pin barrel, unfinished watch, winding key, stairs, XIII), lines of mirror-writing. |
 
 Sprites for the flashback tutorial (`assets/sprites/story/`):
 

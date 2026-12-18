@@ -47,6 +47,20 @@
 [ext_resource type="Resource" path="res://data/codex/folio_mainspring_heart.tres" id="codex_folio_mainspring_heart"]
 [ext_resource type="Resource" path="res://data/codex/folio_vitruvian_gyro.tres" id="codex_folio_vitruvian_gyro"]
 
+[ext_resource type="Resource" path="res://data/codex/pages/page_01.tres" id="codex_page_01"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_02.tres" id="codex_page_02"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_03.tres" id="codex_page_03"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_04.tres" id="codex_page_04"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_05.tres" id="codex_page_05"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_06.tres" id="codex_page_06"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_07.tres" id="codex_page_07"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_08.tres" id="codex_page_08"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_09.tres" id="codex_page_09"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_10.tres" id="codex_page_10"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_11.tres" id="codex_page_11"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_12.tres" id="codex_page_12"]
+[ext_resource type="Resource" path="res://data/codex/pages/page_13.tres" id="codex_page_13"]
+
 [node name="CollectiblesPanel" type="Control" node_paths=PackedStringArray("replay_slot")]
 layout_mode = 3
 anchors_preset = 0
@@ -335,6 +349,58 @@ subject = ExtResource("codex_folio_mainspring_heart")
 [node name="FolioVitruvianGyro" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("codex_folio_vitruvian_gyro")
+
+[node name="Page01" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_01")
+
+[node name="Page02" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_02")
+
+[node name="Page03" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_03")
+
+[node name="Page04" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_04")
+
+[node name="Page05" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_05")
+
+[node name="Page06" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_06")
+
+[node name="Page07" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_07")
+
+[node name="Page08" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_08")
+
+[node name="Page09" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_09")
+
+[node name="Page10" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_10")
+
+[node name="Page11" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_11")
+
+[node name="Page12" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_12")
+
+[node name="Page13" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_page_13")
 
 [node name="PageBack" type="Panel" parent="."]
 layout_mode = 0

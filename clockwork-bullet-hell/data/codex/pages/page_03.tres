@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/story_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/pages/page_03.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_entry")
+title = "Loose page 3"
+icon = ExtResource("2_icon")
+text = "\"An unowned hour can be wound. I tried once. It came back thicker.\""
+hint = "A loose page, in a chest or sealed case on floor I"
+story_part = &"page_03"

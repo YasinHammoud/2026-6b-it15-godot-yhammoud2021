@@ -24,6 +24,8 @@ func _ready() -> void:
 		_push(u.watch.icon, "WATCH UNLOCKED", u.watch.display_name))
 	Unlocks.folio_found.connect(func(u: WatchUnlock) -> void:
 		_push(null, "CODEX FOLIO FOUND", "\"%s\"" % u.hint))
+	Unlocks.page_found.connect(func(p: StoryEntry) -> void:
+		_push(p.icon, p.title.to_upper(), "Read it in the codex"))
 	Unlocks.part_found.connect(func(p: PartData) -> void:
 		_push(p.icon, "BOSS PART", p.display_name))
 	Unlocks.feat_done.connect(func(u: WatchUnlock) -> void:

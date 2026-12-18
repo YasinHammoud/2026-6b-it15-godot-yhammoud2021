@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/story_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/pages/page_07.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_entry")
+title = "Loose page 7"
+icon = ExtResource("2_icon")
+text = "\"A man from the village came up with a lantern, asking for his missing hour. I was too late to tell them he was a guest.\""
+hint = "A loose page, in a chest or sealed case on floor II"
+story_part = &"page_07"

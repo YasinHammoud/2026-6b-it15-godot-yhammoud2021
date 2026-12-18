@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://ie1juutyes2j" path="res://scripts/fittings/fitting_data.gd" id="18_fdata"]
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="19_ratchet"]
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_treasure_v2.png" id="mm_icon"]
+[ext_resource type="Resource" path="res://data/codex/pages/pages_floor_1.tres" id="lp_pages"]
 
 [node name="TreasureGauntlet" unique_id=1293510539 instance=ExtResource("1_base")]
 title = "GUARDED VAULT"
@@ -84,6 +85,7 @@ opposite = true
 
 [node name="TreasureChest" parent="Props" index="0" unique_id=588358027 instance=ExtResource("8_treasure_chest")]
 position = Vector2(352, 88)
+pages = ExtResource("lp_pages")
 
 [node name="FittingOffer" type="Node2D" parent="Props" index="1" unique_id=843281477]
 position = Vector2(352, 136)

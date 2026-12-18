@@ -1,7 +1,8 @@
 class_name StoryEntry
 extends Resource
 ## A lore page in the codex's Story tab. One .tres per page in data/codex/.
-## Known once `story_part` was seen (Unlocks.mark_seen) or the `folio` was found.
+## Known once `story_part` was seen (Unlocks.mark_seen; loose pages: Unlocks.add_page)
+## or the `folio` was found.
 
 @export var title: String = ""
 @export var icon: Texture2D
