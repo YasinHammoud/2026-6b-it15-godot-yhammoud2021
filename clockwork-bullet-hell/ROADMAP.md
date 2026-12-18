@@ -218,8 +218,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Juice: muzzle flash, hit sparks, screen-space warm lighting
 - [ ] Juice: hit-flash shader, particles (sparks, steam, cog debris), muzzle flash, warm lighting (CanvasModulate + PointLight2D)
 - [ ] Effects, bullets, pickups, props and bosses redrawn in the same style; then tiles
-- [x] Player redrawn with a light sage coat, smoother idle and walk, and a real roll for the dash (`player_sheet_v2.png`, Dec 18)
-- [x] Player looks younger and friendlier: no moustache or frown, bigger eyes (Dec 18)
+- [x] Player redrawn with a light sage coat, smoother idle and walk (`player_sheet_v2.png`, Dec 18)
+- [x] Player is in his mid-twenties: calm face, adult proportions, no moustache (Dec 18)
+- [x] Dash is a low lunge with afterimages and dust; the roll animation is gone (Dec 18)
 - [ ] Regenerate `assets/palette/palette_swatch.png` with the 4 added colours (velvet dark/light, moss dark/light)
 
 ## April 2027: art pass

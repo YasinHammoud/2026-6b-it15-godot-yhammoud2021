@@ -9,6 +9,9 @@ signal picked_up(pickup: PickupData)
 signal hit
 
 @export var stats: PlayerStats
+## Afterimage left behind while dashing, one every `ghost_every` seconds.
+@export var ghost_scene: PackedScene
+@export var ghost_every: float = 0.045
 ## False in the workshop: walk and dash only, no shooting or watch.
 @export var armed: bool = true
 
@@ -16,6 +19,7 @@ var _dash_left: float = 0.0
 var _dash_iframes_left: float = 0.0
 var _dash_cooldown: float = 0.0
 var _dash_dir: Vector2 = Vector2.ZERO
+var _ghost_wait: float = 0.0
 ## Seconds left of the red "got hit" flash.
 var _hurt_flash: float = 0.0
 
@@ -58,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	gun.aim_at(get_global_mouse_position())
 	if armed:
 		if Input.is_action_pressed("shoot") and not is_dashing():
@@ -68,6 +72,7 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_pressed("watch_ability"):
 			watch_slot.use()
 	_update_look()
+	_leave_ghosts(delta)
 	_reload_bar.visible = gun.is_reloading()
 	_reload_bar.value = gun.reload_progress()
 
@@ -76,8 +81,8 @@ func is_dashing() -> bool:
 	return _dash_left > 0.0
 
 
-## The roll lasts as long as the dash i-frames, so what you see is what you dodge.
-func is_rolling() -> bool:
+## True as long as the dash i-frames last (a bit longer than the dash itself).
+func is_dodging() -> bool:
 	return _dash_iframes_left > 0.0
 
 
@@ -119,25 +124,38 @@ func _start_dash(input: Vector2) -> void:
 	_dash_iframes_left = stats.dash_time + stats.dash_iframes_extra
 	_dash_cooldown = stats.dash_time + stats.dash_cooldown
 	health.invincible = true
+	_ghost_wait = 0.0
+	Fx.spawn(self, Fx.DASH_DUST, global_position + Vector2(0, 11))
 	AudioManager.play(&"dash", -3.0)
+
+
+func _leave_ghosts(delta: float) -> void:
+	_ghost_wait -= delta
+	if not is_dashing() or _ghost_wait > 0.0:
+		return
+	_ghost_wait = ghost_every
+	var ghost := ghost_scene.instantiate() as DashGhost
+	add_sibling(ghost)
+	get_parent().move_child(ghost, get_index())  # drawn behind the player
+	ghost.copy_pose(_body as Sprite2D)
 
 
 func _update_look() -> void:
 	var faces_right: bool = get_global_mouse_position().x > global_position.x
-	if is_rolling():
-		if _anim.current_animation != &"roll" and _anim.assigned_animation != &"roll":
-			_anim.play(&"roll")
+	if is_dashing():
+		var lean: StringName = &"dash_side" if absf(_dash_dir.x) > 0.5 else &"dash_front"
+		if _anim.assigned_animation != lean:
+			_anim.play(lean)
 		if not is_zero_approx(_dash_dir.x):
 			faces_right = _dash_dir.x > 0.0
 	else:
 		_anim.play(&"walk" if velocity.length() > 1.0 else &"idle")
-	gun.visible = armed and not is_rolling()
 	(_body as Sprite2D).flip_h = faces_right  # the art faces left
 	_hurt_flash = maxf(_hurt_flash - get_process_delta_time(), 0.0)
 	if _hurt_flash > 0.0:
 		_body.modulate = Color(1.0, 0.65, 0.6) if Fx.reduce_flashes else Color(1.0, 0.3, 0.25)
-	elif is_rolling():
-		_body.modulate = Color(0.8, 1.0, 1.0, 0.85)
+	elif is_dodging():
+		_body.modulate = Color(1.1, 1.16, 1.1)
 	elif health.is_invulnerable():
 		var blink: bool = int(Time.get_ticks_msec() / 80.0) % 2 == 0
 		_body.modulate = Color(1, 1, 1, 0.3 if blink else 1.0)

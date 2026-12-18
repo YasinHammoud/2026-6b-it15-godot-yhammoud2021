@@ -92,7 +92,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
-| `player/player_sheet_v2.png` | 192x96 (6x3 frames of 32x32) | centre | `scenes/player/player.tscn` (Body, `Anim`) | Redrawn Dec 18 after Yasin's `player.png` (bowler, goggles, red tie), as a young apprentice: big eyes, brown fringe, no moustache, neutral or curious look (Yasin: not angry, not old), with a light sage coat so it stands out from the brown floor. Row 0 idle (6, with a blink), row 1 walk (6), row 2 roll (dive, 4 turns, get up). Faces left, flips toward the mouse. Hitbox stays a 6 px radius circle at the centre; the reload bar sits above the head. |
+| `player/player_sheet_v2.png` | 192x96 (6x3 frames of 32x32) | centre | `scenes/player/player.tscn` (Body, `Anim`), `scenes/effects/dash_ghost.tscn` | Redrawn Dec 18 after Yasin's `player.png` (bowler, goggles, red tie): a man in his mid-twenties, calm look, no moustache (Yasin: not angry, not old, not a kid), with a light sage coat so it stands out from the brown floor. Row 0 idle (6, with a blink), row 1 walk (6), row 2 dash: 3 frames to the side (low lunge), 3 frames for up/down (crouch). Faces left, flips toward the mouse or the dash. Hitbox stays a 6 px radius circle at the centre; the reload bar sits above the head. |
 | `player/player_sheet.png` | 128x64 (4x2 frames of 32x32) | centre | unused | The older sheet with the brown coat, kept. |
 | `player/player.png` | 32x32 (figure 16x26) | centre | (source for the sheet) | Yasin's temporary character from the scale test. Not used by the game any more. |
 | `player/shield.png` | 24x24 | centre | `scenes/player/player.tscn` (Shield) | Ring around the player while a Brass Shield is active. |
@@ -337,6 +337,7 @@ Font: `assets/fonts/clockwork_font.png`, a hand-drawn bitmap font (Dec 17). 16 x
 | `death_puff.png` | 24x24 | centre | `scenes/effects/death_puff.tscn` | Smoke puff with flying brass bits; grows and fades when an enemy or boss dies. |
 | `mine_blast.png` | 64x64 | centre | `scenes/effects/mine_blast.tscn` | Spring Mine explosion (ragged fire ring, reserved bullet oranges); grows to the blast radius and fades. |
 | `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Brass sparkle; grows and fades when a pickup is collected. |
+| `dash_dust.png` | 24x12 | centre | `scenes/effects/dash_dust.tscn` | Dust puff at the feet when a dash starts; grows and fades. |
 
 ## Audio (`assets/audio/`)
 Played by the `AudioManager` autoload by file name. To replace a sound, drop in a file with the same name as `.ogg`, `.wav` or `.mp3` (`.ogg` wins if both exist) and delete the placeholder. A missing file is simply silent. Volumes are on the `Sfx` (-6 dB) and `Music` (-12 dB) buses in `default_bus_layout.tres`. Placeholders are 22 kHz mono and quiet.

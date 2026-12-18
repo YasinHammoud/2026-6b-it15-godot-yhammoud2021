@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/player/reload_bar_fill.png" id="12_fill"]
 [ext_resource type="Script" path="res://scripts/player/interactor.gd" id="13_interact"]
 
+[ext_resource type="PackedScene" path="res://scenes/effects/dash_ghost.tscn" id="14_ghost"]
 [ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="90_shadow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
@@ -55,9 +56,9 @@ tracks/0/keys = {
 "values": [6, 7, 8, 9, 10, 11]
 }
 
-[sub_resource type="Animation" id="Animation_roll"]
-resource_name = "roll"
-length = 0.32
+[sub_resource type="Animation" id="Animation_dash_front"]
+resource_name = "dash_front"
+length = 0.18
 step = 0.01
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -66,16 +67,34 @@ tracks/0/path = NodePath("Body:frame")
 tracks/0/interp = 0
 tracks/0/loop_wrap = false
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.04, 0.1, 0.16, 0.22, 0.28),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.04, 0.12),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [12, 13, 14, 15, 16, 17]
+"values": [15, 16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_dash_side"]
+resource_name = "dash_side"
+length = 0.18
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [12, 13, 14]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_body"]
 _data = {
 &"idle": SubResource("Animation_idle"),
-&"roll": SubResource("Animation_roll"),
+&"dash_front": SubResource("Animation_dash_front"),
+&"dash_side": SubResource("Animation_dash_side"),
 &"walk": SubResource("Animation_walk")
 }
 
@@ -85,6 +104,7 @@ collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_player")
 stats = ExtResource("2_stats")
+ghost_scene = ExtResource("14_ghost")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_player")

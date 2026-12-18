@@ -4,6 +4,7 @@ class_name Fx
 
 const DEATH_PUFF: String = "res://scenes/effects/death_puff.tscn"
 const PICKUP_FLASH: String = "res://scenes/effects/pickup_flash.tscn"
+const DASH_DUST: String = "res://scenes/effects/dash_dust.tscn"
 
 ## Set by Settings (accessibility): softer hit flashes, no pickup flash.
 static var reduce_flashes: bool = false
