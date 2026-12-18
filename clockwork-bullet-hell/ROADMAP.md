@@ -197,7 +197,17 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Recommended Dec 18 (change in the GDD if you disagree): stage 1 = The Master's Workshop, stage 3 = The Castle Clock (al-Jazari), master only in the flashback, ending = wind his unfinished watch
 - [x] Decided Dec 18: the Mechanical Knight is stage 2's third boss
 - [ ] Stage 2 boss: The Mechanical Knight (turning shield, sword sweeps as bullet patterns, phase 2 on the self-propelled cart) + Knight's Gauntlet part
-- [ ] Decide: stage 3 bosses; is the master still inside the mechanism
+- [x] Story bible v1 saved in the GDD (Dec 18): stolen 13th hour, the machines' order, master lost inside the hour, 13 loose pages, final boss phases; recommendations last
+- [ ] Decide: stage 3 bosses (bible suggests Elephant Clock + Musical Boat) and their attack patterns
+- [ ] Decide: stolen-hour stakes (town pays, debt compounds) or keep the tower purely mysterious
+- [ ] Decide: does the death loop cost something (thinning hour, fading pages)?
+- [ ] Decide: is the apprentice named?
+- [ ] Decide: extra floors 4-6, if any (bible picks 4, Antiquity)
+- [ ] Decide: recommended new enemies (GDD Recommendations) and the Master's Watch "loan" ability
+- [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
+- [ ] 13 loose pages: collectible, codex tab, placement per floor (GDD Story bible)
+- [ ] Bench over time: lamp brighter per boss, rack fills, pinned pages, coat + watch after the ending
+- [ ] Final boss: the Master Mechanism, 3 phases (GDD Story bible)
 
 ## December 2026: graphics upgrade
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker

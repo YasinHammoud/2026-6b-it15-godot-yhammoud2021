@@ -184,7 +184,148 @@ Cut order if behind schedule: stage 3, then gun variety, then extra watches. Bos
 
 **Decided Dec 18:** the Mechanical Knight is stage 2's third boss.
 
-**Open questions:** the stage 3 bosses (ideas: Elephant Clock, whose hourly chime drops bullet rings; Musical Boat, four automaton musicians, each instrument a bullet pattern); is the master still inside the mechanism or just gone (the ending works either way).
+### Story bible v1 (Dec 18, Yasin)
+
+#### The stakes: the stolen thirteenth hour
+
+The one idea that explains everything: **the extra hour was stolen, and it compounds.** "Every hour a little tighter" from your intro becomes a debt growing with every strike.
+
+- **The hour has a victim.** The master borrowed the thirteenth hour from the town below. Its clocks fall further behind every night. If the hour is never closed, the debt comes due all at once.
+- **The order, taken literally.** His last order to the machines was: *"Keep the tower running until I'm done."* So they stop anything that interrupts. They are not sad and not confused. They are dangerous, and you destroy them.
+- **Earlier visitors.** Forty mornings have passed. People from the town climbed before you: a lantern, a satchel, a boot on every floor. The tower does not give people back.
+- **The master is lost, not dead.** He is stuck inside the thirteenth hour. He can't walk out, and closing the hour closes it with him inside. He knew that when he stepped in. That is why the ending is bittersweet.
+- **Your death loop.** When your watch runs out, the hour rewinds you to the Bench. Optional cost: each rewind thins the hour (loose pages fade, the tick gets louder).
+- **Final boss = the order, wearing his voice.** Your three lines stay ("You kept it wound. Good." / "It isn't finished. Neither am I." / "Then finish it."). The master mechanism is the thirteenth-hour gear that keeps obeying. The voice is his echo, which is why it works whether he is inside or not.
+
+#### Boss and enemy lore lines
+
+Short codex lines. Compare with the texts already in the game's codex and keep what is better.
+
+#### Stage 1: The Master's Workshop
+
+- **Wind-up Soldier:** "Wound for the drill ground. Drills on anything that moves."
+- **Cog Turret:** "Bolted down to guard a door. The door is gone. It still guards."
+- **Spring Mine:** "Left under the floor for a test. The test is still running."
+- **Cuckoo:** "Sings the hour. Lately, it sings the thirteenth."
+- **Spring Hopper:** "Built to cross a workshop in three bounds. Crosses you instead."
+- **Tin Beetle:** "Tin plate, no brain, no brakes."
+- **Ballista:** "Built to hold a wall. There is no wall, so it holds you."
+- **Steam Mortar:** "A small cough of steam. Then the floor leaves."
+- **The Mainspring (boss):** "The tower's heart, wound past its limit. It hums the tightening."
+- **The Da Vinci Tank (boss):** "His prototype. He locked it away because it wouldn't stop."
+
+#### Stage 2: The Siege Loft
+
+- **Aerial Screw:** "Lifts on a linen spiral. Drops what it carries on you."
+- **Organ Gun:** "Twelve barrels, one hymn. Nobody stays for the end."
+- **Pavise Automaton:** "All shield, no hurry. It knows you will come around."
+- **Scythed Chariot:** "Built to ride through armies. You are the army."
+- **The Ornithopter (boss):** "Canvas, ash wood, and one good flight. It has had a thousand since."
+- **The Giant Crossbow (boss):** "Built to break a wall. The tower is the wall."
+- **The Mechanical Knight (boss):** "Still waiting to be told the war is over. Nobody told it."
+- Stage 2 story: these are the machines that actually hurt people. The master locked them up because he had seen what they did.
+
+#### Stage 3: The Castle Clock (stretch)
+
+Based on al-Jazari, 1206. Treat it as the oldest and most respected floor: real devices, his name in the codex, no genies or bazaar props. Quiet, water, bronze.
+
+- **The Elephant Clock (boss):** "Chimes the hour. In here, the hour has thirteen." Its chime drops bullet rings, as in your GDD.
+- **The Musical Boat (boss):** "Four players, one song. They stopped taking requests." Each instrument is one bullet pattern.
+- **Enemy ideas, for later:** water-bearers, hour-figures from the castle clock, lantern keepers.
+
+#### The Top
+
+- **The Master Mechanism (final boss):** "The order, wearing his voice."
+
+#### Loose pages (collectible lore)
+
+13 loose pages, found like folios in chests and sealed cases, read in the codex. They use your folio style, margin notes in his mirror-writing, and together they explain the stolen hour. Thirteen because of the XIII. Samples:
+
+1. "The great clock lost an hour last night. Who took it?"
+2. "Nobody took it. It is simply unowned. Interesting."
+3. "An unowned hour can be wound. I tried once. It came back thicker."
+4. "Wound it again. The village clocks lag behind now. I told no one."
+5. "Gave the machines one order: keep the tower running until I'm done. I should have said how long."
+6. "They do not tire, they do not ask. Whoever interrupts, they stop."
+7. "A man from the village came up with a lantern, asking for his missing hour. I was too late to tell them he was a guest."
+8. "Closing the hour needs two hands. One inside it, one outside."
+9. "The inside hand is mine. I decided that the night the first lantern didn't come back down."
+10. "Left the watch unfinished on the bench, one gear missing. It must not be wound by me."
+11. "My apprentice winds slowly and listens to the springs. Good. That is how it is done."
+12. "If you are reading this, you climbed anyway. I told you not to. Thank you."
+13. "It only works when someone else winds it. Obvious. I wasted years. Wind it, and don't look for me."
+
+Placement: pages 1 to 4 on floor 1, 5 to 8 on floor 2, 9 to 12 on floor 3, page 13 at the top. With more floors, spread pages 5 to 12 evenly. Pages 12 and 13 echo your note ("If you come up anyway") and your ending ("I kept it wound").
+
+#### The Master Mechanism (final boss)
+
+The tower clock's thirteenth-hour gear. A boss never gets weaker during the fight, so every phase is harder than the last. One line per phase, your canon.
+
+1. **"You kept it wound. Good."** The twelve hour figures fire from their numerals in order around the dial, clockwise. The thirteenth position at the top is empty, and bullets leave from nowhere.
+2. **"It isn't finished. Neither am I."** The minute hand and second hand sweep the room as moving lanes. Numerals fall from the dial. The empty thirteenth position starts sending rings.
+3. **"Then finish it."** The room tightens like a spring being wound: the arena slowly shrinks and rotates, and the patterns from phases 1 and 2 return faster. Beating it opens the core onto his bench.
+
+#### The Bench over time (hub changes)
+
+No new systems, only visual changes in the hub that show progress without text.
+
+- The bench lamp gets brighter after each boss.
+- The watch rack fills with the watches you unlock.
+- Pinned pages from the loose pages collection appear on the wall.
+- After the ending: his coat on the second stool, and his watch on your wrist.
+
+### Recommendations (optional, decide later)
+
+#### Recommended new enemies (nothing above is removed)
+
+Following your GDD direction: bullet-hell shooters first (patterns, rings, rows), charging and melee rare so the bosses stay unique.
+
+#### Stage 1 additions
+
+- **Scribe Automaton:** stands at a lectern and writes. Fires slow rows of ink-dot bullets, one row per line. "Copies the master's notes. Has started editing yours."
+- **Pendulum Warden:** fixed in place, its bob swings and sprays bullets along the arc. "Keeps time. Not yours."
+- **Music Box Dancer:** a small figure on a rotating comb; fires a slow rotating ring that follows its tune. "Only knows one song, and you are the last verse."
+
+#### Stage 2 additions
+
+- **Mirror Sentry:** Leonardo's concave mirror on a stand. Telegraphs a lane, then fires one fast focused shot down it. "Catches the lamp light and aims it at you."
+- **Clockwork Pigeon:** Da Vinci's mechanical bird, flies in a V formation and drops feather bullets in a line. "Delivers messages. Only one, now."
+- **Drum Major (elite):** a marching drum on legs; each beat sends a shockwave ring and nearby soldiers fire faster. "The garrison keeps step. Keep out of it."
+
+#### Stage 3 additions (al-Jazari)
+
+- **Water Bearer:** tilts its jar and drops slow arcing droplets along a channel in the floor. "Pours the hour out, drop by drop."
+- **Hour Figure:** steps out of the castle clock's doors on a fixed beat and fires on the hour. Ties to your `TowerClock` system. "Only appears when it is time. It is always time."
+- **Lantern Keeper:** slow orbiting lights that become bullets. "Keeps the lamps lit for a master who isn't coming."
+- **Scribe of the Castle Clock:** its pen sweeps one long line across the room. "Writes the hours down. Writes yours."
+
+#### Stages beyond 3 (stretch, pick by time)
+
+Same era rule as your GDD: pre-industrial only, machines only, no religious imagery. Each floor you climb is older and quieter, so the debt in the story feels older too. The Baroque floor is the exception on purpose: it is the future he was building toward.
+
+| Floor | Era and look | Boss ideas | Story role |
+| --- | --- | --- | --- |
+| 4 | **Antiquity, Alexandria:** marble, bronze, oil lamps, water channels | Heron's Temple Doors (doors that open by fire and water, bullet rings through the gates); Archimedes' Mirror Array (a field of mirrors that focus beams, per the legend) | Hero of Alexandria's automata were the first machines made to move on their own, so this floor is where his craft began |
+| 5 | **Song China, Su Song's clock tower (1088):** painted wood, a tower inside the tower | The Armillary Sphere (rings that rotate and open lanes); The South-Pointing Chariot (always faces one direction, its guns do not) | A clock tower inside the clock tower: the tower's own blueprint |
+| 6 | **Baroque:** silk, gilt, theatre curtains, Jaquet-Droz and Vaucanson automata | The Writer (a small automaton boy that writes, a mirror of you the apprentice); The Mechanical Duck (Vaucanson, 1739) | He built these last: the future he was building toward |
+| Top | **The first hour:** a single water clock, then the mechanism | Master Mechanism (final boss, as before) | Where the borrowed hour began |
+
+If you have time for only one extra floor, take floor 4: it keeps the climb-back-in-time logic and gives you the most new boss patterns (mirrors, gates). The Baroque Writer is the best story idea of the three, but it breaks the era order, so only do it if you build floors 4 and 5 too.
+
+#### The Master's Watch ability (suggestion)
+
+Your roadmap still needs its ability, and it must feel different from defend, control, attack and summon. Idea: **the thirteenth hour as a loan.** For 13 seconds every ability is free and the spring never drains. Afterwards you repay it in ticks. It ties directly to the debt in the story.
+
+Lore line stays: "Unfinished. You finished it."
+
+#### Decisions
+
+- Decided: bittersweet ending, all 8 bosses stay in.
+- Do you want the stolen-hour idea (town pays, debt compounds), or keep the tower purely mysterious as in your GDD?
+- Does the death loop have a cost (thinning hour, fading pages)?
+- Is the apprentice named? Your GDD keeps them unnamed, so I dropped my "Chiave" unless you want it.
+- Which extra floors, if any (4 Antiquity is my pick)?
+- Next: attack patterns for the Elephant Clock and the Musical Boat, if you want them.
 
 ## Milestones
 - **Jan:** player movement, shooting, dodge, watch HP bar, one room.
