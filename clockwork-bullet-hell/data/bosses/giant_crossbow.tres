@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="4_bullet"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/ballista_bolt.tscn" id="5_small_bolt"]
 [ext_resource type="Resource" path="res://data/parts/bowstring.tres" id="6_part"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/giant_crossbow_carriage.png" id="cx_portrait"]
 
 [sub_resource type="Resource" id="Attack_1"]
 script = ExtResource("3_attack")
@@ -112,6 +113,8 @@ bolt_telegraph = 0.8
 [resource]
 script = ExtResource("1_boss")
 display_name = "The Giant Crossbow"
+lore = "Drawn as big as a house, only to frighten. Then he built it."
+portrait = ExtResource("cx_portrait")
 max_hp = 240
 score = 2000
 part = ExtResource("6_part")

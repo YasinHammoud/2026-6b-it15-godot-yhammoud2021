@@ -13,6 +13,7 @@
 [resource]
 script = ExtResource("1_watch")
 display_name = "Tempo Regulator"
+lore = "Tuned to his own heartbeat, so the world has to keep his pace."
 description = "Slows enemies and their bullets for 4 s"
 wind_needed = 75.0
 tick_cost = 2

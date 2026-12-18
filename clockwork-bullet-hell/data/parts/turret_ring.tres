@@ -7,5 +7,6 @@
 script = ExtResource("1_part")
 id = &"turret_ring"
 display_name = "Turret Ring"
+lore = "A ring that wants to turn."
 description = "It still wants to turn around something."
 icon = ExtResource("2_icon")

@@ -283,6 +283,7 @@ Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x
 | `intro_tower.png` | 320x180 | top-left | `ui/story/intro.tscn` (Tower) | Intro 1: the tower at night, clockwork on the outside. |
 | `intro_clock.png` | 320x180 | top-left | `ui/story/intro.tscn` (Clock) | Intro 2: the great clock face with a velvet thirteenth mark. |
 | `intro_machines.png` | 320x180 | top-left | `ui/story/intro.tscn` (Machines) | Intro 3: machines waking in the dark (darkened enemy sprites). |
+| `note_icon.png` | 16x16 | centre | `data/codex/note.tres` (picture) | Small parchment, the note's icon in the codex. |
 | `master_note.png` | 300x150 | top-left | `ui/story/note_panel.tscn` (Paper) | Pinned parchment; the text is a label on top. |
 
 Sprites for the flashback tutorial (`assets/sprites/story/`):

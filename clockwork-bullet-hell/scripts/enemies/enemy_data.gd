@@ -7,6 +7,11 @@ extends Resource
 enum SizeClass { SMALL, MEDIUM, BIG }
 
 @export var display_name: String = "Cog Turret"
+## One line shown in the codex (Collectibles) once this was found.
+@export_multiline var lore: String = ""
+## Codex picture: the Body sprite (its first frame if it is a sheet of `portrait_frames` columns x rows).
+@export var portrait: Texture2D
+@export var portrait_frames: Vector2i = Vector2i.ONE
 @export var size_class: SizeClass = SizeClass.MEDIUM
 @export var max_hp: int = 15
 ## Points added to the score when it dies.

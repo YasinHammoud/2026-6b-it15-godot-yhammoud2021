@@ -7,6 +7,7 @@
 script = ExtResource("1_fitting")
 id = &"feather_vane"
 display_name = "Feather Vane"
+lore = "Your shots feel for the wind."
 slot = 2
 icon = ExtResource("2_icon")
 description = "Shots curve slightly toward enemies."

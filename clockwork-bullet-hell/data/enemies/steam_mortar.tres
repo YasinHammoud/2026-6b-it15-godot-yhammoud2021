@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c0xl7aisiql3h" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
 [ext_resource type="Script" uid="uid://cu8ue1u1gevrb" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/steam_mortar.png" id="cx_portrait"]
 
 [sub_resource type="Resource" id="Attack_mortar"]
 script = ExtResource("2_attack")
@@ -19,6 +20,8 @@ spiral_arms = 3
 [resource]
 script = ExtResource("1_enemy")
 display_name = "Steam Mortar"
+lore = "It boiled tea for the whole workshop. The pressure never came down."
+portrait = ExtResource("cx_portrait")
 max_hp = 25
 cogs = 3
 spin_speed = 0.3

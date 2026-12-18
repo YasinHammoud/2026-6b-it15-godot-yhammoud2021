@@ -183,10 +183,13 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Story text written in the GDD (Dec 18): opening card, floor title cards, watch lore, item lines, ending
 - [x] Story intro in game: 3 still pictures, then the master's note at the Bench; first launch, skippable, "Replay intro" in Collectibles (Dec 18)
 - [x] Floor title cards on entering each floor (`ui/story/floor_title_card.tscn`, placed in both stages, Dec 18)
-- [ ] Story text in game: watch lore in the codex, item lines under stats
+- [x] Story text in game: watch, enemy, boss, fitting and part lore in the codex (Dec 18)
+- [x] Collectibles is a codex: 6 tabs, unfound things are ???, filled in during runs and saved (Dec 18)
+- [ ] Enemy Tools: also place the new enemy's codex slot in `collectibles_panel.tscn`
+- [ ] Short "new codex page" toast when something is found for the first time
 - [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch
 - [ ] Final art for the intro pictures and the note (`assets/ui/story/`, placeholders)
-- [ ] Collectibles: the 5th watch card overlaps the stats line and the Back button
+- [x] Collectibles: the 5th watch card overlaps the stats line and the Back button (Dec 18, tabs that scroll)
 - [ ] Master's Watch: final unlock after the ending (design its ability, must feel distinct)
 - [ ] Give every watch its own HUD face and winding sound so each feels distinct
 - [x] Recommended Dec 18 (change in the GDD if you disagree): stage 1 = The Master's Workshop, stage 3 = The Castle Clock (al-Jazari), master only in the flashback, ending = wind his unfinished watch

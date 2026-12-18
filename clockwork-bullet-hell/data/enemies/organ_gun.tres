@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
 [ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/organ_gun.png" id="cx_portrait"]
 
 [sub_resource type="Resource" id="Attack_main"]
 script = ExtResource("2_attack")
@@ -18,6 +19,8 @@ row_turn_degrees = 22.0
 [resource]
 script = ExtResource("1_enemy")
 display_name = "Organ Gun"
+lore = "Five barrels, one hymn."
+portrait = ExtResource("cx_portrait")
 size_class = 2
 max_hp = 26
 score = 200

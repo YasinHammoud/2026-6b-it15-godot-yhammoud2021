@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_watch")
 display_name = "Mainspring Heart"
+lore = "Wound from the floor's own mainspring. Let it go all at once."
 description = "Lets the spring go: a ring of 24 bullets"
 wind_needed = 75.0
 tick_cost = 3

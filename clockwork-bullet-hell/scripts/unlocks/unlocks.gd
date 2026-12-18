@@ -39,6 +39,8 @@ var _folios: Array[StringName] = []
 var _parts: Array[StringName] = []
 ## Story parts already played (flashback, intro), so they only start by themselves once.
 var _seen: Array[StringName] = []
+## Enemies, bosses and fittings met so far (the codex in Collectibles).
+var codex := CodexLog.new()
 
 # This run only.
 var _boss_hits: int = 0
@@ -110,6 +112,10 @@ func tier_of(watch: WatchData) -> int:
 		if u.watch == watch:
 			return u.tier
 	return 1
+
+
+func owns_part(part: PartData) -> bool:
+	return part.id in _parts
 
 
 func owns_gun(gun: GunData) -> bool:
@@ -187,6 +193,12 @@ func mark_seen(story_part: StringName) -> void:
 		save()
 
 
+## First sight of an enemy or boss, or a fitting fitted: opens its codex page.
+func note_seen(subject: Resource) -> void:
+	if codex.note_seen(subject):
+		save()
+
+
 # --- Run events ---
 
 func begin_run() -> void:
@@ -227,6 +239,7 @@ func note_room_cleared(seconds: float) -> void:
 	_hits_since_clear = 0
 	_check(WatchUnlock.Condition.FAST_ROOM_CLEAR, seconds)
 	_check(WatchUnlock.Condition.CLEAN_ROOMS, _clean_streak)
+	save()  # keeps the codex kill counts if the run is abandoned
 
 
 func note_boss_started() -> void:
@@ -274,6 +287,7 @@ func save() -> void:
 	cfg.set_value("unlocks", "gun", selected_gun_path)
 	cfg.set_value("unlocks", "banked_cogs", banked)
 	cfg.set_value("unlocks", "story_seen", _ids(_seen))
+	codex.save_to(cfg)
 	for key: String in stats:
 		cfg.set_value("stats", key, stats[key])
 	cfg.save(SAVE_PATH)
@@ -291,6 +305,7 @@ func _load() -> void:
 	selected_id = StringName(cfg.get_value("unlocks", "selected", ""))
 	selected_gun_path = cfg.get_value("unlocks", "gun", "")
 	banked = cfg.get_value("unlocks", "banked_cogs", 0)
+	codex.load_from(cfg)
 	for key: String in stats:
 		stats[key] = cfg.get_value("stats", key, stats[key])
 

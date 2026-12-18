@@ -7,6 +7,8 @@ extends Resource
 
 @export var display_name: String = "Watch"
 @export_multiline var description: String = ""
+## One line shown in the codex (Collectibles) once this was found.
+@export_multiline var lore: String = ""
 ## Damage you must deal to wind the spring fully.
 @export var wind_needed: float = 20.0
 ## HP ticks to overwind from an empty spring (less the more it is wound).

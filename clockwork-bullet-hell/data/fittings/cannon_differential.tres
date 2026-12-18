@@ -7,6 +7,7 @@
 script = ExtResource("1_fitting")
 id = &"cannon_differential"
 display_name = "Cannon Differential"
+lore = "Taken from the Tank. Every fourth turn, a cannon."
 slot = 2
 icon = ExtResource("2_icon")
 description = "Every 4th shot splits into 3."

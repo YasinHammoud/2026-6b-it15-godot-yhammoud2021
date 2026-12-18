@@ -13,6 +13,7 @@
 [resource]
 script = ExtResource("1_watch")
 display_name = "Pocket Bellows"
+lore = "The master's first watch. Breathe on it and it breathes back."
 description = "Steam blast clears nearby bullets"
 wind_needed = 30.0
 cooldown = 0.6

@@ -7,6 +7,7 @@
 script = ExtResource("1_fitting")
 id = &"crown_wheel"
 display_name = "Crown Wheel"
+lore = "Turns your shots on their side."
 slot = 2
 icon = ExtResource("2_icon")
 description = "Shots bounce once off walls."

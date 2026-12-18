@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StoryEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/story_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/sealed_case.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/unlocks/vitruvian_gyro.tres" id="3_folio"]
+
+[resource]
+script = ExtResource("1_entry")
+title = "Folio: Vitruvian Gyro"
+icon = ExtResource("2_icon")
+text = "A page in the master's mirror-writing. The drawing is a watch: the Vitruvian Gyro.
+
+In the margin: \"Let the spring go eight times before the tower lets you go.\""
+hint = "A folio, hidden in a chest or a sealed case"
+folio = ExtResource("3_folio")

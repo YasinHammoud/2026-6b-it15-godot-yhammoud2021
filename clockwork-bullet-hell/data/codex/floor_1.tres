@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoryEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/story_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/sprites/workshop/wall_shelf.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_entry")
+title = "Floor I: The Master's Workshop"
+icon = ExtResource("2_icon")
+text = "His own floor. Nothing here is finished.
+
+His clocks, his springs and the first machines he ever built."
+hint = "Enter the tower"
+story_part = &"floor_1"

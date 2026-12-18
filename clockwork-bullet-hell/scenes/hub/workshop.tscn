@@ -110,7 +110,7 @@ theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 0.8)
 theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
-text = "Walk to a station and use it. The door at the top climbs the tower (starts a run). Esc: main menu"
+text = "Use a station, or take the top door up the tower (starts a run). Esc: main menu"
 horizontal_alignment = 1
 
 [node name="BenchPanel" parent="UI" instance=ExtResource("7_bench")]

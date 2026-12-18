@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
 [ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pavise_automaton.png" id="cx_portrait"]
 
 [sub_resource type="Resource" id="Attack_main"]
 script = ExtResource("2_attack")
@@ -17,6 +18,9 @@ repeat_interval = 0.5
 [resource]
 script = ExtResource("1_enemy")
 display_name = "Pavise Automaton"
+lore = "It brings its own wall. Walk around it."
+portrait = ExtResource("cx_portrait")
+portrait_frames = Vector2i(4, 2)
 max_hp = 18
 score = 160
 cogs = 2

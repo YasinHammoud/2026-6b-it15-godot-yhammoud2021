@@ -12,6 +12,8 @@ signal cleared
 signal exited(side: int)
 ## Emitted for every enemy (or boss) that dies here.
 signal enemy_killed(enemy: Node)
+## Emitted when an enemy or boss starts fighting here (placed or spawned).
+signal enemy_appeared(enemy: Node)
 ## Emitted when a wave appears (only for rooms with more than one wave).
 signal wave_started(number: int, total: int)
 
@@ -209,6 +211,7 @@ func _track(enemy: Node) -> void:
 	_enemies_list.append(enemy)
 	enemies_left += 1
 	enemy.died.connect(_on_enemy_died)
+	enemy_appeared.emit(enemy)
 
 
 func _on_enemy_died(enemy: Node) -> void:

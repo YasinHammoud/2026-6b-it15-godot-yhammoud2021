@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cu8ue1u1gevrb" path="res://scripts/enemies/attack_data.gd" id="3_attack"]
 [ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="4_bullet"]
 [ext_resource type="Resource" path="res://data/parts/turret_ring.tres" id="5_part"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/davinci_tank_hull.png" id="cx_portrait"]
 
 [sub_resource type="Resource" id="Attack_1"]
 script = ExtResource("3_attack")
@@ -70,6 +71,8 @@ ram_speed = 320.0
 [resource]
 script = ExtResource("1_boss")
 display_name = "The Da Vinci Tank"
+lore = "A turtle of oak and iron, and the master's pride. It turns on anyone."
+portrait = ExtResource("cx_portrait")
 max_hp = 150
 score = 1500
 part = ExtResource("5_part")

@@ -17,6 +17,8 @@ enum Slot {
 ## 16x16, assets/ui/fittings/.
 @export var icon: Texture2D
 @export_multiline var description: String = ""
+## One line shown in the codex (Collectibles) once this was found.
+@export_multiline var lore: String = ""
 
 @export_group("Effect")
 ## Ability strength multiplier (duration, radius or count, per watch).

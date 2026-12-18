@@ -16,6 +16,8 @@ extends CanvasLayer
 	set(value):
 		era_line = value
 		_update_text()
+## Opens this floor's page in the codex (a StoryEntry's `story_part`).
+@export var story_part: StringName = &"floor_1"
 ## Seconds it stays fully shown.
 @export var hold_time: float = 3.0
 
@@ -24,6 +26,7 @@ func _ready() -> void:
 	_update_text()
 	if Engine.is_editor_hint():
 		return
+	Unlocks.mark_seen(story_part)
 	var card: Control = $Card
 	card.modulate.a = 0.0
 	var tween := create_tween()

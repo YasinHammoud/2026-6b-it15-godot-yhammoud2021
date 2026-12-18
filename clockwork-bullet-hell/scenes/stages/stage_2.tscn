@@ -112,6 +112,7 @@ target = NodePath("../Player")
 floor_number = "FLOOR II"
 floor_name = "THE SIEGE LOFT"
 era_line = "Renaissance. Every drawing built, every war machine wound."
+story_part = &"floor_2"
 
 [node name="Fade" type="CanvasLayer" parent="."]
 layer = 10

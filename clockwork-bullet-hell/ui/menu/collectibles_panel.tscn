@@ -1,21 +1,59 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://ui/menu/watch_panel.gd" id="1_panel"]
+[ext_resource type="Script" path="res://ui/menu/codex_panel.gd" id="1_panel"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/panel.png" id="2_frame"]
-[ext_resource type="PackedScene" path="res://ui/menu/watch_card.tscn" id="3_card"]
-[ext_resource type="Resource" path="res://data/unlocks/pocket_bellows.tres" id="4_bellows"]
-[ext_resource type="Resource" path="res://data/unlocks/tempo_regulator.tres" id="5_tempo"]
-[ext_resource type="Resource" path="res://data/unlocks/gearheart.tres" id="6_gearheart"]
-[ext_resource type="Resource" path="res://data/unlocks/mainspring_heart.tres" id="7_heart"]
-[ext_resource type="Resource" path="res://data/unlocks/vitruvian_gyro.tres" id="20_gyro"]
+[ext_resource type="PackedScene" path="res://ui/menu/codex_slot.tscn" id="3_slot"]
+[ext_resource type="Script" path="res://ui/menu/codex_picture.gd" id="4_picture"]
+[ext_resource type="Resource" path="res://data/unlocks/pocket_bellows.tres" id="unlocks_pocket_bellows"]
+[ext_resource type="Resource" path="res://data/unlocks/tempo_regulator.tres" id="unlocks_tempo_regulator"]
+[ext_resource type="Resource" path="res://data/unlocks/gearheart.tres" id="unlocks_gearheart"]
+[ext_resource type="Resource" path="res://data/unlocks/mainspring_heart.tres" id="unlocks_mainspring_heart"]
+[ext_resource type="Resource" path="res://data/unlocks/vitruvian_gyro.tres" id="unlocks_vitruvian_gyro"]
+[ext_resource type="Resource" path="res://data/enemies/cog_turret.tres" id="enemies_cog_turret"]
+[ext_resource type="Resource" path="res://data/enemies/spring_hopper.tres" id="enemies_spring_hopper"]
+[ext_resource type="Resource" path="res://data/enemies/steam_mortar.tres" id="enemies_steam_mortar"]
+[ext_resource type="Resource" path="res://data/enemies/cuckoo.tres" id="enemies_cuckoo"]
+[ext_resource type="Resource" path="res://data/enemies/spring_mine.tres" id="enemies_spring_mine"]
+[ext_resource type="Resource" path="res://data/enemies/ballista.tres" id="enemies_ballista"]
+[ext_resource type="Resource" path="res://data/enemies/windup_soldier.tres" id="enemies_windup_soldier"]
+[ext_resource type="Resource" path="res://data/enemies/tin_beetle.tres" id="enemies_tin_beetle"]
+[ext_resource type="Resource" path="res://data/enemies/aerial_screw.tres" id="enemies_aerial_screw"]
+[ext_resource type="Resource" path="res://data/enemies/organ_gun.tres" id="enemies_organ_gun"]
+[ext_resource type="Resource" path="res://data/enemies/pavise_automaton.tres" id="enemies_pavise_automaton"]
+[ext_resource type="Resource" path="res://data/enemies/scythed_chariot.tres" id="enemies_scythed_chariot"]
+[ext_resource type="Resource" path="res://data/bosses/mainspring.tres" id="bosses_mainspring"]
+[ext_resource type="Resource" path="res://data/bosses/davinci_tank.tres" id="bosses_davinci_tank"]
+[ext_resource type="Resource" path="res://data/bosses/ornithopter.tres" id="bosses_ornithopter"]
+[ext_resource type="Resource" path="res://data/bosses/giant_crossbow.tres" id="bosses_giant_crossbow"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="fittings_grasshopper_lever"]
+[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="fittings_strike_hammer"]
+[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="fittings_fusee"]
+[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="fittings_windlass_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="fittings_crown_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="fittings_cannon_differential"]
+[ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="fittings_feather_vane"]
+[ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="fittings_tiller_latch"]
+[ext_resource type="Resource" path="res://data/parts/coiled_mainspring.tres" id="parts_coiled_mainspring"]
+[ext_resource type="Resource" path="res://data/parts/turret_ring.tres" id="parts_turret_ring"]
+[ext_resource type="Resource" path="res://data/parts/ornithopter_wing.tres" id="parts_ornithopter_wing"]
+[ext_resource type="Resource" path="res://data/parts/bowstring.tres" id="parts_bowstring"]
+[ext_resource type="Resource" path="res://data/codex/flashback.tres" id="codex_flashback"]
+[ext_resource type="Resource" path="res://data/codex/intro.tres" id="codex_intro"]
+[ext_resource type="Resource" path="res://data/codex/note.tres" id="codex_note"]
+[ext_resource type="Resource" path="res://data/codex/floor_1.tres" id="codex_floor_1"]
+[ext_resource type="Resource" path="res://data/codex/floor_2.tres" id="codex_floor_2"]
+[ext_resource type="Resource" path="res://data/codex/cogs.tres" id="codex_cogs"]
+[ext_resource type="Resource" path="res://data/codex/folio_gearheart.tres" id="codex_folio_gearheart"]
+[ext_resource type="Resource" path="res://data/codex/folio_mainspring_heart.tres" id="codex_folio_mainspring_heart"]
+[ext_resource type="Resource" path="res://data/codex/folio_vitruvian_gyro.tres" id="codex_folio_vitruvian_gyro"]
 
-[node name="CollectiblesPanel" type="Control"]
+[node name="CollectiblesPanel" type="Control" node_paths=PackedStringArray("replay_slot")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_panel")
-picking = false
+replay_slot = NodePath("Tabs/Story/Grid/Intro")
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0
@@ -25,10 +63,10 @@ color = Color(0, 0, 0, 0.6)
 
 [node name="Frame" type="NinePatchRect" parent="."]
 layout_mode = 0
-offset_left = 60.0
-offset_top = 16.0
-offset_right = 580.0
-offset_bottom = 344.0
+offset_left = 30.0
+offset_top = 8.0
+offset_right = 610.0
+offset_bottom = 352.0
 texture = ExtResource("2_frame")
 patch_margin_left = 6
 patch_margin_top = 6
@@ -37,68 +75,355 @@ patch_margin_bottom = 6
 
 [node name="Title" type="Label" parent="."]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 22.0
-offset_right = 560.0
-offset_bottom = 44.0
+offset_left = 50.0
+offset_top = 14.0
+offset_right = 590.0
+offset_bottom = 38.0
 theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 20
 text = "Collectibles"
 horizontal_alignment = 1
 
-[node name="Grid" type="HFlowContainer" parent="."]
+[node name="Tabs" type="TabContainer" parent="."]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 56.0
-offset_right = 564.0
-offset_bottom = 284.0
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
-alignment = 1
-
-[node name="PocketBellows" parent="Grid" instance=ExtResource("3_card")]
+offset_left = 42.0
+offset_top = 42.0
+offset_right = 384.0
+offset_bottom = 306.0
+current_tab = 0
+[node name="Watches" type="ScrollContainer" parent="Tabs"]
 layout_mode = 2
-unlock = ExtResource("4_bellows")
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
 
-[node name="TempoRegulator" parent="Grid" instance=ExtResource("3_card")]
+[node name="Grid" type="GridContainer" parent="Tabs/Watches"]
 layout_mode = 2
-unlock = ExtResource("5_tempo")
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
 
-[node name="Gearheart" parent="Grid" instance=ExtResource("3_card")]
+[node name="PocketBellows" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
-unlock = ExtResource("6_gearheart")
+subject = ExtResource("unlocks_pocket_bellows")
 
-[node name="MainspringHeart" parent="Grid" instance=ExtResource("3_card")]
+[node name="TempoRegulator" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
-unlock = ExtResource("7_heart")
+subject = ExtResource("unlocks_tempo_regulator")
 
-[node name="VitruvianGyro" parent="Grid" instance=ExtResource("3_card")]
+[node name="Gearheart" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
-unlock = ExtResource("20_gyro")
+subject = ExtResource("unlocks_gearheart")
+
+[node name="MainspringHeart" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("unlocks_mainspring_heart")
+
+[node name="VitruvianGyro" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("unlocks_vitruvian_gyro")
+
+[node name="Enemies" type="ScrollContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="Grid" type="GridContainer" parent="Tabs/Enemies"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="CogTurret" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_cog_turret")
+
+[node name="SpringHopper" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_spring_hopper")
+
+[node name="SteamMortar" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_steam_mortar")
+
+[node name="Cuckoo" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_cuckoo")
+
+[node name="SpringMine" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_spring_mine")
+
+[node name="Ballista" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_ballista")
+
+[node name="WindupSoldier" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_windup_soldier")
+
+[node name="TinBeetle" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_tin_beetle")
+
+[node name="AerialScrew" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_aerial_screw")
+
+[node name="OrganGun" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_organ_gun")
+
+[node name="PaviseAutomaton" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_pavise_automaton")
+
+[node name="ScythedChariot" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_scythed_chariot")
+
+[node name="Bosses" type="ScrollContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 2
+
+[node name="Grid" type="GridContainer" parent="Tabs/Bosses"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="Mainspring" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_mainspring")
+
+[node name="DavinciTank" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_davinci_tank")
+
+[node name="Ornithopter" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_ornithopter")
+
+[node name="GiantCrossbow" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_giant_crossbow")
+
+[node name="Fittings" type="ScrollContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 3
+
+[node name="Grid" type="GridContainer" parent="Tabs/Fittings"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="GrasshopperLever" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_grasshopper_lever")
+
+[node name="StrikeHammer" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_strike_hammer")
+
+[node name="Fusee" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_fusee")
+
+[node name="WindlassRatchet" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_windlass_ratchet")
+
+[node name="CrownWheel" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_crown_wheel")
+
+[node name="CannonDifferential" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_cannon_differential")
+
+[node name="FeatherVane" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_feather_vane")
+
+[node name="TillerLatch" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_tiller_latch")
+
+[node name="Parts" type="ScrollContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 4
+
+[node name="Grid" type="GridContainer" parent="Tabs/Parts"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="CoiledMainspring" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("parts_coiled_mainspring")
+
+[node name="TurretRing" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("parts_turret_ring")
+
+[node name="OrnithopterWing" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("parts_ornithopter_wing")
+
+[node name="Bowstring" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("parts_bowstring")
+
+[node name="Story" type="ScrollContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+metadata/_tab_index = 5
+
+[node name="Grid" type="GridContainer" parent="Tabs/Story"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="Flashback" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_flashback")
+
+[node name="Intro" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_intro")
+
+[node name="Note" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_note")
+
+[node name="Floor1" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_floor_1")
+
+[node name="Floor2" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_floor_2")
+
+[node name="Cogs" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_cogs")
+
+[node name="FolioGearheart" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_folio_gearheart")
+
+[node name="FolioMainspringHeart" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_folio_mainspring_heart")
+
+[node name="FolioVitruvianGyro" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_folio_vitruvian_gyro")
+
+[node name="PageBack" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 42.0
+offset_right = 598.0
+offset_bottom = 306.0
+mouse_filter = 2
+
+[node name="Page" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 402.0
+offset_top = 54.0
+offset_right = 586.0
+offset_bottom = 294.0
+mouse_filter = 2
+
+[node name="PictureBox" type="Control" parent="Page"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 184.0
+offset_bottom = 72.0
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Page/PictureBox"]
+layout_mode = 0
+offset_right = 184.0
+offset_bottom = 72.0
+mouse_filter = 2
+expand_mode = 1
+script = ExtResource("4_picture")
+
+[node name="Name" type="Label" parent="Page"]
+layout_mode = 0
+offset_top = 78.0
+offset_right = 184.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Page"]
+layout_mode = 0
+offset_top = 108.0
+offset_right = 184.0
+offset_bottom = 212.0
+horizontal_scroll_mode = 0
+
+[node name="Text" type="VBoxContainer" parent="Page/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Info" type="Label" parent="Page/Scroll/Text"]
+layout_mode = 2
+text = "Not met yet"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Lore" type="Label" parent="Page/Scroll/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.66, 0.28, 1)
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Replay" type="Button" parent="Page"]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 218.0
+offset_right = 147.0
+offset_bottom = 238.0
+text = "Replay intro"
 
 [node name="Stats" type="Label" parent="."]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 290.0
-offset_right = 564.0
-offset_bottom = 306.0
-theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
-theme_override_font_sizes/font_size = 10
+offset_left = 46.0
+offset_top = 313.0
+offset_right = 490.0
+offset_bottom = 341.0
 text = "stats"
-horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Back" type="Button" parent="."]
 layout_mode = 0
-offset_left = 280.0
-offset_top = 312.0
-offset_right = 360.0
-offset_bottom = 336.0
+offset_left = 508.0
+offset_top = 316.0
+offset_right = 598.0
+offset_bottom = 338.0
 text = "Back"
-
-[node name="ReplayIntro" type="Button" parent="."]
-layout_mode = 0
-offset_left = 464.0
-offset_top = 312.0
-offset_right = 564.0
-offset_bottom = 336.0
-text = "Replay intro"

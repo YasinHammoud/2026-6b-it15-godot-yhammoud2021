@@ -7,6 +7,7 @@
 script = ExtResource("1_fitting")
 id = &"tiller_latch"
 display_name = "Tiller Latch"
+lore = "Hold, hold, release."
 slot = 2
 icon = ExtResource("2_icon")
 description = "Every 6th shot is a heavy bolt: pierces, triple damage."

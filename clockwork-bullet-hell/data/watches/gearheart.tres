@@ -13,6 +13,7 @@
 [resource]
 script = ExtResource("1_watch")
 display_name = "Gearheart"
+lore = "A watch with a gun's temper. He never finished the safety."
 description = "Next 12 shots pierce and deal double damage"
 wind_needed = 80.0
 tick_cost = 3

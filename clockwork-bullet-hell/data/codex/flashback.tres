@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StoryEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/story_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/master.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_entry")
+title = "The master's lessons"
+icon = ExtResource("2_icon")
+icon_frames = Vector2i(4, 1)
+text = "\"Aim with your eyes, not your hands.\"
+
+\"Roll. My tests don't miss twice.\"
+
+\"A spring you don't wind is just wire.\""
+hint = "Finish the tutorial"
+story_part = &"flashback"

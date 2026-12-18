@@ -7,5 +7,7 @@ extends Resource
 @export var id: StringName = &""
 @export var display_name: String = "Part"
 @export_multiline var description: String = ""
+## One line shown in the codex (Collectibles) once this was found.
+@export_multiline var lore: String = ""
 ## Icon on the bench and in the codex (assets/ui/parts/).
 @export var icon: Texture2D

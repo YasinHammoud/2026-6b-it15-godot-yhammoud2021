@@ -7,6 +7,7 @@
 script = ExtResource("1_fitting")
 id = &"fusee"
 display_name = "Fusee"
+lore = "A cone of chain that winds even."
 slot = 1
 icon = ExtResource("2_icon")
 description = "Spring winds 35% faster."

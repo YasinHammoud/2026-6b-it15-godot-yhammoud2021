@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoryEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/story_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/note_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_entry")
+title = "The note on the watch rack"
+icon = ExtResource("2_icon")
+text = "\"If I'm not down by morning, don't come up. If you come up anyway, take a watch and keep it wound.\"
+
+That was forty mornings ago."
+hint = "Watch the intro"
+story_part = &"intro"

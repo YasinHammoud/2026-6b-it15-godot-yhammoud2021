@@ -7,6 +7,7 @@
 script = ExtResource("1_fitting")
 id = &"strike_hammer"
 display_name = "Strike Hammer"
+lore = "Every strike rings twice."
 slot = 0
 icon = ExtResource("2_icon")
 description = "Ability strikes again 1.5 s later at half strength."

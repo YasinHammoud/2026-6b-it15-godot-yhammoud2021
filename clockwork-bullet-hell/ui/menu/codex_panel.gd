@@ -1,0 +1,79 @@
+class_name CodexPanel
+extends Control
+## The codex ("Collectibles" in the main menu, the lectern in the workshop): one tab
+## per kind of find, each a scrolling grid of placed CodexSlots, and a page on the
+## right for the slot that is pointed at. Esc or Back closes it.
+
+signal closed
+
+## The slot whose page has the "Replay intro" button.
+@export var replay_slot: CodexSlot
+
+var _slots: Array[CodexSlot] = []
+
+@onready var _tabs: TabContainer = $Tabs
+@onready var _page_box: Control = $Page
+@onready var _picture: CodexPicture = $Page/PictureBox/Picture
+@onready var _name: Label = $Page/Name
+@onready var _info: Label = $Page/Scroll/Text/Info
+@onready var _lore: Label = $Page/Scroll/Text/Lore
+@onready var _replay: Button = $Page/Replay
+@onready var _stats: Label = $Stats
+
+
+func _ready() -> void:
+	$Back.pressed.connect(close)
+	_replay.pressed.connect(GameState.go_to_intro)
+	_tabs.tab_changed.connect(func(_tab: int) -> void: _show_first())
+	for node in _tabs.find_children("*", "CodexSlot"):
+		_slots.append(node)
+		(node as CodexSlot).shown.connect(_show_page)
+
+
+func open() -> void:
+	for slot in _slots:
+		slot.refresh()
+	_stats.text = _stats_text()
+	show()
+	_show_first()
+
+
+func close() -> void:
+	hide()
+	closed.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and (event.is_action_pressed(&"pause") or event.is_action_pressed(&"ui_cancel")):
+		get_viewport().set_input_as_handled()
+		close()
+
+
+func _show_first() -> void:
+	if not is_visible_in_tree():
+		return
+	for slot in _slots:
+		if _tabs.get_current_tab_control().is_ancestor_of(slot):
+			slot.grab_focus()
+			_show_page(slot)
+			return
+
+
+func _show_page(slot: CodexSlot) -> void:
+	var subject := slot.subject
+	var known := CodexInfo.is_known(subject)
+	_picture.show_texture(CodexInfo.picture(subject), known)
+	_name.text = CodexInfo.title(subject) if known else "???"
+	_info.text = CodexInfo.info(subject) if known else CodexInfo.hint(subject)
+	_info.visible = _info.text != ""
+	_lore.text = CodexInfo.lore(subject) if known else ""
+	_replay.visible = known and slot == replay_slot
+	($Page/Scroll as ScrollContainer).scroll_vertical = 0
+
+
+func _stats_text() -> String:
+	var s: Dictionary = Unlocks.stats
+	var known: int = _slots.filter(func(slot: CodexSlot) -> bool: return CodexInfo.is_known(slot.subject)).size()
+	var fastest: String = "-" if s.fastest_room <= 0.0 else "%.1f s" % s.fastest_room
+	return "Found %d / %d    Runs %d    Wins %d    Bosses %d\nBest score %d    Fastest room %s    Cogs %d" % [
+		known, _slots.size(), s.runs, s.wins, s.bosses_beaten, s.best_score, fastest, Unlocks.banked]

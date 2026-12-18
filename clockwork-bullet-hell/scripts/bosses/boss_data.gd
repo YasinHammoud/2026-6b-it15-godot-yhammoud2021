@@ -3,6 +3,11 @@ extends Resource
 ## A boss: HP and its phases. New bosses = new .tres in data/bosses/ + a scene.
 
 @export var display_name: String = "Boss"
+## One line shown in the codex (Collectibles) once this was found.
+@export_multiline var lore: String = ""
+## Codex picture: its main sprite (the first frame if it is a sheet of `portrait_frames` columns x rows).
+@export var portrait: Texture2D
+@export var portrait_frames: Vector2i = Vector2i.ONE
 @export var max_hp: int = 200
 ## Points added to the score when it dies.
 @export var score: int = 100

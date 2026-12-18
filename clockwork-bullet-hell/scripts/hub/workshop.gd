@@ -33,6 +33,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	# The player stands still while a panel is open (its keys move the focus).
 	_player.process_mode = Node.PROCESS_MODE_DISABLED if _panel_open() else Node.PROCESS_MODE_INHERIT
+	$UI/Hint.visible = not _panel_open()
+	_drawer.visible = not _panel_open()
 
 
 func _unhandled_input(event: InputEvent) -> void:

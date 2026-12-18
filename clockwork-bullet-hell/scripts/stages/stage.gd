@@ -64,6 +64,7 @@ func _ready() -> void:
 		r.cleared.connect(_on_room_cleared)
 		r.exited.connect(_on_room_exited)
 		r.enemy_killed.connect(_on_enemy_killed)
+		r.enemy_appeared.connect(func(enemy: Node) -> void: Unlocks.note_seen(enemy.get(&"data")))
 		r.wave_started.connect(func(n: int, total: int) -> void: _hud.flash_message("WAVE %d / %d" % [n, total], 1.0))
 		var lift := _lift_of(r)
 		if lift:
@@ -82,6 +83,8 @@ func _ready() -> void:
 	# Watch challenges (see the Unlocks autoload).
 	_player.hit.connect(Unlocks.note_hit)
 	_player.watch_slot.used.connect(func(_w: WatchData) -> void: Unlocks.note_ability())
+	_player.fittings.fitted.connect(Unlocks.note_seen)
+	GameState.cogs_changed.connect(_on_cogs_changed)
 	_enter_room(_floor.find_key($Rooms/StartRoom), -1)
 	if carried:
 		_hud.flash_message("+%d ticks" % GameState.STAGE_BONUS_TICKS, 2.5)  # the FloorTitleCard names the floor
@@ -262,6 +265,7 @@ func _take_carry(brought: RunCarry) -> void:
 ## Score for every kill. A boss kill rewards once (the boss never comes back);
 ## its room then clears like any other and unlocks the gear stair (`_on_room_cleared`).
 func _on_enemy_killed(enemy: Node) -> void:
+	Unlocks.codex.note_killed(enemy.get(&"data"))
 	if enemy is Boss:
 		boss_beaten = true
 		GameState.add_score((enemy as Boss).data.score)
@@ -272,6 +276,12 @@ func _on_enemy_killed(enemy: Node) -> void:
 		_drop_cogs(data.cogs, (enemy as Enemy).global_position)
 		if _drop_rng.randf() < data.drop_chance:
 			_drop_pickup((enemy as Enemy).global_position)
+
+
+## The first cog ever opens its codex page.
+func _on_cogs_changed(cogs: int) -> void:
+	if cogs > 0:
+		Unlocks.mark_seen(&"cogs")
 
 
 ## Spawns a random pickup from `drop_table` in the current room.

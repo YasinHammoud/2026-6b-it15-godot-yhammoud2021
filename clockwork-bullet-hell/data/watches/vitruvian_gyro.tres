@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_watch")
 display_name = "Vitruvian Gyro"
+lore = "A toy for the wing he never flew. It flies for you instead."
 description = "A mini ornithopter circles you and shoots for 8 s"
 wind_needed = 70.0
 tick_cost = 3

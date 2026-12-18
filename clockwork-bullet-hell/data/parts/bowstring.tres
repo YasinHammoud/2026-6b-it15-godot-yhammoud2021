@@ -7,5 +7,6 @@
 script = ExtResource("1_part")
 id = &"bowstring"
 display_name = "Bowstring"
+lore = "Taut enough to pull a wall."
 description = "Strung tight enough to hum. A crossbow now hangs on the workshop gun rack."
 icon = ExtResource("2_icon")
