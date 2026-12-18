@@ -25,6 +25,12 @@ extends Resource
 ## Ornithopter: seconds in the air per flight (0 = never takes off).
 @export var fly_time: float = 0.0
 @export var fly_speed: float = 120.0
+## Seconds before it swaps between following the player and circling them.
+@export var fly_switch_time: float = 1.4
+## Distance from the player while circling.
+@export var circle_radius: float = 80.0
+## How fast it can change direction in the air (px/s per second).
+@export var fly_turn: float = 420.0
 ## Seconds between two bombs dropped while flying.
 @export var bomb_interval: float = 0.6
 ## Bullets in the ring each bomb bursts into.
