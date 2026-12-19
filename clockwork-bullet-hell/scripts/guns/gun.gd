@@ -54,6 +54,7 @@ func equip(gun: GunData) -> void:
 
 
 func _process(delta: float) -> void:
+	PlayerNote.last_call = is_last_note()
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	if _reload_left > 0.0:
 		_reload_left -= delta
@@ -115,6 +116,11 @@ func reload() -> void:
 		_encore.call_deferred()  # deferred: the shot that emptied the magazine joins in
 
 
+## True while the next shot is the Encore's last one, the one that sets the encore off.
+func is_last_note() -> bool:
+	return data != null and data.hang_distance > 0.0 and ammo == 1 and not is_reloading()
+
+
 ## Every note hanging in the air flies at the cursor.
 func _encore() -> void:
 	var notes := get_tree().get_nodes_in_group(PlayerNote.GROUP)
@@ -151,6 +157,8 @@ func try_fire() -> void:
 			var side: float = SPLIT_ANGLE * ceili(i / 2.0) * (1 if i % 2 == 1 else -1)
 			_spawn(direction.rotated(side), false)
 	AudioManager.play(&"shoot", -4.0)
+	if is_last_note():
+		AudioManager.play(&"note_tambourine", -6.0)
 
 
 ## `count` plain shots all round from the gun's grip: no ammo used, and their hits don't

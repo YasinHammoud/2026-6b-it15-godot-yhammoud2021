@@ -33,6 +33,7 @@ var _hurt_flash: float = 0.0
 @onready var _anim: AnimationPlayer = $Anim
 @onready var _shield: Sprite2D = $Shield
 @onready var _reload_bar: TextureProgressBar = $ReloadBar
+@onready var _last_note: Sprite2D = $LastNote
 
 
 func _ready() -> void:
@@ -75,6 +76,7 @@ func _process(delta: float) -> void:
 			watch_slot.use()
 	_update_look()
 	_leave_ghosts(delta)
+	_last_note.visible = armed and gun.is_last_note()
 	_reload_bar.visible = gun.is_reloading()
 	_reload_bar.value = gun.reload_progress()
 

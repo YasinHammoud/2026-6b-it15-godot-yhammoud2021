@@ -7,6 +7,11 @@ extends Bullet
 const GROUP: StringName = &"hung_notes"
 const HANG_TIME: float = 8.0
 const FLY_TIME: float = 2.0
+const BLINK: Color = Color(1.9, 1.5, 1.2)
+const BLINK_TIME: int = 120  # ms
+
+## Set by the gun: one shot left, so the hanging notes blink.
+static var last_call: bool = false
 
 ## Px left before it hangs; 0 = it just flies.
 var hang_distance: float = 0.0
@@ -17,6 +22,8 @@ var _hanging: bool = false
 
 func _physics_process(delta: float) -> void:
 	_note.global_rotation = 0.0  # a note always hangs upright
+	var lit: bool = last_call and _hanging and (Time.get_ticks_msec() / BLINK_TIME) % 2 == 0
+	_note.self_modulate = BLINK if lit else Color.WHITE
 	if _hanging:
 		lifetime -= delta
 		if lifetime <= 0.0:

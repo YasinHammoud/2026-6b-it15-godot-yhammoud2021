@@ -212,19 +212,20 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Decided Dec 19: stage 3 bosses are the Elephant Clock and the Musical Boat (patterns in `docs/superpowers/specs/2026-12-19-castle-clock-design.md`)
 - [x] Stage 3 tiles, water, rooms, shop/treasure/rest, title card and recipe (`stage_3.tscn`, `next_stage` of stage 2)
-- [ ] Playtest stage 3 step 1: water (readable? crossings wide enough?), the 9 rooms, floor pattern
+- [x] (Yasin, Dec 19: works fine) Playtest stage 3 step 1: water (readable? crossings wide enough?), the 9 rooms, floor pattern
 - [x] Stage 3 enemies: Water Bearer, Hour Figure, Lantern Keeper, Clock Scribe (Castle Scribe in the GDD), and their spawn rules (Dec 19, placeholder art)
 - [x] Playtest the 4 stage 3 enemies (Dec 19: bullets and new Hour Figure good; look redone a 3rd time after it)
 - [ ] Yasin's art for the 4 stage 3 enemies (Water Bearer + jar, Hour Figure + hammer, Lantern Keeper + lamp, Clock Scribe + pen)
 - [x] The Elephant Clock, Falcon Ball (part) and Thirteenth Bell (boss-only fitting) (Dec 19, placeholder art and chime sound)
 - [x] Playtest the Elephant Clock: too easy (Dec 19), so it got its own mechanic: thrown balls that roll on and ring with every chime until you break them, from phase 2, plus more HP (300) and shorter pauses
-- [ ] Playtest the harder Elephant Clock: balls readable? 8 damage per ball right? Thirteenth chime with 4 balls fair?
+- [x] (Yasin, Dec 19: works fine) Playtest the harder Elephant Clock: balls readable? 8 damage per ball right? Thirteenth chime with 4 balls fair?
 - [x] The Falcon Ball crafts a Gold watch: Castle Chime, turns nearby enemy bullets into yours (Dec 19)
-- [ ] Playtest the Castle Chime (test arena): reach, 40 bullets per use, recipe (4 rooms in a row without a hit + 100 cogs)
+- [x] (Yasin, Dec 19: works fine) Playtest the Castle Chime (test arena): reach, 40 bullets per use, recipe (4 rooms in a row without a hit + 100 cogs)
 - [x] The Musical Boat, Peg Drum (part) and Grace Note (boss-only fitting) (Dec 19, placeholder art and instrument sounds)
-- [ ] Playtest the Musical Boat (its own room, the test arena has no pool): rests long enough to walk through? Encore fair? Hard enough?
+- [x] (Yasin, Dec 19: works fine) Playtest the Musical Boat (its own room, the test arena has no pool): rests long enough to walk through? Encore fair? Hard enough?
 - [x] The Peg Drum unlocks a gun: Encore, its notes hang in the air and fly at the cursor when you reload (Dec 19)
-- [ ] Playtest the Encore (test arena, Gun: Encore): hang distance, 2 damage a note, 1.4 s reload
+- [x] (Yasin, Dec 19: works fine) Playtest the Encore (test arena, Gun: Encore): hang distance, 2 damage a note, 1.4 s reload
+- [x] Encore: last shot warning (Yasin's wish, Dec 19): a note with a "!" over the player's head, the hanging notes blink, a soft jingle
 - [x] Loose pages 9-12: set `data/codex/pages/pages_floor_3.tres` on the stage 3 chest and 2 sealed cases
 
 ## After stage 3: final boss and ending
