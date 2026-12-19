@@ -15,7 +15,7 @@ Not wanted: religious imagery, genies, bazaar props, anything electric.
   changed Dec 19, its door was too much like the Cuckoo), Lantern Keeper (orbiting lights fly off as bullets), Clock Scribe (GDD: Castle Scribe; its pen sweeps a line of
   bullets). About 25% guests: Cuckoo and Cog Turret.
 - **Elephant Clock:** walks slowly, chimes bullet rings; then aimed shots from the rider; then a thirteenth chime
-  with a double ring. Added Dec 19 (too easy without it): every chime throws a ball that rolls on and rings
+  with a double ring. Added Dec 19 (too easy without it): from phase 2 every chime throws a ball that rolls on and rings
   with the clock until you break it.
 - **Musical Boat:** drifts along a central pool, four players with one pattern each: duet, trio, all four.
 - **Rewards:** each boss drops a part and its own fitting. Bosses never get weaker.

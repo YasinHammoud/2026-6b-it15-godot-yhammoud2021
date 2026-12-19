@@ -21,8 +21,7 @@ spin_speed = 0.0
 attack = SubResource("Chime_1")
 chime_interval = 2.0
 chime_rings = 2
-ball_limit = 2
-ball_speed = 80.0
+ball_limit = 0
 
 [sub_resource type="Resource" id="Chime_2"]
 script = ExtResource("3_attack")
@@ -93,7 +92,7 @@ display_name = "The Elephant Clock"
 lore = "Chimes the hour. In here, the hour has thirteen."
 portrait = ExtResource("cx_portrait")
 portrait_frames = Vector2i(4, 1)
-max_hp = 340
+max_hp = 300
 score = 2500
 part = ExtResource("5_part")
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

@@ -6,7 +6,7 @@ extends Boss
 ## times, each ring turned half a gap. From phase 2 the rider fires `extra_attack` all the
 ## while. In phase 3 every `thirteenth_every`th chime is the thirteenth: the whole clock
 ## glows while the ball rolls, then two rings of `thirteenth_count` bullets leave at once,
-## one faster than the other. The ball doesn't stay: after every chime it is thrown at the
+## one faster than the other. From phase 2 the ball doesn't stay: after a chime it is thrown at the
 ## player and keeps rolling (`ChimeBalls`), and from then on every ball in the room rings
 ## with the clock until it is broken. Numbers: BossPhase "Chime" and "Chime balls".
 
