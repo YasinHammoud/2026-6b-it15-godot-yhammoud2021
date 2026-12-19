@@ -150,8 +150,8 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Blue spiral burst; grows and fades when Mainspring Heart fires its ring. |
 | `watches/gyro_drone.png` | 32x16 (2 frames of 16x16, hframes 2) | centre | `scenes/watches/vitruvian_gyro.tscn` | Claude, Dec 17: tiny gold ornithopter companion drone from above, nose up; frame 0 wings spread, frame 1 wings raised. Small player-blue glint on the hub. |
 | `watches/castle_chime_wave.png` | 160x160 | centre | `scenes/watches/castle_chime.tscn` (Wave) | Claude, Dec 19: gold and ivory chime ring with two dashed inner rings; scaled so its edge is the reach of the chime, fades at the end. |
-| `watches/masters_copy.png` | 192x96, 6x3 frames of 32x32 | centre | `scenes/watches/masters_watch.tscn` (Body) | Claude, Dec 19, first version: the player's sheet cast in brass, the watch in its chest, a wind-up key on its back. Same rows as `player_sheet_v2.png` (idle, walk, dash). |
-| `watches/masters_copy_fold.png` | 256x32, 8 frames of 32x32 | centre | `scenes/watches/masters_watch.tscn` (Fold) | 0-3 unfolds (3 = standing, empty chest), 4-7 falls apart into gears. |
+| `watches/masters_copy.png` | 192x96, 6x3 frames of 32x32 | centre | `scenes/watches/masters_watch.tscn` (Body) | Claude, Dec 19, final version (Yasin liked the first one): the player's sheet cast in polished brass, lit round eyes, a hinged jaw, the watch ticking in its chest, a wind-up key turning on its back. Same rows as `player_sheet_v2.png` (idle, walk, dash). |
+| `watches/masters_copy_fold.png` | 384x32, 12 frames of 32x32 | centre | `scenes/watches/masters_watch.tscn` (Fold) | 0-5 rises out of a brass disc, hat first (5 = standing, eyes dark, empty chest), 6-11 falls apart into gears and its hat. |
 | `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Brass barrel with ratchet teeth around a coiled steel mainspring and an arbor 'eye'. Spins, faster in later phases (the saw teeth show the direction). Hitbox is a 26 px radius circle. |
 | `bosses/davinci_tank_hull.png` | 56x56 | centre | `scenes/bosses/davinci_tank.tscn` (Body) | Da Vinci's round war machine seen from above: plank cone, brass band, iron-plated rim, lookout cupola. Drawn over the cannons. Does not rotate. Hitbox is a 28 px radius circle. |
 | `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannons) | Ring of 8 iron cannons with brass muzzles pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. |
@@ -428,6 +428,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/mechanism_stop` | The barrel runs down before the duel |
 | `sfx/end_bell`, `pins_fall`, `gun_drop`, `copy_tick`, `gear_click`, `copy_stops` | The kill of the final boss, in this order (Claude, Dec 19, synthesised) |
 | `sfx/great_tick` | The great clock in the room behind the dial |
+| `sfx/copy_unfold`, `copy_wake`, `copy_fall` | The Master's Watch copy: it rises, gets the watch, falls apart (Claude, Dec 19, synthesised) |
 | `sfx/watch_tick`, `watch_wind`, `stool_pull` | The ending's pictures: the master's watch, winding it, the second stool |
 | `sfx/note_drum`, `note_flute`, `note_harp`, `note_tambourine` | One player of the Musical Boat plays (Claude, Dec 19, placeholders) |
 | `sfx/shield_block` | A player bullet hits the Pavise Automaton's shield (no file yet, so it is silent) |

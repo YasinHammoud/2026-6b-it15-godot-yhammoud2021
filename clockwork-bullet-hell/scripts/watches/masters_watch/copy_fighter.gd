@@ -7,11 +7,11 @@ extends CharacterBody2D
 signal hurt
 
 const HIT_PAUSE: float = 0.3
-## Frames of the Fold sheet: it unfolds, stands without the watch, falls into gears.
-const UNFOLD_FRAMES: int = 4
-const LIFELESS: int = 3
-const FALL: Array[int] = [4, 5, 6, 7]
-const FALL_TIME: float = 0.09
+## Frames of the Fold sheet: it rises out of its disc, stands without the watch, falls into gears.
+const UNFOLD_FRAMES: int = 6
+const LIFELESS: int = 5
+const FALL: Array[int] = [6, 7, 8, 9, 10, 11]
+const FALL_TIME: float = 0.08
 
 static var _awake: CopyFighter
 

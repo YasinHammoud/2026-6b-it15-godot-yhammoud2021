@@ -243,8 +243,8 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Yasin looked at the whole ending: all good, only the credits had to go (Dec 19)
 - [x] Ending pictures: all five drawn and approved by Yasin (Dec 19)
 - [x] Master's Watch: you lend it to a brass copy of you that fights beside you for 8 s; unlocked by the ending (Yasin's idea, Dec 19)
-- [ ] Yasin playtests the Master's Watch (test arena, watch "Master's Watch"): strength, 8 s, 100 damage to wind
-- [ ] Master's Watch: final art pass on the copy, own sounds (uses existing ones now)
+- [x] Yasin played the Master's Watch: likes it (Dec 19)
+- [x] Master's Watch: final art and its own sounds
 
 ## December 2026: graphics upgrade
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker

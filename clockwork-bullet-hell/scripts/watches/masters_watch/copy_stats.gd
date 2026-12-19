@@ -22,7 +22,7 @@ extends Resource
 ## How well it leads a moving target, rolled for every shot (1 = perfectly).
 @export var lead: Vector2 = Vector2(0.8, 1.1)
 @export_group("Time")
-@export var unfold_time: float = 0.28
+@export var unfold_time: float = 0.32
 ## The watch flies from the wrist into its chest, and back at the end.
 @export var hand_over_time: float = 0.26
 ## Seconds of its time that each hit costs.

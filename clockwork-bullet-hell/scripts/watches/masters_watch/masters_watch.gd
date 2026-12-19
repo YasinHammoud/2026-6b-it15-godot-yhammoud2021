@@ -43,7 +43,7 @@ func activate(data: WatchData, user: Node2D) -> void:
 	_fighter.prepare(_player)
 	_fighter.hurt.connect(func() -> void: _left -= _fighter.stats.hit_cost)
 	_watch.global_position = _player.global_position
-	AudioManager.play(&"gear_click", -4.0)
+	AudioManager.play(&"copy_unfold", -3.0)
 
 
 ## False once it is on its way out.
@@ -77,7 +77,8 @@ func _physics_process(delta: float) -> void:
 				_next(Phase.FIGHT)
 				_watch.hide()
 				_fighter.wake()
-				AudioManager.play(&"gear_click")
+				Fx.spawn(self, Fx.PICKUP_FLASH, _fighter.chest.global_position)
+				AudioManager.play(&"copy_wake", -2.0)
 		Phase.FIGHT:
 			_fight(delta)
 		Phase.RETURN:
@@ -86,7 +87,7 @@ func _physics_process(delta: float) -> void:
 				_watch.hide()
 				_give_back()
 				AudioManager.play(&"gear_click", -3.0)
-				AudioManager.play(&"pins_fall", -14.0)
+				AudioManager.play(&"copy_fall", -5.0)
 				_fighter.fall_apart().tween_callback(queue_free)
 
 

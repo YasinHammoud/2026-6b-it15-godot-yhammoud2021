@@ -41,7 +41,7 @@ vframes = 3
 
 [node name="Fold" type="Sprite2D" parent="Fighter"]
 texture = ExtResource("7_fold")
-hframes = 8
+hframes = 12
 
 [node name="Gun" type="Node2D" parent="Fighter"]
 position = Vector2(0, 3)
