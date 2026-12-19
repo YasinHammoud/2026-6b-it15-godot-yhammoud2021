@@ -6,7 +6,9 @@ extends Boss
 ## times, each ring turned half a gap. From phase 2 the rider fires `extra_attack` all the
 ## while. In phase 3 every `thirteenth_every`th chime is the thirteenth: the whole clock
 ## glows while the ball rolls, then two rings of `thirteenth_count` bullets leave at once,
-## one faster than the other. Numbers: BossPhase "Chime".
+## one faster than the other. The ball doesn't stay: after every chime it is thrown at the
+## player and keeps rolling (`ChimeBalls`), and from then on every ball in the room rings
+## with the clock until it is broken. Numbers: BossPhase "Chime" and "Chime balls".
 
 enum Mode { WALK, CHIME, RING }
 
@@ -39,6 +41,7 @@ var _shake: float = 0.0
 @onready var _cymbal: Sprite2D = $Body/Cymbal
 @onready var _mallet: Sprite2D = $Body/Mallet
 @onready var _rider: BulletEmitter = $Body/RiderEmitter
+@onready var _balls: ChimeBalls = $Balls
 
 
 func _ready() -> void:
@@ -97,8 +100,15 @@ func _start_chime() -> void:
 func _start_rings() -> void:
 	mode = Mode.RING
 	_ring_angle = randf() * TAU
-	_rings_left = 1 if _thirteenth else current_phase().chime_rings
+	var phase := current_phase()
+	_rings_left = 1 if _thirteenth else phase.chime_rings
 	_next_ring()
+	_balls.ring(emitter, phase.ball_ring)
+	if _thirteenth:
+		_balls.ring(emitter, phase.ball_ring, slow_ring_share)
+	# The new ball starts at the feet (always on free floor) and rings from the next chime on.
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	_balls.throw(global_position + Vector2(0.0, 30.0), player.global_position, phase)
 
 
 func _next_ring() -> void:
@@ -157,4 +167,10 @@ func _animate(delta: float) -> void:
 	_glow.modulate.a = rolled if _thirteenth else 0.0
 	_shake = maxf(_shake - delta, 0.0)
 	_cymbal.rotation = sin(_shake * 60.0) * _shake
+	_balls.warn(rolled)
 	_cymbal.scale = Vector2.ONE * (1.0 + 0.35 * rolled)  # swells as the ball comes closer
+
+
+func _on_died() -> void:
+	_balls.burst()
+	super._on_died()

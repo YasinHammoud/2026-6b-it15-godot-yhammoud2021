@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://scripts/components/health.gd" id="9_health"]
 [ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="10_emitter"]
 [ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="11_rot"]
+[ext_resource type="Script" path="res://scripts/bosses/chime_balls.gd" id="12_balls"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/chime_ball.tscn" id="13_ball"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(80, 50)
@@ -83,6 +85,10 @@ script = ExtResource("10_emitter")
 [node name="RiderEmitter" type="Node2D" parent="Body"]
 position = Vector2(28, -10)
 script = ExtResource("10_emitter")
+
+[node name="Balls" type="Node" parent="."]
+script = ExtResource("12_balls")
+ball_scene = ExtResource("13_ball")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("9_health")

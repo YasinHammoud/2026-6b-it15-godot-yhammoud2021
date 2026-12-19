@@ -63,3 +63,11 @@ extends Resource
 @export var thirteenth_every: int = 0
 @export var thirteenth_count: int = 26
 @export var thirteenth_telegraph: float = 1.4
+@export_group("Chime balls")
+## Elephant Clock: most balls rolling through the room at once; one is thrown per chime.
+@export var ball_limit: int = 2
+@export var ball_speed: float = 80.0
+## Damage that breaks a ball.
+@export var ball_hp: int = 8
+## Bullets in the ring every ball fires with each chime (twice on the thirteenth).
+@export var ball_ring: int = 8

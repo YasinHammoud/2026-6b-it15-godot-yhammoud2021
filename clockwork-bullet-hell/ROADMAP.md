@@ -217,7 +217,8 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Playtest the 4 stage 3 enemies (Dec 19: bullets and new Hour Figure good; look redone a 3rd time after it)
 - [ ] Yasin's art for the 4 stage 3 enemies (Water Bearer + jar, Hour Figure + hammer, Lantern Keeper + lamp, Clock Scribe + pen)
 - [x] The Elephant Clock, Falcon Ball (part) and Thirteenth Bell (boss-only fitting) (Dec 19, placeholder art and chime sound)
-- [ ] Playtest the Elephant Clock (test arena first): ball warning clear? Rings fair up close? Thirteenth chime fair?
+- [x] Playtest the Elephant Clock: too easy (Dec 19), so it got its own mechanic: thrown balls that roll on and ring with every chime until you break them, plus more HP and shorter pauses
+- [ ] Playtest the harder Elephant Clock: balls readable? 8 damage per ball right? Thirteenth chime with 4 balls fair?
 - [x] The Falcon Ball crafts a Gold watch: Castle Chime, turns nearby enemy bullets into yours (Dec 19)
 - [ ] Playtest the Castle Chime (test arena): reach, 40 bullets per use, recipe (4 rooms in a row without a hit + 100 cogs)
 - [ ] The Musical Boat, its part and boss-only fitting
