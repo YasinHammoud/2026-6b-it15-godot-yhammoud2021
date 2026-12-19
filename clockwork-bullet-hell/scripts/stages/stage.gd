@@ -31,7 +31,7 @@ signal room_entered(cell: Vector2i)
 ## guests (`data/stages/stage_2_enemies.tres`). Empty = every SpawnRule as written.
 @export var enemies: StageEnemies
 ## The game scene the boss room's gear stair leads to (`res://scenes/main_2.tscn`).
-## Empty = climbing it wins the run (the last stage).
+## Empty = climbing it wins the run and leads to the ending (the last stage).
 @export_file("*.tscn") var next_stage: String = ""
 ## Shown when the boss is beaten; empty = the line about the gear stair.
 @export_multiline var boss_cleared_text: String = ""
@@ -249,10 +249,13 @@ func _open_lift() -> void:
 
 
 ## The gear stair was climbed: on to `next_stage` with the player's health, spring and
-## fittings (GameState adds the stage bonus ticks), or a win on the last stage.
+## fittings (GameState adds the stage bonus ticks), or the ending after the last stage.
 func go_to_next_stage() -> void:
-	if next_stage == "" or GameState.practice != null:
+	if GameState.practice != null:
 		GameState.win()
+		return
+	if next_stage == "":
+		GameState.go_to_ending()
 		return
 	var out := RunCarry.new()
 	out.health = _player.health.hp

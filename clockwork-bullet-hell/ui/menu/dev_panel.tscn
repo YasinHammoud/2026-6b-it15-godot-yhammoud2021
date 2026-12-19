@@ -115,6 +115,11 @@ arena = "res://scenes/dev/test_arena_duel.tscn"
 label_text = "FINAL BOSS: DUEL"
 boss = true
 
+[node name="Ending" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+arena = "res://scenes/story/dial_back_room.tscn"
+label_text = "ENDING"
+
 [node name="CogTurret" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("e_cog_turret")

@@ -19,6 +19,8 @@ const GAME_SCENE: String = "res://scenes/main.tscn"
 const WORKSHOP_SCENE: String = "res://scenes/hub/workshop.tscn"
 const FLASHBACK_SCENE: String = "res://scenes/story/flashback.tscn"
 const INTRO_SCENE: String = "res://ui/story/intro.tscn"
+## The room behind the dial, where the ending starts.
+const ENDING_SCENE: String = "res://scenes/story/dial_back_room.tscn"
 ## Ticks given back when the player rides the lift to the next stage (GDD: +4).
 const STAGE_BONUS_TICKS: int = 4
 ## Dev builds only: the test arena (see scripts/dev/).
@@ -43,6 +45,8 @@ var practice: PracticeSetup = null
 var last_practice: PracticeSetup = null
 ## The intro was just watched: the workshop opens the master's note once.
 var note_pending: bool = false
+## The run is over and won, but the ending still plays (the result screen comes after it).
+var ending: bool = false
 
 
 func _ready() -> void:
@@ -50,7 +54,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if state == State.PLAYING:
+	if state == State.PLAYING and not ending:
 		run_time += delta
 
 
@@ -66,6 +70,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func start_game() -> void:
+	ending = false
 	get_tree().paused = false
 	stage_number = 1
 	carry = null
@@ -162,6 +167,7 @@ func go_to_menu() -> void:
 
 
 func enter_menu() -> void:
+	ending = false
 	_set_state(State.MENU)
 
 
@@ -214,9 +220,27 @@ func game_over() -> void:
 
 func win() -> void:
 	if state == State.PLAYING:
-		if practice == null:
+		if practice == null and not ending:  # the ending's run was counted at its start
 			Unlocks.end_run(true, score, cogs)
 		_set_state(State.WON)
+
+
+## The last stair was climbed: the run is won and saved here, so closing the game during
+## the ending loses nothing.
+func go_to_ending() -> void:
+	if state != State.PLAYING or ending:
+		return
+	Unlocks.end_run(true, score, cogs)
+	ending = true
+	get_tree().change_scene_to_file(ENDING_SCENE)
+
+
+## The ending's scenes call this; started on its own (test arena, F6) nothing is saved.
+func enter_ending() -> void:
+	if not ending and practice == null:
+		practice = PracticeSetup.new()
+	ending = true
+	_set_state(State.PLAYING)
 
 
 func toggle_pause() -> void:

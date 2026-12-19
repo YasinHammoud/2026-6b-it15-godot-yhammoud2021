@@ -188,6 +188,10 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/mechanism_pin_line.png` | 486x7 | centre | `master_mechanism.tscn` (PinRows/Line) | Where the pin rows start (warning colours), one dot per pin, 18 px apart. |
 | `bosses/master_mechanism.png` | 76x96 | centre | `data/bosses/master_mechanism.tres` (`portrait`) | Barrel and mask together, only for the codex. |
 | `bosses/clone_sheet.png` | 192x96 (6x3 frames of 32x32) | centre | `clone_duelist.tscn`, `clone_afterimage.tscn`, `master_mechanism.tscn` (Ghost) | The player's sheet as a brass copy in a velvet coat, recoloured from `player_sheet_v2.png`. Redo it when that changes. |
+| `bosses/clone_end.png` | 352x32 (11 frames of 32x32) | centre | `clone_duelist.tscn` (`end_sheet`) | Claude, Dec 19: the beaten clone: hit, sagging, arm low, arm up, arm highest, looks at its hands, going down, kneels, chest open with the gear, last flicker, gone. Made from `clone_sheet.png`. |
+| `player/player_take_gear.png` | 160x32 (5 frames of 32x32) | centre | `clone_duelist.tscn` (Taker) | Claude, Dec 19: the player kneels, reaches, holds the gear, stands up with it. Made from `player_sheet_v2.png`; redo it when that changes. |
+| `props/left_lantern.png`, `left_satchel.png`, `left_boot.png` | 14x15, 21x15, 15x13 | centre | `top_start_room.tscn` (Props) | Claude, Dec 19: things of earlier visitors. |
+| `props/missing_gear.png` | 11x11 | centre | not placed yet | Claude, Dec 19: the missing gear on its own, for the ending. |
 | `tiles/tiles_sheet_top.png` | 128x80 | - | `scenes/rooms/room_tileset_top.tres` (the top) | Claude, Dec 19: the original clockwork look seen from inside the clock, same slot layout: dark walnut parquet, iron wall windows on a gear, a pendulum or wood slats, a toothed brass rack along the foot (valve slot: a pinion running on it), iron caps with a minute track like the dial's rim. |
 | `assets/ui/codex/floor_top.png` | 16x32 | - | `data/codex/floor_top.tres` | Codex picture for the top: a slice of the dial with the numeral I. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
@@ -360,6 +364,12 @@ Sprites for the flashback tutorial (`assets/sprites/story/`):
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `master_v2.png` | 128x32 (4 frames of 32x32) | centre | `scenes/story/master_inventor.tscn` (Body, `Anim`) | The master, redrawn Dec 18 to match the player: bald with white side hair, long beard, brass spectacles, moss-green coat, leather tool apron. Idle only: 0 rest, 1-2 breathe, 3 blink. |
+| `dial_room_night.png`, `dial_room_dawn.png` | 640x360 | top-left | `scenes/story/dial_back_room.tscn` (Night, Dawn) | Claude, Dec 19: the room behind the great dial, before and after sunrise; dawn fades in over night. |
+| `dial_room_wires.png` | 640x360 | top-left | `dial_back_room.tscn` (Wires) | The cables from the wheels to the master's arms, drawn over the player. |
+| `dial_gear_1.png`, `dial_gear_2.png` | 1032x86, 744x62 (12 frames) | centre | `dial_back_room.tscn` (Gears) | One sixth of a turn. |
+| `master_chair.png` | 192x56 (4 frames of 48x56) | centre | `dial_back_room.tscn` (Master/Body) | The master in his chair: rest, breathe, looks up, eyes closed. |
+| `dial_room_bench.png` | 144x44 (2 frames of 72x44) | centre | `dial_back_room.tscn` (Bench/Body) | The unfinished watch, without and with the gear. |
+| `coat_chair.png` | 32x44 | centre | `dial_back_room.tscn` (Coat/Body) | His coat on a chair. |
 | `practice_dummy.png` | 24x24 | centre | `scenes/story/practice_dummy.tscn` (Body) | Practice automaton: brass head, target on the chest, on a stand. Wobbles when hit. |
 
 ## UI theme (`assets/ui/theme/`, `assets/fonts/`)
@@ -388,6 +398,8 @@ Font: `assets/fonts/clockwork_font.png`, a hand-drawn bitmap font (Dec 17). 16 x
 | `pickup_flash.png` | 24x24 | centre | `scenes/effects/pickup_flash.tscn` | Brass sparkle; grows and fades when a pickup is collected. |
 | `dash_dust.png` | 24x12 | centre | `scenes/effects/dash_dust.tscn` | Dust puff at the feet when a dash starts; grows and fades. |
 
+Light and bits of the final boss (Claude, Dec 19), in the same folder: `dial_shade.png` and `dial_dawn.png` (832x704, centre, half transparent; `master_mechanism.tscn` Shade, Dawn), `brass_pin.png` (6x5, `brass_pin.tscn`), `dust_mote.png` (2x2, `dial_back_room.tscn` Dust).
+
 ## Audio (`assets/audio/`)
 Played by the `AudioManager` autoload by file name. To replace a sound, drop in a file with the same name as `.ogg`, `.wav` or `.mp3` (`.ogg` wins if both exist) and delete the placeholder. A missing file is simply silent. Volumes are on the `Sfx` (-6 dB) and `Music` (-12 dB) buses in `default_bus_layout.tres`. Placeholders are 22 kHz mono and quiet. The `.import` files of the two boss tracks set loop mode Forward, so they loop without a gap.
 
@@ -405,6 +417,9 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/mechanism_crash` | A fallen numeral hits the dial |
 | `sfx/mechanism_record` | The barrel records you, the ghost appears |
 | `sfx/mechanism_stop` | The barrel runs down before the duel |
+| `sfx/end_bell`, `pins_fall`, `gun_drop`, `copy_tick`, `gear_click`, `copy_stops` | The kill of the final boss, in this order (Claude, Dec 19, synthesised) |
+| `sfx/great_tick` | The great clock in the room behind the dial |
+| `sfx/watch_tick`, `watch_wind` | Not used yet: for winding his watch in the ending |
 | `sfx/note_drum`, `note_flute`, `note_harp`, `note_tambourine` | One player of the Musical Boat plays (Claude, Dec 19, placeholders) |
 | `sfx/shield_block` | A player bullet hits the Pavise Automaton's shield (no file yet, so it is silent) |
 | `sfx/dash` | Dash starts |
@@ -422,4 +437,6 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Loops in the menu and during runs |
 | `music/master_mechanism` | The final boss, phases 1 and 2 (Claude, Dec 19, synthesised, 50 s loop): a grim waltz in D minor with music box, low strings and a ticking clock |
+| `music/duel_low` | The duel's last quarter: same length and chords as `duel`, only heartbeat, clock and music box (Claude, Dec 19) |
+| `music/top_ticking` | The top floor instead of music: slow ticking and wind (Claude, Dec 19, 24 s loop) |
 | `music/duel` | The duel (Claude, Dec 19, synthesised, 62 s loop): same key, faster, and the music box answers each phrase like a copy |

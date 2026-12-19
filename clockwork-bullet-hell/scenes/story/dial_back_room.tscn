@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/dial_back_room.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Resource" path="res://data/player/player_stats_slow.tres" id="3_stats"]
+[ext_resource type="Script" path="res://scripts/bosses/clone/gear_spot.gd" id="4_spot"]
+[ext_resource type="Script" path="res://scripts/story/story_pause.gd" id="5_pause"]
+[ext_resource type="PackedScene" path="res://ui/hud/pause_screen.tscn" id="6_screen"]
+[ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="7_settings"]
+[ext_resource type="PackedScene" path="res://ui/hud/run_end_panel.tscn" id="8_end"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/dial_room_night.png" id="night"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/dial_room_dawn.png" id="dawn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/dial_room_wires.png" id="wires"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/dial_gear_1.png" id="g1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/dial_gear_2.png" id="g2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/master_chair.png" id="master"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/dial_room_bench.png" id="bench"]
+[ext_resource type="Texture2D" path="res://assets/sprites/story/coat_chair.png" id="coat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/dust_mote.png" id="mote"]
+
+[sub_resource type="RectangleShape2D" id="R_Back"]
+size = Vector2(640, 164)
+
+[sub_resource type="RectangleShape2D" id="R_Left"]
+size = Vector2(16, 220)
+
+[sub_resource type="RectangleShape2D" id="R_Right"]
+size = Vector2(16, 220)
+
+[sub_resource type="RectangleShape2D" id="R_Bottom"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="R_chair"]
+size = Vector2(40, 26)
+
+[sub_resource type="RectangleShape2D" id="R_bench"]
+size = Vector2(68, 26)
+
+[sub_resource type="RectangleShape2D" id="R_coat"]
+size = Vector2(24, 18)
+
+[sub_resource type="CircleShape2D" id="C_spot"]
+radius = 46.0
+
+[node name="DialBackRoom" type="Node2D"]
+script = ExtResource("1_script")
+lines = Array[String](["That wasn't me up there. You heard the difference, didn't you?", "So that's where it went."])
+
+[node name="Night" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("night")
+centered = false
+
+[node name="Dawn" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.25)
+z_index = -10
+texture = ExtResource("dawn")
+centered = false
+
+[node name="Gears" type="Node2D" parent="."]
+z_index = -9
+
+[node name="Left" type="Sprite2D" parent="Gears"]
+position = Vector2(150, 67)
+texture = ExtResource("g1")
+hframes = 12
+frame = 0
+
+[node name="LeftSmall" type="Sprite2D" parent="Gears"]
+position = Vector2(75, 105)
+texture = ExtResource("g2")
+hframes = 12
+frame = 5
+
+[node name="Right" type="Sprite2D" parent="Gears"]
+position = Vector2(490, 67)
+texture = ExtResource("g1")
+hframes = 12
+frame = 3
+
+[node name="RightSmall" type="Sprite2D" parent="Gears"]
+position = Vector2(565, 105)
+texture = ExtResource("g2")
+hframes = 12
+frame = 8
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Back" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 82)
+shape = SubResource("R_Back")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8, 252)
+shape = SubResource("R_Left")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(632, 252)
+shape = SubResource("R_Right")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 352)
+shape = SubResource("R_Bottom")
+
+[node name="Coat" type="StaticBody2D" parent="."]
+position = Vector2(230, 218)
+collision_mask = 0
+
+[node name="Body" type="Sprite2D" parent="Coat"]
+texture = ExtResource("coat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coat"]
+position = Vector2(0, 6)
+shape = SubResource("R_coat")
+
+[node name="Master" type="StaticBody2D" parent="."]
+position = Vector2(320, 194)
+collision_mask = 0
+
+[node name="Body" type="Sprite2D" parent="Master"]
+texture = ExtResource("master")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Master"]
+position = Vector2(0, 10)
+shape = SubResource("R_chair")
+
+[node name="Speech" type="Label" parent="Master"]
+visible = false
+z_index = 20
+offset_left = -110.0
+offset_top = -74.0
+offset_right = 110.0
+offset_bottom = -32.0
+theme_override_colors/font_color = Color(0.937, 0.89, 0.769, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.05, 1)
+theme_override_constants/outline_size = 6
+text = "So that's where it went."
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="Bench" type="StaticBody2D" parent="."]
+position = Vector2(512, 228)
+collision_mask = 0
+
+[node name="Body" type="Sprite2D" parent="Bench"]
+texture = ExtResource("bench")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bench"]
+position = Vector2(0, 2)
+shape = SubResource("R_bench")
+
+[node name="GearSpot" type="Area2D" parent="Bench"]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("4_spot")
+prompt = "Set the gear"
+prompt_offset = Vector2(0, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bench/GearSpot"]
+shape = SubResource("C_spot")
+
+[node name="Lid" type="Label" parent="Bench"]
+visible = false
+z_index = 20
+offset_left = -100.0
+offset_top = -86.0
+offset_right = 100.0
+offset_bottom = -48.0
+theme_override_colors/font_color = Color(0.839, 0.604, 0.318, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.06, 0.05, 1)
+theme_override_constants/outline_size = 6
+text = "In the lid:
+\"For my apprentice, when you're ready.\""
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(320, 322)
+stats = ExtResource("3_stats")
+armed = false
+can_dash = false
+
+[node name="Wires" type="Sprite2D" parent="."]
+z_index = 5
+texture = ExtResource("wires")
+centered = false
+
+[node name="Dust" type="CPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 0.5)
+z_index = 6
+position = Vector2(330, 230)
+amount = 26
+lifetime = 9.0
+preprocess = 9.0
+texture = ExtResource("mote")
+emission_shape = 3
+emission_rect_extents = Vector2(170, 80)
+direction = Vector2(-1, 0.4)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Front" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Dark" type="ColorRect" parent="Front"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 1)
+
+[node name="RunEndPanel" parent="Front" instance=ExtResource("8_end")]
+
+[node name="Pause" type="CanvasLayer" parent="."]
+layer = 6
+script = ExtResource("5_pause")
+room_text = "THE ROOM BEHIND THE DIAL"
+
+[node name="PauseScreen" parent="Pause" instance=ExtResource("6_screen")]
+visible = false
+
+[node name="SettingsPanel" parent="Pause" instance=ExtResource("7_settings")]
+visible = false

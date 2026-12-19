@@ -235,10 +235,12 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Final boss: the Master Mechanism, 3 phases on the giant dial, top floor after stage 3, art and sounds
 - [x] Yasin's first playtest of the final boss, and what came out of it: a rail closes the dial from phase 2, an entrance before the duel, music for the boss and the duel
 - [ ] Yasin plays those changes (rail, entrance, music, difficulty of the duel on the closed dial)
-- [ ] The real master needs a second, plainer voice/text style for the ending
+- [x] The real master has a plainer voice than the boss (small ivory text over his head)
 - [x] Loose page 13 at the top, before the fight (`pages_top.tres`)
-- [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch
-- [ ] Ending pictures in the same style (the tower layers, the dial and the Bench can be reused)
+- [x] Ending, step 1: the kill, taking the gear, light and low-health music, first room at the top, the room behind the dial (design: `docs/ENDING.md`)
+- [ ] Yasin playtests ending step 1 (test arena: FINAL BOSS: DUEL, ENDING)
+- [ ] Ending, step 2: put the approved pictures into the game (winding with E, moving parts), music box melody, credits, skip once seen, replay from Collectibles
+- [ ] Ending pictures: all five drawn, waiting for Yasin's OK (`docs/ending_pictures/`)
 - [ ] Master's Watch: final unlock after the ending (design its ability, must feel distinct)
 
 ## December 2026: graphics upgrade

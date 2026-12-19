@@ -34,5 +34,5 @@ position = Vector2(520, 148)
 texture = ExtResource("t_satchel")
 
 [node name="Boot" type="Sprite2D" parent="Props"]
-position = Vector2(438, 92)
+position = Vector2(318, 98)
 texture = ExtResource("t_boot")

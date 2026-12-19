@@ -16,6 +16,8 @@ signal dodged_bullet
 @export var ghost_every: float = 0.045
 ## False in the workshop: walk and dash only, no shooting or watch.
 @export var armed: bool = true
+## False behind the dial: only walking.
+@export var can_dash: bool = true
 
 var _dash_left: float = 0.0
 var _dash_iframes_left: float = 0.0
@@ -60,7 +62,7 @@ func _physics_process(delta: float) -> void:
 		velocity = _dash_dir * stats.dash_speed
 	else:
 		velocity = input * stats.move_speed
-		if Input.is_action_just_pressed("dash") and _dash_cooldown <= 0.0:
+		if can_dash and Input.is_action_just_pressed("dash") and _dash_cooldown <= 0.0:
 			_start_dash(input)
 	move_and_slide()
 
