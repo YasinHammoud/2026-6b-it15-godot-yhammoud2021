@@ -4,11 +4,11 @@ extends Resource
 ## `reaction`, higher `dash_skill`, shorter `dash_cooldown` and `burst_pause`.
 
 @export_group("Movement")
-@export var move_speed: float = 128.0
-@export var acceleration: float = 800.0
+@export var move_speed: float = 90.0
+@export var acceleration: float = 550.0
 ## Share of its walking speed while it fires a burst.
-@export var burst_walk: float = 0.5
-@export var dash_speed: float = 330.0
+@export var burst_walk: float = 0.6
+@export var dash_speed: float = 270.0
 @export var dash_time: float = 0.18
 ## Invulnerable seconds after the dash ends.
 @export var dash_iframes_extra: float = 0.1
