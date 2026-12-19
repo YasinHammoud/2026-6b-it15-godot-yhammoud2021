@@ -5,6 +5,8 @@ extends RefCounted
 ## not stacking on other enemies, and sidestepping player bullets.
 
 const WORLD_LAYER: int = 1
+## What a walker can't step into: world and water (layer 6). Sight lines only use WORLD_LAYER.
+const WALK_LAYERS: int = 33
 const LOS_CHECK_TIME: float = 0.15
 const DISTANCE_BAND: float = 20.0
 ## How far ahead (seconds) a player bullet is looked at for dodging.
@@ -122,7 +124,7 @@ func _detour() -> Vector2:
 ## True when nothing solid is within FEEL_AHEAD px in `direction`.
 func _is_clear(direction: Vector2) -> bool:
 	var from: Vector2 = _enemy.global_position
-	var query := PhysicsRayQueryParameters2D.create(from, from + direction * FEEL_AHEAD, WORLD_LAYER)
+	var query := PhysicsRayQueryParameters2D.create(from, from + direction * FEEL_AHEAD, WALK_LAYERS)
 	return _enemy.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 

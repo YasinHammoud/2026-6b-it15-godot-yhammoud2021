@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StageEnemies" format=3]
+
+[ext_resource type="Script" path="res://scripts/stages/stage_enemies.gd" id="1_pool"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cuckoo.tscn" id="2_cuckoo"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_turret"]
+
+[resource]
+script = ExtResource("1_pool")
+guests = Array[PackedScene]([ExtResource("2_cuckoo"), ExtResource("3_turret")])
+guest_share = 0.25

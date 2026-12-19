@@ -74,7 +74,7 @@ from the scale-test tiles is kept as `tiles_sheet_old.png` (not used). Draw over
 replace the file) keeping the slot layout and the game picks it up as is.
 Slots, left to right as listed above. The ENDs and face ends are named after the side of the run they
 finish: END left is the left end of a horizontal run (the gap is to its left), END down the bottom
-end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles are switched off for now (`RARE_CHANCE` 0 in `room_tiles.gd`). Pillars are 2x2 tiles (cap row + BASE row), cover walls one row of caps. Stage 2 (Siege Loft) rooms use `tiles_sheet_siege.png`, which has the same slot layout.
+end of a vertical run. SHADOW L/R lie on the floor next to the left/right wall. Rare floor tiles are switched off for now (`RARE_CHANCE` 0 in `room_tiles.gd`). Pillars are 2x2 tiles (cap row + BASE row), cover walls one row of caps. Stage 2 (Siege Loft) rooms use `tiles_sheet_siege.png`, which has the same slot layout. Stage 3 (Castle Clock) rooms use `tiles_sheet_castle.png`, also the same layout; its valve slot is a bronze water spout.
 
 ## Scale test (`assets/sprites/scale_test/`)
 
@@ -149,6 +149,9 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/giant_crossbow_bow_glow.png` | 384x128 (4 frames of 96x128) | centre | `giant_crossbow.tscn` (Bow/Glow, `hframes` 4) | Claude, Dec 18: 2 px ivory and gold outline around each bow frame, fades in during the wind-up. Redo it when the bow changes. |
 | `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
 | `tiles/tiles_sheet_siege.png` | 128x80 | - | `scenes/rooms/room_tileset_siege.tres` (stage 2 rooms) | Stage 2 "Siege Loft" tile sheet, same slot layout as `tiles_sheet.png`: muted terracotta floor tiles (rare: crack, worn tile, straw, timber board patch), plaster walls in dark timber frames with a sill beam, a wall lantern and a rope coil, dark timber caps with iron joint plates. |
+| `tiles/tiles_sheet_castle.png` | 128x80 | - | `scenes/rooms/room_tileset_castle.tres` (stage 3 rooms) | Claude, Dec 19: Castle Clock tile sheet, same slot layout: dark slate and teal star tiles, sandstone walls with arched niches (lattice, hanging lamp), a teal and bronze tile band along the foot, carved caps with a bronze inlay. |
+| `tiles/water_sheet.png` | 192x48 (4 frames of 48x48) | - | `scenes/rooms/water_tileset.tres` (`water_channel.tscn`) | Claude, Dec 19: water basin as a 3x3 tile block with a stone rim (corners, sides, middle), 4 ripple frames left to right. Kept teal-green so the blue bullets stand out. |
+| `assets/ui/codex/floor_3.png` | 16x32 | - | `data/codex/floor_3.tres` | Codex picture for floor III, cut from the castle tile sheet. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
 | `rooms/wall_tile.png` | 16x16 | top-left | (not used any more) | The old wall, before the tile sheet. |
 | `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Door gap seen from above: stone posts at both ends, a barred oak gate with a brass lock plate between. Rotated for side and bottom doors, so the top of the image faces out of the room. |

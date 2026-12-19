@@ -42,6 +42,7 @@
 [ext_resource type="Resource" path="res://data/codex/note.tres" id="codex_note"]
 [ext_resource type="Resource" path="res://data/codex/floor_1.tres" id="codex_floor_1"]
 [ext_resource type="Resource" path="res://data/codex/floor_2.tres" id="codex_floor_2"]
+[ext_resource type="Resource" path="res://data/codex/floor_3.tres" id="codex_floor_3"]
 [ext_resource type="Resource" path="res://data/codex/cogs.tres" id="codex_cogs"]
 [ext_resource type="Resource" path="res://data/codex/folio_gearheart.tres" id="codex_folio_gearheart"]
 [ext_resource type="Resource" path="res://data/codex/folio_mainspring_heart.tres" id="codex_folio_mainspring_heart"]
@@ -333,6 +334,10 @@ subject = ExtResource("codex_floor_1")
 [node name="Floor2" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("codex_floor_2")
+
+[node name="Floor3" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_floor_3")
 
 [node name="Cogs" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2

@@ -151,7 +151,7 @@ func scene_text(id: String, p: Dictionary, size: int, attack: String, data_path:
 	_res("Resource", data_path, "2_data")
 	_res("Texture2D", sprite, "3_tex")
 	var root := PackedStringArray(['[node name="%s" type="CharacterBody2D" groups=["enemies"]]' % id.to_pascal_case(),
-		"collision_layer = 4", "collision_mask = %d" % (2 if info.get("flies", false) else 3), "motion_mode = 1", 'script = ExtResource("1_enemy")', 'data = ExtResource("2_data")'])
+		"collision_layer = 4", "collision_mask = %d" % (2 if info.get("flies", false) else 35), "motion_mode = 1", 'script = ExtResource("1_enemy")', 'data = ExtResource("2_data")'])
 	var before := PackedStringArray()  # drawn under the Body
 	var after := PackedStringArray()  # drawn over it
 	for node: Array in info.nodes:

@@ -172,7 +172,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
 - [x] Replace the boss lift: jammed escapement-wheel gear stair in every boss room, unjams when you walk up after the kill (Yasin picked A, Dec 17)
 - [x] Playtest stage 2: transition, +4 ticks, siege rooms and tiles (is the terracotta grid too busy?), gear stair spot
-- [ ] Rooms dock: pick the stage when creating a room (the headless `--stage 2` works; the dock only places in stage 1)
+- [ ] Rooms dock: water in "Build in open room", and pick the stage when creating a room (the headless `--stage 2` and `--stage 3` work; the dock only places in stage 1)
 - [ ] Stage 2 door art (timber door) and boss rewards from the stage 2 fittings once they exist
 - [ ] Stage 2 rooms: give them more siege identity once its enemies exist (hazards, props like crates, ropes, canvas)
 - [ ] Later: more unique fittings that change how you play
@@ -210,11 +210,12 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 
 ## After stage 2: stage 3, the Castle Clock
 Comes before the final boss (Yasin, Dec 18: there is enough time).
-- [ ] Decide: stage 3 bosses (bible suggests Elephant Clock + Musical Boat) and their attack patterns
-- [ ] Stage 3 tiles, rooms, shop/treasure/rest, title card and recipe (`stage_3.tscn`, `next_stage` of stage 2)
-- [ ] Stage 3 enemies and their spawn rules
+- [x] Decided Dec 19: stage 3 bosses are the Elephant Clock and the Musical Boat (patterns in `docs/superpowers/specs/2026-12-19-castle-clock-design.md`)
+- [x] Stage 3 tiles, water, rooms, shop/treasure/rest, title card and recipe (`stage_3.tscn`, `next_stage` of stage 2)
+- [ ] Playtest stage 3 step 1: water (readable? crossings wide enough?), the 9 rooms, floor pattern
+- [ ] Stage 3 enemies (Water Bearer, Hour Figure, Lantern Keeper, Castle Scribe) and their spawn rules
 - [ ] Stage 3 bosses, parts and boss-only fittings
-- [ ] Loose pages 9-12: set `data/codex/pages/pages_floor_3.tres` on the stage 3 chest and 2 sealed cases
+- [x] Loose pages 9-12: set `data/codex/pages/pages_floor_3.tres` on the stage 3 chest and 2 sealed cases
 
 ## After stage 3: final boss and ending
 - [ ] Final boss: the Master Mechanism (pin-barrel copy), 3 phases; the real master needs a second, plainer voice/text style for the ending
@@ -245,7 +246,7 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Player redrawn with a light sage coat, smoother idle and walk (`player_sheet_v2.png`, Dec 18)
 - [x] Player is in his mid-twenties: calm face, adult proportions, no moustache (Dec 18)
 - [x] Dash is a low lunge with afterimages and dust; the roll animation is gone (Dec 18)
-- [ ] Regenerate `assets/palette/palette_swatch.png` with the 4 added colours (velvet dark/light, moss dark/light)
+- [ ] Regenerate `assets/palette/palette_swatch.png` with the 7 teal and water colours added Dec 19
 
 ## April 2027: art pass
 Yasin draws all art; see `assets/README.md` for sizes and names.

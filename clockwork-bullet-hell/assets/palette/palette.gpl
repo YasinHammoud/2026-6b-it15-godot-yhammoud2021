@@ -46,6 +46,14 @@ Columns: 8
  90  50 110	Velvet purple
  61  33  80	Velvet dark (added)
 125  74 148	Velvet light (added)
+# Teal tiles and water
+ 20  40  42	Teal deep (added 12-19, stage 3)
+ 38  49  47	Teal slate (floor) (added 12-19, stage 3)
+ 31  61  61	Teal dark (added 12-19, stage 3)
+ 47  90  87	Teal (added 12-19, stage 3)
+ 92 143 134	Teal light (added 12-19, stage 3)
+ 47 113 107	Water (added 12-19, stage 3)
+143 194 180	Water foam (added 12-19, stage 3)
 # Enemy bullets (reserved)
 177   0   0	Enemy bullet rim
 255   0   0	Enemy bullet red

@@ -14,7 +14,7 @@ func bake_room(inner: Rect2, obstacles: Node2D) -> void:
 	var poly := NavigationPolygon.new()
 	poly.agent_radius = agent_radius
 	poly.parsed_geometry_type = NavigationPolygon.PARSED_GEOMETRY_STATIC_COLLIDERS
-	poly.parsed_collision_mask = 1
+	poly.parsed_collision_mask = 33  # world and water
 	poly.source_geometry_mode = NavigationPolygon.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
 	poly.add_outline(PackedVector2Array([
 		inner.position, Vector2(inner.end.x, inner.position.y),

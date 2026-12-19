@@ -55,7 +55,7 @@ _data = {
 
 [node name="ScythedChariot" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 35
 motion_mode = 1
 script = ExtResource("1_enemy")
 data = ExtResource("2_data")

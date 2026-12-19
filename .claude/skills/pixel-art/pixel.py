@@ -57,6 +57,13 @@ PALETTE = {
     "m": "3d2150",  # velvet dark (added 12-17)
     "V": "5a326e",  # velvet purple
     "n": "7d4a94",  # velvet light (added 12-17)
+    "1": "14282a",  # teal deep (1-7 added 12-19, stage 3)
+    "2": "26312f",  # teal slate, floor
+    "3": "1f3d3d",  # teal dark
+    "4": "2f5a57",  # teal
+    "5": "5c8f86",  # teal light
+    "6": "2f716b",  # water
+    "7": "8fc2b4",  # water foam
 }
 RESERVED = {"b10000", "ff0000", "ff8400", "ffa94d", "2d74b1", "42a7ff", "4f42ff", "847bff", "a9a3ff"}
 

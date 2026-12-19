@@ -7,7 +7,8 @@ extends RefCounted
 
 const STAGE_PATH := "res://scenes/stages/stage.tscn"
 ## Every stage scene, in run order (index 0 = stage 1).
-const STAGES: Array[String] = ["res://scenes/stages/stage.tscn", "res://scenes/stages/stage_2.tscn"]
+const STAGES: Array[String] = ["res://scenes/stages/stage.tscn", "res://scenes/stages/stage_2.tscn",
+	"res://scenes/stages/stage_3.tscn"]
 const ROOM_BASE := "res://scenes/rooms/room_base.tscn"
 const ROOMS_DIR := "res://scenes/rooms/"
 const FLOOR_SLOT := preload("res://scripts/stages/floor_slot.gd")
