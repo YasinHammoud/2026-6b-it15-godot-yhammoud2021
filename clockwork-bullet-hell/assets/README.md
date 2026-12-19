@@ -186,8 +186,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/mechanism_pin_line.png` | 486x7 | centre | `master_mechanism.tscn` (PinRows/Line) | Where the pin rows start (warning colours), one dot per pin, 18 px apart. |
 | `bosses/master_mechanism.png` | 76x96 | centre | `data/bosses/master_mechanism.tres` (`portrait`) | Barrel and mask together, only for the codex. |
 | `bosses/clone_sheet.png` | 192x96 (6x3 frames of 32x32) | centre | `clone_duelist.tscn`, `clone_afterimage.tscn`, `master_mechanism.tscn` (Ghost) | The player's sheet as a brass copy in a velvet coat, recoloured from `player_sheet_v2.png`. Redo it when that changes. |
-| `tiles/tiles_sheet_top.png` | 128x80 | - | `scenes/rooms/room_tileset_top.tres` (the top) | Grey stone and velvet version of the castle sheet, same slot layout. |
-| `assets/ui/codex/floor_top.png` | 16x32 | - | `data/codex/floor_top.tres` | Codex picture for the top, cut from its tile sheet. |
+| `assets/ui/codex/floor_top.png` | 16x32 | - | `data/codex/floor_top.tres` | Codex picture for the top: a slice of the dial with the numeral I. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
 | `rooms/wall_tile.png` | 16x16 | top-left | (not used any more) | The old wall, before the tile sheet. |
 | `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Door gap seen from above: stone posts at both ends, a barred oak gate with a brass lock plate between. Rotated for side and bottom doors, so the top of the image faces out of the room. |

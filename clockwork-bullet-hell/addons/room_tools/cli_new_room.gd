@@ -14,7 +14,7 @@ const Report := preload("res://addons/room_tools/room_report.gd")
 const SIDES: Array[String] = ["top", "bottom", "left", "right"]
 ## Tile set per stage (index 0 = stage 1, empty = room_base's own).
 const STAGE_TILES: Array[String] = ["", "res://scenes/rooms/room_tileset_siege.tres",
-	"res://scenes/rooms/room_tileset_castle.tres", "res://scenes/rooms/room_tileset_top.tres"]
+	"res://scenes/rooms/room_tileset_castle.tres", ""]
 
 
 func _initialize() -> void:
