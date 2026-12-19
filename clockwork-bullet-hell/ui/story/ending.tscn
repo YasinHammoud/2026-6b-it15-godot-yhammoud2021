@@ -1163,25 +1163,25 @@ position = Vector2(323, 317)
 texture = ExtResource("dawn_gear_small")
 
 [node name="Smoke1" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
-position = Vector2(62, 396)
+position = Vector2(62, 412)
 texture = ExtResource("dawn_smoke")
 hframes = 6
 frame = 1
 
 [node name="Smoke2" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
-position = Vector2(158, 404)
+position = Vector2(158, 420)
 texture = ExtResource("dawn_smoke")
 hframes = 6
 frame = 2
 
 [node name="Smoke3" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
-position = Vector2(206, 410)
+position = Vector2(206, 424)
 texture = ExtResource("dawn_smoke")
 hframes = 6
 frame = 3
 
 [node name="Smoke4" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
-position = Vector2(492, 408)
+position = Vector2(492, 424)
 texture = ExtResource("dawn_smoke")
 hframes = 6
 frame = 4
