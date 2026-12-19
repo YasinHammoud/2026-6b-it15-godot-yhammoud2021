@@ -222,6 +222,14 @@ offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.06, 0.04, 0.03, 1)
 
+[node name="Skip" type="Label" parent="Front"]
+offset_left = 540.0
+offset_top = 345.0
+offset_right = 634.0
+offset_bottom = 357.0
+text = "[M] Skip"
+horizontal_alignment = 2
+
 [node name="RunEndPanel" parent="Front" instance=ExtResource("8_end")]
 
 [node name="Pause" type="CanvasLayer" parent="."]

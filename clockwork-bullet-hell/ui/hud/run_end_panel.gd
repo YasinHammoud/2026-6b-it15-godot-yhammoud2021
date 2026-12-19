@@ -22,7 +22,7 @@ func _ready() -> void:
 
 func _on_state_changed(new_state: int) -> void:
 	if new_state == GameState.State.WON:
-		_open("YOU WIN", "The boss stops ticking.")
+		_open("YOU WIN", "The great clock stopped." if GameState.ending else "The boss stops ticking.")
 	elif new_state == GameState.State.GAME_OVER:
 		_open("GAME OVER", "Your watch stopped.")
 

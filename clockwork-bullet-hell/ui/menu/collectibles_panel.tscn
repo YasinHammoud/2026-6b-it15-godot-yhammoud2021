@@ -52,6 +52,7 @@
 [ext_resource type="Resource" path="res://data/codex/flashback.tres" id="codex_flashback"]
 [ext_resource type="Resource" path="res://data/codex/intro.tres" id="codex_intro"]
 [ext_resource type="Resource" path="res://data/codex/note.tres" id="codex_note"]
+[ext_resource type="Resource" path="res://data/codex/ending.tres" id="codex_ending"]
 [ext_resource type="Resource" path="res://data/codex/floor_1.tres" id="codex_floor_1"]
 [ext_resource type="Resource" path="res://data/codex/floor_2.tres" id="codex_floor_2"]
 [ext_resource type="Resource" path="res://data/codex/floor_3.tres" id="codex_floor_3"]
@@ -76,13 +77,14 @@
 [ext_resource type="Resource" path="res://data/codex/pages/page_12.tres" id="codex_page_12"]
 [ext_resource type="Resource" path="res://data/codex/pages/page_13.tres" id="codex_page_13"]
 
-[node name="CollectiblesPanel" type="Control" node_paths=PackedStringArray("replay_slot")]
+[node name="CollectiblesPanel" type="Control" node_paths=PackedStringArray("replay_slot", "ending_slot")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_panel")
 replay_slot = NodePath("Tabs/Story/Grid/Intro")
+ending_slot = NodePath("Tabs/Story/Grid/Ending")
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0
@@ -476,6 +478,10 @@ subject = ExtResource("codex_page_12")
 [node name="Page13" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("codex_page_13")
+
+[node name="Ending" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_ending")
 
 [node name="PageBack" type="Panel" parent="."]
 layout_mode = 0

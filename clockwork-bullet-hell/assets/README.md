@@ -191,7 +191,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/clone_end.png` | 352x32 (11 frames of 32x32) | centre | `clone_duelist.tscn` (`end_sheet`) | Claude, Dec 19: the beaten clone: hit, sagging, arm low, arm up, arm highest, looks at its hands, going down, kneels, chest open with the gear, last flicker, gone. Made from `clone_sheet.png`. |
 | `player/player_take_gear.png` | 160x32 (5 frames of 32x32) | centre | `clone_duelist.tscn` (Taker) | Claude, Dec 19: the player kneels, reaches, holds the gear, stands up with it. Made from `player_sheet_v2.png`; redo it when that changes. |
 | `props/left_lantern.png`, `left_satchel.png`, `left_boot.png` | 14x15, 21x15, 15x13 | centre | `top_start_room.tscn` (Props) | Claude, Dec 19: things of earlier visitors. |
-| `props/missing_gear.png` | 11x11 | centre | not placed yet | Claude, Dec 19: the missing gear on its own, for the ending. |
+| `props/missing_gear.png` | 11x11 | centre | `data/codex/ending.tres` (icon) | Claude, Dec 19: the missing gear on its own. |
 | `tiles/tiles_sheet_top.png` | 128x80 | - | `scenes/rooms/room_tileset_top.tres` (the top) | Claude, Dec 19: the original clockwork look seen from inside the clock, same slot layout: dark walnut parquet, iron wall windows on a gear, a pendulum or wood slats, a toothed brass rack along the foot (valve slot: a pinion running on it), iron caps with a minute track like the dial's rim. |
 | `assets/ui/codex/floor_top.png` | 16x32 | - | `data/codex/floor_top.tres` | Codex picture for the top: a slice of the dial with the numeral I. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
@@ -355,6 +355,12 @@ Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x
 | `bench_flicker.png` | 640x360 | top-left | Note | Only the pixels that change when the candle flickers. |
 | `bench_flame.png` | 64x24 (4 frames of 16x24) | centre | Note | Candle flame. |
 | `bench_dawn.png` | 640x360 | top-left | `ui/story/note_panel.tscn` (Apprentice) | Same bench at dawn: candle burned down, forty marks on the wall. |
+| `wind_back_*`, `wind_master_*`, `wind_wires_*`, `wind_watch_*` (`cold`, `warm`) | 640x360 | top-left | `ui/story/ending.tscn` (Winding) | Claude, Dec 19, like all rows down to `last_*`; approved by Yasin. The winding, in night and in morning light. |
+| `wind_gear_1-4_*`, `wind_hand_*`, `wind_new_gear.png` | 4x3, 3x1 (160x130), 8x1 (20x20) frames | centre, hand top-left | `ending.tscn` (Winding) | The turning parts. |
+| `noon_face.png`, `noon_thirteen.png`, `noon_gear_1-8.png` | 640x360, gears 4x2 frames | top-left, gears centre | `ending.tscn` (Clock) | `clock_face.png` in morning light; the XIII on its own, so it can fade. |
+| `rest_hall.png`, `rest_soldier.png`, `rest_gun.png`, `rest_cuckoo.png`, `rest_beetle.png`, `rest_tank.png`, `rest_mainspring.png` | as the intro's `machine*` files, gun 16x220 | as the intro's | `ending.tscn` (Machines) | Relit from the intro. Soldier: awake, eyes out, head down; the gun is separate. |
+| `dawn_sky.png`, `dawn_clouds.png`, `dawn_tower.png`, `dawn_gear_*.png`, `dawn_bird.png`, `dawn_smoke.png` | as the intro's `tower*`, bird 4 frames of 13x9, smoke 6 frames of 24x48 | as the intro's | `ending.tscn` (Morning) | The intro's tower at sunrise, with the town awake. |
+| `last_room.png`, `last_table.png`, `last_kid.png`, `last_stool.png`, `last_you.png` | 640x360, 640x360, 72x144, 48x66, 5 frames of 220x190 | top-left | `ending.tscn` (Bench) | The Bench in full morning; `last_you` pulls the stool out. |
 | `master_note_v2.png` | 300x150 | top-left | `ui/story/note_panel.tscn` (Paper) | Pinned parchment; the text is a label on top. |
 | `note_icon.png` | 16x16 | centre | `data/codex/note.tres` (picture) | Small parchment, the note's icon in the codex. |
 | `pages/page_01.png` .. `page_13.png` | 24x32 | centre | `data/codex/pages/page_XX.tres` (picture), also in the toast | The 13 loose pages: torn parchment, one ink sketch each (dial, unowned hour, spring, village, gear, automaton, lantern, man in the clock, pin barrel, unfinished watch, winding key, stairs, XIII), lines of mirror-writing. |
@@ -419,7 +425,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/mechanism_stop` | The barrel runs down before the duel |
 | `sfx/end_bell`, `pins_fall`, `gun_drop`, `copy_tick`, `gear_click`, `copy_stops` | The kill of the final boss, in this order (Claude, Dec 19, synthesised) |
 | `sfx/great_tick` | The great clock in the room behind the dial |
-| `sfx/watch_tick`, `watch_wind` | Not used yet: for winding his watch in the ending |
+| `sfx/watch_tick`, `watch_wind`, `stool_pull` | The ending's pictures: the master's watch, winding it, the second stool |
 | `sfx/note_drum`, `note_flute`, `note_harp`, `note_tambourine` | One player of the Musical Boat plays (Claude, Dec 19, placeholders) |
 | `sfx/shield_block` | A player bullet hits the Pavise Automaton's shield (no file yet, so it is silent) |
 | `sfx/dash` | Dash starts |
@@ -438,5 +444,6 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `music/theme` | Loops in the menu and during runs |
 | `music/master_mechanism` | The final boss, phases 1 and 2 (Claude, Dec 19, synthesised, 50 s loop): a grim waltz in D minor with music box, low strings and a ticking clock |
 | `music/duel_low` | The duel's last quarter: same length and chords as `duel`, only heartbeat, clock and music box (Claude, Dec 19) |
+| `music/ending` | The final boss's waltz, slow and in major, on a music box (Claude, Dec 19, synthesised, 72 s loop) |
 | `music/top_ticking` | The top floor instead of music: slow ticking and wind (Claude, Dec 19, 24 s loop) |
 | `music/duel` | The duel (Claude, Dec 19, synthesised, 62 s loop): same key, faster, and the music box answers each phrase like a copy |

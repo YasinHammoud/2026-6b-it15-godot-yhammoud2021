@@ -1,0 +1,1397 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/ending.gd" id="main"]
+[ext_resource type="Script" path="res://scripts/story/story_pages.gd" id="pages"]
+[ext_resource type="Script" path="res://scripts/story/winding_page.gd" id="wind"]
+[ext_resource type="Script" path="res://scripts/story/sound_cues.gd" id="cues"]
+[ext_resource type="Script" path="res://scripts/story/story_pause.gd" id="pause"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="rot"]
+[ext_resource type="PackedScene" path="res://ui/hud/pause_screen.tscn" id="screen"]
+[ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="settings"]
+[ext_resource type="PackedScene" path="res://ui/hud/run_end_panel.tscn" id="end"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_back_cold.png" id="wind_back_cold"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_gear_1_cold.png" id="wind_gear_1_cold"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_gear_2_cold.png" id="wind_gear_2_cold"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_gear_3_cold.png" id="wind_gear_3_cold"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_gear_4_cold.png" id="wind_gear_4_cold"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_master_cold.png" id="wind_master_cold"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_wires_cold.png" id="wind_wires_cold"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_watch_cold.png" id="wind_watch_cold"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_new_gear.png" id="wind_new_gear"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_hand_cold.png" id="wind_hand_cold"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_back_warm.png" id="wind_back_warm"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_gear_1_warm.png" id="wind_gear_1_warm"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_gear_2_warm.png" id="wind_gear_2_warm"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_gear_3_warm.png" id="wind_gear_3_warm"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_gear_4_warm.png" id="wind_gear_4_warm"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_master_warm.png" id="wind_master_warm"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_wires_warm.png" id="wind_wires_warm"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_watch_warm.png" id="wind_watch_warm"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/wind_hand_warm.png" id="wind_hand_warm"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_face.png" id="noon_face"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_thirteen.png" id="noon_thirteen"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_gear_1.png" id="noon_gear_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_gear_2.png" id="noon_gear_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_gear_3.png" id="noon_gear_3"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_gear_4.png" id="noon_gear_4"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_gear_5.png" id="noon_gear_5"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_gear_6.png" id="noon_gear_6"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_gear_7.png" id="noon_gear_7"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/noon_gear_8.png" id="noon_gear_8"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/clock_gear_big.png" id="clock_gear_big"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/clock_gear_small.png" id="clock_gear_small"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/clock_hand_hour.png" id="clock_hand_hour"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/clock_hand_minute.png" id="clock_hand_minute"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/rest_hall.png" id="rest_hall"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/rest_mainspring.png" id="rest_mainspring"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/rest_tank.png" id="rest_tank"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/rest_soldier.png" id="rest_soldier"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/rest_gun.png" id="rest_gun"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/rest_cuckoo.png" id="rest_cuckoo"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/rest_beetle.png" id="rest_beetle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/dust_mote.png" id="dust_mote"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/dawn_sky.png" id="dawn_sky"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/dawn_clouds.png" id="dawn_clouds"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/dawn_bird.png" id="dawn_bird"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/dawn_tower.png" id="dawn_tower"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/dawn_gear_big.png" id="dawn_gear_big"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/dawn_gear_small.png" id="dawn_gear_small"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/dawn_smoke.png" id="dawn_smoke"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/last_room.png" id="last_room"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/last_kid.png" id="last_kid"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/last_stool.png" id="last_stool"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/last_you.png" id="last_you"]
+[ext_resource type="Texture2D" path="res://assets/ui/story/last_table.png" id="last_table"]
+
+[sub_resource type="Animation" id="clock_show"]
+resource_name = "show"
+length = 6.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wheel1:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wheel2:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wheel3:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wheel4:frame")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wheel5:frame")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Wheel6:frame")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Wheel7:frame")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Wheel8:frame")
+tracks/7/interp = 0
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("GearBig:frame")
+tracks/8/interp = 0
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("GearSmall:frame")
+tracks/9/interp = 0
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.214, 0.344, 0.492, 0.661, 0.854, 1.073, 1.323, 1.609, 1.934, 2.304, 2.727, 3.209, 3.758, 4.384),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 7, 6, 5, 4, 3, 2, 1, 0, 8, 7, 6, 5, 4, 3, 2]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("MinuteHand:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.67, 0.75, 1.6, 1.67, 1.75, 3, 3.07, 3.15, 4.8, 4.87, 4.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.419, -0.419, -0.294, -0.314, -0.314, -0.189, -0.209, -0.209, -0.085, -0.105, -0.105, 0.02, 0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("HourHand:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.67, 0.75, 1.6, 1.67, 1.75, 3, 3.07, 3.15, 4.8, 4.87, 4.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.325, 0.325, 0.225, 0.24, 0.24, 0.135, 0.15, 0.15, 0.055, 0.07, 0.07, -0.015, 0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Thirteen:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.2, 4.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Text:modulate")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 5.4, 6.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_clock_show"]
+_data = {
+&"show": SubResource("clock_show")
+}
+
+[sub_resource type="Animation" id="rest_show"]
+resource_name = "show"
+length = 6.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Soldier:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.3, 1.4, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1, 2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gun:rotation")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.91, 2.02, 2.13, 2.24, 2.35, 2.46, 2.57, 2.68, 2.79, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 0.195, 0.39, 0.585, 0.78, 0.975, 1.17, 1.365, 1.56, 1.755, 1.95]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Tank:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.2, 2.3, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 0, 1, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Beetle:frame")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.7, 3.8, 3.95),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 0, 1, 0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Beetle:position")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3.95, 4.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(385, 224), Vector2(385, 226), Vector2(385, 227)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Cuckoo:frame")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.8, 1, 4.4, 4.5, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 1, 2, 1, 0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Mainspring:frame")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.9, 1.5, 2.3, 3.4, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 1, 2, 1, 2, 0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Text:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 3.4, 4.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_rest_show"]
+_data = {
+&"show": SubResource("rest_show")
+}
+
+[sub_resource type="Animation" id="dawn_show"]
+resource_name = "show"
+length = 9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("World:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, -210)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sky:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, -90)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CloudLayer:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, -80)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Text:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.5, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_dawn_show"]
+_data = {
+&"show": SubResource("dawn_show")
+}
+
+[sub_resource type="Animation" id="dawn_clouds_move"]
+resource_name = "clouds"
+length = 200
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CloudLayer/Clouds:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 200),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 30), Vector2(-1280, 30)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_dawn_clouds_move"]
+_data = {
+&"clouds": SubResource("dawn_clouds_move")
+}
+
+[sub_resource type="Animation" id="dawn_birds_fly"]
+resource_name = "fly"
+length = 34
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Birds:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(680, 170), Vector2(-200, 110)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_dawn_birds_fly"]
+_data = {
+&"fly": SubResource("dawn_birds_fly")
+}
+
+[sub_resource type="Animation" id="dawn_flap"]
+resource_name = "flap"
+length = 0.56
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Birds/Bird1:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Birds/Bird2:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Birds/Bird3:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [3, 0, 1, 2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Birds/Bird4:frame")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Birds/Bird5:frame")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Birds/Bird6:frame")
+tracks/5/interp = 0
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 0, 1]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Birds/Bird7:frame")
+tracks/6/interp = 0
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [3, 0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_dawn_flap"]
+_data = {
+&"flap": SubResource("dawn_flap")
+}
+
+[sub_resource type="Animation" id="dawn_smoke_rise"]
+resource_name = "smoke"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("World/Smoke1:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 5, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("World/Smoke2:frame")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5, 0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("World/Smoke3:frame")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [3, 4, 5, 0, 1, 2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("World/Smoke4:frame")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_dawn_smoke_rise"]
+_data = {
+&"smoke": SubResource("dawn_smoke_rise")
+}
+
+[sub_resource type="Animation" id="bench_show"]
+resource_name = "show"
+length = 7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("You:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 3.2, 3.4, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Stool:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 3.2, 3.4, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(296, 216), Vector2(282, 216), Vector2(269, 216), Vector2(256, 216), Vector2(242, 216)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Kid:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.4, 4.5, 4.62, 4.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(80, 136), Vector2(80, 134), Vector2(80, 133), Vector2(80, 134), Vector2(80, 136)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Text:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5.4, 6.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_bench_show"]
+_data = {
+&"show": SubResource("bench_show")
+}
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 1)
+
+[node name="StoryPages" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("pages")
+fade_time = 0.9
+pausable = true
+
+[node name="Pages" type="Control" parent="StoryPages"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Winding" type="Control" parent="StoryPages/Pages"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("wind")
+
+[node name="Cold" type="CanvasGroup" parent="StoryPages/Pages/Winding"]
+
+
+[node name="Back" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold"]
+position = Vector2(0, 0)
+texture = ExtResource("wind_back_cold")
+centered = false
+
+[node name="Gears" type="Node2D" parent="StoryPages/Pages/Winding/Cold"]
+
+
+[node name="Gear1" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold/Gears"]
+position = Vector2(98, 70)
+texture = ExtResource("wind_gear_1_cold")
+hframes = 4
+vframes = 3
+
+[node name="Gear2" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold/Gears"]
+position = Vector2(40, 168)
+texture = ExtResource("wind_gear_2_cold")
+hframes = 4
+vframes = 3
+
+[node name="Gear3" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold/Gears"]
+position = Vector2(548, 66)
+texture = ExtResource("wind_gear_3_cold")
+hframes = 4
+vframes = 3
+
+[node name="Gear4" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold/Gears"]
+position = Vector2(604, 168)
+texture = ExtResource("wind_gear_4_cold")
+hframes = 4
+vframes = 3
+
+[node name="Master" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold"]
+position = Vector2(0, 0)
+texture = ExtResource("wind_master_cold")
+centered = false
+
+[node name="Wires" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold"]
+position = Vector2(0, 0)
+texture = ExtResource("wind_wires_cold")
+centered = false
+
+[node name="Watch" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold"]
+position = Vector2(0, 0)
+texture = ExtResource("wind_watch_cold")
+centered = false
+
+[node name="NewGear" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold"]
+position = Vector2(320, 226)
+texture = ExtResource("wind_new_gear")
+hframes = 8
+
+[node name="Hand" type="Sprite2D" parent="StoryPages/Pages/Winding/Cold"]
+position = Vector2(336, 170)
+texture = ExtResource("wind_hand_cold")
+centered = false
+hframes = 3
+frame = 1
+
+[node name="Warm" type="CanvasGroup" parent="StoryPages/Pages/Winding"]
+
+
+[node name="Back" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm"]
+position = Vector2(0, 0)
+texture = ExtResource("wind_back_warm")
+centered = false
+
+[node name="Gears" type="Node2D" parent="StoryPages/Pages/Winding/Warm"]
+
+
+[node name="Gear1" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm/Gears"]
+position = Vector2(98, 70)
+texture = ExtResource("wind_gear_1_warm")
+hframes = 4
+vframes = 3
+
+[node name="Gear2" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm/Gears"]
+position = Vector2(40, 168)
+texture = ExtResource("wind_gear_2_warm")
+hframes = 4
+vframes = 3
+
+[node name="Gear3" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm/Gears"]
+position = Vector2(548, 66)
+texture = ExtResource("wind_gear_3_warm")
+hframes = 4
+vframes = 3
+
+[node name="Gear4" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm/Gears"]
+position = Vector2(604, 168)
+texture = ExtResource("wind_gear_4_warm")
+hframes = 4
+vframes = 3
+
+[node name="Master" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm"]
+position = Vector2(0, 0)
+texture = ExtResource("wind_master_warm")
+centered = false
+
+[node name="Wires" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm"]
+position = Vector2(0, 0)
+texture = ExtResource("wind_wires_warm")
+centered = false
+
+[node name="Watch" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm"]
+position = Vector2(0, 0)
+texture = ExtResource("wind_watch_warm")
+centered = false
+
+[node name="NewGear" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm"]
+position = Vector2(320, 226)
+texture = ExtResource("wind_new_gear")
+hframes = 8
+
+[node name="Hand" type="Sprite2D" parent="StoryPages/Pages/Winding/Warm"]
+position = Vector2(336, 170)
+texture = ExtResource("wind_hand_warm")
+centered = false
+hframes = 3
+frame = 1
+
+[node name="Bar" type="ColorRect" parent="StoryPages/Pages/Winding"]
+layout_mode = 0
+offset_top = 290.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 1)
+
+[node name="Text" type="Label" parent="StoryPages/Pages/Winding"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 294.0
+offset_right = 610.0
+offset_bottom = 342.0
+theme_override_font_sizes/font_size = 20
+text = "I kept it wound."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Prompt" type="Label" parent="StoryPages/Pages/Winding"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 294.0
+offset_right = 610.0
+offset_bottom = 342.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "Hold [E] to wind the watch"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Clock" type="Control" parent="StoryPages/Pages"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Face" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(0, 0)
+texture = ExtResource("noon_face")
+centered = false
+
+[node name="Thirteen" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(0, 0)
+texture = ExtResource("noon_thirteen")
+centered = false
+
+[node name="Wheel1" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(151, 5)
+texture = ExtResource("noon_gear_1")
+hframes = 4
+vframes = 2
+
+[node name="Wheel2" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(501, 5)
+texture = ExtResource("noon_gear_2")
+hframes = 4
+vframes = 2
+
+[node name="Wheel3" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(62, 44)
+texture = ExtResource("noon_gear_3")
+hframes = 4
+vframes = 2
+
+[node name="Wheel4" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(579, 61)
+texture = ExtResource("noon_gear_4")
+hframes = 4
+vframes = 2
+
+[node name="Wheel5" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(40, 191)
+texture = ExtResource("noon_gear_5")
+hframes = 4
+vframes = 2
+
+[node name="Wheel6" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(605, 206)
+texture = ExtResource("noon_gear_6")
+hframes = 4
+vframes = 2
+
+[node name="Wheel7" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(141, 283)
+texture = ExtResource("noon_gear_7")
+hframes = 4
+vframes = 2
+
+[node name="Wheel8" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(505, 284)
+texture = ExtResource("noon_gear_8")
+hframes = 4
+vframes = 2
+
+[node name="GearBig" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(306, 168)
+texture = ExtResource("clock_gear_big")
+hframes = 12
+
+[node name="GearSmall" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(348, 176)
+texture = ExtResource("clock_gear_small")
+hframes = 9
+
+[node name="HourHand" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(320, 146)
+texture = ExtResource("clock_hand_hour")
+rotation = 0.325
+centered = false
+offset = Vector2(-20, -78)
+
+[node name="MinuteHand" type="Sprite2D" parent="StoryPages/Pages/Clock"]
+position = Vector2(320, 146)
+texture = ExtResource("clock_hand_minute")
+rotation = -0.419
+centered = false
+offset = Vector2(-16, -114)
+
+[node name="Bar" type="ColorRect" parent="StoryPages/Pages/Clock"]
+layout_mode = 0
+offset_top = 290.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 1)
+
+[node name="Text" type="Label" parent="StoryPages/Pages/Clock"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 294.0
+offset_right = 610.0
+offset_bottom = 342.0
+theme_override_font_sizes/font_size = 20
+text = "The great clock stopped."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Anim" type="AnimationPlayer" parent="StoryPages/Pages/Clock"]
+libraries = {
+&"": SubResource("lib_clock_show")
+}
+
+[node name="Ticks" type="Node" parent="StoryPages/Pages/Clock"]
+script = ExtResource("cues")
+sound = &"great_tick"
+volume_db = -3.0
+times = Array[float]([0.6, 1.6, 3.0, 4.8])
+
+[node name="Machines" type="Control" parent="StoryPages/Pages"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Hall" type="Sprite2D" parent="StoryPages/Pages/Machines"]
+position = Vector2(0, 0)
+texture = ExtResource("rest_hall")
+centered = false
+
+[node name="Mainspring" type="Sprite2D" parent="StoryPages/Pages/Machines"]
+position = Vector2(174, 180)
+texture = ExtResource("rest_mainspring")
+hframes = 3
+frame = 1
+
+[node name="Tank" type="Sprite2D" parent="StoryPages/Pages/Machines"]
+position = Vector2(476, 203)
+texture = ExtResource("rest_tank")
+hframes = 3
+frame = 1
+
+[node name="Soldier" type="Sprite2D" parent="StoryPages/Pages/Machines"]
+position = Vector2(100, 188)
+texture = ExtResource("rest_soldier")
+hframes = 3
+
+[node name="Gun" type="Sprite2D" parent="StoryPages/Pages/Machines"]
+position = Vector2(154, 215)
+texture = ExtResource("rest_gun")
+material = ExtResource("rot")
+centered = false
+offset = Vector2(-8, -136)
+
+[node name="Fist" type="Sprite2D" parent="StoryPages/Pages/Machines"]
+position = Vector2(142, 204)
+texture = ExtResource("rest_soldier")
+centered = false
+region_enabled = true
+region_rect = Rect2(112, 132, 24, 22)
+
+[node name="Cuckoo" type="Sprite2D" parent="StoryPages/Pages/Machines"]
+position = Vector2(562, 194)
+texture = ExtResource("rest_cuckoo")
+hframes = 3
+frame = 1
+
+[node name="Beetle" type="Sprite2D" parent="StoryPages/Pages/Machines"]
+position = Vector2(385, 224)
+texture = ExtResource("rest_beetle")
+hframes = 3
+frame = 1
+
+[node name="Bar" type="ColorRect" parent="StoryPages/Pages/Machines"]
+layout_mode = 0
+offset_top = 290.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 1)
+
+[node name="Text" type="Label" parent="StoryPages/Pages/Machines"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 294.0
+offset_right = 610.0
+offset_bottom = 342.0
+theme_override_font_sizes/font_size = 20
+text = "Floor by floor, the tower went quiet."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Anim" type="AnimationPlayer" parent="StoryPages/Pages/Machines"]
+libraries = {
+&"": SubResource("lib_rest_show")
+}
+
+[node name="Ticks" type="Node" parent="StoryPages/Pages/Machines"]
+script = ExtResource("cues")
+sound = &"copy_tick"
+volume_db = -8.0
+times = Array[float]([1.4, 2.4, 3.3, 3.95, 4.8, 5.0])
+
+[node name="Dust" type="CPUParticles2D" parent="StoryPages/Pages/Machines"]
+modulate = Color(1, 1, 1, 0.7)
+position = Vector2(330, 190)
+amount = 34
+lifetime = 9.0
+preprocess = 9.0
+texture = ExtResource("dust_mote")
+emission_shape = 3
+emission_rect_extents = Vector2(190, 80)
+direction = Vector2(-1, 0.4)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+
+[node name="Morning" type="Control" parent="StoryPages/Pages"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Sky" type="Sprite2D" parent="StoryPages/Pages/Morning"]
+position = Vector2(0, 0)
+texture = ExtResource("dawn_sky")
+centered = false
+
+[node name="CloudLayer" type="Node2D" parent="StoryPages/Pages/Morning"]
+
+
+[node name="Clouds" type="TextureRect" parent="StoryPages/Pages/Morning/CloudLayer"]
+offset_top = 30.0
+offset_right = 2560.0
+offset_bottom = 290.0
+mouse_filter = 2
+texture = ExtResource("dawn_clouds")
+stretch_mode = 1
+
+[node name="Birds" type="Node2D" parent="StoryPages/Pages/Morning"]
+position = Vector2(720, 150)
+
+[node name="Bird1" type="Sprite2D" parent="StoryPages/Pages/Morning/Birds"]
+position = Vector2(0, 0)
+texture = ExtResource("dawn_bird")
+hframes = 4
+frame = 1
+
+[node name="Bird2" type="Sprite2D" parent="StoryPages/Pages/Morning/Birds"]
+position = Vector2(16, -9)
+texture = ExtResource("dawn_bird")
+hframes = 4
+frame = 2
+
+[node name="Bird3" type="Sprite2D" parent="StoryPages/Pages/Morning/Birds"]
+position = Vector2(18, 10)
+texture = ExtResource("dawn_bird")
+hframes = 4
+frame = 3
+
+[node name="Bird4" type="Sprite2D" parent="StoryPages/Pages/Morning/Birds"]
+position = Vector2(34, -17)
+texture = ExtResource("dawn_bird")
+hframes = 4
+frame = 0
+
+[node name="Bird5" type="Sprite2D" parent="StoryPages/Pages/Morning/Birds"]
+position = Vector2(37, 19)
+texture = ExtResource("dawn_bird")
+hframes = 4
+frame = 1
+
+[node name="Bird6" type="Sprite2D" parent="StoryPages/Pages/Morning/Birds"]
+position = Vector2(120, -60)
+texture = ExtResource("dawn_bird")
+hframes = 4
+frame = 2
+
+[node name="Bird7" type="Sprite2D" parent="StoryPages/Pages/Morning/Birds"]
+position = Vector2(134, -66)
+texture = ExtResource("dawn_bird")
+hframes = 4
+frame = 3
+
+[node name="World" type="Node2D" parent="StoryPages/Pages/Morning"]
+
+
+[node name="Tower" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
+position = Vector2(0, 0)
+texture = ExtResource("dawn_tower")
+centered = false
+
+[node name="GearBig" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
+position = Vector2(326, 362)
+texture = ExtResource("dawn_gear_big")
+
+[node name="GearSmall" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
+position = Vector2(323, 317)
+texture = ExtResource("dawn_gear_small")
+
+[node name="Smoke1" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
+position = Vector2(62, 396)
+texture = ExtResource("dawn_smoke")
+hframes = 6
+frame = 1
+
+[node name="Smoke2" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
+position = Vector2(158, 404)
+texture = ExtResource("dawn_smoke")
+hframes = 6
+frame = 2
+
+[node name="Smoke3" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
+position = Vector2(206, 410)
+texture = ExtResource("dawn_smoke")
+hframes = 6
+frame = 3
+
+[node name="Smoke4" type="Sprite2D" parent="StoryPages/Pages/Morning/World"]
+position = Vector2(492, 408)
+texture = ExtResource("dawn_smoke")
+hframes = 6
+frame = 4
+
+[node name="Bar" type="ColorRect" parent="StoryPages/Pages/Morning"]
+layout_mode = 0
+offset_top = 290.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 1)
+
+[node name="Text" type="Label" parent="StoryPages/Pages/Morning"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 294.0
+offset_right = 610.0
+offset_bottom = 342.0
+theme_override_font_sizes/font_size = 20
+text = "Down in the town, the clocks caught up."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Anim" type="AnimationPlayer" parent="StoryPages/Pages/Morning"]
+libraries = {
+&"": SubResource("lib_dawn_show")
+}
+
+[node name="CloudDrift" type="AnimationPlayer" parent="StoryPages/Pages/Morning"]
+libraries = {
+&"": SubResource("lib_dawn_clouds_move")
+}
+autoplay = &"clouds"
+
+[node name="BirdFlight" type="AnimationPlayer" parent="StoryPages/Pages/Morning"]
+libraries = {
+&"": SubResource("lib_dawn_birds_fly")
+}
+autoplay = &"fly"
+
+[node name="Flap" type="AnimationPlayer" parent="StoryPages/Pages/Morning"]
+libraries = {
+&"": SubResource("lib_dawn_flap")
+}
+autoplay = &"flap"
+
+[node name="SmokeRise" type="AnimationPlayer" parent="StoryPages/Pages/Morning"]
+libraries = {
+&"": SubResource("lib_dawn_smoke_rise")
+}
+autoplay = &"smoke"
+
+[node name="Bench" type="Control" parent="StoryPages/Pages"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Room" type="Sprite2D" parent="StoryPages/Pages/Bench"]
+position = Vector2(0, 0)
+texture = ExtResource("last_room")
+centered = false
+
+[node name="Kid" type="Sprite2D" parent="StoryPages/Pages/Bench"]
+position = Vector2(80, 136)
+texture = ExtResource("last_kid")
+centered = false
+
+[node name="Stool" type="Sprite2D" parent="StoryPages/Pages/Bench"]
+position = Vector2(296, 216)
+texture = ExtResource("last_stool")
+centered = false
+
+[node name="You" type="Sprite2D" parent="StoryPages/Pages/Bench"]
+position = Vector2(260, 70)
+texture = ExtResource("last_you")
+centered = false
+hframes = 5
+
+[node name="Table" type="Sprite2D" parent="StoryPages/Pages/Bench"]
+position = Vector2(0, 0)
+texture = ExtResource("last_table")
+centered = false
+
+[node name="Bar" type="ColorRect" parent="StoryPages/Pages/Bench"]
+layout_mode = 0
+offset_top = 290.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 1)
+
+[node name="Text" type="Label" parent="StoryPages/Pages/Bench"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 294.0
+offset_right = 610.0
+offset_bottom = 342.0
+theme_override_font_sizes/font_size = 20
+text = "A spring you don't wind is just wire."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Anim" type="AnimationPlayer" parent="StoryPages/Pages/Bench"]
+libraries = {
+&"": SubResource("lib_bench_show")
+}
+
+[node name="WatchTicks" type="Node" parent="StoryPages/Pages/Bench"]
+script = ExtResource("cues")
+sound = &"watch_tick"
+volume_db = -9.0
+every = 0.5
+
+[node name="StoolSound" type="Node" parent="StoryPages/Pages/Bench"]
+script = ExtResource("cues")
+sound = &"stool_pull"
+volume_db = -6.0
+times = Array[float]([2.95])
+
+[node name="Dust" type="CPUParticles2D" parent="StoryPages/Pages/Bench"]
+modulate = Color(1, 1, 1, 0.7)
+position = Vector2(400, 170)
+amount = 26
+lifetime = 9.0
+preprocess = 9.0
+texture = ExtResource("dust_mote")
+emission_shape = 3
+emission_rect_extents = Vector2(200, 90)
+direction = Vector2(-1, 0.4)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+
+[node name="Hint" type="Label" parent="StoryPages"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 345.0
+offset_right = 634.0
+offset_bottom = 357.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "[E] Next"
+horizontal_alignment = 2
+
+[node name="Credits" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Black" type="ColorRect" parent="Credits"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 1)
+
+[node name="Title" type="Label" parent="Credits"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 110.0
+offset_right = 610.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 30
+text = "CLOCKWORK BULLET HELL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="By" type="Label" parent="Credits"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 172.0
+offset_right = 610.0
+offset_bottom = 212.0
+theme_override_font_sizes/font_size = 20
+text = "A game by Yasin"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Thanks" type="Label" parent="Credits"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 228.0
+offset_right = 610.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 10
+text = "Thank you for playing."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RunEndPanel" parent="." instance=ExtResource("end")]
+
+[node name="Pause" type="CanvasLayer" parent="."]
+layer = 6
+script = ExtResource("pause")
+room_text = "THE ENDING"
+
+[node name="PauseScreen" parent="Pause" instance=ExtResource("screen")]
+visible = false
+
+[node name="SettingsPanel" parent="Pause" instance=ExtResource("settings")]
+visible = false

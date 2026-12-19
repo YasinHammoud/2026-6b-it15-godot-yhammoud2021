@@ -139,6 +139,9 @@ func _on_state_changed(new_state: int) -> void:
 			if not resumed:  # a boss's own track goes on after a pause
 				play_music()
 		GameState.State.WON:
-			play(&"win")
+			if GameState.ending:
+				stop_music(4.0)  # the ending fades out quietly
+			else:
+				play(&"win")
 		GameState.State.GAME_OVER:
 			play(&"game_over")

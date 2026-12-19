@@ -239,8 +239,9 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Loose page 13 at the top, before the fight (`pages_top.tres`)
 - [x] Ending, step 1: the kill, taking the gear, light and low-health music, first room at the top, the room behind the dial (design: `docs/ENDING.md`)
 - [ ] Yasin playtests ending step 1 (test arena: FINAL BOSS: DUEL, ENDING)
-- [ ] Ending, step 2: put the approved pictures into the game (winding with E, moving parts), music box melody, credits, skip once seen, replay from Collectibles
-- [ ] Ending pictures: all five drawn, waiting for Yasin's OK (`docs/ending_pictures/`)
+- [x] Ending, step 2: the five pictures in the game (winding with E, moving parts), music box melody, credits, skip once seen, replay from Collectibles
+- [ ] Yasin playtests the whole ending (sounds and music could only be checked by numbers, not by ear)
+- [x] Ending pictures: all five drawn and approved by Yasin (Dec 19)
 - [ ] Master's Watch: final unlock after the ending (design its ability, must feel distinct)
 
 ## December 2026: graphics upgrade

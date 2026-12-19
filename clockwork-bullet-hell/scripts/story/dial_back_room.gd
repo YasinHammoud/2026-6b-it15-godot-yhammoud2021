@@ -24,6 +24,7 @@ var _tick_wait: float = 0.6
 @onready var _lid: Label = $Bench/Lid
 @onready var _dawn: Sprite2D = $Dawn
 @onready var _dark: ColorRect = $Front/Dark
+@onready var _skip: Label = $Front/Skip
 @onready var _gears: Array[Node] = $Gears.get_children()
 
 
@@ -32,6 +33,8 @@ func _ready() -> void:
 	GameState.enter_ending()
 	TimeWarp.reset()
 	_player.gun.hide()
+	_skip.visible = GameState.can_skip_ending()
+	_skip.text = "[%s] Skip" % Settings.event_label(Settings.primary_event(&"menu"))
 	_spot.taken.connect(_on_gear_set)
 	create_tween().tween_property(_dawn, ^"modulate:a", 1.0, dawn_time)
 	create_tween().tween_property(_dark, ^"color:a", 0.0, 1.6)
@@ -50,6 +53,15 @@ func _process(delta: float) -> void:
 
 func _near(what: Node2D) -> bool:
 	return _player.global_position.distance_to(what.global_position) < speak_distance
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _skip.visible and event.is_action_pressed(&"menu") and GameState.state == GameState.State.PLAYING:
+		get_viewport().set_input_as_handled()
+		_skip.hide()
+		_player.hold(true)
+		_dark.color.a = 1.0
+		GameState.finish_ending()
 
 
 ## The great clock moves on by one step, and every wheel with it.
@@ -91,4 +103,4 @@ func _on_gear_set(player: Player) -> void:
 	tween.tween_interval(1.4)
 	tween.tween_property(_dark, ^"color:a", 1.0, 1.2)
 	tween.tween_interval(0.5)
-	tween.tween_callback(GameState.win)
+	tween.tween_callback(get_tree().change_scene_to_file.bind(GameState.PICTURES_SCENE))

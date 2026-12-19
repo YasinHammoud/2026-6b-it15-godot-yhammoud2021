@@ -8,8 +8,11 @@ signal closed
 
 ## The slot whose page has the "Replay intro" button.
 @export var replay_slot: CodexSlot
+## The same for the ending.
+@export var ending_slot: CodexSlot
 
 var _slots: Array[CodexSlot] = []
+var _shown: CodexSlot
 
 @onready var _tabs: TabContainer = $Tabs
 @onready var _page_box: Control = $Page
@@ -23,7 +26,7 @@ var _slots: Array[CodexSlot] = []
 
 func _ready() -> void:
 	$Back.pressed.connect(close)
-	_replay.pressed.connect(GameState.go_to_intro)
+	_replay.pressed.connect(_on_replay)
 	_tabs.tab_changed.connect(func(_tab: int) -> void: _show_first())
 	for node in _tabs.find_children("*", "CodexSlot"):
 		_slots.append(node)
@@ -67,8 +70,17 @@ func _show_page(slot: CodexSlot) -> void:
 	_info.text = CodexInfo.info(subject) if known else CodexInfo.hint(subject)
 	_info.visible = _info.text != ""
 	_lore.text = CodexInfo.lore(subject) if known else ""
-	_replay.visible = known and slot == replay_slot
+	_shown = slot
+	_replay.visible = known and slot in [replay_slot, ending_slot]
+	_replay.text = "Replay ending" if slot == ending_slot else "Replay intro"
 	($Page/Scroll as ScrollContainer).scroll_vertical = 0
+
+
+func _on_replay() -> void:
+	if _shown == ending_slot:
+		GameState.replay_ending()
+	else:
+		GameState.go_to_intro()
 
 
 func _stats_text() -> String:

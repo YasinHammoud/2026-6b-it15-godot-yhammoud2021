@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoryEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/story_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/missing_gear.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_entry")
+title = "The morning after"
+icon = ExtResource("2_icon")
+text = "The watch holds the hour now. The great clock stopped, and floor by floor the tower went quiet.
+
+There is a second stool at the bench."
+hint = "Reach the end"
+story_part = &"ending"

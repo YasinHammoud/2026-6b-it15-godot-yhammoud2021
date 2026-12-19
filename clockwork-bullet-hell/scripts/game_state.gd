@@ -21,6 +21,8 @@ const FLASHBACK_SCENE: String = "res://scenes/story/flashback.tscn"
 const INTRO_SCENE: String = "res://ui/story/intro.tscn"
 ## The room behind the dial, where the ending starts.
 const ENDING_SCENE: String = "res://scenes/story/dial_back_room.tscn"
+## Its pictures and the credits.
+const PICTURES_SCENE: String = "res://ui/story/ending.tscn"
 ## Ticks given back when the player rides the lift to the next stage (GDD: +4).
 const STAGE_BONUS_TICKS: int = 4
 ## Dev builds only: the test arena (see scripts/dev/).
@@ -47,6 +49,8 @@ var last_practice: PracticeSetup = null
 var note_pending: bool = false
 ## The run is over and won, but the ending still plays (the result screen comes after it).
 var ending: bool = false
+## The ending was started from Collectibles: it leads to the workshop, not to a result.
+var ending_replay: bool = false
 
 
 func _ready() -> void:
@@ -71,6 +75,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func start_game() -> void:
 	ending = false
+	ending_replay = false
 	get_tree().paused = false
 	stage_number = 1
 	carry = null
@@ -168,6 +173,7 @@ func go_to_menu() -> void:
 
 func enter_menu() -> void:
 	ending = false
+	ending_replay = false
 	_set_state(State.MENU)
 
 
@@ -241,6 +247,28 @@ func enter_ending() -> void:
 		practice = PracticeSetup.new()
 	ending = true
 	_set_state(State.PLAYING)
+
+
+## Watched again from Collectibles; a practice game, nothing is saved.
+func replay_ending() -> void:
+	practice = PracticeSetup.new()
+	ending = true
+	ending_replay = true
+	get_tree().paused = false
+	get_tree().change_scene_to_file(ENDING_SCENE)
+
+
+## Only someone who saw it to the end once may skip it (test games always).
+func can_skip_ending() -> bool:
+	return practice != null or Unlocks.has_seen(&"ending")
+
+
+## After the credits, or skipped.
+func finish_ending() -> void:
+	if ending_replay:
+		go_to_workshop()
+	else:
+		win()
 
 
 func toggle_pause() -> void:
