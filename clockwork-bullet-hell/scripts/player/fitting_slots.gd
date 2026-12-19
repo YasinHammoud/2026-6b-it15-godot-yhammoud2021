@@ -146,6 +146,13 @@ func wind_kept() -> float:
 	return kept
 
 
+## Thirteenth Bell: a ring of gun shots round the player when the ability is used.
+func ring_bell() -> void:
+	for f: FittingData in all():
+		if gun and f.bell_shots > 0:
+			gun.fire_ring(f.bell_shots)
+
+
 ## The fitting that makes the ability fire again, or null.
 func echo() -> FittingData:
 	for f: FittingData in all():

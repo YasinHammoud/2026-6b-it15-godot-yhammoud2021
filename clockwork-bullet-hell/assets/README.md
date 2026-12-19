@@ -155,6 +155,11 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/giant_crossbow_carriage.png` | 112x64 | centre | `scenes/bosses/giant_crossbow.tscn` (Body) | Claude, Dec 17: wheeled oak siege carriage from above: plank deck, heavy beams with iron bands and corner plates, 4 iron-tyred wheels, brass turntable in the middle, rope windlass with cranks at the back (top). Does not rotate. |
 | `bosses/giant_crossbow_bow.png` | 384x128 (4 frames of 96x128) | centre | `giant_crossbow.tscn` (Bow/Sprite, `hframes` 4) | Claude, Dec 17, draw frames Dec 18: the crossbow from above pointing **right** (rotates to aim): oak tiller, laminated prod at x~70-80 with iron tips at about (+22, -58) / (+22, +58) from the centre. Frame 0 string slack and no bolt, 1-2 string coming back, 3 fully drawn to the brass latch at x~30 with the giant bolt loaded. |
 | `bosses/giant_crossbow_bow_glow.png` | 384x128 (4 frames of 96x128) | centre | `giant_crossbow.tscn` (Bow/Glow, `hframes` 4) | Claude, Dec 18: 2 px ivory and gold outline around each bow frame, fades in during the wind-up. Redo it when the bow changes. |
+| `bosses/elephant_clock.png` | 448x104 (4 walk frames of 112x104) | centre | `scenes/bosses/elephant_clock.tscn` (Body/Sprite, `hframes` 4) | Claude, Dec 19, after al-Jazari's elephant clock: riveted grey elephant walking **right** (the Body mirrors to the left), velvet cloth with a clock face, gear window, castle with the scribe, teal dome with the falcon, serpent on the left, rider with one metal arm. Frame 0 is standing still. |
+| `bosses/elephant_clock_glow.png` | 448x104 (4 frames) | centre | `elephant_clock.tscn` (Body/Glow) | 2 px ivory and gold outline round each walk frame; fades in before the thirteenth chime. Redo it when the elephant changes. |
+| `bosses/elephant_clock_ball.png` | 7x7 | centre | `elephant_clock.tscn` (Body/BallPath/Ball) | Brass ball: rolls from the falcon down the serpent onto the cymbal as the warning. |
+| `bosses/elephant_clock_cymbal.png` | 18x18 | centre | `elephant_clock.tscn` (Body/Cymbal) | Brass cymbal at (-40, 0); swells before a chime, shakes after it. The rings start here. |
+| `bosses/elephant_clock_mallet.png` | 26x26 | centre (the grip) | `elephant_clock.tscn` (Body/Mallet) | Rider's mallet **pointing up** from the centre (clean rotate). |
 | `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
 | `tiles/tiles_sheet_siege.png` | 128x80 | - | `scenes/rooms/room_tileset_siege.tres` (stage 2 rooms) | Stage 2 "Siege Loft" tile sheet, same slot layout as `tiles_sheet.png`: muted terracotta floor tiles (rare: crack, worn tile, straw, timber board patch), plaster walls in dark timber frames with a sill beam, a wall lantern and a rope coil, dark timber caps with iron joint plates. |
 | `tiles/tiles_sheet_castle.png` | 128x80 | - | `scenes/rooms/room_tileset_castle.tres` (stage 3 rooms) | Claude, Dec 19: Castle Clock tile sheet, same slot layout: dark slate and teal star tiles, sandstone walls with arched niches (lattice, hanging lamp), a teal and bronze tile band along the foot, carved caps with a bronze inlay. |
@@ -239,6 +244,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `parts/coiled_mainspring.png` | 16x16 | top-left | `data/parts/coiled_mainspring.tres` | Boss part from The Mainspring, shown in the unlock banner (placeholder: copy of the Tempo Regulator icon). One PNG per boss part. |
 | `parts/ornithopter_wing.png` | 16x16 | top-left | `data/parts/ornithopter_wing.tres` | Claude, Dec 17: boss part from The Ornithopter: folded pleated canvas batwing on a wooden spar. |
 | `parts/bowstring.png` | 16x16 | top-left | `data/parts/bowstring.tres` | Claude, Dec 17: boss part from The Giant Crossbow: coiled thick bowstring with a brass loop. |
+| `parts/falcon_ball.png` | 16x16 | top-left | `data/parts/falcon_ball.tres` | Claude, Dec 19: boss part from The Elephant Clock: polished brass ball with a slot. |
 
 ## Watch fittings (`assets/ui/fittings/`)
 
@@ -247,6 +253,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `<name>_icon.png` / `<name>.png` for `grasshopper_lever`, `strike_hammer`, `fusee`, `crown_wheel`, `windlass_ratchet`, `cannon_differential` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Redrawn Dec 17 as `<name>_icon.png` (what the .tres uses); Yasin's originals `<name>.png` are kept. |
 | `feather_vane_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/feather_vane.tres` `icon` | Claude, Dec 17: brass weather vane with a feather tail (shots curve toward enemies). No Yasin original. |
 | `tiller_latch_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/tiller_latch.tres` `icon` | Claude, Dec 17: brass crossbow trigger latch (nut and lever) under a bolt (every 6th shot is a heavy bolt). No Yasin original. |
+| `thirteenth_bell_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/thirteenth_bell.tres` `icon` | Claude, Dec 19: brass bell (using the watch fires 13 shots all round). |
 | `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
 | `slot_closed.png` | 16x16 | top-left | same | The Gear Train slot on a Brass watch (closed). |
 
@@ -363,6 +370,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/enemy_death` | An enemy or boss dies |
 | `sfx/player_hurt` | The player loses a tick (or a shield) to a hit |
 | `sfx/reload` | A reload starts (no file yet, so it is silent) |
+| `sfx/chime` | The Elephant Clock strikes its cymbal (Claude, Dec 19, placeholder bell tone) |
 | `sfx/shield_block` | A player bullet hits the Pavise Automaton's shield (no file yet, so it is silent) |
 | `sfx/dash` | Dash starts |
 | `sfx/watch_ability` | A watch ability is used |

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/thirteenth_bell_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"thirteenth_bell"
+display_name = "Thirteenth Bell"
+lore = "One more than the hour allows."
+slot = 0
+icon = ExtResource("2_icon")
+description = "Using your watch also fires 13 shots all around you."
+bell_shots = 13

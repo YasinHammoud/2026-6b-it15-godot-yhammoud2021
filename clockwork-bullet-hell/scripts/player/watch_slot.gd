@@ -58,6 +58,8 @@ func use() -> void:
 	wind_changed.emit(wind)
 	var power: float = fittings.strength() if fittings else 1.0
 	_fire(power)
+	if fittings:
+		fittings.ring_bell()
 	AudioManager.play(&"watch_ability")
 	Fx.shake(self, &"watch_ability")
 	used.emit(watch)

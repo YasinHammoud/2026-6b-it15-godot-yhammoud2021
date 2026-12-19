@@ -216,7 +216,10 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Stage 3 enemies: Water Bearer, Hour Figure, Lantern Keeper, Clock Scribe (Castle Scribe in the GDD), and their spawn rules (Dec 19, placeholder art)
 - [x] Playtest the 4 stage 3 enemies (Dec 19: bullets and new Hour Figure good; look redone a 3rd time after it)
 - [ ] Yasin's art for the 4 stage 3 enemies (Water Bearer + jar, Hour Figure + hammer, Lantern Keeper + lamp, Clock Scribe + pen)
-- [ ] Stage 3 bosses, parts and boss-only fittings
+- [x] The Elephant Clock, Falcon Ball (part) and Thirteenth Bell (boss-only fitting) (Dec 19, placeholder art and chime sound)
+- [ ] Playtest the Elephant Clock (test arena first): ball warning clear? Rings fair up close? Thirteenth chime fair?
+- [ ] Pick what the Falcon Ball crafts (a Gold watch or a gun); nothing uses it yet
+- [ ] The Musical Boat, its part and boss-only fitting
 - [x] Loose pages 9-12: set `data/codex/pages/pages_floor_3.tres` on the stage 3 chest and 2 sealed cases
 
 ## After stage 3: final boss and ending

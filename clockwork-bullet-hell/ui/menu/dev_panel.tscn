@@ -17,6 +17,8 @@
 [ext_resource type="Resource" path="res://data/watches/vitruvian_gyro.tres" id="w_vitruvian_gyro"]
 [ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="f_vane"]
 [ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="f_latch"]
+[ext_resource type="Resource" path="res://data/fittings/thirteenth_bell.tres" id="f_bell"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/elephant_clock.tscn" id="b_elephant_clock"]
 [ext_resource type="Resource" path="res://data/watches/pocket_bellows.tres" id="w_pocket_bellows"]
 [ext_resource type="Resource" path="res://data/watches/tempo_regulator.tres" id="w_tempo_regulator"]
 [ext_resource type="Resource" path="res://data/watches/gearheart.tres" id="w_gearheart"]
@@ -45,7 +47,7 @@ offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_panel")
 watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro")])
-fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch")])
+fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell")])
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0
@@ -211,6 +213,12 @@ scene = ExtResource("b_giant_crossbow")
 label_text = "The Giant Crossbow"
 boss = true
 
+[node name="TheElephantClock" parent="Bosses" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("b_elephant_clock")
+label_text = "The Elephant Clock"
+boss = true
+
 [node name="WatchLabel" type="Label" parent="."]
 layout_mode = 0
 offset_left = 330.0
@@ -248,7 +256,7 @@ offset_top = 216.0
 offset_right = 520.0
 offset_bottom = 240.0
 selected = 0
-item_count = 10
+item_count = 11
 popup/item_0/text = "No fittings"
 popup/item_0/id = 0
 popup/item_1/text = "Grasshopper Lever"
@@ -267,8 +275,10 @@ popup/item_7/text = "Feather Vane (Silver+)"
 popup/item_7/id = 7
 popup/item_8/text = "Tiller Latch (Silver+)"
 popup/item_8/id = 8
-popup/item_9/text = "All (as many as the watch holds)"
+popup/item_9/text = "Thirteenth Bell"
 popup/item_9/id = 9
+popup/item_10/text = "All (as many as the watch holds)"
+popup/item_10/id = 10
 
 [node name="GodMode" type="CheckBox" parent="."]
 layout_mode = 0

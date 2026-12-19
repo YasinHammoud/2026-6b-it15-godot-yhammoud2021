@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="11_ratchet"]
 [ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="12_diff"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/water_channel.tscn" id="c_water"]
+[ext_resource type="Resource" path="res://data/fittings/thirteenth_bell.tres" id="13_bell"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/elephant_clock.tscn" id="14_boss"]
 
 [node name="ElephantRoom" instance=ExtResource("1_base")]
 title = "THE ELEPHANT COURT"
@@ -35,6 +37,9 @@ size = Vector2(48, 304)
 position = Vector2(872, 360)
 size = Vector2(48, 304)
 
+[node name="ElephantClock" parent="Enemies" instance=ExtResource("14_boss")]
+position = Vector2(512, 240)
+
 [node name="Props" type="Node2D" parent="."]
 
 [node name="Lift" parent="Props" instance=ExtResource("3_lift")]
@@ -43,7 +48,7 @@ position = Vector2(704, 72)
 [node name="BossReward" type="Node2D" parent="Props"]
 position = Vector2(512, 468)
 script = ExtResource("4_offer")
-pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff")])
+pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff"), ExtResource("13_bell")])
 hidden_until_open = true
 
 [node name="ChoiceA" parent="Props/BossReward" instance=ExtResource("5_fitting")]

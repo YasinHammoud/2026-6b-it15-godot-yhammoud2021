@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/elephant_clock.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/bosses/elephant_clock.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/elephant_clock.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/elephant_clock_glow.png" id="4_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/elephant_clock_ball.png" id="5_ball"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/elephant_clock_cymbal.png" id="6_cymbal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/elephant_clock_mallet.png" id="7_mallet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="8_shadow"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="9_health"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="10_emitter"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="11_rot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(80, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_castle"]
+size = Vector2(44, 46)
+
+[sub_resource type="Curve2D" id="Curve2D_ball"]
+_data = {
+"points": PackedVector2Array(0, 0, -8, 0, -10, -43, 8, -2, -8, 0, -30, -38, 0, -8, 0, 5, -41, -22, 0, 0, 0, 0, -40, -4)
+}
+point_count = 4
+
+[node name="ElephantClock" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 33
+motion_mode = 1
+script = ExtResource("1_script")
+data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="CastleShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_castle")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(0, 45)
+scale = Vector2(6, 2)
+texture = ExtResource("8_shadow")
+
+[node name="Body" type="Node2D" parent="."]
+
+[node name="Glow" type="Sprite2D" parent="Body"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("4_glow")
+hframes = 4
+
+[node name="Sprite" type="Sprite2D" parent="Body"]
+texture = ExtResource("3_tex")
+hframes = 4
+
+[node name="Cymbal" type="Sprite2D" parent="Body"]
+position = Vector2(-40, 0)
+texture = ExtResource("6_cymbal")
+
+[node name="Mallet" type="Sprite2D" parent="Body"]
+material = ExtResource("11_rot")
+position = Vector2(24, -7)
+rotation = 0.5
+texture = ExtResource("7_mallet")
+
+[node name="BallPath" type="Path2D" parent="Body"]
+curve = SubResource("Curve2D_ball")
+
+[node name="Ball" type="PathFollow2D" parent="Body/BallPath"]
+rotates = false
+loop = false
+
+[node name="Sprite" type="Sprite2D" parent="Body/BallPath/Ball"]
+texture = ExtResource("5_ball")
+
+[node name="BulletEmitter" type="Node2D" parent="Body"]
+position = Vector2(-40, 0)
+script = ExtResource("10_emitter")
+
+[node name="RiderEmitter" type="Node2D" parent="Body"]
+position = Vector2(28, -10)
+script = ExtResource("10_emitter")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("9_health")

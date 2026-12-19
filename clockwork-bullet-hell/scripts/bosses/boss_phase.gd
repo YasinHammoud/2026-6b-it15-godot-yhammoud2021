@@ -19,7 +19,7 @@ extends Resource
 ## Damage when the boss runs into the player while ramming (or lands on them).
 @export var contact_damage: int = 1
 @export_group("Second attack")
-## Fired at the same time by the boss's extra emitters (the Giant Crossbow's arm tips).
+## Fired at the same time by the boss's extra emitters (the Giant Crossbow's arm tips, the Elephant Clock's rider).
 @export var extra_attack: AttackData
 @export_group("Flight")
 ## Ornithopter: seconds in the air per flight (0 = never takes off).
@@ -51,3 +51,15 @@ extends Resource
 @export var bolt_damage: int = 2
 ## Wind-up before the bolts fly: the bow stops, draws its string and glows.
 @export var bolt_telegraph: float = 1.0
+@export_group("Chime")
+## Elephant Clock: seconds it walks between two chimes.
+@export var chime_interval: float = 3.0
+## How long the ball rolls down before it strikes the cymbal (the warning).
+@export var chime_telegraph: float = 0.9
+## Rings of `attack.ring_count` bullets per chime, and the pause between them.
+@export var chime_rings: int = 2
+@export var chime_ring_gap: float = 0.5
+## Every this many chimes is the thirteenth: two rings of `thirteenth_count` at once (0 = never).
+@export var thirteenth_every: int = 0
+@export var thirteenth_count: int = 26
+@export var thirteenth_telegraph: float = 1.4

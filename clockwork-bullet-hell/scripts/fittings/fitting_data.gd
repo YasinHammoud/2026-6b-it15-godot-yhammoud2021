@@ -41,3 +41,5 @@ enum Slot {
 ## Every this many gun shots is a heavy bolt: pierces, `heavy_multiplier` damage (0 = off).
 @export var heavy_every: int = 0
 @export var heavy_multiplier: float = 3.0
+## Using the ability also fires this many gun shots in a ring round the player (Thirteenth Bell).
+@export var bell_shots: int = 0

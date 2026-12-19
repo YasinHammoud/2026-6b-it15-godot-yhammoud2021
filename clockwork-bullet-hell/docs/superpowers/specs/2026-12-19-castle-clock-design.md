@@ -30,7 +30,7 @@ Not wanted: religious imagery, genies, bazaar props, anything electric.
   Proof: the room checker has no errors; a test shows water stops the player, lets a bullet through and bends an
   enemy's path to the crossing; the stage runs in a window.
 - [x] 2. The four enemies, with spawn rules, test arena rows and codex pages.
-- [ ] 3. The Elephant Clock, its part and fitting.
+- [x] 3. The Elephant Clock, its part and fitting.
 - [ ] 4. The Musical Boat, its part and fitting.
 
 ## Watch for

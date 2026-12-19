@@ -130,9 +130,16 @@ func try_fire() -> void:
 	AudioManager.play(&"shoot", -4.0)
 
 
-func _spawn(direction: Vector2, charged: bool, heavy: bool = false) -> void:
+## `count` plain shots all round from the gun's grip: no ammo used, and their hits don't
+## wind the watch (Thirteenth Bell, so the ability can't pay for itself).
+func fire_ring(count: int) -> void:
+	for i in count:
+		_spawn(Vector2.from_angle(TAU * i / count), false, false, global_position).winds_watch = false
+
+
+func _spawn(direction: Vector2, charged: bool, heavy: bool = false, from: Vector2 = _muzzle.global_position) -> Bullet:
 	var bullet: Bullet = data.bullet_scene.instantiate()
-	bullet.setup(_muzzle.global_position, direction * data.bullet_speed, roundi(data.damage * _boost))
+	bullet.setup(from, direction * data.bullet_speed, roundi(data.damage * _boost))
 	bullet.bounces = bounces
 	bullet.pierce = data.pierce
 	bullet.homing = deg_to_rad(homing)
@@ -142,3 +149,4 @@ func _spawn(direction: Vector2, charged: bool, heavy: bool = false) -> void:
 		bullet.charge(heavy_multiplier)  # Tiller Latch: heavy bolt (pierces, big sprite)
 		bullet.scale *= 1.4
 	get_tree().current_scene.add_child(bullet)
+	return bullet
