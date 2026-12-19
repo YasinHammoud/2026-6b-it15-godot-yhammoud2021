@@ -2,13 +2,17 @@ extends Control
 ## Title screen: Play goes to the watchmaker's workshop (the hub between runs;
 ## story parts not seen yet come first),
 ## Tutorial replays the flashback, Settings opens the SettingsPanel, Collectibles opens the
-## CollectiblesPanel, Quit closes the game.
+## CollectiblesPanel, Quit closes the game. Behind it stands the tower: at night, or in the
+## morning once the ending was seen (menu_night.tscn, menu_dawn.tscn).
 
 @onready var _play: Button = $Buttons/Play
 
 
 func _ready() -> void:
 	GameState.enter_menu()
+	var won: bool = Unlocks.has_seen(&"ending")
+	$Night.visible = not won
+	$Dawn.visible = won
 	$Buttons/Play.pressed.connect(GameState.play_from_menu)
 	$Buttons/Tutorial.pressed.connect(GameState.go_to_flashback)
 	_link($Buttons/Settings, $SettingsPanel)

@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/menu/menu_sky_dawn.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/menu_clouds_dawn.png" id="clouds"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/menu_tower_dawn.png" id="tower"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/menu_hands_dawn.png" id="hands"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/menu_gear_big_dawn.png" id="gear_big"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/menu_gear_small_dawn.png" id="gear_small"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/menu_you_dawn.png" id="you"]
+
+[sub_resource type="Animation" id="clouds"]
+resource_name = "loop"
+length = 260
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Clouds:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 260),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 640, 150), Rect2(1280, 0, 640, 150)]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_clouds"]
+_data = {
+&"loop": SubResource("clouds")
+}
+
+[sub_resource type="Animation" id="gears"]
+resource_name = "loop"
+length = 2.64
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GearBig:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.44, 0.66, 0.88, 1.1, 1.32, 1.54, 1.76, 1.98, 2.2, 2.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GearSmall:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.44, 0.66, 0.88, 1.1, 1.32, 1.54, 1.76, 1.98, 2.2, 2.42),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_gears"]
+_data = {
+&"loop": SubResource("gears")
+}
+
+[sub_resource type="Animation" id="you"]
+resource_name = "loop"
+length = 3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("You:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="lib_you"]
+_data = {
+&"loop": SubResource("you")
+}
+
+[node name="MenuDawn" type="Node2D"]
+
+[node name="Sky" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("sky")
+centered = false
+
+[node name="Clouds" type="Sprite2D" parent="."]
+position = Vector2(0, 120)
+texture = ExtResource("clouds")
+centered = false
+texture_repeat = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 150)
+
+[node name="Tower" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("tower")
+centered = false
+
+[node name="Hands" type="Sprite2D" parent="."]
+position = Vector2(422, 85)
+texture = ExtResource("hands")
+centered = false
+hframes = 3
+
+[node name="GearBig" type="Sprite2D" parent="."]
+position = Vector2(396, 219)
+texture = ExtResource("gear_big")
+centered = false
+hframes = 4
+vframes = 3
+
+[node name="GearSmall" type="Sprite2D" parent="."]
+position = Vector2(399, 192)
+texture = ExtResource("gear_small")
+centered = false
+hframes = 4
+vframes = 3
+
+[node name="You" type="Sprite2D" parent="."]
+position = Vector2(314, 288)
+texture = ExtResource("you")
+centered = false
+hframes = 4
+
+[node name="CloudsAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib_clouds")
+}
+autoplay = "loop"
+
+[node name="GearsAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib_gears")
+}
+autoplay = "loop"
+
+[node name="YouAnim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("lib_you")
+}
+autoplay = "loop"

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cbisi2bltw8qw"]
 
 [ext_resource type="Script" uid="uid://dj7safc8kvml" path="res://ui/menu/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" uid="uid://ttc8mm5ssord" path="res://assets/ui/menu/menu_background.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://ui/menu/menu_night.tscn" id="2_night"]
+[ext_resource type="PackedScene" path="res://ui/menu/menu_dawn.tscn" id="2_dawn"]
 [ext_resource type="Texture2D" path="res://assets/ui/menu/title_logo.png" id="7_logo"]
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="3_settings"]
 [ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="5_collect"]
@@ -16,11 +17,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1102636327]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 360.0
-texture = ExtResource("2_bg")
+[node name="Night" parent="." instance=ExtResource("2_night")]
+
+[node name="Dawn" parent="." instance=ExtResource("2_dawn")]
+visible = false
 
 [node name="Title" type="TextureRect" parent="." unique_id=1322823705]
 layout_mode = 0
