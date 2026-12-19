@@ -70,8 +70,8 @@ func _on_watch_changed(watch: WatchData) -> void:
 
 func _update_wind(slot: WatchSlot) -> void:
 	var price: int = slot.cost()
-	_wind_gauge.value = slot.wind
-	_wind_full.visible = slot.watch != null and price == 0
+	_wind_gauge.value = slot.gauge()
+	_wind_full.visible = slot.watch != null and price == 0 and not slot.is_lent()
 	_watch_cost.visible = price > 0
 	_watch_cost.text = "-%d" % price
 

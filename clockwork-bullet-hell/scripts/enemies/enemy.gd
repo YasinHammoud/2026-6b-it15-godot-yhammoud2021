@@ -26,12 +26,18 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var player := get_tree().get_first_node_in_group("player") as Node2D
+	var player := foe()
 	var active: bool = player != null and player.visible
 	if active:
 		_brain.tick(delta * TimeWarp.enemy_scale(), player)
 	emitter.active = active and can_see_player()
 	_move_smooth(_steer(player) if active else Vector2.ZERO, delta)
+
+
+## Who it fights: the player, or the Master's Watch copy while that one is after it.
+func foe() -> Node2D:
+	var copy := CopyFighter.foe_of(self)
+	return copy if copy else get_tree().get_first_node_in_group(&"player") as Node2D
 
 
 ## True when it may shoot: it sees the player, or its data says it doesn't need to.

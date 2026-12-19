@@ -202,7 +202,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Decided Dec 18: the master wired himself into the clock; the final boss is his pin-barrel copy, the real master speaks after (GDD Story bible)
 - [ ] Decide: is the apprentice named?
 - [ ] Decide: extra floors 4-6, if any (bible picks 4, Antiquity)
-- [ ] Decide: recommended new enemies (GDD Recommendations) and the Master's Watch "loan" ability
+- [ ] Decide: recommended new enemies (GDD Recommendations)
 - [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
 - [x] 13 loose pages: in chests and sealed cases, saved, read in the codex Story tab (Dec 18); 1-8 can be found now, 9-13 wait for stage 3 and the top
 - [x] Playtest the loose pages: how often they turn up (chest `page_chance` 0.6, cases `chance` 0.4)
@@ -242,7 +242,9 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Ending, step 2: the five pictures in the game (winding with E, moving parts), music box melody, skip once seen, replay from Collectibles
 - [x] Yasin looked at the whole ending: all good, only the credits had to go (Dec 19)
 - [x] Ending pictures: all five drawn and approved by Yasin (Dec 19)
-- [ ] Master's Watch: final unlock after the ending (design its ability, must feel distinct)
+- [x] Master's Watch: you lend it to a brass copy of you that fights beside you for 8 s; unlocked by the ending (Yasin's idea, Dec 19)
+- [ ] Yasin playtests the Master's Watch (test arena, watch "Master's Watch"): strength, 8 s, 100 damage to wind
+- [ ] Master's Watch: final art pass on the copy, own sounds (uses existing ones now)
 
 ## December 2026: graphics upgrade
 - [x] Style test: player walk/idle animation from Yasin's sprite, redrawn Wind-up Soldier (velvet coat, animated), drop shadows, `Anim` support in `Enemy` and the enemy checker

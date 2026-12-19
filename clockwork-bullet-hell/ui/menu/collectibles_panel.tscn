@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://data/unlocks/mainspring_heart.tres" id="unlocks_mainspring_heart"]
 [ext_resource type="Resource" path="res://data/unlocks/vitruvian_gyro.tres" id="unlocks_vitruvian_gyro"]
 [ext_resource type="Resource" path="res://data/unlocks/castle_chime.tres" id="unlocks_castle_chime"]
+[ext_resource type="Resource" path="res://data/unlocks/masters_watch.tres" id="unlocks_masters_watch"]
 [ext_resource type="Resource" path="res://data/enemies/cog_turret.tres" id="enemies_cog_turret"]
 [ext_resource type="Resource" path="res://data/enemies/spring_hopper.tres" id="enemies_spring_hopper"]
 [ext_resource type="Resource" path="res://data/enemies/steam_mortar.tres" id="enemies_steam_mortar"]
@@ -157,6 +158,10 @@ subject = ExtResource("unlocks_vitruvian_gyro")
 [node name="CastleChime" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("unlocks_castle_chime")
+
+[node name="MastersWatch" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("unlocks_masters_watch")
 
 [node name="Enemies" type="ScrollContainer" parent="Tabs"]
 visible = false

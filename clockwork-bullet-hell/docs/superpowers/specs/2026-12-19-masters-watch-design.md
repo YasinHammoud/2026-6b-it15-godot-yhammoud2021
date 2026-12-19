@@ -1,6 +1,6 @@
 # The Master's Watch
 
-Status: waiting for Yasin's OK. "(Claude)" marks a call Claude made that Yasin has not decided.
+Status: approved by Yasin and built (Dec 19), waiting for a playtest. "(Claude)" marks a call Claude made that Yasin has not decided.
 
 ## Why
 The last unlock, earned by finishing the story. It must make you feel powerful without being overpowered, and play unlike the other seven watches. The fitting reward for beating your copy: now it works for you.
@@ -21,8 +21,8 @@ The last unlock, earned by finishing the story. It must make you feel powerful w
 
 ## Rules
 - **Target:** an enemy you are not aiming at. With only one enemy left, or a boss, it goes to the opposite side.
-- **Skill:** dodges, keeps its gun's distance and leads its shots like the duel clone, but misses sometimes. Shoots at about 70% of your fire rate (Claude).
-- **Enemies attack it** (Yasin): only the enemy it is fighting. Bosses always stay on you.
+- **Skill:** dodges, keeps its gun's distance and leads its shots like the duel clone, but misses sometimes. Shoots at 80% of your fire rate (Claude; raised from 70% after the tests, so it doesn't feel weak).
+- **Enemies attack it** (Yasin): only the enemy it is fighting. Bosses always stay on you, and so do shield bearers: they would block everything the copy shoots, so it goes for their back (Claude, found in the tests).
 - **Hits on it** don't kill it; each one costs it half a second of its time (Claude).
 - **While it has the watch** (Claude): Q does nothing, the spring does not wind, and the spring gauge in the HUD runs down as its remaining time. Your health stays visible and works as always.
 - Its shots never wind the spring.

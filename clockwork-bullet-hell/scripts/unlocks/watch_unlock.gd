@@ -15,6 +15,7 @@ enum Condition {
 	ABILITY_USES,     ## Use the watch ability `amount` times in one run.
 	NONE,             ## No challenge in the recipe.
 	CLEAN_ROOMS,      ## Clear `amount` combat rooms in a row without a hit.
+	ENDING,           ## See the ending to its last picture. A gift: never crafted.
 }
 
 ## Saved in user://save.cfg; never rename it once players have it.
@@ -37,7 +38,7 @@ enum Condition {
 
 ## Crafted at the workshop bench (tier 2 and 3) instead of unlocking by itself.
 func is_crafted() -> bool:
-	return tier >= 2
+	return tier >= 2 and condition != Condition.ENDING
 
 
 func has_challenge() -> bool:
@@ -51,6 +52,6 @@ func met_by(value: float) -> bool:
 			return value <= amount
 		Condition.ABILITY_USES, Condition.CLEAN_ROOMS:
 			return value >= amount
-		Condition.BOSS_NO_HIT:
+		Condition.BOSS_NO_HIT, Condition.ENDING:
 			return true
 	return false

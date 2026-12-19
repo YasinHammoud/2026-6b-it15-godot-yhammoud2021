@@ -4,6 +4,9 @@ extends Node2D
 ## borrowed one. The icon over its head warns before each use. Every watch does to the
 ## player what it would do to the enemies.
 
+## The Master's Watch: the clone calls nobody, it only leaves an afterimage.
+signal split
+
 const POOL: Array[WatchData] = [
 	preload("res://data/watches/pocket_bellows.tres"), preload("res://data/watches/tempo_regulator.tres"),
 	preload("res://data/watches/gearheart.tres"), preload("res://data/watches/mainspring_heart.tres"),
@@ -99,6 +102,8 @@ func _use(watch: WatchData, player: Player) -> void:
 			_drone_left = stats.drone_time
 		&"castle_chime":
 			_turn_bullets(watch.radius, player)
+		&"masters_watch":
+			split.emit()
 
 
 func _turn_bullets(radius: float, player: Player) -> void:

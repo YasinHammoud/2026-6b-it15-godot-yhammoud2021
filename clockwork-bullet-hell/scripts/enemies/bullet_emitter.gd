@@ -120,7 +120,8 @@ func _update_spiral(delta: float) -> void:
 
 
 func _aim_angle() -> float:
-	var player := get_tree().get_first_node_in_group("player") as Node2D
+	var enemy := get_parent() as Enemy
+	var player := enemy.foe() if enemy else get_tree().get_first_node_in_group(&"player") as Node2D
 	if player == null:
 		return PI / 2.0
 	var target: Vector2 = player.global_position

@@ -54,6 +54,8 @@ var _clean_streak: int = 0
 
 func _ready() -> void:
 	_load()
+	if has_seen(&"ending"):  # seen before there was a watch for it
+		note_ending()
 
 
 func is_unlocked(u: WatchUnlock) -> bool:
@@ -193,6 +195,12 @@ func mark_seen(story_part: StringName) -> void:
 	if not has_seen(story_part):
 		_seen.append(story_part)
 		save()
+
+
+## The ending was seen to its last picture: the Master's Watch is yours.
+func note_ending() -> void:
+	mark_seen(&"ending")
+	_check(WatchUnlock.Condition.ENDING, 0.0)
 
 
 ## A loose page of the master's notes, kept at once (saved with the story parts).

@@ -30,6 +30,8 @@ func _ready() -> void:
 
 
 func play(clone: CloneDuelist, player: Player, rail: DialRail, dawn: Callable) -> void:
+	if not is_inside_tree():  # called deferred; the fight was left in that moment
+		return
 	_clone = clone
 	_player = player
 	_camera = get_viewport().get_camera_2d() as FollowCamera

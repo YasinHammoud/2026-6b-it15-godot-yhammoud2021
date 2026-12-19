@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CopyStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/masters_watch/copy_stats.gd" id="1_stats"]
+[ext_resource type="Script" path="res://scripts/guns/gun_data.gd" id="2_gun"]
+[ext_resource type="Resource" path="res://data/guns/brass_pistol.tres" id="3_brass"]
+[ext_resource type="Resource" path="res://data/guns/crossbow.tres" id="4_crossbow"]
+[ext_resource type="Resource" path="res://data/guns/encore.tres" id="5_encore"]
+
+[resource]
+script = ExtResource("1_stats")
+keep_distance = Dictionary[ExtResource("2_gun"), float]({
+ExtResource("3_brass"): 130.0,
+ExtResource("4_crossbow"): 190.0,
+ExtResource("5_encore"): 90.0
+})

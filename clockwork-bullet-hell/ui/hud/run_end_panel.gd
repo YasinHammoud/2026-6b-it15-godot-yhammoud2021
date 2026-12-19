@@ -6,6 +6,9 @@ extends Control
 ## Seconds to wait so the last explosion can be seen first.
 @export var delay: float = 0.9
 
+## A watch the ending unlocked, named under the title (there is no Hud toast there).
+var _gift: String = ""
+
 @onready var _title: Label = $Box/Title
 @onready var _subtitle: Label = $Box/Subtitle
 @onready var _stats: Label = $Box/Stats
@@ -17,14 +20,20 @@ func _ready() -> void:
 	hide()
 	GameState.state_changed.connect(_on_state_changed)
 	_retry.pressed.connect(GameState.restart)
+	Unlocks.unlocked.connect(func(u: WatchUnlock) -> void: _gift = u.watch.display_name)
 	$Box/Buttons/MainMenu.pressed.connect(GameState.go_to_workshop)
 
 
 func _on_state_changed(new_state: int) -> void:
 	if new_state == GameState.State.WON:
-		_open("YOU WIN", "The great clock stopped." if GameState.ending else "The boss stops ticking.")
+		_open("YOU WIN", _ending_text() if GameState.ending else "The boss stops ticking.")
 	elif new_state == GameState.State.GAME_OVER:
 		_open("GAME OVER", "Your watch stopped.")
+
+
+func _ending_text() -> String:
+	var text: String = "The great clock stopped."
+	return text if _gift == "" else "%s\nThe %s waits on the watch rack." % [text, _gift]
 
 
 func _open(title: String, subtitle: String) -> void:

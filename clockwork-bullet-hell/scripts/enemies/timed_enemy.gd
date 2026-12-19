@@ -74,7 +74,7 @@ func _set_phase(new_phase: Phase, time: float) -> void:
 
 
 func _target() -> Node2D:
-	var player := get_tree().get_first_node_in_group("player") as Node2D
+	var player := foe()
 	return player if player != null and player.visible else null
 
 

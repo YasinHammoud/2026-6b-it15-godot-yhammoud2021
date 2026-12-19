@@ -42,6 +42,7 @@ var _frame_time: float = 0.0
 func _ready() -> void:
 	gun.stats = stats
 	watch.stats = stats
+	watch.split.connect(_leave_image.bind(stats.image_shots.y))
 	brain = CloneBrain.new(self)
 	hide()
 	process_mode = PROCESS_MODE_DISABLED
@@ -164,10 +165,14 @@ func _try_dash() -> void:
 	_dash_left = stats.dash_time
 	_iframes = maxf(_iframes, stats.dash_time + stats.dash_iframes_extra)
 	_dash_cooldown = stats.dash_time + stats.dash_cooldown
+	_leave_image(stats.image_shots.y if _borrowed else stats.image_shots.x)
+	AudioManager.play(&"dash", -5.0)
+
+
+func _leave_image(shots: int) -> void:
 	var image: CloneAfterimage = afterimage_scene.instantiate()
 	add_sibling(image)
-	image.setup(sprite, stats, stats.image_shots.y if _borrowed else stats.image_shots.x)
-	AudioManager.play(&"dash", -5.0)
+	image.setup(sprite, stats, shots)
 
 
 ## The player's sheet: row 0 idle, row 1 walk, row 2 dash (sideways, then up or down).

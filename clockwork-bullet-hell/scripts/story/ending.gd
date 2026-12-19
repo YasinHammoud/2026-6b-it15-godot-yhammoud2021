@@ -34,5 +34,5 @@ func _on_page_shown(index: int) -> void:
 
 func _on_pages_closed() -> void:
 	if not _pages.skipped and GameState.practice == null:
-		Unlocks.mark_seen(&"ending")
+		Unlocks.note_ending()
 	GameState.finish_ending()
