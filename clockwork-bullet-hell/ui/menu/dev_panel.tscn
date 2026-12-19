@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/ornithopter.tscn" id="b_ornithopter"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/giant_crossbow.tscn" id="b_giant_crossbow"]
 [ext_resource type="Resource" path="res://data/watches/vitruvian_gyro.tres" id="w_vitruvian_gyro"]
+[ext_resource type="Resource" path="res://data/watches/castle_chime.tres" id="w_castle_chime"]
 [ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="f_vane"]
 [ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="f_latch"]
 [ext_resource type="Resource" path="res://data/fittings/thirteenth_bell.tres" id="f_bell"]
@@ -46,7 +47,7 @@ anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_panel")
-watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro")])
+watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro"), ExtResource("w_castle_chime")])
 fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell")])
 
 [node name="Dim" type="ColorRect" parent="."]
@@ -235,7 +236,7 @@ offset_top = 186.0
 offset_right = 520.0
 offset_bottom = 210.0
 selected = 0
-item_count = 6
+item_count = 7
 popup/item_0/text = "Workshop pick"
 popup/item_0/id = 0
 popup/item_1/text = "Pocket Bellows"
@@ -248,6 +249,8 @@ popup/item_4/text = "Mainspring Heart"
 popup/item_4/id = 4
 popup/item_5/text = "Vitruvian Gyro"
 popup/item_5/id = 5
+popup/item_6/text = "Castle Chime"
+popup/item_6/id = 6
 
 [node name="Fitting" type="OptionButton" parent="."]
 layout_mode = 0

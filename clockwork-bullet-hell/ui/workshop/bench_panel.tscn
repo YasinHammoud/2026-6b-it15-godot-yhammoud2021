@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/unlocks/gearheart.tres" id="4_gearheart"]
 [ext_resource type="Resource" path="res://data/unlocks/mainspring_heart.tres" id="5_heart"]
 [ext_resource type="Resource" path="res://data/unlocks/vitruvian_gyro.tres" id="20_gyro"]
+[ext_resource type="Resource" path="res://data/unlocks/castle_chime.tres" id="21_chime"]
 
 [node name="BenchPanel" type="Control"]
 layout_mode = 3
@@ -80,6 +81,10 @@ unlock = ExtResource("5_heart")
 [node name="VitruvianGyro" parent="Scroll/Grid" instance=ExtResource("3_card")]
 layout_mode = 2
 unlock = ExtResource("20_gyro")
+
+[node name="CastleChime" parent="Scroll/Grid" instance=ExtResource("3_card")]
+layout_mode = 2
+unlock = ExtResource("21_chime")
 
 [node name="Back" type="Button" parent="."]
 layout_mode = 0

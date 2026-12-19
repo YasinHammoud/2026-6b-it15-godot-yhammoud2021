@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WatchData" format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="PackedScene" path="res://scenes/watches/castle_chime.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://assets/ui/watches/castle_chime.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/castle_chime/face_v2.png" id="10_face"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/castle_chime/tick_lit_v2.png" id="11_tick_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/castle_chime/tick_dim_v2.png" id="12_tick_dim"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/castle_chime/hand_hour_v2.png" id="13_hand_hour"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/castle_chime/hand_second_v2.png" id="14_hand_second"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/castle_chime/hub_v2.png" id="15_hub"]
+
+[resource]
+script = ExtResource("1_watch")
+display_name = "Castle Chime"
+description = "A chime turns nearby enemy bullets into yours"
+lore = "It strikes, and whatever was coming for you turns round."
+wind_needed = 70.0
+tick_cost = 3
+ability_scene = ExtResource("2_scene")
+icon = ExtResource("3_icon")
+face = ExtResource("10_face")
+tick_lit = ExtResource("11_tick_lit")
+tick_dim = ExtResource("12_tick_dim")
+hand_hour = ExtResource("13_hand_hour")
+hand_second = ExtResource("14_hand_second")
+hub = ExtResource("15_hub")
+radius = 140.0
+duration = 0.45
+charges = 40
+homing = 60.0

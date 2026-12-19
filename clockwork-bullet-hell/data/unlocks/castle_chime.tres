@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WatchUnlock" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/watch_unlock.gd" id="1_unlock"]
+[ext_resource type="Resource" path="res://data/watches/castle_chime.tres" id="2_watch"]
+[ext_resource type="Resource" path="res://data/parts/falcon_ball.tres" id="3_part"]
+
+[resource]
+script = ExtResource("1_unlock")
+id = &"castle_chime"
+watch = ExtResource("2_watch")
+tier = 3
+condition = 5
+amount = 4.0
+needs_folio = true
+part = ExtResource("3_part")
+cog_cost = 100
+hint = "Four chambers in a row, and not one mark on you."

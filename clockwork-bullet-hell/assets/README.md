@@ -144,6 +144,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Violet gear burst on the player when Gearheart is used. |
 | `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Blue spiral burst; grows and fades when Mainspring Heart fires its ring. |
 | `watches/gyro_drone.png` | 32x16 (2 frames of 16x16, hframes 2) | centre | `scenes/watches/vitruvian_gyro.tscn` | Claude, Dec 17: tiny gold ornithopter companion drone from above, nose up; frame 0 wings spread, frame 1 wings raised. Small player-blue glint on the hub. |
+| `watches/castle_chime_wave.png` | 160x160 | centre | `scenes/watches/castle_chime.tscn` (Wave) | Claude, Dec 19: gold and ivory chime ring with two dashed inner rings; scaled so its edge is the reach of the chime, fades at the end. |
 | `bosses/mainspring.png` | 64x64 | centre | `scenes/bosses/mainspring.tscn` (Body) | Brass barrel with ratchet teeth around a coiled steel mainspring and an arbor 'eye'. Spins, faster in later phases (the saw teeth show the direction). Hitbox is a 26 px radius circle. |
 | `bosses/davinci_tank_hull.png` | 56x56 | centre | `scenes/bosses/davinci_tank.tscn` (Body) | Da Vinci's round war machine seen from above: plank cone, brass band, iron-plated rim, lookout cupola. Drawn over the cannons. Does not rotate. Hitbox is a 28 px radius circle. |
 | `bosses/davinci_tank_cannons.png` | 88x88 | centre | `scenes/bosses/davinci_tank.tscn` (Turret/Cannons) | Ring of 8 iron cannons with brass muzzles pointing outward (first one to the right). The turret turns; volleys leave from the muzzles at 40 px. |
@@ -218,7 +219,7 @@ under "Wristwatch art".
 | `hand_second.png` | 2x20 | bottom centre | Decorative ticking hand. Draw it pointing **up**. Any size works, like the hour hand. |
 | `hub.png` | 5x5 | centre | Cap over the centre of the hands. |
 
-**Dec 18 (Claude):** every watch now uses its own `face_v2.png`, `tick_lit_v2.png`, `tick_dim_v2.png`, `hand_hour_v2.png`, `hand_second_v2.png` and `hub_v2.png` in its folder (`pocket_bellows/`, `tempo_regulator/`, `gearheart/`, `mainspring_heart/`, `vitruvian_gyro/`), linked in its `.tres`. Pocket Bellows: brass case between leather bellows folds; Tempo Regulator: wooden metronome body, brass plinth, pendulum weight on top; Gearheart: silver gear-tooth case, dark open dial with gears; Mainspring Heart: gold heart case, velvet dial with a coiled spring; Vitruvian Gyro: canvas batwings and a rotor, parchment dial. The old placeholder copies without `_v2` are kept.
+**Dec 18 (Claude):** every watch now uses its own `face_v2.png`, `tick_lit_v2.png`, `tick_dim_v2.png`, `hand_hour_v2.png`, `hand_second_v2.png` and `hub_v2.png` in its folder (`pocket_bellows/`, `tempo_regulator/`, `gearheart/`, `mainspring_heart/`, `vitruvian_gyro/`), linked in its `.tres`. Pocket Bellows: brass case between leather bellows folds; Tempo Regulator: wooden metronome body, brass plinth, pendulum weight on top; Gearheart: silver gear-tooth case, dark open dial with gears; Mainspring Heart: gold heart case, velvet dial with a coiled spring; Vitruvian Gyro: canvas batwings and a rotor, parchment dial; Castle Chime (`castle_chime/`, Dec 19): gold case with a teal and gold tile ring, battlements and a falcon on top, serpents at the sides, ivory dial with cymbal rings, teal ticks. The old placeholder copies without `_v2` are kept.
 
 The outer end of each tick sits 22 px from the dial centre. If your dial is a different size,
 move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
@@ -232,6 +233,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `gearheart_v2.png` | 16x16 | top-left | Same (gear with a velvet heart). |
 | `mainspring_heart_v2.png` | 16x16 | top-left | Same (coiled spring in a velvet heart). |
 | `vitruvian_gyro.png` | 16x16 | top-left | `data/watches/vitruvian_gyro.tres`. Claude, Dec 17: gold (tier 3) pocket watch with an ivory dial and a tiny rotor on top. |
+| `castle_chime.png` | 16x16 | top-left | `data/watches/castle_chime.tres`. Claude, Dec 19: gold (tier 3) pocket watch with a teal castle wall and a falcon on top. |
 
 ## Watch spring and boss parts (`assets/ui/`)
 

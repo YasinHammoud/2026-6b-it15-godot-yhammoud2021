@@ -8,5 +8,5 @@ script = ExtResource("1_part")
 id = &"falcon_ball"
 display_name = "Falcon Ball"
 lore = "Falls every hour. Someone always put it back."
-description = "Solid brass, worn smooth. Nothing at the bench needs it yet."
+description = "Solid brass, worn smooth. Let it fall on the right watch and it still rings."
 icon = ExtResource("2_icon")

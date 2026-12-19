@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/unlocks/gearheart.tres" id="unlocks_gearheart"]
 [ext_resource type="Resource" path="res://data/unlocks/mainspring_heart.tres" id="unlocks_mainspring_heart"]
 [ext_resource type="Resource" path="res://data/unlocks/vitruvian_gyro.tres" id="unlocks_vitruvian_gyro"]
+[ext_resource type="Resource" path="res://data/unlocks/castle_chime.tres" id="unlocks_castle_chime"]
 [ext_resource type="Resource" path="res://data/enemies/cog_turret.tres" id="enemies_cog_turret"]
 [ext_resource type="Resource" path="res://data/enemies/spring_hopper.tres" id="enemies_spring_hopper"]
 [ext_resource type="Resource" path="res://data/enemies/steam_mortar.tres" id="enemies_steam_mortar"]
@@ -54,6 +55,7 @@
 [ext_resource type="Resource" path="res://data/codex/folio_gearheart.tres" id="codex_folio_gearheart"]
 [ext_resource type="Resource" path="res://data/codex/folio_mainspring_heart.tres" id="codex_folio_mainspring_heart"]
 [ext_resource type="Resource" path="res://data/codex/folio_vitruvian_gyro.tres" id="codex_folio_vitruvian_gyro"]
+[ext_resource type="Resource" path="res://data/codex/folio_castle_chime.tres" id="codex_folio_castle_chime"]
 
 [ext_resource type="Resource" path="res://data/codex/pages/page_01.tres" id="codex_page_01"]
 [ext_resource type="Resource" path="res://data/codex/pages/page_02.tres" id="codex_page_02"]
@@ -144,6 +146,10 @@ subject = ExtResource("unlocks_mainspring_heart")
 [node name="VitruvianGyro" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("unlocks_vitruvian_gyro")
+
+[node name="CastleChime" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("unlocks_castle_chime")
 
 [node name="Enemies" type="ScrollContainer" parent="Tabs"]
 visible = false
@@ -389,6 +395,10 @@ subject = ExtResource("codex_folio_mainspring_heart")
 [node name="FolioVitruvianGyro" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("codex_folio_vitruvian_gyro")
+
+[node name="FolioCastleChime" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_folio_castle_chime")
 
 [node name="Page01" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
