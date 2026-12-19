@@ -15,6 +15,9 @@
 script = ExtResource("1_stage")
 display_name = "The Top"
 boss_cleared_text = "The barrel is silent.\nBehind the dial, someone is still breathing."
+music = &"top_ticking"
+boss_jingle = false
+clear_drop_chance = 0.0
 drop_table = ExtResource("90_drops")
 cog_scene = ExtResource("92_cog")
 

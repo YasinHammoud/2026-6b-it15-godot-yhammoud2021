@@ -124,7 +124,9 @@ func show_boss(boss: Boss) -> void:
 	_boss_name.text = boss.data.display_name
 	_boss_hp.max_value = boss.health.max_hp
 	_boss_hp.value = boss.health.hp
-	boss.health.changed.connect(func(hp: int, _max_hp: int) -> void: _boss_hp.value = hp)
+	boss.health.changed.connect(func(hp: int, _max_hp: int) -> void:
+		_boss_hp.value = hp
+		_boss_bar.visible = hp > 0)
 	boss.died.connect(func(_b: Node) -> void: _boss_bar.hide())
 	_boss_bar.show()
 	if boss.has_signal(&"spoke"):

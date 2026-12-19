@@ -90,6 +90,16 @@ func is_dodging() -> bool:
 	return _dash_iframes_left > 0.0
 
 
+## Stands still, unhurt and fully visible, while a scene plays (`on` false: you play again).
+func hold(on: bool) -> void:
+	if on:
+		_hurt_flash = 0.0
+		_body.modulate = Color.WHITE
+		velocity = Vector2.ZERO
+		_anim.play(&"idle")
+	process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+
+
 ## Called by enemy bullets. Returns false if the hit was ignored.
 func take_hit(amount: int) -> bool:
 	var landed: bool = health.take_damage(amount)

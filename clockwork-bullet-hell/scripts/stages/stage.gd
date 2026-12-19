@@ -35,6 +35,10 @@ signal room_entered(cell: Vector2i)
 @export_file("*.tscn") var next_stage: String = ""
 ## Shown when the boss is beaten; empty = the line about the gear stair.
 @export_multiline var boss_cleared_text: String = ""
+## Track in assets/audio/music/ while nothing else asks for one (empty = silence).
+@export var music: StringName = &"theme"
+## False: no jingle when the boss room clears (the final boss ends quietly).
+@export var boss_jingle: bool = true
 
 var _drop_rng := RandomNumberGenerator.new()
 
@@ -56,6 +60,7 @@ var _room_time: float = 0.0
 func _ready() -> void:
 	_drop_rng.randomize()
 	TimeWarp.reset()  # a restart never inherits a running slow-time
+	AudioManager.base_track = music
 	var rng := make_rng()
 	_floor = build_floor(rng)
 	for c in _floor:
@@ -202,7 +207,8 @@ func _on_room_exited(side: int) -> void:
 
 func _on_room_cleared() -> void:
 	_clear_bullets()
-	AudioManager.play(&"room_clear")
+	if boss_jingle or room.get_parent() != $Rooms/BossRooms:
+		AudioManager.play(&"room_clear")
 	_call_cogs.call_deferred()  # deferred: the last kill's cogs join the room a frame later
 	_player.health.heal(clear_refill_ticks)
 	GameState.rooms_cleared += 1

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/mechanism/brass_pin.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/brass_pin.png" id="2_tex"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
+
+[node name="BrassPin" type="Sprite2D"]
+z_index = -2
+material = ExtResource("91_rot")
+texture = ExtResource("2_tex")
+script = ExtResource("1_script")

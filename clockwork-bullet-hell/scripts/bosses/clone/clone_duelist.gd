@@ -11,6 +11,9 @@ const BORROW_PAUSE: float = 0.8
 
 @export var stats: CloneStats
 @export var afterimage_scene: PackedScene
+## Its poses after the last hit, one row (DuelEnd picks the frames).
+@export var end_sheet: Texture2D
+@export var end_frames: int = 11
 
 ## Called with the damage of every hit; returns whether it landed.
 var on_hit: Callable
@@ -31,6 +34,9 @@ var _frame_time: float = 0.0
 @onready var gun: CloneGun = $Gun
 @onready var watch: CloneWatch = $Watch
 @onready var sprite: Sprite2D = $Body
+@onready var gear_spot: GearSpot = $GearSpot
+## Stands in for the player while they take the gear.
+@onready var taker: Sprite2D = $Taker
 
 
 func _ready() -> void:
@@ -74,6 +80,32 @@ func fight() -> void:
 	_hold = 0.4
 	process_mode = PROCESS_MODE_INHERIT
 	add_to_group(&"enemies")
+
+
+## Beaten: it stops where it is, in its first broken pose.
+func break_down(player: Player) -> void:
+	_fighting = false
+	process_mode = PROCESS_MODE_DISABLED
+	remove_from_group(&"enemies")
+	watch.hide()
+	sprite.texture = end_sheet
+	sprite.hframes = end_frames
+	sprite.vframes = 1
+	sprite.frame = 0
+	sprite.flip_h = player.global_position.x > global_position.x
+
+
+func facing() -> Vector2:
+	return Vector2.RIGHT if sprite.flip_h else Vector2.LEFT
+
+
+func drop_gun() -> void:
+	var tween := gun.create_tween().set_parallel()
+	gun.process_mode = PROCESS_MODE_PAUSABLE  # the rest of it stands still
+	tween.tween_property(gun, ^"position", gun.position + facing() * 12.0 + Vector2(0, 11), 0.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(gun, ^"rotation", 0.15 if gun.scale.y > 0.0 else PI - 0.15, 0.3)
+	AudioManager.play(&"gun_drop")
+
 
 ## Half of its health is gone: a second watch, after a short untouchable moment.
 func borrow_watch() -> void:

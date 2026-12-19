@@ -35,7 +35,7 @@ func play(barrel: Sprite2D, mask: Sprite2D, eyes: Sprite2D, clone: CloneDuelist,
 	_clone = clone
 	_barrel = barrel
 	_mask = mask
-	_player.process_mode = Node.PROCESS_MODE_DISABLED
+	_player.hold(true)
 	_camera = get_viewport().get_camera_2d() as FollowCamera
 	if _camera:
 		_camera.focus = barrel
@@ -89,7 +89,7 @@ func _end() -> void:
 	hide()
 	if _camera:
 		_camera.focus = null
-	_player.process_mode = Node.PROCESS_MODE_INHERIT
+	_player.hold(false)
 	_clone.fight()
 	finished.emit()
 

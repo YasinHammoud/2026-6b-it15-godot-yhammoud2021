@@ -6,6 +6,10 @@
 [ext_resource type="PackedScene" path="res://scenes/pickups/sealed_case.tscn" id="lp_case"]
 [ext_resource type="Resource" path="res://data/codex/pages/pages_top.tres" id="lp_pages"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/props/left_lantern.png" id="t_lantern"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/left_satchel.png" id="t_satchel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/left_boot.png" id="t_boot"]
+
 [node name="TopStartRoom" instance=ExtResource("1_room")]
 
 [node name="Walls" parent="."]
@@ -20,3 +24,15 @@ position = Vector2(272, 224)
 position = Vector2(560, 232)
 pages = ExtResource("lp_pages")
 chance = 1.0
+
+[node name="Lantern" type="Sprite2D" parent="Props"]
+position = Vector2(336, 344)
+texture = ExtResource("t_lantern")
+
+[node name="Satchel" type="Sprite2D" parent="Props"]
+position = Vector2(520, 148)
+texture = ExtResource("t_satchel")
+
+[node name="Boot" type="Sprite2D" parent="Props"]
+position = Vector2(438, 92)
+texture = ExtResource("t_boot")

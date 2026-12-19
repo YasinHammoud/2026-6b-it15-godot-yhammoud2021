@@ -13,6 +13,9 @@ signal spoke(line: String)
 const FIRST_LINE_DELAY: float = 2.2
 const SPEAK_TIME: float = 2.2
 const TURN_FRAMES: int = 4
+## How dark it is round the dial in each phase.
+const SHADE: Array[float] = [0.0, 0.55, 1.0]
+const LOW_MUSIC: StringName = &"duel_low"
 
 ## Phase it starts in (0 = the first). Only the test arena's duel starts later.
 @export var start_phase: int = 0
@@ -25,6 +28,7 @@ var _speak_left: float = 0.0
 var _line_wait: float = 0.0
 var _duel: bool = false
 var _music_on: bool = false
+var _nearly_beaten: bool = false
 
 @onready var _barrel: Sprite2D = $Body
 @onready var _mask: Sprite2D = $Body/Mask
@@ -32,6 +36,10 @@ var _music_on: bool = false
 @onready var _hands: ClockHands = $Dial/Hands
 @onready var _rail: DialRail = $Dial/Rail
 @onready var _entrance: DuelEntrance = $Entrance
+@onready var _end: DuelEnd = $DuelEnd
+## Darkness over the room (not over the fighters and bullets), and the warm light afterwards.
+@onready var _shade: Sprite2D = $Shade
+@onready var _dawn: Sprite2D = $Dawn
 @onready var _ghost: PathGhost = $Ghost
 @onready var _rest: MechanismRest = $Rest
 ## Blocks walking only (the water layer) until the duel, then bullets too.
@@ -47,6 +55,7 @@ func _ready() -> void:
 	health.changed.connect(_on_hurt)
 	_clone.on_hit = hurt_by_clone
 	_entrance.clone_out.connect(_on_clone_out)
+	_end.gear_taken.connect(_on_gear_taken)
 	if start_phase > 0:
 		health.set_hp(_phase_hp(start_phase))
 
@@ -123,6 +132,7 @@ func _on_phase_changed(index: int) -> void:
 	_wait = FIRST_LINE_DELAY + SPEAK_TIME * 0.5 if index == 0 else data.phase_change_pause
 	_line_wait = FIRST_LINE_DELAY if index == 0 else 0.01
 	_mask.frame = 0 if index == 0 else 2
+	create_tween().tween_property(_shade, ^"modulate:a", SHADE[index], 1.5)
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if index > 0:
 		_clear_bullets()
@@ -182,6 +192,9 @@ func _on_clone_out() -> void:
 func _on_hurt(hp: int, _max_hp: int) -> void:
 	if _duel and hp > 0 and hp <= _phase_hp(phase_index) / 2:
 		_clone.borrow_watch()
+	if _duel and hp > 0 and hp <= _phase_hp(phase_index) / 4 and not _nearly_beaten:
+		_nearly_beaten = true  # only the heartbeat and the music box are left
+		AudioManager.play_music(LOW_MUSIC, 0.9, true)
 
 
 func _clear_bullets() -> void:
@@ -195,18 +208,26 @@ func _exit_tree() -> void:
 		AudioManager.play_music()
 
 
-## The dial and the silent barrel stay in the room, and the rail opens.
+## The copy is beaten, but it only counts once the player took the gear (DuelEnd). Called
+## out of a physics callback, so the scene starts after it.
 func _on_died() -> void:
-	_clear_bullets()
-	_rail.lower()
-	AudioManager.stop_music(2.5)
-	Fx.spawn(self, Fx.DEATH_PUFF, _clone.global_position)
-	_clone.hide()
-	_leave_remains.call_deferred()
-	super._on_died()
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player and player.health.is_alive():
+		_end.play.call_deferred(_clone, player, _rail, _bring_dawn)
 
 
-func _leave_remains() -> void:
-	for part: Node2D in [_dial, _solid, _barrel]:
+func _bring_dawn() -> void:
+	var tween := create_tween().set_parallel()
+	tween.tween_property(_shade, ^"modulate:a", 0.0, 2.5)
+	tween.tween_property(_dawn, ^"modulate:a", 1.0, 3.5)
+
+
+## The dial, the silent barrel, the kneeling copy and the light stay in the room.
+func _on_gear_taken() -> void:
+	var room: Node = get_parent().get_parent()
+	for part: Node2D in [_dial, _shade, _dawn, _solid, _barrel, _clone]:
 		part.owner = null
-		part.reparent(get_parent().get_parent())
+		part.reparent(room)
+	room.move_child(_clone, -1)
+	died.emit(self)
+	queue_free()

@@ -17,6 +17,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/watches/castle_chime_wave.png" id="w5"]
 [ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/clone_end.png" id="14_end"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/player_take_gear.png" id="15_take"]
+[ext_resource type="Script" path="res://scripts/bosses/clone/gear_spot.gd" id="16_spot"]
+
+[sub_resource type="CircleShape2D" id="Circle_gear"]
+radius = 26.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_clone"]
 radius = 7.0
 
@@ -27,6 +34,7 @@ motion_mode = 1
 script = ExtResource("1_script")
 stats = ExtResource("3_stats")
 afterimage_scene = ExtResource("4_image")
+end_sheet = ExtResource("14_end")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_clone")
@@ -78,3 +86,19 @@ texture = ExtResource("11_icon")
 visible = false
 texture = ExtResource("12_drone")
 hframes = 2
+
+[node name="GearSpot" type="Area2D" parent="."]
+process_mode = 1
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+script = ExtResource("16_spot")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GearSpot"]
+shape = SubResource("Circle_gear")
+
+[node name="Taker" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("15_take")
+hframes = 5

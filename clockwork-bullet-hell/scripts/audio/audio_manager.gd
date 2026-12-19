@@ -22,6 +22,8 @@ var _streams: Dictionary = {}
 var _last_played: Dictionary = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
+## What plays when nothing asks for a track of its own; a Stage sets it (empty = silence).
+var base_track: StringName = THEME
 ## The track that plays now, and the one fading out under it.
 var _music: AudioStreamPlayer
 var _old_music: AudioStreamPlayer
@@ -69,18 +71,23 @@ func play(sound: StringName, volume_db: float = 0.0) -> void:
 	voice.play()
 
 
-## Loops `track`, while the one before fades out in `fade` seconds.
-func play_music(track: StringName = THEME, fade: float = 0.8) -> void:
+## Loops `track`, while the one before fades out in `fade` seconds. `in_step` starts it where
+## the old one is now (two versions of the same piece).
+func play_music(track: StringName = base_track, fade: float = 0.8, in_step: bool = false) -> void:
+	if track == &"":
+		stop_music(fade)
+		return
 	if not is_inside_tree() or (track == _track and _music.playing):
 		return
 	var stream: AudioStream = _load(MUSIC_DIR + track)
 	if stream == null:
 		return
+	var from: float = _music.get_playback_position() if in_step and _music.playing else 0.0
 	stop_music(fade)
 	_track = track
 	_music.stream = stream
 	_music.volume_db = 0.0
-	_music.play()
+	_music.play(from)
 
 
 func stop_music(fade: float = 0.8) -> void:
@@ -125,7 +132,10 @@ func _on_state_changed(new_state: int) -> void:
 	var resumed: bool = _was_paused and new_state == GameState.State.PLAYING
 	_was_paused = new_state == GameState.State.PAUSED
 	match new_state:
-		GameState.State.PLAYING, GameState.State.MENU:
+		GameState.State.MENU:
+			base_track = THEME
+			play_music()
+		GameState.State.PLAYING:
 			if not resumed:  # a boss's own track goes on after a pause
 				play_music()
 		GameState.State.WON:
