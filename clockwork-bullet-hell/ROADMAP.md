@@ -229,6 +229,9 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Loose pages 9-12: set `data/codex/pages/pages_floor_3.tres` on the stage 3 chest and 2 sealed cases
 
 ## After stage 3: final boss and ending
+- [x] Final boss idea (Yasin, Dec 19): fought on a giant dial; the pin barrel records you and plays you back as a clone with your gun and watch; the last phase is a duel against the clone (on top: afterimage and a borrowed second watch, no rewind, no hour strikes)
+- [x] Rough clone duel in the test arena ("CLONE DUEL (test)", first row of the enemy list)
+- [ ] Yasin plays the rough duel: hard and fun enough? If not: two clones at once instead. Then the design doc for the whole boss
 - [ ] Final boss: the Master Mechanism (pin-barrel copy), 3 phases; the real master needs a second, plainer voice/text style for the ending
 - [ ] Loose page 13 at the top, before the fight (`pages_top.tres`)
 - [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch

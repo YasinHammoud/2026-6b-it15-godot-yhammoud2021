@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/clone/clone_duelist.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/bosses/clone_duelist.tres" id="2_data"]
+[ext_resource type="Resource" path="res://data/bosses/clone_stats.tres" id="3_stats"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/clone_afterimage.tscn" id="4_image"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/player_sheet_v2.png" id="5_tex"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="6_health"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="7_emitter"]
+[ext_resource type="Script" path="res://scripts/bosses/clone/clone_gun.gd" id="8_gun"]
+[ext_resource type="Script" path="res://scripts/bosses/clone/clone_watch.gd" id="9_watch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/guns/brass_wheellock.png" id="10_gun"]
+[ext_resource type="Texture2D" path="res://assets/ui/watches/pocket_bellows.png" id="11_icon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/gyro_drone.png" id="12_drone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="13_shadow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/pocket_bellows_blast.png" id="w1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/tempo_regulator_pulse.png" id="w2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/gearheart_burst.png" id="w3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/mainspring_heart_burst.png" id="w4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/castle_chime_wave.png" id="w5"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_clone"]
+radius = 7.0
+
+[node name="CloneDuelist" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 33
+motion_mode = 1
+script = ExtResource("1_script")
+data = ExtResource("2_data")
+stats = ExtResource("3_stats")
+afterimage_scene = ExtResource("4_image")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_clone")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(0, 12)
+texture = ExtResource("13_shadow")
+
+[node name="Body" type="Sprite2D" parent="."]
+self_modulate = Color(1, 0.62, 0.35, 1)
+texture = ExtResource("5_tex")
+hframes = 6
+vframes = 3
+
+[node name="Gun" type="Node2D" parent="."]
+position = Vector2(0, 3)
+script = ExtResource("8_gun")
+
+[node name="Sprite" type="Sprite2D" parent="Gun"]
+material = ExtResource("91_rot")
+texture = ExtResource("10_gun")
+centered = false
+offset = Vector2(3, -4)
+
+[node name="Muzzle" type="Marker2D" parent="Gun"]
+position = Vector2(27, 0)
+
+[node name="Watch" type="Node2D" parent="."]
+z_index = 5
+script = ExtResource("9_watch")
+wave_textures = Dictionary[StringName, Texture2D]({
+&"pocket_bellows": ExtResource("w1"),
+&"tempo_regulator": ExtResource("w2"),
+&"gearheart": ExtResource("w3"),
+&"mainspring_heart": ExtResource("w4"),
+&"castle_chime": ExtResource("w5")
+})
+
+[node name="Wave" type="Sprite2D" parent="Watch"]
+scale = Vector2(0, 0)
+texture = ExtResource("w1")
+
+[node name="Icon" type="Sprite2D" parent="Watch"]
+visible = false
+position = Vector2(0, -26)
+texture = ExtResource("11_icon")
+
+[node name="Drone" type="Sprite2D" parent="Watch"]
+visible = false
+texture = ExtResource("12_drone")
+hframes = 2
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("6_health")
+
+[node name="BulletEmitter" type="Node2D" parent="."]
+script = ExtResource("7_emitter")

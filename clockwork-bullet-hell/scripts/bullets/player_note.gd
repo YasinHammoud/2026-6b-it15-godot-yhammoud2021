@@ -36,6 +36,10 @@ func _physics_process(delta: float) -> void:
 			_hang()
 
 
+func is_hanging() -> bool:
+	return _hanging
+
+
 ## The encore: off to `target` at `speed`, whether it hangs already or not.
 func release(target: Vector2, speed: float) -> void:
 	remove_from_group(GROUP)
