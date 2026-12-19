@@ -32,7 +32,12 @@ var _busy: bool = true
 func _ready() -> void:
 	_warm.self_modulate.a = 0.0
 	_text.modulate.a = 0.0
-	_prompt.text = "Hold [%s] to wind the watch" % Settings.event_label(Settings.primary_event(&"interact"))
+	_update_keys()
+	Pad.changed.connect(_update_keys)
+
+
+func _update_keys() -> void:
+	_prompt.text = Settings.fill_keys("Hold {interact} to wind the watch")
 
 
 ## StoryPages stays on this page until it is done.

@@ -67,6 +67,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return  # the menu has its own buttons
 	if event.is_action_pressed("pause"):
 		toggle_pause()
+	elif state == State.PAUSED and Pad.is_pad(event):
+		# One slip of the thumb must not end a run: the pause menu's buttons do that.
+		if event.is_action_pressed(&"ui_cancel"):
+			toggle_pause()
 	elif event.is_action_pressed("restart") and state != State.PLAYING:  # R also reloads in play
 		restart()
 	elif event.is_action_pressed("menu") and state != State.PLAYING:

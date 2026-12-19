@@ -122,7 +122,7 @@ func _physics_process(delta: float) -> void:
 			_try_dash()
 	move_and_slide()
 	var target: Node2D = brain.target
-	gun.aim_at(target.global_position if target else _player.get_global_mouse_position())
+	gun.aim_at(target.global_position if target else _player.aim.point())
 	gun.tick(delta, target, target != null and brain.sees_target and _dash_left <= 0.0)
 	_animate(delta)
 

@@ -22,6 +22,11 @@ func _ready() -> void:
 	_retry.pressed.connect(GameState.restart)
 	Unlocks.unlocked.connect(func(u: WatchUnlock) -> void: _gift = u.watch.display_name)
 	$Box/Buttons/MainMenu.pressed.connect(GameState.go_to_workshop)
+	Pad.changed.connect(_update_keys)
+
+
+func _update_keys() -> void:
+	_retry.text = Settings.fill_keys("Retry  {restart}")
 
 
 func _on_state_changed(new_state: int) -> void:
@@ -46,6 +51,6 @@ func _open(title: String, subtitle: String) -> void:
 	_stats.text = "Score  %d\nRooms cleared  %d / %d\nTime  %d:%02d\nCogs banked  %d" % [
 		GameState.score, GameState.rooms_cleared, GameState.rooms_total, seconds / 60, seconds % 60, Unlocks.last_banked]
 	# R (restart) works from the moment the run ends; the button names the key.
-	_retry.text = "Retry  [%s]" % Settings.event_label(Settings.primary_event(&"restart"))
+	_update_keys()
 	show()
 	_retry.grab_focus()

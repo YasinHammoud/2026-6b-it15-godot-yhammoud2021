@@ -10,6 +10,9 @@ extends Room
 @onready var _player: Player = $Player
 @onready var _panels: Array[Control] = [$UI/BenchPanel, $UI/RackPanel, $UI/CodexPanel, $UI/NotePanel]
 @onready var _drawer: Label = $UI/Drawer
+@onready var _hint: Label = $UI/Hint
+## The hint as written in the scene, with {pause} for the key.
+@onready var _hint_text: String = _hint.text
 
 
 func _ready() -> void:
@@ -25,6 +28,8 @@ func _ready() -> void:
 		panel.closed.connect(_update_drawer)
 	Unlocks.banked_changed.connect(func(_c: int) -> void: _update_drawer())
 	_update_drawer()
+	_update_hint()
+	Pad.changed.connect(_update_hint)
 	if GameState.note_pending:  # straight from the intro
 		GameState.note_pending = false
 		$UI/NotePanel.open()
@@ -33,18 +38,23 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	# The player stands still while a panel is open (its keys move the focus).
 	_player.process_mode = Node.PROCESS_MODE_DISABLED if _panel_open() else Node.PROCESS_MODE_INHERIT
-	$UI/Hint.visible = not _panel_open()
+	_hint.visible = not _panel_open()
 	_drawer.visible = not _panel_open()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _panel_open() and (event.is_action_pressed(&"pause") or event.is_action_pressed(&"ui_cancel")):
+	var cancel: bool = event.is_action_pressed(&"ui_cancel") and not Pad.is_pad(event)
+	if not _panel_open() and (event.is_action_pressed(&"pause") or cancel):
 		get_viewport().set_input_as_handled()
 		GameState.go_to_menu()
 
 
 func _panel_open() -> bool:
 	return _panels.any(func(p: Control) -> bool: return p.visible)
+
+
+func _update_hint() -> void:
+	_hint.text = Settings.fill_keys(_hint_text)
 
 
 func _update_drawer() -> void:

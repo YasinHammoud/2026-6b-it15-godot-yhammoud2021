@@ -26,8 +26,13 @@ var _was_busy: bool = false
 @onready var _hint: Label = $Hint
 
 
+func _ready() -> void:
+	Pad.changed.connect(_update_hint)
+
+
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree():
+	# A trigger sends an event for every bit it moves: it would turn several pages.
+	if not is_visible_in_tree() or event is InputEventJoypadMotion:
 		return
 	if event.is_action_pressed(&"menu") or (event.is_action_pressed(&"pause") and not pausable):
 		if not can_skip:
@@ -68,9 +73,9 @@ func _update_hint() -> void:
 	_was_busy = _is_busy()
 	var keys: PackedStringArray = []
 	if not _was_busy:
-		keys.append("[%s] Next" % Settings.event_label(Settings.primary_event(&"interact")))
+		keys.append(Settings.fill_keys("{interact} Next"))
 	if can_skip:
-		keys.append("[%s] Skip" % Settings.event_label(Settings.primary_event(&"menu")))
+		keys.append(Settings.fill_keys("{menu} Skip"))
 	_hint.text = "   ".join(keys)
 
 

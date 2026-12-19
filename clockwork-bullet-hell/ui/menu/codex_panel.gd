@@ -47,6 +47,9 @@ func close() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if visible and Pad.switch_tab(event, _tabs):
+		get_viewport().set_input_as_handled()
+		return
 	if visible and (event.is_action_pressed(&"pause") or event.is_action_pressed(&"ui_cancel")):
 		get_viewport().set_input_as_handled()
 		close()

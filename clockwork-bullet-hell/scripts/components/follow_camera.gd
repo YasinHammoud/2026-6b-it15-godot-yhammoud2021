@@ -1,6 +1,6 @@
 class_name FollowCamera
 extends ShakeCamera
-## Follows `target` with smoothing and leans toward the mouse, like a twin-stick
+## Follows `target` with smoothing and leans toward the mouse (or along the right stick), like a twin-stick
 ## shooter camera. The Stage calls `set_room()` so it never shows past the walls.
 
 @export var target: Node2D
@@ -40,6 +40,5 @@ func _goal() -> Vector2:
 		return focus.global_position
 	if target == null:
 		return global_position
-	var view: Vector2 = get_viewport_rect().size
-	var lead: Vector2 = (get_viewport().get_mouse_position() - view / 2.0) * lead_strength
+	var lead: Vector2 = Pad.look_offset() * lead_strength
 	return target.global_position + lead.limit_length(max_lead)

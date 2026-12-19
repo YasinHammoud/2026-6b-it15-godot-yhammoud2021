@@ -18,9 +18,4 @@ enum Goal { MOVE, SHOOT, DODGE, RELOAD, WIND, USE_WATCH, INTERACT }
 
 
 func prompt_text() -> String:
-	var text := prompt
-	for action in InputMap.get_actions():
-		var token := "{%s}" % action
-		if text.contains(token):
-			text = text.replace(token, "[%s]" % Settings.event_label(Settings.primary_event(action)))
-	return text
+	return Settings.fill_keys(prompt)

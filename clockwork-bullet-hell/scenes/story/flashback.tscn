@@ -78,14 +78,14 @@ script = ExtResource("9_camera")
 script = ExtResource("10_step")
 goal = 0
 amount = 160.0
-prompt = "{move_up}{move_left}{move_down}{move_right}  Walk around the workshop"
+prompt = "{move}  Walk around the workshop"
 
 [node name="Shoot" type="Node" parent="Steps"]
 script = ExtResource("10_step")
 goal = 1
 amount = 5.0
 show_count = true
-prompt = "{shoot}  Shoot the practice automata, aim with the mouse"
+prompt = "{shoot}  Shoot the practice automata, aim with {aim}"
 master_line = "Aim with your eyes, not your hands."
 
 [node name="Dodge" type="Node" parent="Steps"]

@@ -30,6 +30,7 @@ func _ready() -> void:
 	$Menu/Settings.pressed.connect(settings_requested.emit)
 	$Menu/MainMenu.pressed.connect(GameState.go_to_menu)
 	Settings.changed.connect(_update_controls)
+	Pad.changed.connect(_update_controls)
 	_update_controls()
 
 
@@ -58,10 +59,15 @@ func _update_stats() -> void:
 
 
 func _update_controls() -> void:
-	var k := func(action: StringName) -> String: return Settings.event_label(Settings.primary_event(action))
+	var k: Callable = Settings.action_label
 	var names: PackedStringArray = ["Move"]
 	var keys: PackedStringArray = [k.call(&"move_up") + k.call(&"move_left") + k.call(&"move_down") + k.call(&"move_right")]
+	if Pad.active:
+		names.append("Aim")
+		keys = [k.call(&"move_up"), k.call(&"aim_up")]
 	for action: StringName in CONTROLS:
+		if Pad.active and action == &"restart":
+			continue  # no shortcut on a controller, see GameState
 		names.append(CONTROLS[action])
 		keys.append(k.call(action))
 	_names.text = "\n".join(names)

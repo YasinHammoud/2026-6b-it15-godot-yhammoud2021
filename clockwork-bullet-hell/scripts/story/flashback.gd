@@ -39,7 +39,8 @@ func _ready() -> void:
 	_hud.set_floor({Vector2i.ZERO: self})
 	_hud.visit_room(Vector2i.ZERO)
 	_hud.set_room_label("FLASHBACK")
-	$UI/Skip.text = "[%s] Skip" % Settings.event_label(Settings.primary_event(&"menu"))
+	_update_keys()
+	Pad.changed.connect(_update_keys)
 	use_doors(0)
 	set_active(true)
 	_player.hit.connect(func() -> void: _player.health.heal(_player.health.max_hp))
@@ -104,6 +105,12 @@ func _advance(goal: TutorialStep.Goal, by: float = 1.0) -> void:
 		_start_step(_index + 1)
 	else:
 		_play_ending()
+
+
+func _update_keys() -> void:
+	$UI/Skip.text = Settings.fill_keys("{menu} Skip")
+	if _index >= 0:
+		_update_prompt()
 
 
 func _update_prompt() -> void:

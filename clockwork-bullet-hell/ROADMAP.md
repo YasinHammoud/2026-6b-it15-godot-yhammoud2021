@@ -290,7 +290,11 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Stop the `Music` player on quit (Godot reports `theme.wav` still in use at exit; harmless)
 - [ ] Balance pass: enemy HP, damage, spawn counts, watch costs
 - [ ] Difficulty curve over the run
-- [ ] Controller support (gamepad): everything already reads input actions, so add pad events to the actions, a pad column in the Controls tab and pad button names in the prompts
+- [x] Controller support (gamepad): sticks, menus, own column in the Controls tab, button names per brand (Dec 19)
+- [ ] Yasin plays a run with a real controller (aiming, button layout, menus)
+- [x] New main menu background: the tower at night, at sunrise after the ending (Dec 19)
+- [x] Custom cursor: crosshair in fights, clock hand in menus (Dec 19)
+- [ ] Languages: pick them, move every text into a translation file, letters for the pixel font, check that all of it fits
 - [x] Tutorial or controls screen for first-time players (the flashback)
 - [ ] Credits screen
 

@@ -328,8 +328,20 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
 | `panel.png` | 24x24 | 9-slice, 6 px margins | `ui/menu/settings_panel.tscn`, `watch_select_panel.tscn`, `collectibles_panel.tscn` (Frame), `ui/hud/unlock_toast.tscn` | Frame behind the settings, watch-select and Collectibles screens and the unlock banner; stretched, so keep the border within 6 px. The watch cards use the default button theme. |
-| `menu_background.png` | 640x360 | top-left | `ui/menu/main_menu.tscn` (Background) | Full-screen background: lamp-lit workshop wall, big dark gears, copper pipes (Claude, Dec 17). The buttons use the project theme (see "UI theme"). |
+| `menu_sky_night/_dawn.png` | 640x360 | top-left | `ui/menu/menu_night.tscn`, `menu_dawn.tscn` (Sky) | Claude, Dec 19, all menu layers: few colours on purpose. Night is black, gunmetal and brass, with velvet purple only around the clock; dawn is ivory, plaster and brown. |
+| `menu_clouds_night/_dawn.png` | 1280x150 | top-left | same (Clouds) | Flat clouds, the strip wraps round and drifts. |
+| `menu_tower_night/_dawn.png` | 640x360 | top-left | same (Tower) | Tower, town and hill, see-through sky. |
+| `menu_hands_night/_dawn.png` | 183x61, 3 frames of 61x61 | centre of the clock | same (Hands) | Night: stuck at XIII, the minute hand twitches. Dawn: noon. |
+| `menu_gear_big_*.png`, `menu_gear_small_*.png` | 4x3 frames of 41x41 and 27x27 | top-left | same (GearBig, GearSmall) | Turning gears on the tower wall. |
+| `menu_you_night/_dawn.png` | 136x34, 4 frames of 34x34 | top-left | same (You) | Seen from behind: with the lantern, at dawn with the kid. |
+| `menu_lantern_glow.png` | 72x48 | top-left | `menu_night.tscn` (LanternGlow) | Dithered, half see-through light. |
 | `title_logo.png` | 222x63 | top-left | `ui/menu/main_menu.tscn` (Title, TextureRect) | Title logo (Claude, Dec 17): brass CLOCKWORK with gear O's over copper BULLET HELL, built from the bitmap font at 4x/3x. Keep the size or move the buttons. |
+
+## Cursor (`assets/ui/cursor/`)
+| File | Size | Hot spot | Used by | Notes |
+|---|---|---|---|---|
+| `crosshair.png` | 17x17 | middle | `Cursor`, `player.tscn` (Aim) | Open brass watch rim with ivory marks (Claude, Dec 19). |
+| `pointer.png` | 18x18 | (1, 1) | `Cursor` | A clock's hour hand, tip up left (Claude, Dec 19). |
 
 ## Story (`assets/ui/story/`)
 Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x360 PNG works too (same shape). The text bar covers the bottom fifth (from y 145 of 180).

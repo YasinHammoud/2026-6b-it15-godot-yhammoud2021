@@ -11,6 +11,11 @@ const FPS_COUNTER: String = "res://ui/fps_counter.tscn"
 const REBINDABLE: Array[StringName] = [
 	&"move_up", &"move_down", &"move_left", &"move_right", &"shoot", &"reload", &"dash",
 	&"watch_ability", &"interact", &"pause", &"restart", &"menu", &"map"]
+## The sticks are fixed.
+const MOVES: Array[StringName] = [&"move_up", &"move_left", &"move_down", &"move_right"]
+## Actions a controller's trigger can do. The others listen to events, and a trigger sends
+## many of them per pull.
+const TRIGGER_ACTIONS: Array[StringName] = [&"shoot", &"reload", &"dash", &"watch_ability", &"map"]
 
 # Audio (0..1)
 var master_volume: float = 1.0
@@ -54,9 +59,10 @@ func save_settings(path: String = PATH) -> void:
 	for key in _keys():
 		cfg.set_value(key[0], key[1], get(key[1]))
 	for action in REBINDABLE:
-		var event := primary_event(action)
-		if event:
-			cfg.set_value("controls", action, event_to_text(event))
+		for pad: bool in [false, true]:
+			var event := primary_event(action, pad)
+			if event and not (pad and action in MOVES):
+				cfg.set_value(_section(pad), action, event_to_text(event))
 	cfg.save(path)
 
 
@@ -68,10 +74,11 @@ func load_settings(path: String = PATH) -> void:
 		set(key[1], cfg.get_value(key[0], key[1], get(key[1])))
 	window_scale = clampi(window_scale, 1, max_window_scale())
 	for action in REBINDABLE:
-		var text: String = cfg.get_value("controls", action, "")
-		var event := text_to_event(text)
-		if event:
-			rebind(action, event)
+		for pad: bool in [false, true]:
+			var text: String = cfg.get_value(_section(pad), action, "")
+			var event := text_to_event(text)
+			if event and Pad.is_pad(event) == pad:
+				rebind(action, event)
 
 
 ## Back to the project's default controls (project.godot).
@@ -79,18 +86,45 @@ func reset_controls() -> void:
 	InputMap.load_from_project_settings()
 
 
-func primary_event(action: StringName) -> InputEvent:
-	var events := InputMap.action_get_events(action)
-	return events[0] if not events.is_empty() else null
+func _section(pad: bool) -> String:
+	return "controls_pad" if pad else "controls"
 
 
-## Replaces the action's first event; its other events (e.g. arrow keys) stay.
+## The action's first key or mouse button, or its first controller input.
+func primary_event(action: StringName, pad: bool = false) -> InputEvent:
+	for event in InputMap.action_get_events(action):
+		if Pad.is_pad(event) == pad:
+			return event
+	return null
+
+
+## Replaces the action's first event of the same device; its others (e.g. arrow keys) stay.
 func rebind(action: StringName, event: InputEvent) -> void:
 	var events := InputMap.action_get_events(action)
+	var at: int = events.find(primary_event(action, Pad.is_pad(event)))
+	if at < 0:
+		events.append(event)
+	else:
+		events[at] = event
 	InputMap.action_erase_events(action)
-	InputMap.action_add_event(action, event)
-	for i in range(1, events.size()):
-		InputMap.action_add_event(action, events[i])
+	for kept in events:
+		InputMap.action_add_event(action, kept)
+
+
+## The key or button to press for ction, on the device in use.
+func action_label(action: StringName) -> String:
+	return event_label(primary_event(action, Pad.active))
+
+
+## Fills in "{dash}" and so on with "[Space]"; also {move} and {aim}.
+func fill_keys(text: String) -> String:
+	var moves: String = "[Left Stick]" if Pad.active else "".join(MOVES.map(func(a: StringName) -> String: return "[%s]" % action_label(a)))
+	text = text.replace("{move}", moves).replace("{aim}", "the right stick" if Pad.active else "the mouse")
+	for action in InputMap.get_actions():
+		var token := "{%s}" % action
+		if text.contains(token):
+			text = text.replace(token, "[%s]" % action_label(action))
+	return text
 
 
 func event_to_text(event: InputEvent) -> String:
@@ -98,6 +132,10 @@ func event_to_text(event: InputEvent) -> String:
 		return "key:%d" % (event as InputEventKey).physical_keycode
 	if event is InputEventMouseButton:
 		return "mouse:%d" % (event as InputEventMouseButton).button_index
+	if event is InputEventJoypadButton:
+		return "button:%d" % (event as InputEventJoypadButton).button_index
+	if event is InputEventJoypadMotion:
+		return "trigger:%d" % (event as InputEventJoypadMotion).axis
 	return ""
 
 
@@ -113,6 +151,17 @@ func text_to_event(text: String) -> InputEvent:
 		var mouse := InputEventMouseButton.new()
 		mouse.button_index = int(parts[1]) as MouseButton
 		return mouse
+	if parts[0] == "button":
+		var button := InputEventJoypadButton.new()
+		button.device = -1  # any controller
+		button.button_index = int(parts[1]) as JoyButton
+		return button
+	if parts[0] == "trigger":
+		var motion := InputEventJoypadMotion.new()
+		motion.device = -1
+		motion.axis = int(parts[1]) as JoyAxis
+		motion.axis_value = 1.0
+		return motion
 	return null
 
 
@@ -123,7 +172,7 @@ func event_label(event: InputEvent) -> String:
 	if event is InputEventMouseButton:
 		var index: int = (event as InputEventMouseButton).button_index
 		return ["", "LMB", "RMB", "MMB"][index] if index <= 3 else "Mouse %d" % index
-	return "-"
+	return PadNames.label(event)
 
 
 func max_window_scale() -> int:

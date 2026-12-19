@@ -30,7 +30,7 @@ func _physics_process(_delta: float) -> void:
 	if target == null:
 		_prompt.hide()
 		return
-	var key: String = Settings.event_label(Settings.primary_event(&"interact"))
+	var key: String = Settings.action_label(&"interact")
 	_prompt.text = "[%s] %s" % [key, target.call(&"interact_prompt")]
 	var offset: Vector2 = prompt_offset
 	if target.has_method(&"interact_offset"):

@@ -1,6 +1,6 @@
 class_name Player
 extends CharacterBody2D
-## Top-down player: WASD move, mouse aim/shoot, dash with i-frames, watch ability.
+## Top-down player: WASD move, mouse or right stick aim (PlayerAim), shoot, dash with i-frames, watch ability.
 
 signal died
 ## Emitted after a pickup was collected (for the HUD).
@@ -31,6 +31,7 @@ var _hurt_flash: float = 0.0
 @onready var gun: Gun = $Gun
 @onready var watch_slot: WatchSlot = $WatchSlot
 @onready var fittings: FittingSlots = $Fittings
+@onready var aim: PlayerAim = $Aim
 @onready var _body: Node2D = $Body
 @onready var _anim: AnimationPlayer = $Anim
 @onready var _shield: Sprite2D = $Shield
@@ -68,7 +69,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	gun.aim_at(get_global_mouse_position())
+	gun.aim_at(aim.point())
 	if armed:
 		if Input.is_action_pressed("shoot") and not is_dashing():
 			gun.try_fire()
@@ -135,7 +136,7 @@ func apply_pickup(pickup: PickupData) -> bool:
 
 
 func _start_dash(input: Vector2) -> void:
-	_dash_dir = input if input != Vector2.ZERO else global_position.direction_to(get_global_mouse_position())
+	_dash_dir = input if input != Vector2.ZERO else global_position.direction_to(aim.point())
 	_dash_left = stats.dash_time
 	_dash_iframes_left = stats.dash_time + stats.dash_iframes_extra
 	_dash_cooldown = stats.dash_time + stats.dash_cooldown
@@ -157,7 +158,7 @@ func _leave_ghosts(delta: float) -> void:
 
 
 func _update_look() -> void:
-	var faces_right: bool = get_global_mouse_position().x > global_position.x
+	var faces_right: bool = aim.point().x > global_position.x
 	if is_dashing():
 		var lean: StringName = &"dash_side" if absf(_dash_dir.x) > 0.5 else &"dash_front"
 		if _anim.assigned_animation != lean:

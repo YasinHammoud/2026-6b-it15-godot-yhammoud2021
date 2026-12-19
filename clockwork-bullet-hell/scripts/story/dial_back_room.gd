@@ -34,10 +34,15 @@ func _ready() -> void:
 	TimeWarp.reset()
 	_player.gun.hide()
 	_skip.visible = GameState.can_skip_ending()
-	_skip.text = "[%s] Skip" % Settings.event_label(Settings.primary_event(&"menu"))
+	_update_keys()
+	Pad.changed.connect(_update_keys)
 	_spot.taken.connect(_on_gear_set)
 	create_tween().tween_property(_dawn, ^"modulate:a", 1.0, dawn_time)
 	create_tween().tween_property(_dark, ^"color:a", 0.0, 1.6)
+
+
+func _update_keys() -> void:
+	_skip.text = Settings.fill_keys("{menu} Skip")
 
 
 func _process(delta: float) -> void:

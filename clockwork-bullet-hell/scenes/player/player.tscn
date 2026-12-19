@@ -17,6 +17,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/effects/dash_ghost.tscn" id="14_ghost"]
 [ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="90_shadow"]
+[ext_resource type="Script" path="res://scripts/player/player_aim.gd" id="15_aim"]
+[ext_resource type="Texture2D" path="res://assets/ui/cursor/crosshair.png" id="16_cross"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 6.0
@@ -174,6 +176,12 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
 text = "[E] Use"
 horizontal_alignment = 1
+
+[node name="Aim" type="Sprite2D" parent="."]
+visible = false
+z_index = 20
+texture = ExtResource("16_cross")
+script = ExtResource("15_aim")
 
 [node name="Anim" type="AnimationPlayer" parent="."]
 libraries = {

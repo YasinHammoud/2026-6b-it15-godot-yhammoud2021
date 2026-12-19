@@ -6,6 +6,8 @@ extends Control
 signal closed
 
 var _waiting_action: StringName = &""
+## The key asked for is the controller's.
+var _waiting_pad: bool = false
 
 @onready var _master: HSlider = $Tabs/Audio/Master/Slider
 @onready var _music: HSlider = $Tabs/Audio/Music/Slider
@@ -33,7 +35,8 @@ func _ready() -> void:
 	_connect_toggle(_reduce_flashes, "reduce_flashes")
 	_scale.item_selected.connect(func(index: int) -> void: _set_value("window_scale", _scale.get_item_id(index)))
 	for row in _bindings.get_children():
-		(row.get_node("Key") as Button).pressed.connect(_start_rebind.bind(StringName(row.name)))
+		(row.get_node("Key") as Button).pressed.connect(_start_rebind.bind(StringName(row.name), false))
+		(row.get_node("Pad") as Button).pressed.connect(_start_rebind.bind(StringName(row.name), true))
 	$Tabs/Controls/Reset.pressed.connect(_on_reset_controls)
 	$Back.pressed.connect(close)
 
@@ -54,25 +57,49 @@ func close() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible or _waiting_action != &"":
 		return
+	if Pad.switch_tab(event, $Tabs):
+		get_viewport().set_input_as_handled()
+		if get_viewport().gui_get_focus_owner() == null:
+			$Back.grab_focus()
+		return
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		close()
 
 
 func _input(event: InputEvent) -> void:
-	if _waiting_action == &"" or not event.is_pressed() or event.is_echo():
+	if _waiting_action == &"":
 		return
-	if not (event is InputEventKey or event is InputEventMouseButton):
+	if Pad.is_pad(event):
+		get_viewport().set_input_as_handled()  # the stick must not move on meanwhile
+	if _cancels(event):
+		pass
+	elif _fits(event):
+		Settings.rebind(_waiting_action, Settings.text_to_event(Settings.event_to_text(event)))
+	else:
 		return
 	get_viewport().set_input_as_handled()
-	var key := event as InputEventKey
-	if key == null or key.physical_keycode != KEY_ESCAPE:
-		var bound := Settings.text_to_event(Settings.event_to_text(event))
-		Settings.rebind(_waiting_action, bound)
 	_waiting_action = &""
 	_refresh_bindings()
 	Settings.changed.emit()  # e.g. the HUD's controls hint
 
+
+## Esc always; B on a controller while a key is asked for (there is no key to press on it).
+func _cancels(event: InputEvent) -> bool:
+	var key := event as InputEventKey
+	if key and key.pressed and key.physical_keycode == KEY_ESCAPE:
+		return true
+	return not _waiting_pad and Pad.is_pad(event) and event.is_action_pressed(&"ui_cancel")
+
+
+func _fits(event: InputEvent) -> bool:
+	if not _waiting_pad:
+		return (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed() and not event.is_echo()
+	var pull := event as InputEventJoypadMotion
+	if pull:
+		var trigger: bool = pull.axis == JOY_AXIS_TRIGGER_LEFT or pull.axis == JOY_AXIS_TRIGGER_RIGHT
+		return trigger and pull.axis_value > 0.5 and _waiting_action in Settings.TRIGGER_ACTIONS
+	return event is InputEventJoypadButton and event.is_pressed()
 
 func _refresh() -> void:
 	_master.set_value_no_signal(Settings.master_volume)
@@ -99,15 +126,17 @@ func _refresh() -> void:
 func _refresh_bindings() -> void:
 	for row in _bindings.get_children():
 		var action := StringName(row.name)
-		var button := row.get_node("Key") as Button
-		if action == _waiting_action:
-			button.text = "Press a key..."
-		else:
-			button.text = Settings.event_label(Settings.primary_event(action))
+		for pad: bool in [false, true]:
+			var button := row.get_node("Pad" if pad else "Key") as Button
+			if action == _waiting_action and pad == _waiting_pad:
+				button.text = "Press..."
+			else:
+				button.text = Settings.event_label(Settings.primary_event(action, pad))
 
 
-func _start_rebind(action: StringName) -> void:
+func _start_rebind(action: StringName, pad: bool) -> void:
 	_waiting_action = action
+	_waiting_pad = pad
 	_refresh_bindings()
 
 
