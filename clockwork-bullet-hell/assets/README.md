@@ -186,6 +186,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/mechanism_pin_line.png` | 486x7 | centre | `master_mechanism.tscn` (PinRows/Line) | Where the pin rows start (warning colours), one dot per pin, 18 px apart. |
 | `bosses/master_mechanism.png` | 76x96 | centre | `data/bosses/master_mechanism.tres` (`portrait`) | Barrel and mask together, only for the codex. |
 | `bosses/clone_sheet.png` | 192x96 (6x3 frames of 32x32) | centre | `clone_duelist.tscn`, `clone_afterimage.tscn`, `master_mechanism.tscn` (Ghost) | The player's sheet as a brass copy in a velvet coat, recoloured from `player_sheet_v2.png`. Redo it when that changes. |
+| `tiles/tiles_sheet_top.png` | 128x80 | - | `scenes/rooms/room_tileset_top.tres` (the top) | Claude, Dec 19: the original clockwork look seen from inside the clock, same slot layout: dark walnut parquet, iron wall windows on a gear, a pendulum or wood slats, a toothed brass rack along the foot (valve slot: a pinion running on it), iron caps with a minute track like the dial's rim. |
 | `assets/ui/codex/floor_top.png` | 16x32 | - | `data/codex/floor_top.tres` | Codex picture for the top: a slice of the dial with the numeral I. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
 | `rooms/wall_tile.png` | 16x16 | top-left | (not used any more) | The old wall, before the tile sheet. |
