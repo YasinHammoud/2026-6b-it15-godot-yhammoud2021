@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/lantern_keeper.png" id="cx_portrait"]
+
+[sub_resource type="Resource" id="Attack_main"]
+script = ExtResource("2_attack")
+bullet_scene = ExtResource("3_bullet")
+patterns = Array[int]([0])
+bullet_speed = 115.0
+ring_count = 6
+repeat_interval = 0.16
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Lantern Keeper"
+lore = "Keeps the lamps lit for a master who isn't coming."
+portrait = ExtResource("cx_portrait")
+portrait_frames = Vector2i(4, 2)
+size_class = 1
+max_hp = 15
+score = 150
+cogs = 2
+spin_speed = 0.0
+move_speed = 38.0
+keep_distance = 115.0
+strafe = 0.6
+strafe_switch_time = 2.0
+flank_angle_degrees = 35.0
+windup_time = 0.7
+recover_time = 1.2
+cooldown = 2.6
+attack = SubResource("Attack_main")

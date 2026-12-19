@@ -33,6 +33,10 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/organ_gun.tscn" id="e_organ_gun"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/pavise_automaton.tscn" id="e_pavise_automaton"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/scythed_chariot.tscn" id="e_scythed_chariot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/water_bearer.tscn" id="e_water_bearer"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hour_figure.tscn" id="e_hour_figure"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/lantern_keeper.tscn" id="e_lantern_keeper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/clock_scribe.tscn" id="e_clock_scribe"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -149,6 +153,26 @@ label_text = "Pavise Automaton"
 layout_mode = 2
 scene = ExtResource("e_scythed_chariot")
 label_text = "Scythed Chariot"
+
+[node name="WaterBearer" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_water_bearer")
+label_text = "Water Bearer"
+
+[node name="HourFigure" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_hour_figure")
+label_text = "Hour Figure"
+
+[node name="LanternKeeper" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_lantern_keeper")
+label_text = "Lantern Keeper"
+
+[node name="ClockScribe" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_clock_scribe")
+label_text = "Clock Scribe"
 
 [node name="Bosses" type="VBoxContainer" parent="."]
 layout_mode = 0

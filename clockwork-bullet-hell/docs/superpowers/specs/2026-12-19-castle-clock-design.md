@@ -12,7 +12,7 @@ Not wanted: religious imagery, genies, bazaar props, anything electric.
 - **Look:** dark teal and cream geometric tiles, bronze, arches, quiet water.
 - **Rooms:** 9 fight rooms, start, shop, treasure, rest, 2 boss rooms.
 - **Enemies:** Water Bearer (slow lines of droplets), Hour Figure (steps out of its door on the `TowerClock`
-  and fires), Lantern Keeper (orbiting lights fly off as bullets), Castle Scribe (its pen sweeps a line of
+  and fires), Lantern Keeper (orbiting lights fly off as bullets), Clock Scribe (GDD: Castle Scribe; its pen sweeps a line of
   bullets). About 25% guests: Cuckoo and Cog Turret.
 - **Elephant Clock:** walks slowly, chimes bullet rings; then aimed shots from the rider; then a thirteenth chime
   with a double ring.
@@ -29,7 +29,7 @@ Not wanted: religious imagery, genies, bazaar props, anything electric.
 - [x] 1. Tiles, water, rooms and the climb from stage 2. Guests only, boss rooms empty (their stair opens at once).
   Proof: the room checker has no errors; a test shows water stops the player, lets a bullet through and bends an
   enemy's path to the crossing; the stage runs in a window.
-- [ ] 2. The four enemies, with spawn rules, test arena rows and codex pages.
+- [x] 2. The four enemies, with spawn rules, test arena rows and codex pages.
 - [ ] 3. The Elephant Clock, its part and fitting.
 - [ ] 4. The Musical Boat, its part and fitting.
 

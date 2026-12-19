@@ -213,7 +213,9 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Decided Dec 19: stage 3 bosses are the Elephant Clock and the Musical Boat (patterns in `docs/superpowers/specs/2026-12-19-castle-clock-design.md`)
 - [x] Stage 3 tiles, water, rooms, shop/treasure/rest, title card and recipe (`stage_3.tscn`, `next_stage` of stage 2)
 - [ ] Playtest stage 3 step 1: water (readable? crossings wide enough?), the 9 rooms, floor pattern
-- [ ] Stage 3 enemies (Water Bearer, Hour Figure, Lantern Keeper, Castle Scribe) and their spawn rules
+- [x] Stage 3 enemies: Water Bearer, Hour Figure, Lantern Keeper, Clock Scribe (Castle Scribe in the GDD), and their spawn rules (Dec 19, placeholder art)
+- [ ] Playtest the 4 stage 3 enemies (test arena first, then the rooms): warnings clear? Too hard together?
+- [ ] Yasin's art for the 4 stage 3 enemies (Water Bearer + jar, Hour Figure + figure, Lantern Keeper + lamp, Clock Scribe + pen)
 - [ ] Stage 3 bosses, parts and boss-only fittings
 - [x] Loose pages 9-12: set `data/codex/pages/pages_floor_3.tres` on the stage 3 chest and 2 sealed cases
 

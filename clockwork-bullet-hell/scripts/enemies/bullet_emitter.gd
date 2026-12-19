@@ -71,10 +71,12 @@ func aim_angle() -> float:
 	return _aim_angle()
 
 
-func fire(angle: float, from: Vector2 = global_position, speed_scale: float = 1.0) -> void:
+## Fires one bullet and returns it (the Clock Scribe launches its bullets later).
+func fire(angle: float, from: Vector2 = global_position, speed_scale: float = 1.0) -> Bullet:
 	var bullet: Bullet = attack.bullet_scene.instantiate()
 	bullet.setup(from, Vector2.RIGHT.rotated(angle) * attack.bullet_speed * speed_scale, attack.bullet_damage)
 	get_tree().current_scene.add_child(bullet)
+	return bullet
 
 
 func _fan(center: float) -> void:

@@ -56,6 +56,8 @@ enum SizeClass { SMALL, MEDIUM, BIG }
 @export var recover_time: float = 0.4
 ## Time between attack cycles.
 @export var cooldown: float = 2.0
+## Hour Figure: it only attacks every this many beats of the room's TowerClock (0 = unused).
+@export var beat_interval: int = 0
 ## Player must be this close to start the wind-up (0 = any distance).
 @export var trigger_range: float = 0.0
 ## Spring Mine: the explosion hurts the player within this radius (damage = attack.bullet_damage).

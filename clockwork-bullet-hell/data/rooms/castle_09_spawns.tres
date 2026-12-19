@@ -4,6 +4,10 @@
 [ext_resource type="Script" path="res://scripts/rooms/spawn_rule.gd" id="2_rule"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/cuckoo.tscn" id="3_C"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/water_bearer.tscn" id="3_WB"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hour_figure.tscn" id="3_HF"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/lantern_keeper.tscn" id="3_LK"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/clock_scribe.tscn" id="3_CS"]
 
 [sub_resource type="Resource" id="Rule_C"]
 script = ExtResource("2_rule")
@@ -17,9 +21,33 @@ enemy_scene = ExtResource("3_T")
 weight = 3.0
 max_per_wave = 2
 
+[sub_resource type="Resource" id="Rule_WB"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_WB")
+weight = 2.0
+max_per_wave = 2
+
+[sub_resource type="Resource" id="Rule_HF"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_HF")
+weight = 3.0
+max_per_wave = 2
+
+[sub_resource type="Resource" id="Rule_LK"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_LK")
+weight = 2.0
+max_per_wave = 2
+
+[sub_resource type="Resource" id="Rule_CS"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_CS")
+weight = 2.0
+max_per_wave = 1
+
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 2
 max_enemies = 4
 waves = 2
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_C"), SubResource("Rule_T")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_C"), SubResource("Rule_T"), SubResource("Rule_WB"), SubResource("Rule_HF"), SubResource("Rule_LK"), SubResource("Rule_CS")])
