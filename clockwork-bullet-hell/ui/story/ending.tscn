@@ -1335,54 +1335,6 @@ theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
 text = "[E] Next"
 horizontal_alignment = 2
 
-[node name="Credits" type="Control" parent="."]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-
-[node name="Black" type="ColorRect" parent="Credits"]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-color = Color(0.06, 0.04, 0.03, 1)
-
-[node name="Title" type="Label" parent="Credits"]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 110.0
-offset_right = 610.0
-offset_bottom = 150.0
-theme_override_font_sizes/font_size = 30
-text = "CLOCKWORK BULLET HELL"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="By" type="Label" parent="Credits"]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 172.0
-offset_right = 610.0
-offset_bottom = 212.0
-theme_override_font_sizes/font_size = 20
-text = "A game by Yasin"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Thanks" type="Label" parent="Credits"]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 228.0
-offset_right = 610.0
-offset_bottom = 268.0
-theme_override_font_sizes/font_size = 10
-text = "Thank you for playing."
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="RunEndPanel" parent="." instance=ExtResource("end")]
 
 [node name="Pause" type="CanvasLayer" parent="."]

@@ -55,8 +55,8 @@ The last line is the one he taught you with in the tutorial.
 
 From picture 2 on there is soft music: the boss's melody, slow, in major, on a music box *(Claude)*.
 
-## 5. Credits and after
-Short credits over black *(Claude: "A game by Yasin", editable in the scene)*, then the normal result screen, then the workshop.
+## 5. After
+The normal result screen, then the workshop. No credits (Yasin, Dec 19).
 
 ## Rules *(Claude)*
 - The run counts as won when you leave the dial room, so closing the game during the ending loses nothing.
@@ -72,7 +72,7 @@ Short credits over black *(Claude: "A game by Yasin", editable in the scene)*, t
 - Rewind or hour strikes in the duel, and anything that makes the boss weaker.
 
 ## Order of building *(Claude)*
-1. The kill and the gear. 2. Light, sounds and the first room. 3. The room behind the dial. 4. The pictures, one at a time, each shown to Yasin. 5. Music, credits, skipping and replaying. 6. Test everything in a real run.
+1. The kill and the gear. 2. Light, sounds and the first room. 3. The room behind the dial. 4. The pictures, one at a time, each shown to Yasin. 5. Music, skipping and replaying. 6. Test everything in a real run.
 
 ## Left to the builder
 Exact timings, sounds, room size, how the light is made, and the drawing itself.

@@ -21,7 +21,7 @@ const FLASHBACK_SCENE: String = "res://scenes/story/flashback.tscn"
 const INTRO_SCENE: String = "res://ui/story/intro.tscn"
 ## The room behind the dial, where the ending starts.
 const ENDING_SCENE: String = "res://scenes/story/dial_back_room.tscn"
-## Its pictures and the credits.
+## Its five pictures.
 const PICTURES_SCENE: String = "res://ui/story/ending.tscn"
 ## Ticks given back when the player rides the lift to the next stage (GDD: +4).
 const STAGE_BONUS_TICKS: int = 4
@@ -263,7 +263,7 @@ func can_skip_ending() -> bool:
 	return practice != null or Unlocks.has_seen(&"ending")
 
 
-## After the credits, or skipped.
+## After the last picture, or skipped.
 func finish_ending() -> void:
 	if ending_replay:
 		go_to_workshop()
