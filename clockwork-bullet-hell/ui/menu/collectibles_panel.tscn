@@ -32,6 +32,7 @@
 [ext_resource type="Resource" path="res://data/bosses/giant_crossbow.tres" id="bosses_giant_crossbow"]
 [ext_resource type="Resource" path="res://data/bosses/elephant_clock.tres" id="bosses_elephant_clock"]
 [ext_resource type="Resource" path="res://data/bosses/musical_boat.tres" id="bosses_musical_boat"]
+[ext_resource type="Resource" path="res://data/bosses/master_mechanism.tres" id="bosses_master_mechanism"]
 [ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="fittings_grasshopper_lever"]
 [ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="fittings_strike_hammer"]
 [ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="fittings_fusee"]
@@ -54,6 +55,7 @@
 [ext_resource type="Resource" path="res://data/codex/floor_1.tres" id="codex_floor_1"]
 [ext_resource type="Resource" path="res://data/codex/floor_2.tres" id="codex_floor_2"]
 [ext_resource type="Resource" path="res://data/codex/floor_3.tres" id="codex_floor_3"]
+[ext_resource type="Resource" path="res://data/codex/floor_top.tres" id="codex_floor_top"]
 [ext_resource type="Resource" path="res://data/codex/cogs.tres" id="codex_cogs"]
 [ext_resource type="Resource" path="res://data/codex/folio_gearheart.tres" id="codex_folio_gearheart"]
 [ext_resource type="Resource" path="res://data/codex/folio_mainspring_heart.tres" id="codex_folio_mainspring_heart"]
@@ -268,6 +270,10 @@ subject = ExtResource("bosses_elephant_clock")
 layout_mode = 2
 subject = ExtResource("bosses_musical_boat")
 
+[node name="MasterMechanism" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_master_mechanism")
+
 [node name="Fittings" type="ScrollContainer" parent="Tabs"]
 visible = false
 layout_mode = 2
@@ -394,6 +400,10 @@ subject = ExtResource("codex_floor_2")
 [node name="Floor3" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("codex_floor_3")
+
+[node name="FloorTop" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_floor_top")
 
 [node name="Cogs" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2

@@ -231,9 +231,11 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 ## After stage 3: final boss and ending
 - [x] Final boss idea (Yasin, Dec 19): fought on a giant dial; the pin barrel records you and plays you back as a clone with your gun and watch; the last phase is a duel against the clone (on top: afterimage and a borrowed second watch, no rewind, no hour strikes)
 - [x] Rough clone duel in the test arena ("CLONE DUEL (test)", first row of the enemy list)
-- [ ] Yasin plays the rough duel: hard and fun enough? If not: two clones at once instead. Then the design doc for the whole boss
-- [ ] Final boss: the Master Mechanism (pin-barrel copy), 3 phases; the real master needs a second, plainer voice/text style for the ending
-- [ ] Loose page 13 at the top, before the fight (`pages_top.tres`)
+- [x] Yasin played the rough duel: good (after slowing it down), then it got a style per gun
+- [x] Final boss: the Master Mechanism, 3 phases on the giant dial, top floor after stage 3, art and sounds
+- [ ] Yasin playtests the final boss: `FINAL BOSS` and `FINAL BOSS: DUEL` in the test arena, then once in a real run
+- [ ] The real master needs a second, plainer voice/text style for the ending
+- [x] Loose page 13 at the top, before the fight (`pages_top.tres`)
 - [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch
 - [ ] Ending pictures in the same style (the tower layers, the dial and the Bench can be reused)
 - [ ] Master's Watch: final unlock after the ending (design its ability, must feel distinct)

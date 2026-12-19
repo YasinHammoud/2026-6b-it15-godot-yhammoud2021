@@ -10,6 +10,8 @@ extends HBoxContainer
 		label_text = value
 		if is_node_ready():
 			$Name.text = value
+## Instead of `scene`: an arena scene of its own, with the boss placed in it (the final boss).
+@export_file("*.tscn") var arena: String = ""
 ## True for bosses (placed at the arena's BossSpawn instead of rolled in its SpawnAreas).
 @export var boss: bool = false
 

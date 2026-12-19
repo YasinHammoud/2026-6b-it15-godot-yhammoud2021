@@ -1,12 +1,18 @@
 class_name CloneDuelist
-extends Boss
-## PROTOTYPE (test arena only): the duel planned as the final boss's last phase. A copy of
-## the player with their gun and watch, and from half health a second, borrowed watch.
-## CloneBrain decides, CloneGun and CloneWatch act, every dash leaves a CloneAfterimage.
+extends CharacterBody2D
+## The recorded copy of the player, the Master Mechanism's last phase: their gun and watch,
+## and from half of its health a second, borrowed watch. CloneBrain decides, CloneGun and
+## CloneWatch act, every dash leaves a CloneAfterimage. It sleeps inside the barrel until
+## `wake()`; `on_hit` takes its damage (the boss owns the health bar).
+
+const STEP_OUT: Vector2 = Vector2(0, 34)
+const BORROW_PAUSE: float = 0.8
 
 @export var stats: CloneStats
 @export var afterimage_scene: PackedScene
 
+## Called with the damage of every hit; returns whether it landed.
+var on_hit: Callable
 var brain: CloneBrain
 
 var _move: Vector2 = Vector2.ZERO
@@ -14,21 +20,51 @@ var _dash_dir: Vector2 = Vector2.ZERO
 var _dash_left: float = 0.0
 var _iframes: float = 0.0
 var _dash_cooldown: float = 0.0
-## Seconds before it starts (and after each phase change) without shooting.
-var _hold: float = 1.5
+## Seconds it doesn't shoot (stepping out, winding up the borrowed watch).
+var _hold: float = 0.0
+## Seconds left of stepping out of the barrel, and how long that takes.
+var _entrance: float = 0.0
+var _entrance_time: float = 1.0
+var _borrowed: bool = false
 var _frame_time: float = 0.0
 
 @onready var gun: CloneGun = $Gun
 @onready var watch: CloneWatch = $Watch
-@onready var _sprite: Sprite2D = $Body
+@onready var sprite: Sprite2D = $Body
 
 
 func _ready() -> void:
 	gun.stats = stats
 	watch.stats = stats
 	brain = CloneBrain.new(self)
-	phase_changed.connect(_on_phase_changed)
-	super._ready()
+	hide()
+	process_mode = PROCESS_MODE_DISABLED
+
+
+func wake(entrance: float) -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null:
+		return
+	process_mode = PROCESS_MODE_INHERIT
+	add_to_group(&"enemies")
+	gun.equip(player.gun.data)
+	watch.wear(player.watch_slot.watch, gun)
+	_entrance = entrance
+	_entrance_time = entrance
+	_hold = entrance + 0.5
+	modulate.a = 0.0
+	show()
+
+
+## Half of its health is gone: a second watch, after a short untouchable moment.
+func borrow_watch() -> void:
+	if _borrowed:
+		return
+	_borrowed = true
+	_hold = BORROW_PAUSE
+	_iframes = BORROW_PAUSE
+	AudioManager.play(&"boss_phase", -4.0)
+	watch.borrow()
 
 
 func is_reloading() -> bool:
@@ -40,18 +76,19 @@ func walk_speed() -> float:
 
 
 func take_hit(amount: int) -> bool:
-	return false if _iframes > 0.0 else super.take_hit(amount)
+	return false if _iframes > 0.0 or _entrance > 0.0 else on_hit.call(amount)
 
 
 func _physics_process(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null or not player.visible:
 		return
-	if gun.data == null:
-		gun.equip(player.gun.data)
-		watch.wear(player.watch_slot.watch, gun)
 	var warp: float = TimeWarp.enemy_scale()
 	delta *= warp
+	gun.look(player)
+	if _entrance > 0.0:
+		_step_out(delta)
+		return
 	_iframes -= delta
 	_dash_cooldown -= delta
 	_dash_left -= delta
@@ -60,13 +97,11 @@ func _physics_process(delta: float) -> void:
 	if _dash_left > 0.0:
 		_move = _dash_dir * stats.dash_speed
 	else:
-		var speed: float = walk_speed()
-		_move = _move.limit_length(stats.move_speed).move_toward(walk * speed, stats.acceleration * delta)
+		_move = _move.limit_length(stats.move_speed).move_toward(walk * walk_speed(), stats.acceleration * delta)
 		if _dash_cooldown <= 0.0:
 			_try_dash()
 	velocity = _move * warp
 	move_and_slide()
-	gun.look(player)
 	_animate(delta, player)
 	if _hold > 0.0:
 		return
@@ -74,32 +109,34 @@ func _physics_process(delta: float) -> void:
 	gun.tick(delta, player, brain, brain.sees_player and _dash_left <= 0.0 and not watch.is_winding())
 
 
+func _step_out(delta: float) -> void:
+	_entrance -= delta
+	position += STEP_OUT * delta / _entrance_time
+	modulate.a = clampf(1.6 * (1.0 - _entrance / _entrance_time), 0.0, 1.0)
+	_frame_time += delta / 0.12
+	sprite.frame = 6 + int(_frame_time) % 6
+
+
 func _try_dash() -> void:
 	_dash_dir = brain.dash()
 	if _dash_dir == Vector2.ZERO:
 		return
 	_dash_left = stats.dash_time
-	_iframes = stats.dash_time + stats.dash_iframes_extra
+	_iframes = maxf(_iframes, stats.dash_time + stats.dash_iframes_extra)
 	_dash_cooldown = stats.dash_time + stats.dash_cooldown
 	var image: CloneAfterimage = afterimage_scene.instantiate()
 	add_sibling(image)
-	image.setup(_sprite, stats, stats.image_shots.x if phase_index == 0 else stats.image_shots.y)
+	image.setup(sprite, stats, stats.image_shots.y if _borrowed else stats.image_shots.x)
 	AudioManager.play(&"dash", -5.0)
 
 
 ## The player's sheet: row 0 idle, row 1 walk, row 2 dash (sideways, then up or down).
 func _animate(delta: float, player: Player) -> void:
-	_sprite.flip_h = player.global_position.x > global_position.x
+	sprite.flip_h = player.global_position.x > global_position.x
 	if _dash_left > 0.0:
 		var step: int = clampi(int((1.0 - _dash_left / stats.dash_time) * 3.0), 0, 2)
-		_sprite.frame = (12 if absf(_dash_dir.x) > 0.5 else 15) + step
+		sprite.frame = (12 if absf(_dash_dir.x) > 0.5 else 15) + step
 		return
 	var walking: bool = _move.length() > 20.0
 	_frame_time += delta / (0.08 if walking else 0.3)
-	_sprite.frame = (6 if walking else 0) + int(_frame_time) % 6
-
-
-func _on_phase_changed(index: int) -> void:
-	if index > 0:
-		_hold = data.phase_change_pause
-		watch.borrow()
+	sprite.frame = (6 if walking else 0) + int(_frame_time) % 6

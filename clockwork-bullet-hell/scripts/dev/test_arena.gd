@@ -45,9 +45,13 @@ func _ready() -> void:
 	_room.entry = _player.global_position
 	_place_bosses()
 	_room.set_active(true)
+	if _setup.bosses.is_empty():  # an arena with its boss already placed in the room
+		for enemy in _room.get_enemies():
+			if enemy is Boss:
+				_hud.show_boss(enemy)
 	_camera.set_room(_room.get_rect())
 	_update_label()
-	if _setup.is_empty():
+	if _setup.is_empty() and _setup.arena == "":
 		_hud.flash_message("NOTHING PICKED\nF6 opens the test menu", 3.0)
 
 
@@ -78,6 +82,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Bosses picked in the DevPanel, in a row at the room's BossSpawn (the room tracks them).
 func _place_bosses() -> void:
+	if _setup.bosses.is_empty():
+		return
 	var at: Vector2 = ($Room/BossSpawn as Marker2D).global_position
 	var picked: Array[PackedScene] = []
 	for scene in _setup.bosses:

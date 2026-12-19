@@ -33,6 +33,8 @@ signal room_entered(cell: Vector2i)
 ## The game scene the boss room's gear stair leads to (`res://scenes/main_2.tscn`).
 ## Empty = climbing it wins the run (the last stage).
 @export_file("*.tscn") var next_stage: String = ""
+## Shown when the boss is beaten; empty = the line about the gear stair.
+@export_multiline var boss_cleared_text: String = ""
 
 var _drop_rng := RandomNumberGenerator.new()
 
@@ -207,7 +209,8 @@ func _on_room_cleared() -> void:
 	_update_room_label()
 	if room.get_parent() == $Rooms/BossRooms:
 		_open_lift()
-		_hud.flash_message("BOSS DEFEATED  +%d tick\nThe gear stair is free: climb it when you are ready" % clear_refill_ticks, 3.0)
+		_hud.flash_message(boss_cleared_text if boss_cleared_text != "" else
+			"BOSS DEFEATED  +%d tick\nThe gear stair is free: climb it when you are ready" % clear_refill_ticks, 3.0)
 	elif room.get_parent() == $Rooms/Pool and _last_fight_cleared():
 		var next_step := "The gear stair is waiting" if boss_beaten else "Only the boss is left"
 		_hud.flash_message("STAGE CLEAR  +%d tick\n%s" % [clear_refill_ticks, next_step], 2.5)

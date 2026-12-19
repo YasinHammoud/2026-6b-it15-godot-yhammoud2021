@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stages/stage.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/top_start_room.tscn" id="2_start"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/top_dial_room.tscn" id="6_dial"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_top.tscn" id="80_top"]
+[ext_resource type="Resource" path="res://data/pickups/drop_table.tres" id="90_drops"]
+[ext_resource type="Script" path="res://scripts/components/follow_camera.gd" id="91_follow"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/brass_cog.tscn" id="92_cog"]
+[ext_resource type="PackedScene" path="res://ui/story/floor_title_card.tscn" id="st_title"]
+
+[node name="Stage" type="Node2D"]
+script = ExtResource("1_stage")
+display_name = "The Top"
+boss_cleared_text = "The barrel is silent.\nBehind the dial, someone is still breathing."
+drop_table = ExtResource("90_drops")
+cog_scene = ExtResource("92_cog")
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="StartRoom" parent="Rooms" instance=ExtResource("2_start")]
+
+[node name="Pool" type="Node2D" parent="Rooms"]
+position = Vector2(0, -800)
+
+[node name="BossRooms" type="Node2D" parent="Rooms"]
+position = Vector2(0, -1600)
+
+[node name="DialRoom" parent="Rooms/BossRooms" instance=ExtResource("6_dial")]
+
+[node name="Shops" type="Node2D" parent="Rooms"]
+position = Vector2(0, -2400)
+
+[node name="Special" type="Node2D" parent="Rooms"]
+position = Vector2(0, -3200)
+
+[node name="FloorPlans" type="Node2D" parent="."]
+position = Vector2(-1600, -3200)
+
+[node name="FloorPlanTop" parent="FloorPlans" instance=ExtResource("80_top")]
+
+[node name="Player" parent="." instance=ExtResource("7_player")]
+position = Vector2(320, 316)
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+position = Vector2(320, 180)
+script = ExtResource("91_follow")
+target = NodePath("../Player")
+
+[node name="Hud" parent="." instance=ExtResource("8_hud")]
+
+[node name="FloorTitleCard" parent="." instance=ExtResource("st_title")]
+floor_number = "THE TOP"
+floor_name = "THE TOWER CLOCK"
+era_line = "The mechanism that winds them all."
+story_part = &"floor_top"
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="Fade"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 0)

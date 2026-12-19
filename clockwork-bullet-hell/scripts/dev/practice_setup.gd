@@ -8,6 +8,8 @@ extends RefCounted
 var enemies: Dictionary[PackedScene, int] = {}
 ## Boss scene -> how many (placed in a row at the arena's BossSpawn).
 var bosses: Dictionary[PackedScene, int] = {}
+## Another arena scene than the plain room (the final boss on its dial); empty = the plain room.
+var arena: String = ""
 ## Worn watch; null = the one picked at the workshop rack.
 var watch: WatchData
 ## Gun in hand; null = the one picked at the workshop gun rack.

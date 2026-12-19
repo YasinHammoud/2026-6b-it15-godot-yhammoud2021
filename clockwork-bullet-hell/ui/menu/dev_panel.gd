@@ -31,7 +31,7 @@ func open() -> void:
 	if last:
 		for row: DevPickRow in _rows():
 			var counts: Dictionary = last.bosses if row.boss else last.enemies
-			row.count = counts.get(row.scene, 0)
+			row.count = counts.get(row.scene, 0) if row.arena == "" else int(row.arena == last.arena)
 		_watch.selected = maxi(watches.find(last.watch), 0)
 		_gun.selected = maxi(guns.find(last.gun), 0)
 		_fitting.selected = last.fitting_choice
@@ -54,7 +54,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_fight() -> void:
 	var setup := PracticeSetup.new()
 	for row: DevPickRow in _rows():
-		if row.scene and row.count > 0:
+		if row.arena != "" and row.count > 0:
+			setup.arena = row.arena
+		elif row.scene and row.count > 0:
 			(setup.bosses if row.boss else setup.enemies)[row.scene] = row.count
 	setup.watch = watches[_watch.selected] as WatchData if _watch.selected < watches.size() else null
 	setup.gun = guns[_gun.selected] as GunData if _gun.selected < guns.size() else null

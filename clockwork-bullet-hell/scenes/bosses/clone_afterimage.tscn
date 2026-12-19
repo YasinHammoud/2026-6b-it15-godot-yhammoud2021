@@ -1,10 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/bosses/clone/clone_afterimage.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player/player_sheet_v2.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/clone_sheet.png" id="2_tex"]
 
 [node name="CloneAfterimage" type="Sprite2D"]
-self_modulate = Color(1, 0.62, 0.35, 1)
 texture = ExtResource("2_tex")
 hframes = 6
 vframes = 3

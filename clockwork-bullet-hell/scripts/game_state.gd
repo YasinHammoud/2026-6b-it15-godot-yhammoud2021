@@ -119,7 +119,7 @@ func go_to_arena(setup: PracticeSetup) -> void:
 	practice = setup
 	last_practice = setup
 	get_tree().paused = false
-	get_tree().change_scene_to_file(ARENA_SCENE)  # test_arena.gd then calls start_game()
+	get_tree().change_scene_to_file(ARENA_SCENE if setup.arena == "" else setup.arena)  # test_arena.gd then calls start_game()
 
 
 ## Menu Play: the story parts not seen yet (see Unlocks.mark_seen), then the workshop.

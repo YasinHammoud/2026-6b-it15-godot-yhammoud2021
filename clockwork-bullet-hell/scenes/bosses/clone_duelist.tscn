@@ -1,12 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/bosses/clone/clone_duelist.gd" id="1_script"]
-[ext_resource type="Resource" path="res://data/bosses/clone_duelist.tres" id="2_data"]
 [ext_resource type="Resource" path="res://data/bosses/clone_stats.tres" id="3_stats"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/clone_afterimage.tscn" id="4_image"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player/player_sheet_v2.png" id="5_tex"]
-[ext_resource type="Script" path="res://scripts/components/health.gd" id="6_health"]
-[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="7_emitter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/clone_sheet.png" id="5_tex"]
 [ext_resource type="Script" path="res://scripts/bosses/clone/clone_gun.gd" id="8_gun"]
 [ext_resource type="Script" path="res://scripts/bosses/clone/clone_watch.gd" id="9_watch"]
 [ext_resource type="Texture2D" path="res://assets/sprites/guns/brass_wheellock.png" id="10_gun"]
@@ -23,12 +20,11 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_clone"]
 radius = 7.0
 
-[node name="CloneDuelist" type="CharacterBody2D" groups=["enemies"]]
+[node name="CloneDuelist" type="CharacterBody2D"]
 collision_layer = 4
 collision_mask = 33
 motion_mode = 1
 script = ExtResource("1_script")
-data = ExtResource("2_data")
 stats = ExtResource("3_stats")
 afterimage_scene = ExtResource("4_image")
 
@@ -41,7 +37,6 @@ position = Vector2(0, 12)
 texture = ExtResource("13_shadow")
 
 [node name="Body" type="Sprite2D" parent="."]
-self_modulate = Color(1, 0.62, 0.35, 1)
 texture = ExtResource("5_tex")
 hframes = 6
 vframes = 3
@@ -83,9 +78,3 @@ texture = ExtResource("11_icon")
 visible = false
 texture = ExtResource("12_drone")
 hframes = 2
-
-[node name="Health" type="Node" parent="."]
-script = ExtResource("6_health")
-
-[node name="BulletEmitter" type="Node2D" parent="."]
-script = ExtResource("7_emitter")

@@ -176,6 +176,18 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `tiles/tiles_sheet_castle.png` | 128x80 | - | `scenes/rooms/room_tileset_castle.tres` (stage 3 rooms) | Claude, Dec 19: Castle Clock tile sheet, same slot layout: dark slate and teal star tiles, sandstone walls with arched niches (lattice, hanging lamp), a teal and bronze tile band along the foot, carved caps with a bronze inlay. |
 | `tiles/water_sheet.png` | 192x48 (4 frames of 48x48) | - | `scenes/rooms/water_tileset.tres` (`water_channel.tscn`) | Claude, Dec 19: water basin as a 3x3 tile block with a stone rim (corners, sides, middle), 4 ripple frames left to right. Kept teal-green so the blue bullets stand out. |
 | `assets/ui/codex/floor_3.png` | 16x32 | - | `data/codex/floor_3.tres` | Codex picture for floor III, cut from the castle tile sheet. |
+| `bosses/mechanism_dial.png` | 528x528 | centre | `scenes/bosses/master_mechanism.tscn` (Dial/Floor) | Claude, Dec 19: the tower clock's dial as a floor. Thirteen places; the hole left of XII is the empty thirteenth. The numerals are separate. |
+| `bosses/mechanism_numerals.png` | 432x52 (12x2 frames of 36x26) | centre | `master_mechanism.tscn` (Strike/Numerals), `falling_numeral.tscn` | XII, I to XI. Row 0 dark, row 1 lit (bullet colours: it is about to fire). |
+| `bosses/mechanism_barrel.png` | 380x96 (5 frames of 76x96) | centre | `master_mechanism.tscn` (Body) | The pin barrel with its two combs: frames 0-3 turning, 4 standing open and silent. |
+| `bosses/mechanism_mask.png` | 144x46 (4 frames of 36x46) | centre | `master_mechanism.tscn` (Body/Mask) | The old master's face in brass: calm, speaking, awake, dead. |
+| `bosses/mechanism_lamp.png` | 20x9 (2 frames of 10x9) | centre | `master_mechanism.tscn` (Ghost/Lamp) | Red lamp, off and on: it is recording. |
+| `bosses/mechanism_hand_long.png`, `mechanism_hand_short.png` | 244x23, 156x27 | left centre | `master_mechanism.tscn` (Dial/Hands) | The clock hands, pointing right at rotation 0; their width is their reach. |
+| `bosses/mechanism_fall_mark.png` | 48x48 | centre | `falling_numeral.tscn` | Where a numeral lands (warning colours). |
+| `bosses/mechanism_pin_line.png` | 486x7 | centre | `master_mechanism.tscn` (PinRows/Line) | Where the pin rows start (warning colours), one dot per pin, 18 px apart. |
+| `bosses/master_mechanism.png` | 76x96 | centre | `data/bosses/master_mechanism.tres` (`portrait`) | Barrel and mask together, only for the codex. |
+| `bosses/clone_sheet.png` | 192x96 (6x3 frames of 32x32) | centre | `clone_duelist.tscn`, `clone_afterimage.tscn`, `master_mechanism.tscn` (Ghost) | The player's sheet as a brass copy in a velvet coat, recoloured from `player_sheet_v2.png`. Redo it when that changes. |
+| `tiles/tiles_sheet_top.png` | 128x80 | - | `scenes/rooms/room_tileset_top.tres` (the top) | Grey stone and velvet version of the castle sheet, same slot layout. |
+| `assets/ui/codex/floor_top.png` | 16x32 | - | `data/codex/floor_top.tres` | Codex picture for the top, cut from its tile sheet. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
 | `rooms/wall_tile.png` | 16x16 | top-left | (not used any more) | The old wall, before the tile sheet. |
 | `rooms/door_locked.png` | 32x16 | centre | `scenes/rooms/door.tscn` | Door gap seen from above: stone posts at both ends, a barred oak gate with a brass lock plate between. Rotated for side and bottom doors, so the top of the image faces out of the room. |
@@ -385,6 +397,12 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/player_hurt` | The player loses a tick (or a shield) to a hit |
 | `sfx/reload` | A reload starts (no file yet, so it is silent) |
 | `sfx/chime` | The Elephant Clock strikes its cymbal (Claude, Dec 19, placeholder bell tone) |
+| `sfx/mechanism_voice` | The Master Mechanism speaks (Claude, Dec 19, synthesised like the five below) |
+| `sfx/mechanism_pins` | A pin row rolls out (music-box notes) |
+| `sfx/mechanism_hand` | The short hand jumps, a numeral lights up |
+| `sfx/mechanism_crash` | A fallen numeral hits the dial |
+| `sfx/mechanism_record` | The barrel records you, the ghost appears |
+| `sfx/mechanism_stop` | The barrel runs down before the duel |
 | `sfx/note_drum`, `note_flute`, `note_harp`, `note_tambourine` | One player of the Musical Boat plays (Claude, Dec 19, placeholders) |
 | `sfx/shield_block` | A player bullet hits the Pavise Automaton's shield (no file yet, so it is silent) |
 | `sfx/dash` | Dash starts |

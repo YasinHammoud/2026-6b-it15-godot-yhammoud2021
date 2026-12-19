@@ -7,6 +7,7 @@ extends CanvasLayer
 
 @onready var _wristwatch: Wristwatch = $Wristwatch
 @onready var _message: Label = $Message
+@onready var _speech: Label = $Speech
 @onready var _boss_bar: Control = $BossBar
 @onready var _boss_name: Label = $BossBar/Name
 @onready var _boss_hp: TextureProgressBar = $BossBar/Bar
@@ -126,6 +127,20 @@ func show_boss(boss: Boss) -> void:
 	boss.health.changed.connect(func(hp: int, _max_hp: int) -> void: _boss_hp.value = hp)
 	boss.died.connect(func(_b: Node) -> void: _boss_bar.hide())
 	_boss_bar.show()
+	if boss.has_signal(&"spoke"):
+		boss.connect(&"spoke", _on_boss_spoke)
+
+
+## A boss says something (the Master Mechanism): its line low on the screen, then gone.
+func _on_boss_spoke(line: String) -> void:
+	_speech.text = "\"%s\"" % line
+	_speech.modulate.a = 0.0
+	_speech.show()
+	var tween := create_tween()
+	tween.tween_property(_speech, ^"modulate:a", 1.0, 0.3)
+	tween.tween_interval(3.2)
+	tween.tween_property(_speech, ^"modulate:a", 0.0, 0.6)
+	tween.tween_callback(_speech.hide)
 
 
 ## The watch icon flashes red when the ability can't be used.
