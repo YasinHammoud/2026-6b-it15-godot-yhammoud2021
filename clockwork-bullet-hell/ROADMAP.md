@@ -223,7 +223,8 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [ ] Playtest the Castle Chime (test arena): reach, 40 bullets per use, recipe (4 rooms in a row without a hit + 100 cogs)
 - [x] The Musical Boat, Peg Drum (part) and Grace Note (boss-only fitting) (Dec 19, placeholder art and instrument sounds)
 - [ ] Playtest the Musical Boat (its own room, the test arena has no pool): rests long enough to walk through? Encore fair? Hard enough?
-- [ ] Pick what the Peg Drum crafts (a gun or a Gold watch); nothing uses it yet
+- [x] The Peg Drum unlocks a gun: Encore, its notes hang in the air and fly at the cursor when you reload (Dec 19)
+- [ ] Playtest the Encore (test arena, Gun: Encore): hang distance, 2 damage a note, 1.4 s reload
 - [x] Loose pages 9-12: set `data/codex/pages/pages_floor_3.tres` on the stage 3 chest and 2 sealed cases
 
 ## After stage 3: final boss and ending

@@ -26,6 +26,8 @@ var homing: float = 0.0
 var heavy_every: int = 0
 var heavy_multiplier: float = 3.0
 var _shots: int = 0
+## Where the player aims (the encore flies there).
+var _target: Vector2 = Vector2.ZERO
 var _reload_left: float = 0.0
 var _charge_multiplier: float = 2.0
 var _cooldown: float = 0.0
@@ -36,11 +38,19 @@ var _boost_left: float = 0.0
 
 
 func _ready() -> void:
-	data = Unlocks.selected_gun(data)
-	if data and data.sprite:
+	equip(Unlocks.selected_gun(data))
+
+
+## Takes another gun in hand, fully loaded.
+func equip(gun: GunData) -> void:
+	data = gun
+	if data == null:
+		return
+	if data.sprite:
 		$Sprite2D.texture = data.sprite
-	if data:
-		ammo = data.magazine_size
+	_reload_left = 0.0
+	ammo = data.magazine_size
+	ammo_changed.emit(ammo, data.magazine_size, false)
 
 
 func _process(delta: float) -> void:
@@ -58,6 +68,7 @@ func _process(delta: float) -> void:
 
 
 func aim_at(target: Vector2) -> void:
+	_target = target
 	look_at(target)
 	# Flip the sprite so the gun is never upside down when aiming left.
 	scale.y = -1.0 if absf(wrapf(rotation, -PI, PI)) > PI / 2.0 else 1.0
@@ -100,6 +111,18 @@ func reload() -> void:
 	_reload_left = data.reload_time
 	AudioManager.play(&"reload")
 	ammo_changed.emit(ammo, data.magazine_size, true)
+	if data.hang_distance > 0.0:
+		_encore.call_deferred()  # deferred: the shot that emptied the magazine joins in
+
+
+## Every note hanging in the air flies at the cursor.
+func _encore() -> void:
+	var notes := get_tree().get_nodes_in_group(PlayerNote.GROUP)
+	for note: PlayerNote in notes:
+		note.release(_target, data.encore_speed)
+	if not notes.is_empty():
+		AudioManager.play(&"note_harp", -4.0)
+		Fx.shake(self, &"volley")
 
 
 func try_fire() -> void:
@@ -134,7 +157,10 @@ func try_fire() -> void:
 ## wind the watch (Thirteenth Bell, so the ability can't pay for itself).
 func fire_ring(count: int) -> void:
 	for i in count:
-		_spawn(Vector2.from_angle(TAU * i / count), false, false, global_position).winds_watch = false
+		var bullet := _spawn(Vector2.from_angle(TAU * i / count), false, false, global_position)
+		bullet.winds_watch = false
+		if bullet is PlayerNote:
+			(bullet as PlayerNote).hang_distance = 0.0  # the ring flies on
 
 
 func _spawn(direction: Vector2, charged: bool, heavy: bool = false, from: Vector2 = _muzzle.global_position) -> Bullet:
@@ -143,6 +169,8 @@ func _spawn(direction: Vector2, charged: bool, heavy: bool = false, from: Vector
 	bullet.bounces = bounces
 	bullet.pierce = data.pierce
 	bullet.homing = deg_to_rad(homing)
+	if bullet is PlayerNote:
+		(bullet as PlayerNote).hang_distance = data.hang_distance * randf_range(0.7, 1.3)
 	if charged:
 		bullet.charge(_charge_multiplier)
 	if heavy:

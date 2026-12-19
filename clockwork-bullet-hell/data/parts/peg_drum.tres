@@ -8,5 +8,5 @@ script = ExtResource("1_part")
 id = &"peg_drum"
 display_name = "Peg Drum"
 lore = "Move a peg and the song changes. No one ever did."
-description = "A wooden cylinder full of pegs: the whole song, by heart. Nothing at the bench needs it yet."
+description = "A wooden cylinder full of pegs: the whole song, by heart. A gun called the Encore now hangs on the workshop gun rack."
 icon = ExtResource("2_icon")

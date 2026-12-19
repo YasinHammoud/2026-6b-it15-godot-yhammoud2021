@@ -29,6 +29,8 @@ func _ready() -> void:
 	TimeWarp.reset()
 	if _setup.watch:
 		_player.watch_slot.watch = _setup.watch
+	if _setup.gun:
+		_player.gun.equip(_setup.gun)
 	_player.health.god_mode = _setup.god_mode
 	_hud.bind(_player)
 	for fitting in _setup.fittings:

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GunData" format=3]
+
+[ext_resource type="Script" path="res://scripts/guns/gun_data.gd" id="1_gun"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/player_note.tscn" id="2_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/guns/encore.png" id="3_sprite"]
+[ext_resource type="Resource" path="res://data/parts/peg_drum.tres" id="4_part"]
+
+[resource]
+script = ExtResource("1_gun")
+display_name = "Encore"
+bullet_scene = ExtResource("2_bullet")
+fire_interval = 0.2
+bullet_speed = 260.0
+damage = 2
+spread_degrees = 14.0
+hang_distance = 70.0
+magazine_size = 8
+reload_time = 1.4
+sprite = ExtResource("3_sprite")
+unlock_part = ExtResource("4_part")

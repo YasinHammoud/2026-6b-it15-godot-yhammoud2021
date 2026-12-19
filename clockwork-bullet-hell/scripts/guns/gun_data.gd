@@ -14,6 +14,11 @@ extends Resource
 @export var sprite: Texture2D
 ## Boss part that unlocks this gun (Unlocks); empty = always owned.
 @export var unlock_part: PartData
+@export_group("Encore")
+## Shots stop after about this many px and hang in the air (0 = they just fly). Needs a
+## PlayerNote bullet. Starting a reload sends them all at the cursor at `encore_speed`.
+@export var hang_distance: float = 0.0
+@export var encore_speed: float = 400.0
 @export_group("Ammo")
 ## Shots before a reload (0 = never reloads).
 @export var magazine_size: int = 7

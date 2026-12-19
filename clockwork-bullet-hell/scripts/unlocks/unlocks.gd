@@ -19,9 +19,10 @@ const SAVE_PATH: String = "user://save.cfg"
 const LIST: UnlockList = preload("res://data/unlocks/unlock_list.tres")
 ## Share of the run's cogs banked when the run is lost (a win banks them all).
 const DEATH_BANK_SHARE: float = 0.5
-## Every gun; one with an `unlock_part` is owned once that boss part is (Bowstring → crossbow).
+## Every gun; one with an `unlock_part` is owned once that boss part is (Bowstring → crossbow, Peg Drum → Encore).
 const GUNS: Array[GunData] = [
-	preload("res://data/guns/brass_pistol.tres"), preload("res://data/guns/crossbow.tres")]
+	preload("res://data/guns/brass_pistol.tres"), preload("res://data/guns/crossbow.tres"),
+	preload("res://data/guns/encore.tres")]
 
 var stats: Dictionary = {
 	"runs": 0, "wins": 0, "best_score": 0, "bosses_beaten": 0,

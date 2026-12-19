@@ -8,11 +8,14 @@ signal closed
 
 ## Same order as the items of `Watch` (an OptionButton); item 0 is "Workshop pick" (null).
 @export var watches: Array[Resource] = []
+## Same order as the items of `Gun`; item 0 is "Workshop gun" (null).
+@export var guns: Array[Resource] = []
 ## Same order as the items of `Fitting` after item 0 ("No fittings"); the last item fits all of them.
 @export var fittings: Array[FittingData] = []
 
 @onready var _fight: Button = $Buttons/Fight
 @onready var _watch: OptionButton = $Watch
+@onready var _gun: OptionButton = $Gun
 @onready var _fitting: OptionButton = $Fitting
 @onready var _god: CheckBox = $GodMode
 
@@ -30,6 +33,7 @@ func open() -> void:
 			var counts: Dictionary = last.bosses if row.boss else last.enemies
 			row.count = counts.get(row.scene, 0)
 		_watch.selected = maxi(watches.find(last.watch), 0)
+		_gun.selected = maxi(guns.find(last.gun), 0)
 		_fitting.selected = last.fitting_choice
 		_god.button_pressed = last.god_mode
 	show()
@@ -53,6 +57,7 @@ func _on_fight() -> void:
 		if row.scene and row.count > 0:
 			(setup.bosses if row.boss else setup.enemies)[row.scene] = row.count
 	setup.watch = watches[_watch.selected] as WatchData if _watch.selected < watches.size() else null
+	setup.gun = guns[_gun.selected] as GunData if _gun.selected < guns.size() else null
 	setup.fitting_choice = _fitting.selected
 	if _fitting.selected > fittings.size():
 		setup.fittings = fittings.duplicate()

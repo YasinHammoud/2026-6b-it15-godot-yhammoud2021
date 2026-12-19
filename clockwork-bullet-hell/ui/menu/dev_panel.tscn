@@ -22,6 +22,9 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/elephant_clock.tscn" id="b_elephant_clock"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/musical_boat.tscn" id="b_musical_boat"]
 [ext_resource type="Resource" path="res://data/fittings/grace_note.tres" id="f_grace"]
+[ext_resource type="Resource" path="res://data/guns/brass_pistol.tres" id="g_brass"]
+[ext_resource type="Resource" path="res://data/guns/crossbow.tres" id="g_crossbow"]
+[ext_resource type="Resource" path="res://data/guns/encore.tres" id="g_encore"]
 [ext_resource type="Resource" path="res://data/watches/pocket_bellows.tres" id="w_pocket_bellows"]
 [ext_resource type="Resource" path="res://data/watches/tempo_regulator.tres" id="w_tempo_regulator"]
 [ext_resource type="Resource" path="res://data/watches/gearheart.tres" id="w_gearheart"]
@@ -50,6 +53,7 @@ offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_panel")
 watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro"), ExtResource("w_castle_chime")])
+guns = Array[Resource]([null, ExtResource("g_brass"), ExtResource("g_crossbow"), ExtResource("g_encore")])
 fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell"), ExtResource("f_grace")])
 
 [node name="Dim" type="ColorRect" parent="."]
@@ -297,9 +301,26 @@ popup/item_11/id = 11
 layout_mode = 0
 offset_left = 330.0
 offset_top = 250.0
-offset_right = 520.0
+offset_right = 412.0
 offset_bottom = 274.0
-text = "God mode (F1 in the arena)"
+text = "God mode"
+
+[node name="Gun" type="OptionButton" parent="."]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 250.0
+offset_right = 568.0
+offset_bottom = 274.0
+selected = 0
+item_count = 4
+popup/item_0/text = "Workshop gun"
+popup/item_0/id = 0
+popup/item_1/text = "Brass Wheellock"
+popup/item_1/id = 1
+popup/item_2/text = "Crossbow"
+popup/item_2/id = 2
+popup/item_3/text = "Encore"
+popup/item_3/id = 3
 
 [node name="Hint" type="Label" parent="."]
 layout_mode = 0
