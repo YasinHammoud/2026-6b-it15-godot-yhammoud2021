@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/musical_boat.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/bosses/musical_boat.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/musical_boat_hull.png" id="3_hull"]
+[ext_resource type="Script" path="res://scripts/bosses/boat_musician.gd" id="4_player"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="5_emitter"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="6_health"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/boat_drummer.png" id="10_p"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/boat_flutist.png" id="11_p"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/boat_harpist.png" id="12_p"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/boat_tambourine.png" id="13_p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hull"]
+size = Vector2(112, 44)
+
+[node name="MusicalBoat" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_script")
+data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_hull")
+
+[node name="Body" type="Node2D" parent="."]
+[node name="Drummer" type="Node2D" parent="Body"]
+position = Vector2(-39, -8)
+script = ExtResource("4_player")
+instrument = 0
+
+[node name="Sprite" type="Sprite2D" parent="Body/Drummer"]
+texture = ExtResource("10_p")
+hframes = 2
+
+[node name="BulletEmitter" type="Node2D" parent="Body/Drummer"]
+script = ExtResource("5_emitter")
+
+[node name="Flutist" type="Node2D" parent="Body"]
+position = Vector2(-13, -8)
+script = ExtResource("4_player")
+instrument = 1
+
+[node name="Sprite" type="Sprite2D" parent="Body/Flutist"]
+texture = ExtResource("11_p")
+hframes = 2
+
+[node name="BulletEmitter" type="Node2D" parent="Body/Flutist"]
+script = ExtResource("5_emitter")
+
+[node name="Harpist" type="Node2D" parent="Body"]
+position = Vector2(13, -8)
+script = ExtResource("4_player")
+instrument = 2
+
+[node name="Sprite" type="Sprite2D" parent="Body/Harpist"]
+texture = ExtResource("12_p")
+hframes = 2
+
+[node name="BulletEmitter" type="Node2D" parent="Body/Harpist"]
+script = ExtResource("5_emitter")
+
+[node name="Tambourine" type="Node2D" parent="Body"]
+position = Vector2(39, -8)
+script = ExtResource("4_player")
+instrument = 3
+
+[node name="Sprite" type="Sprite2D" parent="Body/Tambourine"]
+texture = ExtResource("13_p")
+hframes = 2
+
+[node name="BulletEmitter" type="Node2D" parent="Body/Tambourine"]
+script = ExtResource("5_emitter")
+
+[node name="Hull" type="Sprite2D" parent="Body"]
+texture = ExtResource("3_hull")
+hframes = 2
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("6_health")

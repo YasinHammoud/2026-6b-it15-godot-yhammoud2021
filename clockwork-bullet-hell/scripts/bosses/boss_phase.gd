@@ -71,3 +71,15 @@ extends Resource
 @export var ball_hp: int = 8
 ## Bullets in the ring every ball fires with each chime (twice on the thirteenth).
 @export var ball_ring: int = 8
+@export_group("Song")
+## Musical Boat: seconds per beat, and beats in one song before it starts over.
+@export var beat_time: float = 0.6
+@export var song_beats: int = 8
+## Share of every beat in which the notes move; the rest of it they hang still.
+@export_range(0.1, 1.0) var move_share: float = 0.65
+@export var song_parts: Array[SongPart] = []
+## Every this many songs ends in an encore (0 = never): the notes glow for `encore_hold`
+## seconds, then fly at the player at `encore_speed` times their speed.
+@export var encore_every: int = 0
+@export var encore_hold: float = 1.0
+@export var encore_speed: float = 1.2

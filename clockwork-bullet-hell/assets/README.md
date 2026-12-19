@@ -132,6 +132,8 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bullets/player_shot_v2.png` | 11x5 | centre | `scenes/bullets/player_bullet.tscn` | Brass pistol shot (Claude, Dec 17, 2nd pass): blue comet, white core, tapering streak, dark outline, pointing right, scale 1. Rotated to face its flight. Hitbox radius 2.5. The first pass `player_shot.png` is kept. |
 | `bullets/player_shot_charged_v2.png` | 13x7 | centre | `scenes/bullets/player_bullet.tscn` (`charged_texture`) | Gearheart shot: bigger violet comet with brass gear teeth; pierces, double damage. First pass `player_shot_charged.png` kept. |
 | `bullets/enemy_shot_v2.png` | 9x9 | centre | `scenes/bullets/enemy_bullet.tscn` | Every enemy and boss shot: round red orb, orange core, white glint, dark outline (smaller than before, Yasin 12-17). Tinted blue while time is slowed. Hitbox radius 3.0. First pass `enemy_shot.png` kept. |
+| `bullets/enemy_note.png` | 17x23 | centre (the orb) | `scenes/bullets/enemy_note.tscn` | Claude, Dec 19: the Musical Boat's shot, a red and orange eighth note; only the orb in the middle hurts (radius 3). Always upright. |
+| `bullets/enemy_note_glow.png` | 19x19 | centre | `enemy_note.tscn` (Glow) | Ivory and orange ring round the orb, fades in before the encore. |
 | `bullets/ballista_bolt_shot_v2.png` | 17x5 | centre | `scenes/bullets/ballista_bolt.tscn` | Oak bolt with a brass band, iron head and red-orange fletching, pointing right, scale 1. First pass `ballista_bolt_shot.png` kept. |
 | `bullets/giant_bolt.png` | 40x9 | centre | `scenes/bullets/giant_bolt.tscn` | Claude, Dec 17: Giant Crossbow siege bolt pointing right: iron head, oak shaft, brass bands, red-orange fletching. |
 | `bullets/player_bolt.png` | 13x5 | centre | `scenes/bullets/player_bolt.tscn` | Claude, Dec 17: crossbow gun shot, slim player-blue bolt with a white head, violet fletching, dark outline, pointing right. |
@@ -163,6 +165,9 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/elephant_clock_mallet.png` | 26x26 | centre (the grip) | `elephant_clock.tscn` (Body/Mallet) | Rider's mallet **pointing up** from the centre (clean rotate). |
 | `bosses/chime_ball.png` | 72x18 (4 rolling frames of 18x18) | centre | `scenes/bosses/chime_ball.tscn` (Sprite, `hframes` 4) | Claude, Dec 19: brass bell ball with a slot that turns as it rolls. Hitbox radius 8. Keep it brass, not red: it is not a bullet. |
 | `bosses/chime_ball_glow.png` | 26x26 | centre | `chime_ball.tscn` (Glow) | Ivory and gold ring round the ball; fades in before it rings. |
+| `bosses/musical_boat_hull.png` | 256x72 (2 frames of 128x72) | centre | `scenes/bosses/musical_boat.tscn` (Body/Hull, `hframes` 2) | Claude, Dec 19, after al-Jazari's boat of automatic musicians: curved wooden hull with brass prow heads and a window on the peg cylinder; the frames turn the pegs and the waterline on every beat. Drawn in front of the players. |
+| `bosses/boat_drummer.png`, `boat_flutist.png`, `boat_harpist.png`, `boat_tambourine.png` | 52x30 (2 frames of 26x30) | centre | `musical_boat.tscn` (the four players, `hframes` 2) | Wind-up musicians in the stage 3 enemy look (brass face, lit eyes, gear window), frame 0 ready, frame 1 playing. |
+| `bosses/musical_boat.png` | 128x84 | centre | `data/bosses/musical_boat.tres` (`portrait`) | Hull and players together, only for the codex. Redo it when they change. |
 | `tiles/tiles_sheet.png` | 128x80 | - | `scenes/rooms/room_tileset.tres` | Room tile sheet: floor, walls, corners, shadows (see "Room tile sheet"). Placeholder for now. |
 | `tiles/tiles_sheet_siege.png` | 128x80 | - | `scenes/rooms/room_tileset_siege.tres` (stage 2 rooms) | Stage 2 "Siege Loft" tile sheet, same slot layout as `tiles_sheet.png`: muted terracotta floor tiles (rare: crack, worn tile, straw, timber board patch), plaster walls in dark timber frames with a sill beam, a wall lantern and a rope coil, dark timber caps with iron joint plates. |
 | `tiles/tiles_sheet_castle.png` | 128x80 | - | `scenes/rooms/room_tileset_castle.tres` (stage 3 rooms) | Claude, Dec 19: Castle Clock tile sheet, same slot layout: dark slate and teal star tiles, sandstone walls with arched niches (lattice, hanging lamp), a teal and bronze tile band along the foot, carved caps with a bronze inlay. |
@@ -249,6 +254,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `parts/ornithopter_wing.png` | 16x16 | top-left | `data/parts/ornithopter_wing.tres` | Claude, Dec 17: boss part from The Ornithopter: folded pleated canvas batwing on a wooden spar. |
 | `parts/bowstring.png` | 16x16 | top-left | `data/parts/bowstring.tres` | Claude, Dec 17: boss part from The Giant Crossbow: coiled thick bowstring with a brass loop. |
 | `parts/falcon_ball.png` | 16x16 | top-left | `data/parts/falcon_ball.tres` | Claude, Dec 19: boss part from The Elephant Clock: polished brass ball with a slot. |
+| `parts/peg_drum.png` | 16x16 | top-left | `data/parts/peg_drum.tres` | Claude, Dec 19: boss part from The Musical Boat: wooden cylinder with ivory pegs. |
 
 ## Watch fittings (`assets/ui/fittings/`)
 
@@ -258,6 +264,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `feather_vane_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/feather_vane.tres` `icon` | Claude, Dec 17: brass weather vane with a feather tail (shots curve toward enemies). No Yasin original. |
 | `tiller_latch_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/tiller_latch.tres` `icon` | Claude, Dec 17: brass crossbow trigger latch (nut and lever) under a bolt (every 6th shot is a heavy bolt). No Yasin original. |
 | `thirteenth_bell_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/thirteenth_bell.tres` `icon` | Claude, Dec 19: brass bell (using the watch fires 13 shots all round). |
+| `grace_note_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/grace_note.tres` `icon` | Claude, Dec 19: small brass note with a slash (dashing through bullets winds the watch). |
 | `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
 | `slot_closed.png` | 16x16 | top-left | same | The Gear Train slot on a Brass watch (closed). |
 
@@ -375,6 +382,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/player_hurt` | The player loses a tick (or a shield) to a hit |
 | `sfx/reload` | A reload starts (no file yet, so it is silent) |
 | `sfx/chime` | The Elephant Clock strikes its cymbal (Claude, Dec 19, placeholder bell tone) |
+| `sfx/note_drum`, `note_flute`, `note_harp`, `note_tambourine` | One player of the Musical Boat plays (Claude, Dec 19, placeholders) |
 | `sfx/shield_block` | A player bullet hits the Pavise Automaton's shield (no file yet, so it is silent) |
 | `sfx/dash` | Dash starts |
 | `sfx/watch_ability` | A watch ability is used |

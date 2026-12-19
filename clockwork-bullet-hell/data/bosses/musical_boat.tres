@@ -1,0 +1,167 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/boss_data.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/bosses/boss_phase.gd" id="2_phase"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="3_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_note.tscn" id="4_note"]
+[ext_resource type="Resource" path="res://data/parts/peg_drum.tres" id="5_part"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/musical_boat.png" id="cx_portrait"]
+[ext_resource type="Script" path="res://scripts/bosses/song_part.gd" id="6_song"]
+[sub_resource type="Resource" id="Attack_drum1"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_note")
+patterns = Array[int]([])
+bullet_speed = 95.0
+ring_count = 14
+
+[sub_resource type="Resource" id="Part_drum1"]
+script = ExtResource("6_song")
+player = 0
+beats = PackedInt32Array(0, 4)
+attack = SubResource("Attack_drum1")
+
+[sub_resource type="Resource" id="Attack_flute1"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_note")
+patterns = Array[int]([])
+bullet_speed = 125.0
+repeat_count = 4
+repeat_interval = 0.09
+
+[sub_resource type="Resource" id="Part_flute1"]
+script = ExtResource("6_song")
+player = 1
+beats = PackedInt32Array(2, 3, 6)
+attack = SubResource("Attack_flute1")
+
+[sub_resource type="Resource" id="Phase_1"]
+script = ExtResource("2_phase")
+spin_speed = 0.0
+move_speed = 35.0
+beat_time = 0.6
+song_parts = Array[ExtResource("6_song")]([SubResource("Part_drum1"), SubResource("Part_flute1")])
+
+[sub_resource type="Resource" id="Attack_drum2"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_note")
+patterns = Array[int]([])
+bullet_speed = 100.0
+ring_count = 16
+
+[sub_resource type="Resource" id="Part_drum2"]
+script = ExtResource("6_song")
+player = 0
+beats = PackedInt32Array(0, 4)
+attack = SubResource("Attack_drum2")
+
+[sub_resource type="Resource" id="Attack_flute2"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_note")
+patterns = Array[int]([])
+bullet_speed = 130.0
+repeat_count = 4
+repeat_interval = 0.09
+
+[sub_resource type="Resource" id="Part_flute2"]
+script = ExtResource("6_song")
+player = 1
+beats = PackedInt32Array(2, 6)
+attack = SubResource("Attack_flute2")
+
+[sub_resource type="Resource" id="Attack_harp2"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_note")
+patterns = Array[int]([])
+bullet_speed = 95.0
+row_bullets = 9
+row_spacing = 20.0
+
+[sub_resource type="Resource" id="Part_harp2"]
+script = ExtResource("6_song")
+player = 2
+beats = PackedInt32Array(1, 5)
+attack = SubResource("Attack_harp2")
+
+[sub_resource type="Resource" id="Phase_2"]
+script = ExtResource("2_phase")
+spin_speed = 0.0
+start_fraction = 0.65
+move_speed = 45.0
+beat_time = 0.55
+encore_every = 2
+song_parts = Array[ExtResource("6_song")]([SubResource("Part_drum2"), SubResource("Part_flute2"), SubResource("Part_harp2")])
+
+[sub_resource type="Resource" id="Attack_drum3"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_note")
+patterns = Array[int]([])
+bullet_speed = 105.0
+ring_count = 18
+
+[sub_resource type="Resource" id="Part_drum3"]
+script = ExtResource("6_song")
+player = 0
+beats = PackedInt32Array(0, 4)
+attack = SubResource("Attack_drum3")
+
+[sub_resource type="Resource" id="Attack_flute3"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_note")
+patterns = Array[int]([])
+bullet_speed = 135.0
+repeat_count = 5
+repeat_interval = 0.08
+
+[sub_resource type="Resource" id="Part_flute3"]
+script = ExtResource("6_song")
+player = 1
+beats = PackedInt32Array(2, 6)
+attack = SubResource("Attack_flute3")
+
+[sub_resource type="Resource" id="Attack_harp3"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_note")
+patterns = Array[int]([])
+bullet_speed = 100.0
+row_bullets = 9
+row_spacing = 20.0
+
+[sub_resource type="Resource" id="Part_harp3"]
+script = ExtResource("6_song")
+player = 2
+beats = PackedInt32Array(1, 5)
+attack = SubResource("Attack_harp3")
+
+[sub_resource type="Resource" id="Attack_tamb3"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_note")
+patterns = Array[int]([])
+bullet_speed = 120.0
+fan_count = 5
+fan_spread_degrees = 60.0
+
+[sub_resource type="Resource" id="Part_tamb3"]
+script = ExtResource("6_song")
+player = 3
+beats = PackedInt32Array(3, 7)
+attack = SubResource("Attack_tamb3")
+
+[sub_resource type="Resource" id="Phase_3"]
+script = ExtResource("2_phase")
+spin_speed = 0.0
+start_fraction = 0.3
+move_speed = 55.0
+beat_time = 0.5
+encore_every = 1
+encore_hold = 0.9
+song_parts = Array[ExtResource("6_song")]([SubResource("Part_drum3"), SubResource("Part_flute3"), SubResource("Part_harp3"), SubResource("Part_tamb3")])
+
+[resource]
+script = ExtResource("1_boss")
+display_name = "The Musical Boat"
+lore = "Four players, one song. They stopped taking requests."
+portrait = ExtResource("cx_portrait")
+max_hp = 300
+score = 2500
+part = ExtResource("5_part")
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

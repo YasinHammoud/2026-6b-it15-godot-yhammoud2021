@@ -221,7 +221,9 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [ ] Playtest the harder Elephant Clock: balls readable? 8 damage per ball right? Thirteenth chime with 4 balls fair?
 - [x] The Falcon Ball crafts a Gold watch: Castle Chime, turns nearby enemy bullets into yours (Dec 19)
 - [ ] Playtest the Castle Chime (test arena): reach, 40 bullets per use, recipe (4 rooms in a row without a hit + 100 cogs)
-- [ ] The Musical Boat, its part and boss-only fitting
+- [x] The Musical Boat, Peg Drum (part) and Grace Note (boss-only fitting) (Dec 19, placeholder art and instrument sounds)
+- [ ] Playtest the Musical Boat (its own room, the test arena has no pool): rests long enough to walk through? Encore fair? Hard enough?
+- [ ] Pick what the Peg Drum crafts (a gun or a Gold watch); nothing uses it yet
 - [x] Loose pages 9-12: set `data/codex/pages/pages_floor_3.tres` on the stage 3 chest and 2 sealed cases
 
 ## After stage 3: final boss and ending

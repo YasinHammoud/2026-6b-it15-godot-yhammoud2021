@@ -7,6 +7,8 @@ signal died
 signal picked_up(pickup: PickupData)
 ## Emitted when a hit lands (a shield block counts too). Used by watch challenges.
 signal hit
+## Emitted once for every enemy bullet the player dashes through (see Bullet; Grace Note).
+signal dodged_bullet
 
 @export var stats: PlayerStats
 ## Afterimage left behind while dashing, one every `ghost_every` seconds.

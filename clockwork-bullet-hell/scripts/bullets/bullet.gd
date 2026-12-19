@@ -107,6 +107,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_hit"):
 		# A target that ignores the hit (e.g. mid-dash) lets the bullet fly on.
 		if not body.take_hit(damage):
+			if body is Player and (body as Player).is_dodging():
+				(body as Player).dodged_bullet.emit()
 			return
 		if winds_watch and is_in_group(&"player_bullets"):
 			GameState.report_damage(damage)

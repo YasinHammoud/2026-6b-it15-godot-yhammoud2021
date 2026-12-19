@@ -102,13 +102,22 @@ func _check_points(kind: String) -> void:
 		var p: Vector2 = _geo.local_xform(node).origin
 		if not inner.has_point(p):
 			_add(ERROR, "%s is outside the walls" % node.name, node)
-		elif _geo.in_obstacle(p, 0.0):
+		elif _geo.in_obstacle(p, 0.0) and not _floats(node, p):
 			_add(ERROR, "%s is inside cover" % node.name, node)
 		elif node != spawn or kind == "start":
 			for side in _geo.door_sides():
 				if _geo.door_clearance(side).has_point(p):
 					_add(WARN if node == spawn else ERROR, "%s stands in front of the %s door"
 						% [node.name, RoomWalls.DOOR_NAMES[side]], node)
+
+
+## True for a boss on the water (the Musical Boat): only WaterChannels are under it and its
+## collision mask leaves out the water layer (6, value 32).
+func _floats(node: Node, p: Vector2) -> bool:
+	if not node is CollisionObject2D or (node as CollisionObject2D).collision_mask & 32 != 0:
+		return false
+	return _geo.obstacles.all(func(o: Dictionary) -> bool:
+		return o.node is WaterChannel or not (o.rect as Rect2).has_point(p))
 
 
 ## Hazards under `Hazards` must keep their danger area off the doors, PlayerSpawn and

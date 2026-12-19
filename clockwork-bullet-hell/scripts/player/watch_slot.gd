@@ -30,6 +30,8 @@ func _ready() -> void:
 	if watch == null:
 		watch = fallback
 	GameState.damage_dealt.connect(_on_damage_dealt)
+	if user is Player:
+		(user as Player).dodged_bullet.connect(_on_dodged_bullet)
 
 
 func _process(delta: float) -> void:
@@ -92,4 +94,12 @@ func _on_damage_dealt(amount: int) -> void:
 		return
 	var speed: float = fittings.wind_multiplier() if fittings else 1.0
 	wind = minf(wind + amount * speed / maxf(watch.wind_needed, 1.0), 1.0)
+	wind_changed.emit(wind)
+
+
+func _on_dodged_bullet() -> void:
+	var extra: float = fittings.dodge_wind() if fittings else 0.0
+	if watch == null or wind >= 1.0 or extra <= 0.0:
+		return
+	wind = minf(wind + extra, 1.0)
 	wind_changed.emit(wind)

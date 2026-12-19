@@ -43,3 +43,5 @@ enum Slot {
 @export var heavy_multiplier: float = 3.0
 ## Using the ability also fires this many gun shots in a ring round the player (Thirteenth Bell).
 @export var bell_shots: int = 0
+## Wind (0..1 of the spring) for every enemy bullet you dash through (Grace Note).
+@export var dodge_wind: float = 0.0

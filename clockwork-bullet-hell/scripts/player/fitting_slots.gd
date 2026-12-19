@@ -138,6 +138,14 @@ func wind_multiplier() -> float:
 	return m
 
 
+## Wind for a bullet dashed through (Grace Note), 0..1.
+func dodge_wind() -> float:
+	var wind := 0.0
+	for f: FittingData in all():
+		wind += f.dodge_wind
+	return wind
+
+
 ## Share of the wind kept after a use (Windlass Ratchet), 0..1.
 func wind_kept() -> float:
 	var kept := 0.0

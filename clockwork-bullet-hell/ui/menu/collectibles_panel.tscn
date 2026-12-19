@@ -31,6 +31,7 @@
 [ext_resource type="Resource" path="res://data/bosses/ornithopter.tres" id="bosses_ornithopter"]
 [ext_resource type="Resource" path="res://data/bosses/giant_crossbow.tres" id="bosses_giant_crossbow"]
 [ext_resource type="Resource" path="res://data/bosses/elephant_clock.tres" id="bosses_elephant_clock"]
+[ext_resource type="Resource" path="res://data/bosses/musical_boat.tres" id="bosses_musical_boat"]
 [ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="fittings_grasshopper_lever"]
 [ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="fittings_strike_hammer"]
 [ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="fittings_fusee"]
@@ -40,11 +41,13 @@
 [ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="fittings_feather_vane"]
 [ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="fittings_tiller_latch"]
 [ext_resource type="Resource" path="res://data/fittings/thirteenth_bell.tres" id="fittings_thirteenth_bell"]
+[ext_resource type="Resource" path="res://data/fittings/grace_note.tres" id="fittings_grace_note"]
 [ext_resource type="Resource" path="res://data/parts/coiled_mainspring.tres" id="parts_coiled_mainspring"]
 [ext_resource type="Resource" path="res://data/parts/turret_ring.tres" id="parts_turret_ring"]
 [ext_resource type="Resource" path="res://data/parts/ornithopter_wing.tres" id="parts_ornithopter_wing"]
 [ext_resource type="Resource" path="res://data/parts/bowstring.tres" id="parts_bowstring"]
 [ext_resource type="Resource" path="res://data/parts/falcon_ball.tres" id="parts_falcon_ball"]
+[ext_resource type="Resource" path="res://data/parts/peg_drum.tres" id="parts_peg_drum"]
 [ext_resource type="Resource" path="res://data/codex/flashback.tres" id="codex_flashback"]
 [ext_resource type="Resource" path="res://data/codex/intro.tres" id="codex_intro"]
 [ext_resource type="Resource" path="res://data/codex/note.tres" id="codex_note"]
@@ -261,6 +264,10 @@ subject = ExtResource("bosses_giant_crossbow")
 layout_mode = 2
 subject = ExtResource("bosses_elephant_clock")
 
+[node name="MusicalBoat" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_musical_boat")
+
 [node name="Fittings" type="ScrollContainer" parent="Tabs"]
 visible = false
 layout_mode = 2
@@ -310,6 +317,10 @@ subject = ExtResource("fittings_tiller_latch")
 layout_mode = 2
 subject = ExtResource("fittings_thirteenth_bell")
 
+[node name="GraceNote" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_grace_note")
+
 [node name="Parts" type="ScrollContainer" parent="Tabs"]
 visible = false
 layout_mode = 2
@@ -342,6 +353,10 @@ subject = ExtResource("parts_bowstring")
 [node name="FalconBall" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("parts_falcon_ball")
+
+[node name="PegDrum" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("parts_peg_drum")
 
 [node name="Story" type="ScrollContainer" parent="Tabs"]
 visible = false

@@ -17,7 +17,8 @@ Not wanted: religious imagery, genies, bazaar props, anything electric.
 - **Elephant Clock:** walks slowly, chimes bullet rings; then aimed shots from the rider; then a thirteenth chime
   with a double ring. Added Dec 19 (too easy without it): from phase 2 every chime throws a ball that rolls on and rings
   with the clock until you break it.
-- **Musical Boat:** drifts along a central pool, four players with one pattern each: duet, trio, all four.
+- **Musical Boat:** drifts along a central pool, four players with one pattern each: duet, trio, all four. Its notes only move on the
+  beat and hang still in between; an encore turns every note in the air at the player.
 - **Rewards:** each boss drops a part and its own fitting. Bosses never get weaker.
 
 ## How (Claude's calls)
@@ -32,7 +33,7 @@ Not wanted: religious imagery, genies, bazaar props, anything electric.
   enemy's path to the crossing; the stage runs in a window.
 - [x] 2. The four enemies, with spawn rules, test arena rows and codex pages.
 - [x] 3. The Elephant Clock, its part and fitting.
-- [ ] 4. The Musical Boat, its part and fitting.
+- [x] 4. The Musical Boat, its part and fitting.
 
 ## Watch for
 - A dash must not carry the player over water.
