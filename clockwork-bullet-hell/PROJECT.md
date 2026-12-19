@@ -155,6 +155,7 @@ Only the current room runs. The stage camera (`FollowCamera`, extends `ShakeCame
 - **Challenge:** a new `Condition` in `WatchUnlock` (and its rule in `met_by()`), a `note_*` function in `Unlocks` that calls `_check()`, and the event that calls it.
 
 ## Status (Dec 13, 2026; Dec 17 additions below)
+- Dec 19: Yasin playtested stage 2 (rooms, enemies, bosses, transition), the Vitruvian Gyro, the crossbow gun, the flashback, the new HUD and pause screen and the loose pages: all work fine. This replaces the "not playtested" notes on them below.
 - Dec 18: 13 loose pages (see "Watches, winding and unlocks"); 1-8 findable, 9-13 wait for stage 3 and the final boss. Stage 3 now comes before the final boss. Tested by script, not playtested.
 - Dec 18: story in game: flashback tutorial, intro with the master's note, floor title cards (placeholder art and bell sound). Tested by script, not playtested by Yasin.
 - Dec 17 (later): stage 2 bosses The Ornithopter and The Giant Crossbow placed in their boss rooms (3 phases each), their parts (Ornithopter Wing → Vitruvian Gyro, Gold watch with a mini ornithopter; Bowstring → crossbow gun, workshop gun rack) and boss-only fittings (Feather Vane, Tiller Latch); test arena rows. Not playtested.

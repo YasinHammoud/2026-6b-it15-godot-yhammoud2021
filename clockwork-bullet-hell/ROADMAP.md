@@ -83,7 +83,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] More fittings on better watches: Brass 2, Silver 3, Gold 4 (2nd Gear Train), counts in `data/fittings/slot_table.tres`; a fitting is held once at most
 - [ ] Playtest Gold's 4 fittings; if runs fill up too easily, find fewer fittings per run and make them more unique
 - [x] HUD without words: watch icon + spring, up to 3 fitting icons (+N), buff icons, ammo and cog numbers; the pause screen (`ui/hud/pause_screen.tscn`) holds the menu, run stats, watch, the full fitting list (Gold's 2nd Gear Train too) and the controls
-- [ ] Playtest the new HUD and pause screen; draw a small icon for ammo if the bare number reads badly
+- [x] Playtest the new HUD and pause screen; draw a small icon for ammo if the bare number reads badly
 - [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
 - [x] Playtest fittings: strength x1.4, echo timing, Fusee wind, fitting price (12 cogs)
 - [x] Fittings 5-6: Windlass Ratchet (Barrel, 30% wind kept) and Cannon Differential (Gear Train, every 4th shot splits into 3), in the treasure/shop/test arena pools for now
@@ -158,12 +158,12 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Ornithopter faces you or its flight direction, and mixes following with circling you in the air (Dec 18)
 - [x] Ornithopter wind redone as an animated sheet (Dec 18)
 - [x] Giant Crossbow: no aim lines any more, the bow draws its string, glows and creaks before the giant bolts (Dec 18)
-- [ ] Playtest the stage 2 bosses: Ornithopter follow/circle pressure (`fly_switch_time`, `circle_radius`), air time vs ground time (it can't be hit in the air), gust strength, Crossbow bolt damage (2) and wind-up timing (`bolt_telegraph`), HP (200 / 240)
-- [ ] Playtest the Vitruvian Gyro (recipe: 8 ability uses in one run + 90 cogs) and the crossbow gun (5 bolts, 3 damage, pierce)
+- [x] Playtest the stage 2 bosses: Ornithopter follow/circle pressure (`fly_switch_time`, `circle_radius`), air time vs ground time (it can't be hit in the air), gust strength, Crossbow bolt damage (2) and wind-up timing (`bolt_telegraph`), HP (200 / 240)
+- [x] Playtest the Vitruvian Gyro (recipe: 8 ability uses in one run + 90 cogs) and the crossbow gun (5 bolts, 3 damage, pierce)
 - [x] Stage 2 tiles: muted terracotta floor, plaster and timber walls (`tiles_sheet_siege.png`, `RoomWalls.tileset`, Dec 17)
 - [x] Stage 2 enemies: Aerial Screw, Organ Gun, Pavise Automaton (simple), Scythed Chariot (Dec 17, placeholder art, not playtested)
 - [x] Stage 2 enemy mix and spawn rules: the 4 are `natives` in `stage_2_enemies.tres` (guests at 25%) and in all 9 siege rooms' spawn rules
-- [ ] Playtest and tune the 4 stage 2 enemies (bullet counts per room, Organ Gun speed, Pavise shield turn speed)
+- [x] Playtest and tune the 4 stage 2 enemies (bullet counts per room, Organ Gun speed, Pavise shield turn speed)
 - [ ] Sound `sfx/shield_block` for the Pavise shield (silent until the file exists)
 - [ ] Yasin's art for the 4 stage 2 enemies (Aerial Screw, Organ Gun + barrels, Pavise Automaton + shield, Scythed Chariot + arrow)
 - [x] Crossbow gun, unlocked by the Bowstring (Giant Crossbow's part), picked at the workshop gun rack (Dec 17)
@@ -171,14 +171,14 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Stage 2 fittings: Remontoire, Fletched Rounds (treasure/shop pool)
 - [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
 - [x] Replace the boss lift: jammed escapement-wheel gear stair in every boss room, unjams when you walk up after the kill (Yasin picked A, Dec 17)
-- [ ] Playtest stage 2: transition, +4 ticks, siege rooms and tiles (is the terracotta grid too busy?), gear stair spot
+- [x] Playtest stage 2: transition, +4 ticks, siege rooms and tiles (is the terracotta grid too busy?), gear stair spot
 - [ ] Rooms dock: pick the stage when creating a room (the headless `--stage 2` works; the dock only places in stage 1)
 - [ ] Stage 2 door art (timber door) and boss rewards from the stage 2 fittings once they exist
 - [ ] Stage 2 rooms: give them more siege identity once its enemies exist (hazards, props like crates, ropes, canvas)
 - [ ] Later: more unique fittings that change how you play
 - [ ] 5th-6th watch (no watch cap)
 - [x] Tutorial as a flashback (`scenes/story/flashback.tscn`): the master trains you (move, shoot, dodge, reload, wind, use the watch, E), then the clock strikes and he is gone; first launch, skippable, Tutorial button in the menu (Dec 18)
-- [ ] Playtest the flashback: lesson amounts, test shot speed, text readability
+- [x] Playtest the flashback: lesson amounts, test shot speed, text readability
 - [ ] Contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
 - [x] Master inventor NPC sprite for the flashback (placeholder by Claude, Dec 18)
 - [x] Story text written in the GDD (Dec 18): opening card, floor title cards, watch lore, item lines, ending
@@ -205,7 +205,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Decide: recommended new enemies (GDD Recommendations) and the Master's Watch "loan" ability
 - [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
 - [x] 13 loose pages: in chests and sealed cases, saved, read in the codex Story tab (Dec 18); 1-8 can be found now, 9-13 wait for stage 3 and the top
-- [ ] Playtest the loose pages: how often they turn up (chest `page_chance` 0.6, cases `chance` 0.4)
+- [x] Playtest the loose pages: how often they turn up (chest `page_chance` 0.6, cases `chance` 0.4)
 - [ ] Bench over time: lamp brighter per boss, rack fills, pinned pages, coat + watch after the ending
 
 ## After stage 2: stage 3, the Castle Clock
