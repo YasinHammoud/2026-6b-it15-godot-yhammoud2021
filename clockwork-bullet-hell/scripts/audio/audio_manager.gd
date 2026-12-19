@@ -1,11 +1,15 @@
 extends Node
-## Autoload "AudioManager": plays sound effects by name and loops the music.
+## Autoload "AudioManager": plays sound effects and loops music tracks by name.
 ## Sounds are files in assets/audio/sfx/<name>.wav (or .ogg / .mp3), so a new
 ## file with the same name replaces a placeholder. Missing files are skipped.
+## Music is assets/audio/music/<track>; `theme` plays in the menu and during runs, a boss
+## may ask for its own (the Master Mechanism does).
 ## Volumes live on the "Sfx" and "Music" buses (default_bus_layout.tres); Settings sets them.
 
 const SFX_DIR: String = "res://assets/audio/sfx/"
-const MUSIC_PATH: String = "res://assets/audio/music/theme"
+const MUSIC_DIR: String = "res://assets/audio/music/"
+const THEME: StringName = &"theme"
+const SILENT_DB: float = -50.0
 const EXTENSIONS: Array[String] = ["ogg", "wav", "mp3"]
 ## The same sound never starts twice within this many seconds (rapid fire).
 const MIN_GAP: float = 0.035
@@ -18,7 +22,12 @@ var _streams: Dictionary = {}
 var _last_played: Dictionary = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
+## The track that plays now, and the one fading out under it.
 var _music: AudioStreamPlayer
+var _old_music: AudioStreamPlayer
+var _track: StringName = &""
+var _was_paused: bool = false
+var _fade: Tween
 
 
 func _ready() -> void:
@@ -28,18 +37,16 @@ func _ready() -> void:
 		voice.bus = &"Sfx"
 		add_child(voice)
 		_voices.append(voice)
-	_music = AudioStreamPlayer.new()
-	_music.bus = &"Music"
-	_music.stream = _load(MUSIC_PATH)
-	_music.finished.connect(_music.play)  # loop, whatever the file format
-	add_child(_music)
+	_music = _new_music_player()
+	_old_music = _new_music_player()
 	GameState.state_changed.connect(_on_state_changed)
 
 
 ## Stop everything on quit so no playback is left running.
 func _exit_tree() -> void:
-	_music.stop()
-	_music.stream = null
+	for player: AudioStreamPlayer in [_music, _old_music]:
+		player.stop()
+		player.stream = null
 	for voice in _voices:
 		voice.stop()
 		voice.stream = null
@@ -62,9 +69,42 @@ func play(sound: StringName, volume_db: float = 0.0) -> void:
 	voice.play()
 
 
-func play_music() -> void:
-	if _music.stream and not _music.playing:
-		_music.play()
+## Loops `track`, while the one before fades out in `fade` seconds.
+func play_music(track: StringName = THEME, fade: float = 0.8) -> void:
+	if not is_inside_tree() or (track == _track and _music.playing):
+		return
+	var stream: AudioStream = _load(MUSIC_DIR + track)
+	if stream == null:
+		return
+	stop_music(fade)
+	_track = track
+	_music.stream = stream
+	_music.volume_db = 0.0
+	_music.play()
+
+
+func stop_music(fade: float = 0.8) -> void:
+	if not is_inside_tree():
+		return
+	_track = &""
+	if _fade:
+		_fade.kill()
+	var fading: AudioStreamPlayer = _music
+	_music = _old_music
+	_old_music = fading
+	_music.stop()
+	if fading.playing:
+		_fade = create_tween()
+		_fade.tween_property(fading, ^"volume_db", SILENT_DB, fade)
+		_fade.tween_callback(fading.stop)
+
+
+func _new_music_player() -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.bus = &"Music"
+	player.finished.connect(player.play)  # loop, whatever the file format
+	add_child(player)
+	return player
 
 
 func _stream(sound: StringName) -> AudioStream:
@@ -82,9 +122,12 @@ func _load(path_without_extension: String) -> AudioStream:
 
 
 func _on_state_changed(new_state: int) -> void:
+	var resumed: bool = _was_paused and new_state == GameState.State.PLAYING
+	_was_paused = new_state == GameState.State.PAUSED
 	match new_state:
 		GameState.State.PLAYING, GameState.State.MENU:
-			play_music()
+			if not resumed:  # a boss's own track goes on after a pause
+				play_music()
 		GameState.State.WON:
 			play(&"win")
 		GameState.State.GAME_OVER:

@@ -21,6 +21,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/bosses/mechanism_hand_short.png" id="t_short"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bosses/mechanism_pin_line.png" id="t_line"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bosses/clone_sheet.png" id="t_clone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/mechanism_rail.png" id="t_rail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/clone_eyes.png" id="t_eyes"]
+[ext_resource type="Script" path="res://scripts/bosses/mechanism/dial_rail.gd" id="13_rail"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/duel_entrance.tscn" id="14_entrance"]
 [ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
 
 [sub_resource type="RectangleShape2D" id="Rect_barrel"]
@@ -151,6 +155,31 @@ texture = ExtResource("t_short")
 centered = false
 offset = Vector2(0, -13)
 
+[node name="Rail" type="StaticBody2D" parent="Dial"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("13_rail")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Dial/Rail"]
+build_mode = 1
+polygon = PackedVector2Array(246, 0, 244.8, 24.1, 241.3, 48, 235.4, 71.4, 227.3, 94.1, 217, 116, 204.5, 136.7, 190.2, 156.1, 173.9, 173.9, 156.1, 190.2, 136.7, 204.5, 116, 217, 94.1, 227.3, 71.4, 235.4, 48, 241.3, 24.1, 244.8, 0, 246, -24.1, 244.8, -48, 241.3, -71.4, 235.4, -94.1, 227.3, -116, 217, -136.7, 204.5, -156.1, 190.2, -173.9, 173.9, -190.2, 156.1, -204.5, 136.7, -217, 116, -227.3, 94.1, -235.4, 71.4, -241.3, 48, -244.8, 24.1, -246, 0, -244.8, -24.1, -241.3, -48, -235.4, -71.4, -227.3, -94.1, -217, -116, -204.5, -136.7, -190.2, -156.1, -173.9, -173.9, -156.1, -190.2, -136.7, -204.5, -116, -217, -94.1, -227.3, -71.4, -235.4, -48, -241.3, -24.1, -244.8, 0, -246, 24.1, -244.8, 48, -241.3, 71.4, -235.4, 94.1, -227.3, 116, -217, 136.7, -204.5, 156.1, -190.2, 173.9, -173.9, 190.2, -156.1, 204.5, -136.7, 217, -116, 227.3, -94.1, 235.4, -71.4, 241.3, -48, 244.8, -24.1)
+
+[node name="Back" type="Sprite2D" parent="Dial/Rail"]
+visible = false
+position = Vector2(0, -144)
+texture = ExtResource("t_rail")
+hframes = 3
+vframes = 2
+
+[node name="Front" type="Sprite2D" parent="Dial/Rail"]
+visible = false
+z_index = 9
+position = Vector2(0, 132)
+texture = ExtResource("t_rail")
+hframes = 3
+vframes = 2
+frame = 3
+
 [node name="PinRows" type="Node2D" parent="."]
 script = ExtResource("6_pins")
 
@@ -168,12 +197,17 @@ script = ExtResource("10_rest")
 
 [node name="Body" type="Sprite2D" parent="."]
 texture = ExtResource("t_barrel")
-hframes = 5
+hframes = 7
 
 [node name="Mask" type="Sprite2D" parent="Body"]
 position = Vector2(0, 2)
 texture = ExtResource("t_mask")
 hframes = 4
+
+[node name="Eyes" type="Sprite2D" parent="Body"]
+visible = false
+position = Vector2(0, 4)
+texture = ExtResource("t_eyes")
 
 [node name="Ghost" type="Node2D" parent="."]
 script = ExtResource("9_ghost")
@@ -199,7 +233,9 @@ position = Vector2(0, 4)
 shape = SubResource("Rect_barrel")
 
 [node name="Clone" parent="." instance=ExtResource("12_clone")]
-position = Vector2(0, 28)
+position = Vector2(0, 10)
+
+[node name="Entrance" parent="." instance=ExtResource("14_entrance")]
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("3_health")

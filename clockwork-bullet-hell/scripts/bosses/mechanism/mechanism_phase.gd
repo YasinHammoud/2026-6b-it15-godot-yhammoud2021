@@ -7,6 +7,8 @@ enum Attack { HOUR_STRIKE, PIN_ROWS, FALLING_NUMERALS, GHOST }
 
 ## Said when the phase starts (the pin-barrel copy, in the master's voice).
 @export_multiline var line: String = ""
+## Track in assets/audio/music/ from this phase on (empty = the one before goes on).
+@export var music: StringName = &""
 ## Ticks the player gets back when the phase starts (a breather before the duel).
 @export var player_heal: int = 0
 @export var attacks: Array[Attack] = []

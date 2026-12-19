@@ -2,10 +2,11 @@ class_name CloneDuelist
 extends CharacterBody2D
 ## The recorded copy of the player, the Master Mechanism's last phase: their gun and watch,
 ## and from half of its health a second, borrowed watch. CloneBrain decides, CloneGun and
-## CloneWatch act, every dash leaves a CloneAfterimage. It sleeps inside the barrel until
-## `wake()`; `on_hit` takes its damage (the boss owns the health bar).
+## CloneWatch act, every dash leaves a CloneAfterimage. It sleeps inside the barrel until the
+## DuelEntrance walks it out; `on_hit` takes its damage (the boss owns the health bar).
 
-const STEP_OUT: Vector2 = Vector2(0, 34)
+## From the doorway to where it stands when the duel starts.
+const STEP_OUT: Vector2 = Vector2(0, 52)
 const BORROW_PAUSE: float = 0.8
 
 @export var stats: CloneStats
@@ -22,9 +23,8 @@ var _iframes: float = 0.0
 var _dash_cooldown: float = 0.0
 ## Seconds it doesn't shoot (stepping out, winding up the borrowed watch).
 var _hold: float = 0.0
-## Seconds left of stepping out of the barrel, and how long that takes.
-var _entrance: float = 0.0
-var _entrance_time: float = 1.0
+var _fighting: bool = false
+var _doorway: Vector2 = Vector2.ZERO
 var _borrowed: bool = false
 var _frame_time: float = 0.0
 
@@ -41,20 +41,39 @@ func _ready() -> void:
 	process_mode = PROCESS_MODE_DISABLED
 
 
-func wake(entrance: float) -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player == null:
-		return
-	process_mode = PROCESS_MODE_INHERIT
-	add_to_group(&"enemies")
+## Takes the player's gun and watch; still a shadow in the doorway.
+func prepare(player: Player) -> void:
+	_doorway = position
 	gun.equip(player.gun.data)
+	gun.hide()
 	watch.wear(player.watch_slot.watch, gun)
-	_entrance = entrance
-	_entrance_time = entrance
-	_hold = entrance + 0.5
-	modulate.a = 0.0
+	gun.look(player)
+	sprite.flip_h = player.global_position.x > global_position.x
+	step_out(0.0)
 	show()
 
+
+## `share` 0 to 1: from the dark doorway into the light.
+func step_out(share: float) -> void:
+	position = _doorway + STEP_OUT * share
+	modulate = Color.BLACK.lerp(Color.WHITE, clampf(share * 1.6 - 0.3, 0.0, 1.0))
+	sprite.frame = 6 + int(share * 9.0) % 6 if share < 1.0 else 0
+
+
+func draw_gun() -> void:
+	gun.show()
+	AudioManager.play(&"menu_click")
+
+
+func exit_point() -> Vector2:
+	return (get_parent() as Node2D).to_global(position + STEP_OUT)
+
+
+func fight() -> void:
+	_fighting = true
+	_hold = 0.4
+	process_mode = PROCESS_MODE_INHERIT
+	add_to_group(&"enemies")
 
 ## Half of its health is gone: a second watch, after a short untouchable moment.
 func borrow_watch() -> void:
@@ -76,7 +95,7 @@ func walk_speed() -> float:
 
 
 func take_hit(amount: int) -> bool:
-	return false if _iframes > 0.0 or _entrance > 0.0 else on_hit.call(amount)
+	return false if _iframes > 0.0 or not _fighting else on_hit.call(amount)
 
 
 func _physics_process(delta: float) -> void:
@@ -86,9 +105,6 @@ func _physics_process(delta: float) -> void:
 	var warp: float = TimeWarp.enemy_scale()
 	delta *= warp
 	gun.look(player)
-	if _entrance > 0.0:
-		_step_out(delta)
-		return
 	_iframes -= delta
 	_dash_cooldown -= delta
 	_dash_left -= delta
@@ -107,14 +123,6 @@ func _physics_process(delta: float) -> void:
 		return
 	watch.tick(delta, player)
 	gun.tick(delta, player, brain, brain.sees_player and _dash_left <= 0.0 and not watch.is_winding())
-
-
-func _step_out(delta: float) -> void:
-	_entrance -= delta
-	position += STEP_OUT * delta / _entrance_time
-	modulate.a = clampf(1.6 * (1.0 - _entrance / _entrance_time), 0.0, 1.0)
-	_frame_time += delta / 0.12
-	sprite.frame = 6 + int(_frame_time) % 6
 
 
 func _try_dash() -> void:

@@ -233,7 +233,8 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Rough clone duel in the test arena ("CLONE DUEL (test)", first row of the enemy list)
 - [x] Yasin played the rough duel: good (after slowing it down), then it got a style per gun
 - [x] Final boss: the Master Mechanism, 3 phases on the giant dial, top floor after stage 3, art and sounds
-- [ ] Yasin playtests the final boss: `FINAL BOSS` and `FINAL BOSS: DUEL` in the test arena, then once in a real run
+- [x] Yasin's first playtest of the final boss, and what came out of it: a rail closes the dial from phase 2, an entrance before the duel, music for the boss and the duel
+- [ ] Yasin plays those changes (rail, entrance, music, difficulty of the duel on the closed dial)
 - [ ] The real master needs a second, plainer voice/text style for the ending
 - [x] Loose page 13 at the top, before the fight (`pages_top.tres`)
 - [ ] Ending scene (GDD Story, 5 pictures, skippable; `StoryPages` can show it), once there is a final boss; unlocks the Master's Watch

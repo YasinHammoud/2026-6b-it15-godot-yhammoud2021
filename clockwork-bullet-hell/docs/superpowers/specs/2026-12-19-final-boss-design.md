@@ -33,5 +33,9 @@ Fairness: every attack warns, except the empty place, which never fires at someo
 ## The top of the tower
 Its own small stage after stage 3: a first room with a rest bench and loose page 13, then the dial. Beating the mechanism opens the way on; until the ending exists, taking it wins the run.
 
+## After Yasin's first playtest (Dec 19)
+- You could walk off the dial and away from the hands: a brass rail now closes it from phase 2 until the boss is dead, and the long hand reaches the rail.
+- The duel gets an entrance (about 8 seconds, can be skipped), and the boss and the duel each have their own music, with silence in between and after the kill.
+
 ## Left to the builder (Claude's calls)
 All numbers, the art, the sounds, the way the clone's phase is wired, and two test arena entries (the whole fight, and only the duel).

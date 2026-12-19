@@ -9,6 +9,9 @@ extends ShakeCamera
 ## The furthest the camera leans toward the mouse, in pixels.
 @export var max_lead: float = 72.0
 
+## While set, the camera looks at this instead, without leaning (a boss's entrance).
+var focus: Node2D
+
 
 func _ready() -> void:
 	super()
@@ -28,11 +31,13 @@ func set_room(rect: Rect2) -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
-	if target:
+	if target or focus:
 		global_position = _goal()
 
 
 func _goal() -> Vector2:
+	if is_instance_valid(focus):
+		return focus.global_position
 	if target == null:
 		return global_position
 	var view: Vector2 = get_viewport_rect().size

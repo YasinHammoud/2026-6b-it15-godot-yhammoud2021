@@ -2,8 +2,9 @@ class_name MasterMechanism
 extends Boss
 ## The final boss: the tower clock's pin barrel, playing back a copy of the master's mind.
 ## Phases 1 and 2 run the phase's `attacks` one after another, with the clock hands next to
-## them from phase 2. In phase 3 the barrel falls silent and stays as cover, and the clone
-## it recorded (CloneDuelist) steps out: hits on the clone count on the same health bar.
+## them from phase 2, when a rail closes the dial. In phase 3 the barrel falls silent and
+## stays as cover, and the clone it recorded (CloneDuelist) steps out (DuelEntrance): hits on
+## the clone count on the same health bar.
 ## A hit never takes it past the start of the next phase, so no phase is skipped.
 
 ## The voice of the copy, one line per phase (the Hud shows it).
@@ -11,7 +12,7 @@ signal spoke(line: String)
 
 const FIRST_LINE_DELAY: float = 2.2
 const SPEAK_TIME: float = 2.2
-const OPEN_FRAME: int = 4
+const TURN_FRAMES: int = 4
 
 ## Phase it starts in (0 = the first). Only the test arena's duel starts later.
 @export var start_phase: int = 0
@@ -23,11 +24,14 @@ var _turn: float = 0.0
 var _speak_left: float = 0.0
 var _line_wait: float = 0.0
 var _duel: bool = false
+var _music_on: bool = false
 
 @onready var _barrel: Sprite2D = $Body
 @onready var _mask: Sprite2D = $Body/Mask
 @onready var _dial: Node2D = $Dial
 @onready var _hands: ClockHands = $Dial/Hands
+@onready var _rail: DialRail = $Dial/Rail
+@onready var _entrance: DuelEntrance = $Entrance
 @onready var _ghost: PathGhost = $Ghost
 @onready var _rest: MechanismRest = $Rest
 ## Blocks walking only (the water layer) until the duel, then bullets too.
@@ -42,6 +46,7 @@ func _ready() -> void:
 	super._ready()
 	health.changed.connect(_on_hurt)
 	_clone.on_hit = hurt_by_clone
+	_entrance.clone_out.connect(_on_clone_out)
 	if start_phase > 0:
 		health.set_hp(_phase_hp(start_phase))
 
@@ -54,8 +59,11 @@ func _physics_process(delta: float) -> void:
 	_speak(delta)
 	if _duel:
 		return
+	if not _music_on:  # the player just came in
+		_music_on = true
+		AudioManager.play_music((current_phase() as MechanismPhase).music)
 	_turn += delta * (9.0 if _attack == _attacks[MechanismPhase.Attack.PIN_ROWS] else 4.0)
-	_barrel.frame = int(_turn) % OPEN_FRAME
+	_barrel.frame = int(_turn) % TURN_FRAMES
 	var phase := current_phase() as MechanismPhase
 	if _ghost.recording:
 		_ghost.record(delta, player, phase.ghost_time)
@@ -118,6 +126,7 @@ func _on_phase_changed(index: int) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if index > 0:
 		_clear_bullets()
+		_rail.raise()
 	if player and phase.player_heal > 0:
 		player.health.heal(phase.player_heal)
 		Fx.spawn(self, Fx.PICKUP_FLASH, player.global_position)
@@ -133,9 +142,7 @@ func _speak(delta: float) -> void:
 	if _line_wait > 0.0:
 		_line_wait -= delta
 		if _line_wait <= 0.0:
-			_speak_left = SPEAK_TIME
-			spoke.emit((current_phase() as MechanismPhase).line)
-			AudioManager.play(&"mechanism_voice", -2.0)
+			_say_line()
 	if _speak_left <= 0.0 or _duel:
 		return
 	_speak_left -= delta
@@ -143,21 +150,33 @@ func _speak(delta: float) -> void:
 	_mask.frame = 1 if _speak_left > 0.0 and fmod(_speak_left, 0.3) > 0.15 else resting
 
 
+func _say_line() -> void:
+	_speak_left = SPEAK_TIME
+	spoke.emit((current_phase() as MechanismPhase).line)
+	AudioManager.play(&"mechanism_voice", -2.0)
+
+
 func _start_duel() -> void:
 	_duel = true
+	_line_wait = 0.0  # the clone's arrival is the moment for the line
 	_hands.stop()
-	_barrel.frame = OPEN_FRAME
 	_barrel.modulate = Color.WHITE
-	_mask.frame = 3
-	_mask.position = Vector2(-31, 18)  # it hangs on the open door
-	_mask.rotation = -0.2
 	_body = _clone.sprite  # hits flash the clone now
-	AudioManager.play(&"mechanism_stop")
+	AudioManager.stop_music(1.2)
 	# The last hit came out of a physics callback, so the bodies change after it.
 	set_deferred(&"collision_layer", 0)
 	_solid.set_deferred(&"collision_layer", 1)
 	remove_from_group(&"enemies")
-	_clone.wake.call_deferred(data.phase_change_pause)
+	_play_entrance.call_deferred()
+
+
+func _play_entrance() -> void:
+	_entrance.play(_barrel, _mask, $Body/Eyes, _clone, get_tree().get_first_node_in_group(&"player") as Player)
+
+
+func _on_clone_out() -> void:
+	_say_line()
+	AudioManager.play_music((current_phase() as MechanismPhase).music)
 
 
 func _on_hurt(hp: int, _max_hp: int) -> void:
@@ -170,9 +189,17 @@ func _clear_bullets() -> void:
 		bullet.queue_free()
 
 
-## The dial and the silent barrel stay in the room.
+## Left in the middle of the fight (restart, menu): the normal music comes back.
+func _exit_tree() -> void:
+	if health.hp > 0:
+		AudioManager.play_music()
+
+
+## The dial and the silent barrel stay in the room, and the rail opens.
 func _on_died() -> void:
 	_clear_bullets()
+	_rail.lower()
+	AudioManager.stop_music(2.5)
 	Fx.spawn(self, Fx.DEATH_PUFF, _clone.global_position)
 	_clone.hide()
 	_leave_remains.call_deferred()

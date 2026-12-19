@@ -178,8 +178,10 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `assets/ui/codex/floor_3.png` | 16x32 | - | `data/codex/floor_3.tres` | Codex picture for floor III, cut from the castle tile sheet. |
 | `bosses/mechanism_dial.png` | 528x528 | centre | `scenes/bosses/master_mechanism.tscn` (Dial/Floor) | Claude, Dec 19: the tower clock's dial as a floor. Thirteen places; the hole left of XII is the empty thirteenth. The numerals are separate. |
 | `bosses/mechanism_numerals.png` | 432x52 (12x2 frames of 36x26) | centre | `master_mechanism.tscn` (Strike/Numerals), `falling_numeral.tscn` | XII, I to XI. Row 0 dark, row 1 lit (bullet colours: it is about to fire). |
-| `bosses/mechanism_barrel.png` | 380x96 (5 frames of 76x96) | centre | `master_mechanism.tscn` (Body) | The pin barrel with its two combs: frames 0-3 turning, 4 standing open and silent. |
+| `bosses/mechanism_barrel.png` | 532x96 (7 frames of 76x96) | centre | `master_mechanism.tscn` (Body) | The pin barrel with its two combs: frames 0-3 turning, 4 standing open and silent, 5 and 6 the door ajar and half open. |
 | `bosses/mechanism_mask.png` | 144x46 (4 frames of 36x46) | centre | `master_mechanism.tscn` (Body/Mask) | The old master's face in brass: calm, speaking, awake, dead. |
+| `bosses/mechanism_rail.png` | 1620x552 (3 frames of 540x552, each cut in a far and a near half) | centre | `master_mechanism.tscn` (Dial/Rail) | Claude, Dec 19: brass rail that rises round the dial in phase 2. The near half is drawn in front of the player. |
+| `bosses/clone_eyes.png` | 9x4 | centre | `master_mechanism.tscn` (Body/Eyes) | Two lit eyes in the dark doorway before the duel. |
 | `bosses/mechanism_lamp.png` | 20x9 (2 frames of 10x9) | centre | `master_mechanism.tscn` (Ghost/Lamp) | Red lamp, off and on: it is recording. |
 | `bosses/mechanism_hand_long.png`, `mechanism_hand_short.png` | 244x23, 156x27 | left centre | `master_mechanism.tscn` (Dial/Hands) | The clock hands, pointing right at rotation 0; their width is their reach. |
 | `bosses/mechanism_fall_mark.png` | 48x48 | centre | `falling_numeral.tscn` | Where a numeral lands (warning colours). |
@@ -387,7 +389,7 @@ Font: `assets/fonts/clockwork_font.png`, a hand-drawn bitmap font (Dec 17). 16 x
 | `dash_dust.png` | 24x12 | centre | `scenes/effects/dash_dust.tscn` | Dust puff at the feet when a dash starts; grows and fades. |
 
 ## Audio (`assets/audio/`)
-Played by the `AudioManager` autoload by file name. To replace a sound, drop in a file with the same name as `.ogg`, `.wav` or `.mp3` (`.ogg` wins if both exist) and delete the placeholder. A missing file is simply silent. Volumes are on the `Sfx` (-6 dB) and `Music` (-12 dB) buses in `default_bus_layout.tres`. Placeholders are 22 kHz mono and quiet.
+Played by the `AudioManager` autoload by file name. To replace a sound, drop in a file with the same name as `.ogg`, `.wav` or `.mp3` (`.ogg` wins if both exist) and delete the placeholder. A missing file is simply silent. Volumes are on the `Sfx` (-6 dB) and `Music` (-12 dB) buses in `default_bus_layout.tres`. Placeholders are 22 kHz mono and quiet. The `.import` files of the two boss tracks set loop mode Forward, so they loop without a gap.
 
 | File | When it plays |
 |---|---|
@@ -419,3 +421,5 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/win` | The run is won |
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Loops in the menu and during runs |
+| `music/master_mechanism` | The final boss, phases 1 and 2 (Claude, Dec 19, synthesised, 50 s loop): a grim waltz in D minor with music box, low strings and a ticking clock |
+| `music/duel` | The duel (Claude, Dec 19, synthesised, 62 s loop): same key, faster, and the music box answers each phrase like a copy |

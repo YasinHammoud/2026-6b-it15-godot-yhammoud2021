@@ -9,6 +9,7 @@
 script = ExtResource("3_phase")
 spin_speed = 0.0
 line = "You kept it wound. Good."
+music = &"master_mechanism"
 attacks = Array[int]([0, 1])
 
 [sub_resource type="Resource" id="Phase_2"]
@@ -20,6 +21,7 @@ attacks = Array[int]([2, 1, 3])
 attack_pause = 1.0
 hands = true
 pin_rows = 5
+pin_gap = 4
 pin_every = 0.9
 
 [sub_resource type="Resource" id="Phase_3"]
@@ -27,6 +29,7 @@ script = ExtResource("3_phase")
 start_fraction = 0.25
 spin_speed = 0.0
 line = "Then finish it."
+music = &"duel"
 player_heal = 4
 
 [resource]
