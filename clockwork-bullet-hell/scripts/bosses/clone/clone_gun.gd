@@ -16,6 +16,7 @@ const NOTE_WARNING: float = 0.5
 
 var stats: CloneStats
 var data: GunData
+var style: CloneStyle = CloneStyle.new()
 var charged: int = 0
 
 var _ammo: int = 0
@@ -35,6 +36,7 @@ var _notes_wait: float = 0.0
 func equip(gun: GunData) -> void:
 	data = gun
 	_ammo = data.magazine_size
+	style = stats.styles.get(data, style)
 	if data.sprite:
 		_sprite.texture = data.sprite
 
@@ -70,12 +72,10 @@ func tick(delta: float, player: Player, brain: CloneBrain, may_fire: bool) -> vo
 
 
 func _start_burst(brain: CloneBrain) -> void:
-	_burst_left = randi_range(stats.burst_shots.x, stats.burst_shots.y)
-	if data.pierce:
-		_burst_left = 2
+	_burst_left = randi_range(style.burst_shots.x, style.burst_shots.y)
 	var roll: float = randf()
-	_aim = Aim.LEAD if roll < 0.5 else Aim.STRAIGHT
-	if roll > 0.7 and absf(brain.habit()) > 0.3:
+	_aim = Aim.LEAD if roll < style.lead_chance else Aim.STRAIGHT
+	if roll > (1.0 + style.lead_chance) / 2.0 and absf(brain.habit()) > 0.3:
 		_aim = Aim.HABIT
 
 
@@ -84,7 +84,7 @@ func _shoot(player: Player, brain: CloneBrain) -> void:
 	_ammo -= 1
 	_cooldown = data.fire_interval * stats.interval_scale
 	if _burst_left <= 0:
-		_cooldown += stats.burst_pause
+		_cooldown += style.burst_pause
 	var speed: float = data.bullet_speed * stats.shot_speed
 	var from: Vector2 = _muzzle.global_position
 	var target: Vector2 = _target(player, brain, from.distance_to(player.global_position) / speed)

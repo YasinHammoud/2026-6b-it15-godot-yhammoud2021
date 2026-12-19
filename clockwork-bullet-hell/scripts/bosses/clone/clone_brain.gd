@@ -107,11 +107,12 @@ func _watch_player(player: Player) -> void:
 
 
 func _keep_distance(player: Player) -> float:
+	var style: CloneStyle = _me.gun.style
 	if _me.is_reloading():
-		return _stats.careful_distance
+		return style.careful_distance
 	if player.gun.is_reloading() or _punish_left > 0.0:
-		return _stats.punish_distance
-	return _stats.careful_distance if player.watch_slot.wind >= 1.0 else _stats.keep_distance
+		return style.punish_distance
+	return style.careful_distance if player.watch_slot.wind >= 1.0 else style.keep_distance
 
 
 func _best_direction(player: Player) -> Vector2:

@@ -36,7 +36,7 @@ func is_reloading() -> bool:
 
 
 func walk_speed() -> float:
-	return stats.move_speed * (stats.burst_walk if gun.is_bursting() else 1.0)
+	return stats.move_speed * (gun.style.burst_walk if gun.is_bursting() else 1.0)
 
 
 func take_hit(amount: int) -> bool:

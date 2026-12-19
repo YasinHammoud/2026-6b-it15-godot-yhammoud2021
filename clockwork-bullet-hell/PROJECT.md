@@ -158,7 +158,7 @@ Only the current room runs. The stage camera (`FollowCamera`, extends `ShakeCame
 - **Challenge:** a new `Condition` in `WatchUnlock` (and its rule in `met_by()`), a `note_*` function in `Unlocks` that calls `_check()`, and the event that calls it.
 
 ## Status (Dec 13, 2026; Dec 17 additions below)
-- Dec 19: PROTOTYPE clone duel for the final boss, test arena only, may be thrown away: `scripts/bosses/clone/` (`CloneDuelist` body, `CloneBrain` decisions, `CloneGun`, `CloneWatch`, `CloneAfterimage`), `scenes/bosses/clone_duelist.tscn`, `clone_afterimage.tscn`; all numbers in `data/bosses/clone_stats.tres` (defaults in `clone_stats.gd`), HP in `clone_duelist.tres`. Tested by script, not playtested.
+- Dec 19: PROTOTYPE clone duel for the final boss, test arena only, may be thrown away: `scripts/bosses/clone/` (`CloneDuelist` body, `CloneBrain` decisions, `CloneGun`, `CloneWatch`, `CloneAfterimage`), `scenes/bosses/clone_duelist.tscn`, `clone_afterimage.tscn`; all numbers in `data/bosses/clone_stats.tres` (defaults in `clone_stats.gd`), with one `CloneStyle` per gun (distance, bursts, aim: Encore close, Crossbow far), HP in `clone_duelist.tres`. Tested by script, not playtested.
 - Dec 19: Yasin playtested all of stage 3 (rooms, both bosses, Castle Chime, Encore): works fine. This replaces the "not playtested" notes on them below. Next: the final boss and ending (ROADMAP).
 - Dec 19: Encore, the gun from the Peg Drum (Yasin picked a gun over a watch), and a Gun pick in the test arena menu; tested by script, not playtested.
 - Dec 19: stage 3 step 4 (The Musical Boat, Peg Drum, Grace Note) built and tested by script, not playtested by Yasin. Stage 3 is complete; next after its playtests: the final boss and ending (ROADMAP).
