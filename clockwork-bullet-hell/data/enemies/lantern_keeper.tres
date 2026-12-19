@@ -9,7 +9,7 @@
 script = ExtResource("2_attack")
 bullet_scene = ExtResource("3_bullet")
 patterns = Array[int]([0])
-bullet_speed = 115.0
+bullet_speed = 165.0
 ring_count = 6
 repeat_interval = 0.16
 

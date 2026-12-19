@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c44wy3au0ahx0"
-path="res://.godot/imported/hour_figure_out.png-437e26e29aa625a270dac22af18d29fa.ctex"
+uid="uid://xatflgemwkek"
+path="res://.godot/imported/hour_figure_hammer.png-b1909051a4d570d8a4b33c6ba3d5cc60.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/enemies/hour_figure_out.png"
-dest_files=["res://.godot/imported/hour_figure_out.png-437e26e29aa625a270dac22af18d29fa.ctex"]
+source_file="res://assets/sprites/enemies/hour_figure_hammer.png"
+dest_files=["res://.godot/imported/hour_figure_hammer.png-b1909051a4d570d8a4b33c6ba3d5cc60.ctex"]
 
 [params]
 

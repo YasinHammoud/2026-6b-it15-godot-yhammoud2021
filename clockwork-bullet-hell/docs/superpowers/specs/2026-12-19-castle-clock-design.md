@@ -11,8 +11,8 @@ Not wanted: religious imagery, genies, bazaar props, anything electric.
   from the other side. The other approach, water as decoration, was cheaper but would play like stage 2.
 - **Look:** dark teal and cream geometric tiles, bronze, arches, quiet water.
 - **Rooms:** 9 fight rooms, start, shop, treasure, rest, 2 boss rooms.
-- **Enemies:** Water Bearer (slow lines of droplets), Hour Figure (steps out of its door on the `TowerClock`
-  and fires), Lantern Keeper (orbiting lights fly off as bullets), Clock Scribe (GDD: Castle Scribe; its pen sweeps a line of
+- **Enemies:** Water Bearer (slow lines of droplets), Hour Figure (walks and strikes on the `TowerClock` beat;
+  changed Dec 19, its door was too much like the Cuckoo), Lantern Keeper (orbiting lights fly off as bullets), Clock Scribe (GDD: Castle Scribe; its pen sweeps a line of
   bullets). About 25% guests: Cuckoo and Cog Turret.
 - **Elephant Clock:** walks slowly, chimes bullet rings; then aimed shots from the rider; then a thirteenth chime
   with a double ring.
