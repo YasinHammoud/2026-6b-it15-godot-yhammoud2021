@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/gauntlet_watch.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/effects/gauntlet_cut.tscn" id="2_cut"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/gauntlet_streak.png" id="3_streak"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/gauntlet_blade.png" id="4_blade"]
+
+[node name="GauntletWatch" type="Node2D"]
+script = ExtResource("1_script")
+cut_effect = ExtResource("2_cut")
+
+[node name="Streak" type="Sprite2D" parent="."]
+z_index = -1
+self_modulate = Color(1, 1, 1, 0.85)
+texture_repeat = 2
+texture = ExtResource("3_streak")
+centered = false
+offset = Vector2(0, -3)
+region_enabled = true
+region_rect = Rect2(0, 0, 1, 6)
+
+[node name="Blade" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("4_blade")

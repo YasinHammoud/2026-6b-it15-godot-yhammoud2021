@@ -157,6 +157,9 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `watches/gearheart_burst.png` | 32x32 | centre | `scenes/watches/gearheart.tscn` | Violet gear burst on the player when Gearheart is used. |
 | `watches/mainspring_heart_burst.png` | 32x32 | centre | `scenes/watches/mainspring_heart.tscn` | Blue spiral burst; grows and fades when Mainspring Heart fires its ring. |
 | `watches/gyro_drone.png` | 32x16 (2 frames of 16x16, hframes 2) | centre | `scenes/watches/vitruvian_gyro.tscn` | Claude, Dec 17: tiny gold ornithopter companion drone from above, nose up; frame 0 wings spread, frame 1 wings raised. Small player-blue glint on the hub. |
+| `watches/gauntlet_blade.png` | 24x12 | centre | `scenes/watches/gauntlet_watch.tscn` (Blade) | Claude, Dec 20: steel gauntlet fist with a brass guard and a short blade pointing **right**; held out in front of you during the lunge. |
+| `watches/gauntlet_streak.png` | 16x6 | left middle, repeats sideways | `scenes/watches/gauntlet_watch.tscn` (Streak) | Claude, Dec 20: brass motion streak along the lunge's path, fades after it. |
+| `watches/gauntlet_cut.png` | 12x12 | centre | `scenes/effects/gauntlet_cut.tscn` | Claude, Dec 20: ivory slash with brass sparks where a bullet or enemy is cut. |
 | `watches/castle_chime_wave.png` | 160x160 | centre | `scenes/watches/castle_chime.tscn` (Wave) | Claude, Dec 19: gold and ivory chime ring with two dashed inner rings; scaled so its edge is the reach of the chime, fades at the end. |
 | `watches/masters_copy.png` | 192x96, 6x3 frames of 32x32 | centre | `scenes/watches/masters_watch.tscn` (Body) | Claude, Dec 19, final version (Yasin liked the first one): the player's sheet cast in polished brass, lit round eyes, a hinged jaw, the watch ticking in its chest, a wind-up key turning on its back. Same rows as `player_sheet_v2.png` (idle, walk, dash). |
 | `watches/masters_copy_fold.png` | 384x32, 12 frames of 32x32 | centre | `scenes/watches/masters_watch.tscn` (Fold) | 0-5 rises out of a brass disc, hat first (5 = standing, eyes dark, empty chest), 6-11 falls apart into gears and its hat. |
@@ -305,6 +308,8 @@ under "Wristwatch art".
 
 **Dec 18 (Claude):** every watch now uses its own `face_v2.png`, `tick_lit_v2.png`, `tick_dim_v2.png`, `hand_hour_v2.png`, `hand_second_v2.png` and `hub_v2.png` in its folder (`pocket_bellows/`, `tempo_regulator/`, `gearheart/`, `mainspring_heart/`, `vitruvian_gyro/`), linked in its `.tres`. Pocket Bellows: brass case between leather bellows folds; Tempo Regulator: wooden metronome body, brass plinth, pendulum weight on top; Gearheart: silver gear-tooth case, dark open dial with gears; Mainspring Heart: gold heart case, velvet dial with a coiled spring; Vitruvian Gyro: canvas batwings and a rotor, parchment dial; Castle Chime (`castle_chime/`, Dec 19): gold case with a teal and gold tile ring, battlements and a falcon on top, serpents at the sides, ivory dial with cymbal rings, teal ticks. The old placeholder copies without `_v2` are kept.
 
+**Dec 20 (Claude), boss-part watches:** each has its own silhouette. `orrery/` (`face`, `tick_lit`, `tick_dim`, `hand_hour`, `hand_second`, `hub`): brass case with a sun knob on top and two crossed orbits behind it whose ends stick out, a brass and a pewter planet on them; night-velvet dial with stars, a dotted orbit and a small planet. `gauntlet_watch/`: steel case with armour plates instead of a strap and two crossed swords behind it (tips up, brass hilts down), ivory dial with an engraved ring, steel ticks, a steel blade as hour hand and a dark red second hand.
+
 The outer end of each tick sits 22 px from the dial centre. If your dial is a different size,
 move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 
@@ -318,6 +323,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `mainspring_heart_v2.png` | 16x16 | top-left | Same (coiled spring in a velvet heart). |
 | `vitruvian_gyro.png` | 16x16 | top-left | `data/watches/vitruvian_gyro.tres`. Claude, Dec 17: gold (tier 3) pocket watch with an ivory dial and a tiny rotor on top. |
 | `castle_chime.png` | 16x16 | top-left | `data/watches/castle_chime.tres`. Claude, Dec 19: gold (tier 3) pocket watch with a teal castle wall and a falcon on top. |
+| `gauntlet_watch.png` | 16x16 | top-left | `data/watches/gauntlet_watch.tres`. Claude, Dec 20: gold (tier 3) pocket watch with a steel blade and hilt across the ivory dial. |
 | `masters_watch.png` | 16x16 | top-left | `data/watches/masters_watch.tres`. Claude, Dec 19: open gold pocket watch with its one new gear. The HUD set is in `wristwatch/masters_watch/` (`face`, `tick_lit`, `tick_dim`, `hand_hour`, `hand_second`, `hub`): a dark open dial with the works in sight, the bright gear is the one you set. |
 
 ## Watch spring and boss parts (`assets/ui/`)

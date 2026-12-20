@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://data/unlocks/castle_chime.tres" id="21_chime"]
 [ext_resource type="Resource" path="res://data/unlocks/masters_watch.tres" id="22_master"]
 [ext_resource type="Resource" path="res://data/unlocks/orrery.tres" id="23_orrery"]
+[ext_resource type="Resource" path="res://data/unlocks/gauntlet_watch.tres" id="u_gauntlet_watch"]
 
 [node name="WatchSelectPanel" type="Control"]
 layout_mode = 3
@@ -95,6 +96,10 @@ unlock = ExtResource("21_chime")
 layout_mode = 2
 unlock = ExtResource("22_master")
 
+
+[node name="GauntletWatch" parent="Scroll/Grid" instance=ExtResource("3_card")]
+layout_mode = 2
+unlock = ExtResource("u_gauntlet_watch")
 
 [node name="Back" type="Button" parent="."]
 layout_mode = 0

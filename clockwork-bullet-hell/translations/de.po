@@ -1550,6 +1550,18 @@ msgstr "Ein Mini-Ornithopter umkreist dich und schießt 8 s lang"
 msgid "A toy for the wing he never flew. It flies for you instead."
 msgstr "Ein kleines Modell von dem Flügel, in den er sich nie hineingetraut hat."
 
+#. Watches: name, codex line, ability
+msgid "Gauntlet Watch"
+msgstr "Panzerhand"
+
+#. Watches: name, codex line, ability
+msgid "Lunge where you aim, untouchable: cuts bullets and hits every enemy in your path"
+msgstr "Ein Ausfall in Zielrichtung, unverwundbar: zerschneidet Kugeln und trifft jeden Gegner auf dem Weg"
+
+#. Watches: name, codex line, ability
+msgid "The fingers still know the grip."
+msgstr "Die Finger wissen noch, wie man zupackt."
+
 #. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
 msgid "Four chambers in a row, and not one mark on you."
 msgstr "Vier Räume hintereinander, ganz ohne Kratzer."
@@ -1581,6 +1593,10 @@ msgstr "Sei schneller als der Sekundenzeiger."
 #. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
 msgid "Let the spring go eight times before the tower lets you go."
 msgstr "Achtmal ausgelöst, und das an einem einzigen Abend."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Strike before the chamber knows you're there."
+msgstr "Schlag zu, bevor der Raum merkt, dass du da bist."
 
 #. Codex: the master's loose pages (his voice, dry and short)
 msgid "Loose page 1"
@@ -1817,6 +1833,14 @@ msgstr "Folio: Vitruvkreisel"
 #. Codex: story entries
 msgid "A page in the master's mirror-writing. The drawing is a watch: the Vitruvian Gyro.\n\nIn the margin: \"Let the spring go eight times before the tower lets you go.\""
 msgstr "Ein Bauplan des Vitruvkreisels, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Achtmal ausgelöst, und das an einem einzigen Abend.“"
+
+#. Codex: story entries
+msgid "Folio: Gauntlet Watch"
+msgstr "Folio: Panzerhand"
+
+#. Codex: story entries
+msgid "A page in the master's mirror-writing. The drawing is a watch: the Gauntlet Watch.\n\nIn the margin: \"Strike before the chamber knows you're there.\""
+msgstr "Ein Bauplan der Panzerhand, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Schlag zu, bevor der Raum merkt, dass du da bist.“"
 
 #. Codex: story entries
 msgid "Folio: Orrery"

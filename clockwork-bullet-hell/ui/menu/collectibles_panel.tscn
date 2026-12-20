@@ -100,6 +100,8 @@
 [ext_resource type="Resource" path="res://data/codex/pages/page_11.tres" id="codex_page_11"]
 [ext_resource type="Resource" path="res://data/codex/pages/page_12.tres" id="codex_page_12"]
 [ext_resource type="Resource" path="res://data/codex/pages/page_13.tres" id="codex_page_13"]
+[ext_resource type="Resource" path="res://data/unlocks/gauntlet_watch.tres" id="unlocks_gauntlet_watch"]
+[ext_resource type="Resource" path="res://data/codex/folio_gauntlet_watch.tres" id="codex_folio_gauntlet_watch"]
 
 [node name="CollectiblesPanel" type="Control" node_paths=PackedStringArray("replay_slot", "ending_slot")]
 layout_mode = 3
@@ -189,6 +191,10 @@ subject = ExtResource("unlocks_castle_chime")
 [node name="MastersWatch" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("unlocks_masters_watch")
+
+[node name="GauntletWatch" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("unlocks_gauntlet_watch")
 
 [node name="Enemies" type="ScrollContainer" parent="Tabs"]
 visible = false
@@ -542,6 +548,10 @@ subject = ExtResource("codex_folio_vitruvian_gyro")
 [node name="FolioCastleChime" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("codex_folio_castle_chime")
+
+[node name="FolioGauntletWatch" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_folio_gauntlet_watch")
 
 [node name="Page01" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2

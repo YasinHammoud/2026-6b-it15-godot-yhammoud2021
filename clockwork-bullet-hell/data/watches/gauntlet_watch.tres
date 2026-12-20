@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="WatchData" format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/watch_data.gd" id="1_watch"]
+[ext_resource type="PackedScene" path="res://scenes/watches/gauntlet_watch.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://assets/ui/watches/gauntlet_watch.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/gauntlet_watch/face.png" id="10_face"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/gauntlet_watch/tick_lit.png" id="11_tick_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/gauntlet_watch/tick_dim.png" id="12_tick_dim"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/gauntlet_watch/hand_hour.png" id="13_hand_hour"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/gauntlet_watch/hand_second.png" id="14_hand_second"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/gauntlet_watch/hub.png" id="15_hub"]
+
+[resource]
+script = ExtResource("1_watch")
+display_name = "Gauntlet Watch"
+description = "Lunge where you aim, untouchable: cuts bullets and hits every enemy in your path"
+lore = "The fingers still know the grip."
+wind_needed = 60.0
+tick_cost = 2
+ability_scene = ExtResource("2_scene")
+icon = ExtResource("3_icon")
+face = ExtResource("10_face")
+tick_lit = ExtResource("11_tick_lit")
+tick_dim = ExtResource("12_tick_dim")
+hand_hour = ExtResource("13_hand_hour")
+hand_second = ExtResource("14_hand_second")
+hub = ExtResource("15_hub")
+radius = 110.0
+duration = 0.18
+strength = 25.0

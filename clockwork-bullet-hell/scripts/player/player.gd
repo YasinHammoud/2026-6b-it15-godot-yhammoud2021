@@ -26,6 +26,10 @@ var drift: Vector2 = Vector2.ZERO
 var soaked_left: float = 0.0
 const SOAKED: float = 2.0 / 3.0
 const SOAKED_TINT: Color = Color(0.78, 0.9, 0.95)
+var _lunge_left: float = 0.0
+var _lunge_velocity: Vector2
+## Untouchable for this long (the lunge and a little after it).
+var _lunge_safe_left: float = 0.0
 var _walking: bool = false
 var _dash_left: float = 0.0
 var _dash_iframes_left: float = 0.0
@@ -72,10 +76,16 @@ func _physics_process(delta: float) -> void:
 	if _dash_iframes_left > 0.0:
 		_dash_iframes_left -= delta
 		if _dash_iframes_left <= 0.0:
-			health.invincible = false
+			health.invincible = _lunge_safe_left > 0.0
+	if _lunge_safe_left > 0.0:
+		_lunge_safe_left -= delta
+		health.invincible = _lunge_safe_left > 0.0 or _dash_iframes_left > 0.0
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	_walking = input != Vector2.ZERO and not is_dashing()
-	if is_dashing():
+	_walking = input != Vector2.ZERO and not is_dashing() and not is_lunging()
+	if is_lunging():
+		_lunge_left -= delta
+		velocity = _lunge_velocity
+	elif is_dashing():
 		_dash_left -= delta
 		velocity = _dash_dir * _dash_speed
 		if _dash_left <= 0.0 and _land_clear > 0.0:
@@ -91,7 +101,7 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	gun.aim_at(aim.point())
 	if armed:
-		if Input.is_action_pressed("shoot") and not is_dashing():
+		if Input.is_action_pressed("shoot") and not is_dashing() and not is_lunging():
 			gun.try_fire()
 		if Input.is_action_just_pressed("reload"):
 			gun.reload()
@@ -122,6 +132,19 @@ func is_walking() -> bool:
 
 func is_dashing() -> bool:
 	return _dash_left > 0.0
+
+
+## Gauntlet Watch: carried at `lunge_velocity` for `time` s, untouchable for `safe_after` s
+## more. Not a dash: no dash fittings, no Grace Note, the dash stays ready.
+func lunge(lunge_velocity: Vector2, time: float, safe_after: float) -> void:
+	_lunge_velocity = lunge_velocity
+	_lunge_left = time
+	_lunge_safe_left = time + safe_after
+	health.invincible = true
+
+
+func is_lunging() -> bool:
+	return _lunge_left > 0.0
 
 
 ## True as long as the dash i-frames last (a bit longer than the dash itself).
