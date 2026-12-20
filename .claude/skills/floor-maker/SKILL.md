@@ -22,6 +22,7 @@ A layout is only a `Dictionary[Vector2i, FloorSlot.Role]` on a grid of at most `
 |---|---|---|
 | `generated_chance` | 0.75 | Share of runs with a random layout; the rest use placed plans. |
 | `min_fights`/`max_fights` | 5/6 | Fight rooms per floor. More = longer runs and more door combos needed. |
+| `secret_chance` | 0.85 / 1.0 / 0.95 | Secret room behind a fight room's wall, added by the Stage after the layout (`SecretSpot`). Only 6 to 7 of 10 floors have a free spot, so about 6 of 10 get one. |
 | `specials`, `shops`, `surprises` | 1, 1, 1 | Dead ends hung off fight rooms. Each needs a free room in its pool. |
 | `min_boss_distance` | 4 | Boss at least this many rooms from the start. Too high with few fights = more stuck tries. |
 | `max_junctions`/`max_crossings` | 2/1 | Caps fight rooms with 3+/4 doors, because few fight rooms have 3-4 door spots. |

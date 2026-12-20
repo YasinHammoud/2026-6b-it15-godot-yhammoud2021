@@ -51,6 +51,8 @@ var _busy: bool = false
 var _clock: StoppedClock
 ## This floor's time lender, or null.
 var _lender: TimeLender
+## Where this floor hides its secret room until the wall is broken, or null.
+var _secret: SecretSpot
 ## Kinds of surprise rooms this run had (Room.surprise_id), this floor's too.
 var _surprises: Array[StringName] = []
 ## True once the boss is dead: the run goes on until the player climbs the gear stair.
@@ -95,6 +97,7 @@ func _ready() -> void:
 			_lender = r.get_node(^"Props/TimeLender")
 		if r is BellRoom:
 			(r as BellRoom).round_won.connect(_on_bell_round_won.bind(r))
+	_hide_secret(rng)
 	var fights: int = _floor.values().filter(_is_fight).size()
 	var carried: bool = GameState.carry != null
 	if carried:  # a later stage: the run's rooms add up
@@ -163,6 +166,30 @@ func build_floor(rng: RandomNumberGenerator) -> Dictionary[Vector2i, Room]:
 		push_warning("Floor plan %s can't be filled with the rooms' door spots" % plan.name)
 	push_error("No floor plan fits the rooms")
 	return {Vector2i.ZERO: $Rooms/StartRoom as Room}
+
+
+## On some floors a fight room gets a cracked wall with a secret room behind it. The room
+## joins the floor (and the maps) only when the wall breaks.
+func _hide_secret(rng: RandomNumberGenerator) -> void:
+	if floor_recipe == null or not has_node(^"Rooms/Secrets") or rng.randf() >= floor_recipe.secret_chance:
+		return
+	_secret = SecretSpot.find(_floor, _pool_rooms(), rng)
+	if _secret == null:
+		return
+	var rooms := _rooms_under($Rooms/Secrets)
+	var hidden: Room = rooms[rng.randi() % rooms.size()]
+	hidden.use_doors(RoomWalls.bit(RoomWalls.OPPOSITE[_secret.side]))
+	hidden.prepare(rng)
+	hidden.exited.connect(_on_room_exited)
+	_secret.from.crack.arm(_secret.from.get_node("Doors/" + RoomWalls.DOOR_NAMES[_secret.side]))
+	_secret.from.crack.broken.connect(_on_secret_found.bind(hidden))
+
+
+func _on_secret_found(found: Room) -> void:
+	_floor[_secret.cell] = found
+	_secret.from.add_door(_secret.side)
+	_hud.add_room(_secret.cell, found)
+	_hud.visit_room(cell)  # redraws both maps
 
 
 ## Combat and boss rooms (the ones that count for "rooms cleared").
@@ -283,6 +310,8 @@ func _on_room_cleared() -> void:
 		_hud.flash_message(tr("ROOM CLEARED  +%d tick") % clear_refill_ticks)
 	if _drop_rng.randf() < clear_drop_chance:
 		_drop_pickup(room.get_center())
+	if _secret and room == _secret.from:
+		room.crack.wake()
 	if room.get_parent() == $Rooms/Pool:
 		Unlocks.note_room_cleared(_room_time)
 

@@ -18,9 +18,19 @@ var _span: Vector2i
 func set_floor(rooms: Dictionary) -> void:
 	_rooms = rooms
 	_visited.clear()
+	_measure()
+
+
+## A secret room was found: it joins the map, everything explored stays.
+func add_room(cell: Vector2i, room: Room) -> void:
+	_rooms[cell] = room
+	_measure()
+
+
+func _measure() -> void:
 	var low := Vector2i(1 << 20, 1 << 20)
 	var high := -low
-	for c: Vector2i in rooms:
+	for c: Vector2i in _rooms:
 		low = low.min(c)
 		high = high.max(c)
 	_low = low

@@ -48,6 +48,8 @@ var _started: bool = false
 @onready var _spawn_areas: Node2D = $SpawnAreas
 @onready var _walls: RoomWalls = $Walls
 @onready var _nav: RoomNavigation = $Navigation
+## Shows and ticks when this room hides a secret one (set up by the Stage).
+@onready var crack: SecretCrack = $Crack
 
 
 func _ready() -> void:
@@ -65,6 +67,12 @@ func has_door_spot(side: int) -> bool:
 ## Keeps only the doors on `sides` (a bit per side) and walls up the other spots.
 func use_doors(sides: int) -> void:
 	_walls.open_sides = sides
+
+
+## A closed door spot becomes an open door (the secret room behind it was found).
+func add_door(side: int) -> void:
+	_walls.open_sides |= RoomWalls.bit(side)
+	_door_node(side).open(true)
 
 
 ## Just inside the door on `side`, where the player appears when coming through it.

@@ -101,6 +101,12 @@ func set_floor(rooms: Dictionary) -> void:
 	_big_map.set_floor(rooms)
 
 
+## A secret room was found.
+func add_room(cell: Vector2i, room: Room) -> void:
+	_minimap.add_room(cell, room)
+	_big_map.add_room(cell, room)
+
+
 func visit_room(cell: Vector2i) -> void:
 	_minimap.visit(cell)
 	_big_map.visit(cell)

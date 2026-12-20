@@ -58,6 +58,8 @@ func _physics_process(delta: float) -> void:
 	var motion: Vector2 = velocity * delta
 	var hit: Dictionary = _world_hit(motion)
 	if not hit.is_empty():
+		if is_in_group(&"player_bullets"):
+			get_tree().call_group(SecretCrack.GROUP, &"bullet_hit", hit.position)
 		_bounce_or_free(hit)
 		return
 	position += motion

@@ -12,6 +12,9 @@ extends Resource
 @export var shops: int = 1
 ## Surprise rooms (Rooms/Surprise), dead ends too.
 @export var surprises: int = 1
+## Chance (0-1) of a secret room (Rooms/Secrets) behind a cracked wall of a fight room. Only
+## 6 to 7 of 10 floors have a free spot for one, so set it high: about 6 of 10 get one now.
+@export_range(0.0, 1.0) var secret_chance: float = 0.6
 ## The boss room is at least this many rooms away from the start.
 @export var min_boss_distance: int = 4
 ## Most fight rooms with 3 or 4 doors (few fight rooms have that many door spots).

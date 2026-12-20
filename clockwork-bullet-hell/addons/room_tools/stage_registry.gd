@@ -14,7 +14,7 @@ const ROOMS_DIR := "res://scenes/rooms/"
 const FLOOR_SLOT := preload("res://scripts/stages/floor_slot.gd")
 ## Stage group per room kind (each is a pool of rooms for that FloorSlot role).
 const POOL_OF := {"fight": "Rooms/Pool", "special": "Rooms/Special", "shop": "Rooms/Shops", "boss": "Rooms/BossRooms",
-	"surprise": "Rooms/Surprise"}
+	"surprise": "Rooms/Surprise", "secret": "Rooms/Secrets"}
 const KIND_OF_ROLE: Array[String] = ["start", "fight", "special", "shop", "boss", "surprise"]
 ## Rooms in a group sit this far apart along x (see PROJECT.md).
 const ROW_STEP := 1200.0

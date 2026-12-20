@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="4_door"]
 [ext_resource type="Script" path="res://scripts/rooms/room_walls.gd" id="5_walls"]
 [ext_resource type="Script" path="res://scripts/rooms/room_navigation.gd" id="6_nav"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/secret_crack.tscn" id="7_crack"]
 
 [sub_resource type="RectangleShape2D" id="Rect_TopA"]
 resource_local_to_scene = true
@@ -107,6 +108,10 @@ rotation = -1.5707964
 [node name="Right" parent="Doors" instance=ExtResource("4_door")]
 position = Vector2(632, 208)
 rotation = 1.5707964
+
+[node name="Crack" parent="." instance=ExtResource("7_crack")]
+visible = false
+position = Vector2(320, 40)
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(320, 316)

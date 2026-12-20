@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/castle_rest_room.tscn" id="94b_rest"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/castle_bell_room.tscn" id="94c_bell"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/castle_lender_room.tscn" id="94d_lender"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/secret_3.tscn" id="94e_secret"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/castle_treasure_room.tscn" id="94_treasure"]
 [ext_resource type="PackedScene" path="res://ui/story/floor_title_card.tscn" id="st_title"]
 [ext_resource type="Resource" path="res://data/floors/floor_recipe_3.tres" id="fl_recipe"]
@@ -100,6 +101,11 @@ position = Vector2(1200, 0)
 
 [node name="LenderRoom" parent="Rooms/Surprise" instance=ExtResource("94d_lender")]
 position = Vector2(2400, 0)
+
+[node name="Secrets" type="Node2D" parent="Rooms"]
+position = Vector2(0, -4800)
+
+[node name="Secret3" parent="Rooms/Secrets" instance=ExtResource("94e_secret")]
 
 [node name="FloorPlans" type="Node2D" parent="."]
 position = Vector2(-1600, -3200)

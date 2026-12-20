@@ -211,6 +211,11 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Oak chest with brass bands and a clockwork dial lock. |
 | `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest open: lid flipped back, brass glints inside. |
 | `rooms/stopped_clock.png` | 96x72 (3 frames of 32x72) | centre | `scenes/rooms/stopped_clock.tscn` | Tall oak clock with a brass dial and an empty middle for the hand. Frame 0: pendulum hangs still, 1 and 2: it swings. |
+| `rooms/secret_crack.png` | 96x16 (3 frames of 32x16) | centre | `scenes/rooms/secret_crack.tscn` (in `room_base.tscn`) | Claude, Dec 20: crack in front of a secret room: hairline, after 1 shot, after 2 shots. Turned like a door: the top of the image faces out of the room. |
+| `rooms/secret_dial.png` | 64x64 | centre | `scenes/rooms/secret_1.tscn` | Claude, Dec 20: old clock face with a thirteenth hour scratched in by hand and a broken hand. |
+| `rooms/secret_straps.png` | 108x34 | centre | `scenes/rooms/secret_2.tscn` | Claude, Dec 20: three pinned drawings: an arm in straps, a chest harness, cables up to a dial. |
+| `rooms/secret_cables.png` | 40x112 | centre | `scenes/rooms/secret_2.tscn` | Claude, Dec 20: cable bundle from a coil on the floor up through the ceiling. |
+| `rooms/secret_chair.png` | 96x128 | centre | `scenes/rooms/secret_3.tscn` | Claude, Dec 20: the chair of `master_chair.png`, empty, with open cuffs and loose cables. Redo it when that chair changes. |
 | `rooms/wave_bell_frame.png` | 64x58 | centre | `scenes/rooms/wave_bell.tscn` (Frame) | Claude, Dec 20: oak frame with iron braces for the bell room's bell. Its two posts are solid (`bell_post.tscn`). |
 | `rooms/wave_bell.png` | 32x34 | 3 px below the top | `scenes/rooms/wave_bell.tscn` (Bell) | Claude, Dec 20: the brass bell with its clapper, swung by code (clean rotate). |
 | `rooms/time_lender.png` | 128x42 (2 frames of 64x42) | centre | `scenes/rooms/time_lender.tscn` | Claude, Dec 20: clockwork clerk behind his counter. Frame 1: closed, he is gone, a cloth and a sign. |
@@ -328,7 +333,7 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | `cell_current.png` | 12x9 | top-left | The room you are in (bright). |
 | `link_h.png` | 2x3 | top-left | Door link between two rooms side by side. |
 | `link_v.png` | 3x2 | top-left | Door link between two rooms above each other. |
-| `icon_start_v2.png` (flag), `icon_shop_v2.png` (cog), `icon_treasure_v2.png` (chest), `icon_rest_v2.png` (moon), `icon_boss_v2.png` (skull), `icon_clock.png` (dial: the stopped clock strikes), `icon_bell.png`, `icon_lender.png` (hourglass) | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. Redrawn Dec 17; the originals without `_v2` are kept. |
+| `icon_start_v2.png` (flag), `icon_shop_v2.png` (cog), `icon_treasure_v2.png` (chest), `icon_rest_v2.png` (moon), `icon_boss_v2.png` (skull), `icon_clock.png` (dial: the stopped clock strikes), `icon_bell.png`, `icon_lender.png` (hourglass), `icon_secret.png` (keyhole) | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. Redrawn Dec 17; the originals without `_v2` are kept. |
 | `icon_exit_v2.png` | 7x7 | top-left | Replaces the boss icon once the boss is dead and the lift is open (set as `map_icon` on `stage_lift.tscn`; placeholder: an up arrow). |
 
 ## Main menu (`assets/ui/menu/`)
@@ -463,6 +468,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/unlock` | A watch unlocks, or a folio, boss part or feat is gained (no file yet, so it is silent) |
 | `sfx/clock_strike` | The tower clock at the end of the flashback (bell, placeholder) |
 | `sfx/wave_bell` | The bell room's bell is rung (Claude, Dec 20, synthesised placeholder) |
+| `sfx/wall_break` | A secret room's wall breaks (Claude, Dec 20, synthesised placeholder); its ticking is `watch_tick` |
 | `sfx/win` | The run is won |
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Loops in the menu and during runs |

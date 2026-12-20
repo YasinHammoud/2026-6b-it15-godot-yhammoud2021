@@ -8,6 +8,8 @@ extends Area2D
 ## throws out another one holding the floor's next loose page (`pages`).
 
 @export var cogs: int = 10
+## More cogs when it has no loose page to give (the chests in secret rooms).
+@export var cogs_without_page: int = 0
 @export var loot: DropTable
 @export var loot_count: int = 1
 @export var cog_scene: PackedScene
@@ -47,8 +49,8 @@ func interact(_player: Player) -> void:
 		if scene:
 			_throw(scene, rng, spread, true)
 	_throw_folio(rng)
-	_throw_page(rng)
-	for i in cogs:
+	var amount: int = cogs if _throw_page(rng) else cogs + cogs_without_page
+	for i in amount:
 		if cog_scene:
 			_throw(cog_scene, rng, spread * 0.7, false)
 
@@ -73,14 +75,16 @@ func _throw_folio(rng: RandomNumberGenerator) -> void:
 	_place_case(case_node, Vector2(0, -24))
 
 
-func _throw_page(rng: RandomNumberGenerator) -> void:
+## True if a page came out.
+func _throw_page(rng: RandomNumberGenerator) -> bool:
 	if case_scene == null or pages == null or rng.randf() >= page_chance:
-		return
+		return false
 	if pages.next_missing() == null:
-		return
+		return false
 	var case_node: SealedCase = case_scene.instantiate()
 	case_node.pages = pages
 	_place_case(case_node, Vector2(36, -4))
+	return true
 
 
 func _place_case(case_node: SealedCase, offset: Vector2) -> void:
