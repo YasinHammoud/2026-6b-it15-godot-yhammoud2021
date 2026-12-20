@@ -29,6 +29,12 @@ func _ready() -> void:
 		add_to_group(Interactor.GROUP)
 
 
+## The language was switched: texts put together in code are built again.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_refresh()
+
+
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return

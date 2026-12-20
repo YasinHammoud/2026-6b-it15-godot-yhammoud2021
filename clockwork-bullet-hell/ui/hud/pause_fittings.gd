@@ -16,6 +16,12 @@ var _fittings: FittingSlots
 @onready var _closed: Label = $List/Closed
 
 
+## The language was switched: texts put together in code are built again.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		refresh()
+
+
 func bind(fittings: FittingSlots) -> void:
 	_fittings = fittings
 	fittings.changed.connect(refresh)

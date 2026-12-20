@@ -54,6 +54,12 @@ func _ready() -> void:
 	GameState.cogs_changed.connect(func(_c: int) -> void: _refresh())
 
 
+## The language was switched: texts put together in code are built again.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_refresh()
+
+
 func interact_prompt() -> String:
 	return "" if sold else tr("Buy (%d cogs)") % price
 

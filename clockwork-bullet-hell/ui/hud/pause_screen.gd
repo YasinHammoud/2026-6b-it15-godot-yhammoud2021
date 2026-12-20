@@ -34,6 +34,12 @@ func _ready() -> void:
 	_update_controls()
 
 
+## The language was switched: texts put together in code are built again.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_update_stats()
+
+
 func bind(fittings: FittingSlots) -> void:
 	_fittings.bind(fittings)
 
