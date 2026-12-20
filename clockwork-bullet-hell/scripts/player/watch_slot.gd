@@ -206,6 +206,11 @@ func _wind_for(effect: StringName) -> void:
 		_wind_by(minf(fittings.best(effect), 1.0 - wind))
 
 
+## Runaway Gear: catching it gives back a `share` of the spring (never a stored use).
+func refund(share: float) -> void:
+	_wind_by(minf(share, 1.0 - wind))
+
+
 func _wind_by(amount: float) -> void:
 	if watch == null or is_lent() or amount <= 0.0 or wind >= max_wind():
 		return

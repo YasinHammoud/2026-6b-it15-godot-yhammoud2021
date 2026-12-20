@@ -1562,6 +1562,18 @@ msgstr "Ein Ausfall in Zielrichtung, unverwundbar: zerschneidet Kugeln und triff
 msgid "The fingers still know the grip."
 msgstr "Die Finger wissen noch, wie man zupackt."
 
+#. Watches: name, codex line, ability
+msgid "Runaway Gear"
+msgstr "Ausreißer"
+
+#. Watches: name, codex line, ability
+msgid "Throws a gear that bounces round the room, grinds up bullets and hurts enemies. Catch it to get part of the spring back"
+msgstr "Wirft ein Zahnrad, das durch den Raum springt, Kugeln zermahlt und Gegner trifft. Fang es wieder, dann kriegst du einen Teil der Feder zurück"
+
+#. Watches: name, codex line, ability
+msgid "It still remembers how to roll."
+msgstr "Rollen hat es nicht verlernt."
+
 #. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
 msgid "Four chambers in a row, and not one mark on you."
 msgstr "Vier Räume hintereinander, ganz ohne Kratzer."
@@ -1597,6 +1609,10 @@ msgstr "Achtmal ausgelöst, und das an einem einzigen Abend."
 #. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
 msgid "Strike before the chamber knows you're there."
 msgstr "Schlag zu, bevor der Raum merkt, dass du da bist."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Let it slip six times in one climb."
+msgstr "Lass sie sechsmal los, auf einem einzigen Weg nach oben."
 
 #. Codex: the master's loose pages (his voice, dry and short)
 msgid "Loose page 1"
@@ -1841,6 +1857,14 @@ msgstr "Folio: Panzerhand"
 #. Codex: story entries
 msgid "A page in the master's mirror-writing. The drawing is a watch: the Gauntlet Watch.\n\nIn the margin: \"Strike before the chamber knows you're there.\""
 msgstr "Ein Bauplan der Panzerhand, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Schlag zu, bevor der Raum merkt, dass du da bist.“"
+
+#. Codex: story entries
+msgid "Folio: Runaway Gear"
+msgstr "Folio: Ausreißer"
+
+#. Codex: story entries
+msgid "A page in the master's mirror-writing. The drawing is a watch: the Runaway Gear.\n\nIn the margin: \"Let it slip six times in one climb.\""
+msgstr "Ein Bauplan des Ausreißers, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Lass sie sechsmal los, auf einem einzigen Weg nach oben.“"
 
 #. Codex: story entries
 msgid "Folio: Orrery"

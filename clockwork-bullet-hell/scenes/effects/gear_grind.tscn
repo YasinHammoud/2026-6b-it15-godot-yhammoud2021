@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/burst.gd" id="1_burst"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/gear_grind.png" id="2_tex"]
+
+[node name="GearGrind" type="Sprite2D"]
+z_index = 5
+texture = ExtResource("2_tex")
+script = ExtResource("1_burst")
+time = 0.18
+start_scale = 0.7
+end_scale = 1.3

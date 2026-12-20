@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/unlocks/castle_chime.tres" id="21_chime"]
 [ext_resource type="Resource" path="res://data/unlocks/orrery.tres" id="22_orrery"]
 [ext_resource type="Resource" path="res://data/unlocks/gauntlet_watch.tres" id="u_gauntlet_watch"]
+[ext_resource type="Resource" path="res://data/unlocks/runaway_gear.tres" id="u_runaway_gear"]
 
 [node name="BenchPanel" type="Control"]
 layout_mode = 3
@@ -95,6 +96,10 @@ unlock = ExtResource("21_chime")
 [node name="GauntletWatch" parent="Scroll/Grid" instance=ExtResource("3_card")]
 layout_mode = 2
 unlock = ExtResource("u_gauntlet_watch")
+
+[node name="RunawayGear" parent="Scroll/Grid" instance=ExtResource("3_card")]
+layout_mode = 2
+unlock = ExtResource("u_runaway_gear")
 
 [node name="Back" type="Button" parent="."]
 layout_mode = 0
