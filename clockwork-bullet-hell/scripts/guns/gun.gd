@@ -121,11 +121,13 @@ func is_last_note() -> bool:
 	return data != null and data.hang_distance > 0.0 and ammo == 1 and not is_reloading()
 
 
-## Every note hanging in the air flies at the cursor.
+## Every note hanging in the air flies at the cursor. A controller has no cursor, only a
+## direction: there they all fly that way, side by side.
 func _encore() -> void:
 	var notes := get_tree().get_nodes_in_group(PlayerNote.GROUP)
 	for note: PlayerNote in notes:
-		note.release(_target, data.encore_speed)
+		var to: Vector2 = note.global_position + global_position.direction_to(_target) * 100.0 if Pad.active else _target
+		note.release(to, data.encore_speed)
 	if not notes.is_empty():
 		AudioManager.play(&"note_harp", -4.0)
 		Fx.shake(self, &"volley")

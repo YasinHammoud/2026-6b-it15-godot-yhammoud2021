@@ -3,7 +3,8 @@ extends Sprite2D
 ## Where the player aims, placed under the Player as `Aim`: at the mouse, or with a
 ## controller along the right stick. The sprite is the crosshair, only shown with a
 ## controller (the mouse has its own, see Cursor). An untouched right stick keeps its
-## last direction; after `follow_delay` without aiming or shooting you look where you walk.
+## last direction; after `follow_delay` without aiming or shooting you look where you walk
+## (not while Encore notes hang: they wait for the direction you aimed in).
 
 const WORLD_LAYER: int = 1
 
@@ -62,7 +63,7 @@ func _process(delta: float) -> void:
 	var busy: bool = Pad.aim_stick() != Vector2.ZERO or (_player.armed and Input.is_action_pressed(&"shoot"))
 	_idle = 0.0 if busy else _idle + delta
 	var walk := Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
-	if _idle > follow_delay and walk != Vector2.ZERO:
+	if _idle > follow_delay and walk != Vector2.ZERO and get_tree().get_first_node_in_group(PlayerNote.GROUP) == null:
 		_dir = walk.normalized()
 
 
