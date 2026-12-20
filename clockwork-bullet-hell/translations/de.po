@@ -1,0 +1,1735 @@
+# German texts. msgid is the English text exactly as it stands in the scene, .tres or script.
+# After changing an English text, change its msgid here too, or it stays English.
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Main menu and settings
+msgid "Play"
+msgstr "Spielen"
+
+#. Main menu and settings
+msgid "Tutorial"
+msgstr "Tutorial"
+
+#. Main menu and settings
+msgid "Settings"
+msgstr "Einstellungen"
+
+#. Main menu and settings
+msgid "Collectibles"
+msgstr "Sammlung"
+
+#. Main menu and settings
+msgid "Quit"
+msgstr "Beenden"
+
+#. Main menu and settings
+msgid "Back"
+msgstr "Zurück"
+
+#. Main menu and settings
+msgid "Audio"
+msgstr "Ton"
+
+#. Main menu and settings
+msgid "Video"
+msgstr "Bild"
+
+#. Main menu and settings
+msgid "Accessibility"
+msgstr "Barrierefreiheit"
+
+#. Main menu and settings
+msgid "Controls"
+msgstr "Steuerung"
+
+#. Main menu and settings
+msgid "Language"
+msgstr "Sprache"
+
+#. Main menu and settings
+msgid "Master volume"
+msgstr "Gesamtlautstärke"
+
+#. Main menu and settings
+msgid "Music volume"
+msgstr "Musik"
+
+#. Main menu and settings
+msgid "Effects volume"
+msgstr "Effekte"
+
+#. Main menu and settings
+msgid "Mute all sound"
+msgstr "Ton ausschalten"
+
+#. Main menu and settings
+msgid "Fullscreen"
+msgstr "Vollbild"
+
+#. Main menu and settings
+msgid "Window size"
+msgstr "Fenstergröße"
+
+#. Main menu and settings
+msgid "Show FPS"
+msgstr "FPS anzeigen"
+
+#. Main menu and settings
+msgid "The game is running inside the Godot editor, which ignores fullscreen and window size. To test them, in the editor's Game tab open the 3-dot menu, untick \"Embed Game on Next Play\", then press Play again."
+msgstr "Das Spiel läuft gerade im Godot-Editor, der Vollbild und Fenstergröße ignoriert. Zum Testen im Tab \"Game\" das 3-Punkte-Menü öffnen, \"Embed Game on Next Play\" abwählen und neu starten."
+
+#. Main menu and settings
+msgid "Screenshake"
+msgstr "Bildschirmwackeln"
+
+#. Main menu and settings
+msgid "Reduce flashes (softer hit flashes, no pickup flash)"
+msgstr "Weniger Blitze (sanftere Treffer, kein Aufleuchten)"
+
+#. Main menu and settings
+msgid "Pick a button, then press the new one. Esc cancels."
+msgstr "Feld auswählen, dann die neue Taste drücken. Esc bricht ab."
+
+#. Main menu and settings
+msgid "Keyboard"
+msgstr "Tastatur"
+
+#. Main menu and settings
+msgid "Controller"
+msgstr "Controller"
+
+#. Main menu and settings
+msgid "Move up"
+msgstr "Nach oben"
+
+#. Main menu and settings
+msgid "Move down"
+msgstr "Nach unten"
+
+#. Main menu and settings
+msgid "Move left"
+msgstr "Nach links"
+
+#. Main menu and settings
+msgid "Move right"
+msgstr "Nach rechts"
+
+#. Main menu and settings
+msgid "Shoot"
+msgstr "Schießen"
+
+#. Main menu and settings
+msgid "Reload"
+msgstr "Nachladen"
+
+#. Main menu and settings
+msgid "Dash"
+msgstr "Ausweichen"
+
+#. Main menu and settings
+msgid "Use watch"
+msgstr "Uhr einsetzen"
+
+#. Main menu and settings
+msgid "Use (workshop)"
+msgstr "Benutzen"
+
+#. Main menu and settings
+msgid "Pause"
+msgstr "Pause"
+
+#. Main menu and settings
+msgid "Restart (paused)"
+msgstr "Neustart (Pause)"
+
+#. Main menu and settings
+msgid "Menu (when paused)"
+msgstr "Hauptmenü (Pause)"
+
+#. Main menu and settings
+msgid "Big map (hold)"
+msgstr "Karte (halten)"
+
+#. Main menu and settings
+msgid "Reset controls to defaults"
+msgstr "Steuerung zurücksetzen"
+
+#. Main menu and settings
+msgid "Press..."
+msgstr "Drücken..."
+
+#. Names of keys and buttons
+msgid "Space"
+msgstr "Leertaste"
+
+#. Names of keys and buttons
+msgid "Escape"
+msgstr "Esc"
+
+#. Names of keys and buttons
+msgid "Enter"
+msgstr "Eingabe"
+
+#. Names of keys and buttons
+msgid "Shift"
+msgstr "Umschalt"
+
+#. Names of keys and buttons
+msgid "Ctrl"
+msgstr "Strg"
+
+#. Names of keys and buttons
+msgid "Backspace"
+msgstr "Rücktaste"
+
+#. Names of keys and buttons
+msgid "Delete"
+msgstr "Entf"
+
+#. Names of keys and buttons
+msgid "Up"
+msgstr "Pfeil hoch"
+
+#. Names of keys and buttons
+msgid "Down"
+msgstr "Pfeil runter"
+
+#. Names of keys and buttons
+msgid "Left"
+msgstr "Pfeil links"
+
+#. Names of keys and buttons
+msgid "Right"
+msgstr "Pfeil rechts"
+
+#. Names of keys and buttons
+msgid "LMB"
+msgstr "LMT"
+
+#. Names of keys and buttons
+msgid "RMB"
+msgstr "RMT"
+
+#. Names of keys and buttons
+msgid "MMB"
+msgstr "MMT"
+
+#. Names of keys and buttons
+msgid "Mouse %d"
+msgstr "Maus %d"
+
+#. Names of keys and buttons
+msgid "Left Stick"
+msgstr "Linker Stick"
+
+#. Names of keys and buttons
+msgid "Right Stick"
+msgstr "Rechter Stick"
+
+#. Names of keys and buttons
+msgid "D-Pad up"
+msgstr "Steuerkreuz oben"
+
+#. Names of keys and buttons
+msgid "D-Pad down"
+msgstr "Steuerkreuz unten"
+
+#. Names of keys and buttons
+msgid "D-Pad left"
+msgstr "Steuerkreuz links"
+
+#. Names of keys and buttons
+msgid "D-Pad right"
+msgstr "Steuerkreuz rechts"
+
+#. Names of keys and buttons
+msgid "Cross"
+msgstr "Kreuz"
+
+#. Names of keys and buttons
+msgid "Circle"
+msgstr "Kreis"
+
+#. Names of keys and buttons
+msgid "Square"
+msgstr "Quadrat"
+
+#. Names of keys and buttons
+msgid "Triangle"
+msgstr "Dreieck"
+
+#. Put into "aim with {aim}"
+msgid "the mouse"
+msgstr "der Maus"
+
+#. Put into "aim with {aim}"
+msgid "the right stick"
+msgstr "dem rechten Stick"
+
+#. Pause screen
+msgid "PAUSED"
+msgstr "PAUSE"
+
+#. Pause screen
+msgid "Resume"
+msgstr "Weiter"
+
+#. Pause screen
+msgid "Restart run"
+msgstr "Neu starten"
+
+#. Pause screen
+msgid "Main menu"
+msgstr "Hauptmenü"
+
+#. Pause screen
+msgid "FITTINGS"
+msgstr "BAUTEILE"
+
+#. Pause screen
+msgid "Move"
+msgstr "Bewegen"
+
+#. Pause screen
+msgid "Aim"
+msgstr "Zielen"
+
+#. Pause screen
+msgid "Watch"
+msgstr "Uhr"
+
+#. Pause screen
+msgid "Use"
+msgstr "Benutzen"
+
+#. Pause screen
+msgid "Map"
+msgstr "Karte"
+
+#. Pause screen
+msgid "Restart"
+msgstr "Neustart"
+
+#. Pause screen
+msgid "Score %d\nCogs %d\n%s"
+msgstr "Punkte %d\nZahnräder %d\n%s"
+
+#. Pause screen
+msgid "%s: empty"
+msgstr "%s: leer"
+
+#. Pause screen
+msgid "%s slot: Silver or Gold watch"
+msgstr "%s: nur mit Silber- oder Golduhr"
+
+#. Pause screen
+msgid "Balance"
+msgstr "Unruh"
+
+#. Pause screen
+msgid "Barrel"
+msgstr "Federhaus"
+
+#. Pause screen
+msgid "Gear Train"
+msgstr "Räderwerk"
+
+#. Win and death screen
+msgid "GAME OVER"
+msgstr "GAME OVER"
+
+#. Win and death screen
+msgid "Your watch stopped."
+msgstr "Deine Uhr ist stehen geblieben."
+
+#. Win and death screen
+msgid "YOU WIN"
+msgstr "GESCHAFFT"
+
+#. Win and death screen
+msgid "The boss stops ticking."
+msgstr "Der Boss tickt nicht mehr."
+
+#. Win and death screen
+msgid "The great clock stopped."
+msgstr "Die große Uhr blieb stehen."
+
+#. Win and death screen
+msgid "%s\nThe %s waits on the watch rack."
+msgstr "%s\nNeu am Uhrenständer: %s"
+
+#. Win and death screen
+msgid "Retry  {restart}"
+msgstr "Nochmal  {restart}"
+
+#. Win and death screen
+msgid "Workshop"
+msgstr "Werkstatt"
+
+#. Win and death screen
+msgid "Score  %d\nRooms cleared  %d / %d\nTime  %d:%02d\nCogs banked  %d"
+msgstr "Punkte  %d\nRäume geschafft  %d / %d\nZeit  %d:%02d\nZahnräder eingelagert  %d"
+
+#. Messages in the middle of the screen
+msgid "WAVE %d / %d"
+msgstr "WELLE %d / %d"
+
+#. Messages in the middle of the screen
+msgid "+%d ticks"
+msgstr "+%d Ticks"
+
+#. Messages in the middle of the screen
+msgid "BOSS DEFEATED  +%d tick\nThe gear stair is free: climb it when you are ready"
+msgstr "BOSS BESIEGT  +%d Tick\nDie Zahnradtreppe ist frei, wenn du bereit bist"
+
+#. Messages in the middle of the screen
+msgid "The gear stair is waiting"
+msgstr "Die Zahnradtreppe wartet"
+
+#. Messages in the middle of the screen
+msgid "Only the boss is left"
+msgstr "Jetzt fehlt nur noch der Boss"
+
+#. Messages in the middle of the screen
+msgid "STAGE CLEAR  +%d tick\n%s"
+msgstr "STOCKWERK GERÄUMT  +%d Tick\n%s"
+
+#. Messages in the middle of the screen
+msgid "ROOM CLEARED  +%d tick"
+msgstr "RAUM GERÄUMT  +%d Tick"
+
+#. Messages in the middle of the screen
+msgid "%s  -  rooms cleared %d / %d"
+msgstr "%s  -  Räume geschafft %d / %d"
+
+#. Messages in the middle of the screen
+msgid "NEEDS A SILVER OR GOLD WATCH"
+msgstr "NUR MIT SILBER- ODER GOLDUHR"
+
+#. Messages in the middle of the screen
+msgid "The barrel is silent.\nBehind the dial, someone is still breathing."
+msgstr "Die Walze schweigt.\nHinter dem Zifferblatt atmet noch jemand."
+
+#. Messages in the middle of the screen
+msgid "FLASHBACK"
+msgstr "RÜCKBLENDE"
+
+#. Small notice when you find something
+msgid "WATCH UNLOCKED"
+msgstr "NEUE UHR"
+
+#. Small notice when you find something
+msgid "CODEX FOLIO FOUND"
+msgstr "FOLIO GEFUNDEN"
+
+#. Small notice when you find something
+msgid "Read it in the codex"
+msgstr "Nachzulesen im Kodex"
+
+#. Small notice when you find something
+msgid "BOSS PART"
+msgstr "BOSSTEIL"
+
+#. Small notice when you find something
+msgid "FEAT DONE"
+msgstr "PRÜFUNG BESTANDEN"
+
+#. Small notice when you find something
+msgid "A RECIPE IS COMPLETE"
+msgstr "BAUPLAN KOMPLETT"
+
+#. Small notice when you find something
+msgid "Assemble it at the workshop bench"
+msgstr "Bau sie an der Werkbank zusammen"
+
+#. Things you can use: "[E] ..."
+msgid "Take %s"
+msgstr "%s nehmen"
+
+#. Things you can use: "[E] ..."
+msgid "Take the %s"
+msgstr "%s nehmen"
+
+#. Things you can use: "[E] ..."
+msgid "Take the gear"
+msgstr "Zahnrad nehmen"
+
+#. Things you can use: "[E] ..."
+msgid "Fit %s"
+msgstr "%s einbauen"
+
+#. Things you can use: "[E] ..."
+msgid "Already fitted"
+msgstr "Schon eingebaut"
+
+#. Things you can use: "[E] ..."
+msgid "Open chest"
+msgstr "Truhe öffnen"
+
+#. Things you can use: "[E] ..."
+msgid "Open sealed case"
+msgstr "Versiegelte Kiste öffnen"
+
+#. Things you can use: "[E] ..."
+msgid "Climb the gear stair"
+msgstr "Zahnradtreppe hinaufsteigen"
+
+#. Things you can use: "[E] ..."
+msgid "Rest"
+msgstr "Ausruhen"
+
+#. Things you can use: "[E] ..."
+msgid "Watchmaker's bench: rest here"
+msgstr "Uhrmacherbank: Ruh dich hier aus"
+
+#. Things you can use: "[E] ..."
+msgid "Your watch is fully wound"
+msgstr "Deine Uhr ist schon voll aufgezogen"
+
+#. Things you can use: "[E] ..."
+msgid "Buy (%d cogs)"
+msgstr "Kaufen (%d Zahnräder)"
+
+#. Things you can use: "[E] ..."
+msgid "Need %d cogs"
+msgstr "Kostet %d Zahnräder"
+
+#. Things you can use: "[E] ..."
+msgid "Needs a Silver watch"
+msgstr "Nur mit Silberuhr"
+
+#. Things you can use: "[E] ..."
+msgid "No use right now"
+msgstr "Gerade nicht nötig"
+
+#. Things you can use: "[E] ..."
+msgid "SOLD"
+msgstr "VERKAUFT"
+
+#. Things you can use: "[E] ..."
+msgid "Cogs for parts, traveller."
+msgstr "Gute Teile gegen Zahnräder. Schau dich um."
+
+#. Workshop (hub)
+msgid "THE WATCHMAKER'S WORKSHOP"
+msgstr "DIE UHRMACHERWERKSTATT"
+
+#. Workshop (hub)
+msgid "Watchmaker's bench"
+msgstr "Werkbank"
+
+#. Workshop (hub)
+msgid "Watch rack"
+msgstr "Uhrenständer"
+
+#. Workshop (hub)
+msgid "Codex lectern"
+msgstr "Lesepult"
+
+#. Workshop (hub)
+msgid "Gun rack"
+msgstr "Waffenständer"
+
+#. Workshop (hub)
+msgid "Use a station, or take the top door up the tower (starts a run). {pause} Main menu"
+msgstr "Sieh dich um oder geh durch die obere Tür in den Turm (startet einen Lauf). {pause} Hauptmenü"
+
+#. Workshop (hub)
+msgid "Parts drawer: %d cogs     Worn: %s"
+msgstr "Schublade: %d Zahnräder     Uhr: %s"
+
+#. Workshop (hub)
+msgid "Parts drawer: %d cogs"
+msgstr "Teileschublade: %d Zahnräder"
+
+#. Workshop (hub)
+msgid "The watchmaker's bench"
+msgstr "Die Werkbank"
+
+#. Workshop (hub)
+msgid "The watch rack: wear one watch"
+msgstr "Der Uhrenständer: Welche Uhr trägst du?"
+
+#. Workshop (hub)
+msgid "%s  (tier %d)"
+msgstr "%s  (Stufe %d)"
+
+#. Workshop (hub)
+msgid "Assembled"
+msgstr "Gebaut"
+
+#. Workshop (hub)
+msgid "Assemble  %d cogs"
+msgstr "Bauen  %d Zahnräder"
+
+#. Workshop (hub)
+msgid "%s Feat: \"%s\""
+msgstr "%s Prüfung: „%s“"
+
+#. Workshop (hub)
+msgid "%s Codex folio"
+msgstr "%s Folio aus dem Turm"
+
+#. Workshop (hub)
+msgid "A part of a fallen boss"
+msgstr "Teil eines besiegten Bosses"
+
+#. Workshop (hub)
+msgid "%s %d banked cogs"
+msgstr "%s %d Zahnräder in der Schublade"
+
+#. Codex and watch rack
+msgid "Watches"
+msgstr "Uhren"
+
+#. Codex and watch rack
+msgid "Enemies"
+msgstr "Gegner"
+
+#. Codex and watch rack
+msgid "Bosses"
+msgstr "Bosse"
+
+#. Codex and watch rack
+msgid "Fittings"
+msgstr "Bauteile"
+
+#. Codex and watch rack
+msgid "Parts"
+msgstr "Bossteile"
+
+#. Codex and watch rack
+msgid "Story"
+msgstr "Story"
+
+#. Codex and watch rack
+msgid "Replay intro"
+msgstr "Intro ansehen"
+
+#. Codex and watch rack
+msgid "Replay ending"
+msgstr "Ende ansehen"
+
+#. Codex and watch rack
+msgid "Found %d / %d    Runs %d    Wins %d    Bosses %d\nBest score %d    Fastest room %s    Cogs %d"
+msgstr "Gefunden %d / %d    Läufe %d    Siege %d    Bosse %d\nRekord %d    Schnellster Raum %s    Zahnräder %d"
+
+#. Codex and watch rack
+msgid "Tier %d watch\n%s\nEarly: up to -%d tick"
+msgstr "Uhr der Stufe %d\n%s\nZu früh: bis -%d Tick"
+
+#. Codex and watch rack
+msgid "%s\nEarly: up to -%d tick"
+msgstr "%s\nZu früh: bis -%d Tick"
+
+#. Codex and watch rack
+msgid "Destroyed: %d"
+msgstr "Zerstört: %d"
+
+#. Codex and watch rack
+msgid "Boss\nDefeated: %d"
+msgstr "Boss\nBesiegt: %d"
+
+#. Codex and watch rack
+msgid "Gear train"
+msgstr "Räderwerk"
+
+#. Codex and watch rack
+msgid "%s fitting\n%s"
+msgstr "Bauteil für: %s\n%s"
+
+#. Codex and watch rack
+msgid "Boss part\n%s"
+msgstr "Bossteil\n%s"
+
+#. Codex and watch rack
+msgid "\"%s\""
+msgstr "„%s“"
+
+#. Codex and watch rack
+msgid "Tier %d watch\nAssembled at the workshop bench"
+msgstr "Uhr der Stufe %d\nLässt sich an der Werkbank bauen"
+
+#. Codex and watch rack
+msgid "Tier %d watch\nIts folio hides in the tower"
+msgstr "Uhr der Stufe %d\nIhr Folio steckt irgendwo im Turm"
+
+#. Codex and watch rack
+msgid "Tier %d watch\n\"%s\""
+msgstr "Uhr der Stufe %d\n„%s“"
+
+#. Codex and watch rack
+msgid "Tier %d\nAssembled at the workshop bench"
+msgstr "Stufe %d\nLässt sich an der Werkbank bauen"
+
+#. Codex and watch rack
+msgid "Tier %d\nIts folio hides in the tower"
+msgstr "Stufe %d\nIhr Folio steckt irgendwo im Turm"
+
+#. Codex and watch rack
+msgid "Tier %d\n\"%s\""
+msgstr "Stufe %d\n„%s“"
+
+#. Codex and watch rack
+msgid "Not met yet"
+msgstr "Noch nicht begegnet"
+
+#. Codex and watch rack
+msgid "Dropped by a boss"
+msgstr "Beute von einem Boss"
+
+#. Codex and watch rack
+msgid "Not fitted yet"
+msgstr "Noch nie eingebaut"
+
+#. Codex and watch rack
+msgid "Not found yet"
+msgstr "Noch nicht gefunden"
+
+#. The tower's floors (title card, pause screen)
+msgid "FLOOR I"
+msgstr "STOCKWERK I"
+
+#. The tower's floors (title card, pause screen)
+msgid "FLOOR II"
+msgstr "STOCKWERK II"
+
+#. The tower's floors (title card, pause screen)
+msgid "FLOOR III"
+msgstr "STOCKWERK III"
+
+#. The tower's floors (title card, pause screen)
+msgid "THE TOP"
+msgstr "DIE SPITZE"
+
+#. The tower's floors (title card, pause screen)
+msgid "THE MASTER'S WORKSHOP"
+msgstr "DIE WERKSTATT DES MEISTERS"
+
+#. The tower's floors (title card, pause screen)
+msgid "The Master's Workshop"
+msgstr "Die Werkstatt des Meisters"
+
+#. The tower's floors (title card, pause screen)
+msgid "His own floor. Nothing here is finished."
+msgstr "Sein eigenes Stockwerk. Nichts hier ist fertig."
+
+#. The tower's floors (title card, pause screen)
+msgid "THE SIEGE LOFT"
+msgstr "DAS ZEUGHAUS"
+
+#. The tower's floors (title card, pause screen)
+msgid "The Siege Loft"
+msgstr "Das Zeughaus"
+
+#. The tower's floors (title card, pause screen)
+msgid "Renaissance. Every drawing built, every war machine wound."
+msgstr "Renaissance. Jede Zeichnung gebaut, jede Kriegsmaschine aufgezogen."
+
+#. The tower's floors (title card, pause screen)
+msgid "THE CASTLE CLOCK"
+msgstr "DIE PALASTUHR"
+
+#. The tower's floors (title card, pause screen)
+msgid "The Castle Clock"
+msgstr "Die Palastuhr"
+
+#. The tower's floors (title card, pause screen)
+msgid "After al-Jazari. Water keeps the hours here."
+msgstr "Nach al-Dschazari. Hier misst das Wasser die Stunden."
+
+#. The tower's floors (title card, pause screen)
+msgid "The Top"
+msgstr "Die Spitze"
+
+#. The tower's floors (title card, pause screen)
+msgid "THE TOWER CLOCK"
+msgstr "DIE TURMUHR"
+
+#. The tower's floors (title card, pause screen)
+msgid "The mechanism that winds them all."
+msgstr "Das Uhrwerk, das sie alle aufzieht."
+
+#. Room titles
+msgid "THE MUSICIANS' LAKE"
+msgstr "DER SEE DER MUSIKANTEN"
+
+#. Room titles
+msgid "THE ELEPHANT COURT"
+msgstr "DER ELEFANTENHOF"
+
+#. Room titles
+msgid "WATCHMAKER'S REST"
+msgstr "RAST DES UHRMACHERS"
+
+#. Room titles
+msgid "PENDULUM HALL"
+msgstr "PENDELHALLE"
+
+#. Room titles
+msgid "PENDULUM CORRIDOR"
+msgstr "PENDELGANG"
+
+#. Room titles
+msgid "STEAM LANE"
+msgstr "DAMPFGASSE"
+
+#. Room titles
+msgid "WATCHMAKER'S SHOP"
+msgstr "UHRMACHERLADEN"
+
+#. Room titles
+msgid "CROSSBOW GALLERY"
+msgstr "ARMBRUSTGALERIE"
+
+#. Room titles
+msgid "ORNITHOPTER HANGAR"
+msgstr "ORNITHOPTER-HANGAR"
+
+#. Room titles
+msgid "GUARDED VAULT"
+msgstr "BEWACHTE SCHATZKAMMER"
+
+#. Room titles
+msgid "TREASURE VAULT"
+msgstr "SCHATZKAMMER"
+
+#. Intro and the master's note. "Keep it wound" is the story's red thread: "nicht ablaufen lassen"
+msgid "{interact} Next"
+msgstr "{interact} Weiter"
+
+#. Intro and the master's note. "Keep it wound" is the story's red thread: "nicht ablaufen lassen"
+msgid "{menu} Skip"
+msgstr "{menu} Überspringen"
+
+#. Intro and the master's note. "Keep it wound" is the story's red thread: "nicht ablaufen lassen"
+msgid "{interact} Skip"
+msgstr "{interact} Überspringen"
+
+#. Intro and the master's note. "Keep it wound" is the story's red thread: "nicht ablaufen lassen"
+msgid "The master never told me what was on the top floor."
+msgstr "Der Meister hat mir nie gesagt, was ganz oben im Turm ist."
+
+#. Intro and the master's note. "Keep it wound" is the story's red thread: "nicht ablaufen lassen"
+msgid "The night he went up to finish it, the great clock struck thirteen."
+msgstr "In der Nacht, in der er hinaufging, um es zu vollenden, schlug die große Uhr dreizehn."
+
+#. Intro and the master's note. "Keep it wound" is the story's red thread: "nicht ablaufen lassen"
+msgid "Since then the tower winds itself. Every hour a little tighter."
+msgstr "Seitdem zieht sich der Turm von selbst auf. Mit jeder Stunde ein Stück fester."
+
+#. Intro and the master's note. "Keep it wound" is the story's red thread: "nicht ablaufen lassen"
+msgid "If I'm not down by morning, don't come up. If you come up anyway, take a watch and keep it wound."
+msgstr "Bin ich morgen früh nicht da, komm nicht nach. Kommst du doch, nimm eine Uhr. Lass sie nicht ablaufen."
+
+#. Intro and the master's note. "Keep it wound" is the story's red thread: "nicht ablaufen lassen"
+msgid "That was forty mornings ago."
+msgstr "Seitdem ist es vierzigmal Morgen geworden."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "Set the bench clock"
+msgstr "Uhr auf der Werkbank stellen"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "{move}  Walk around the workshop"
+msgstr "{move}  Sieh dich in der Werkstatt um"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "{shoot}  Shoot the practice automata, aim with {aim}"
+msgstr "{shoot}  Schieß auf die Übungsautomaten, ziele mit {aim}"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "{dash}  Dash through his test shots"
+msgstr "{dash}  Weich durch seine Testschüsse aus"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "{reload}  Reload"
+msgstr "{reload}  Lade nach"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "Hit the automata until the watch is fully wound (bar next to the dial)"
+msgstr "Triff die Automaten, bis die Uhr voll aufgezogen ist (Balken oben links)"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "{watch_ability}  Use the wound watch: it blows his shots away"
+msgstr "{watch_ability}  Setz die Uhr ein: Sie pustet seine Schüsse weg"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "{interact}  Use the bench on the left"
+msgstr "{interact}  Geh links an die Werkbank"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "Aim with your eyes, not your hands."
+msgstr "Ziel mit den Augen, nicht mit den Händen."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "Roll. My tests don't miss twice."
+msgstr "Roll dich ab. Ein zweites Mal schieße ich nicht daneben."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "Good. Again, faster."
+msgstr "Gut. Noch mal, schneller."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "A spring you don't wind is just wire."
+msgstr "Eine Feder, die man nicht aufzieht, ist nur Draht."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice
+msgid "The great clock struck. When I looked up, he was gone."
+msgstr "Die große Uhr schlug. Als ich aufsah, war er fort."
+
+#. Final boss: the mechanism speaks with the master's voice
+msgid "You kept it wound. Good."
+msgstr "Du hast sie nicht ablaufen lassen. Gut."
+
+#. Final boss: the mechanism speaks with the master's voice
+msgid "It isn't finished. Neither am I."
+msgstr "Es ist nicht fertig. Ich auch nicht."
+
+#. Final boss: the mechanism speaks with the master's voice
+msgid "Then finish it."
+msgstr "Dann bring es zu Ende."
+
+#. Final boss: the mechanism speaks with the master's voice
+msgid "Go to him"
+msgstr "Zu ihm gehen"
+
+#. Behind the dial: the real master
+msgid "THE ROOM BEHIND THE DIAL"
+msgstr "DER RAUM HINTER DEM ZIFFERBLATT"
+
+#. Behind the dial: the real master
+msgid "That wasn't me up there. You heard the difference, didn't you?"
+msgstr "Das da draußen war nicht ich. Du hast den Unterschied gehört, nicht wahr?"
+
+#. Behind the dial: the real master
+msgid "So that's where it went."
+msgstr "Da ist es also abgeblieben."
+
+#. Behind the dial: the real master
+msgid "Set the gear"
+msgstr "Zahnrad einsetzen"
+
+#. Behind the dial: the real master
+msgid "In the lid:\n\"For my apprentice, when you're ready.\""
+msgstr "Im Deckel:\n„Für meinen Lehrling, wenn du so weit bist.“"
+
+#. The ending's pictures
+msgid "THE ENDING"
+msgstr "DAS ENDE"
+
+#. The ending's pictures
+msgid "Hold {interact} to wind the watch"
+msgstr "{interact} halten, um die Uhr aufzuziehen"
+
+#. The ending's pictures
+msgid "I kept it wound."
+msgstr "Ich habe sie nicht ablaufen lassen."
+
+#. The ending's pictures
+msgid "Floor by floor, the tower went quiet."
+msgstr "Stockwerk für Stockwerk wurde es still im Turm."
+
+#. The ending's pictures
+msgid "Down in the town, the clocks caught up."
+msgstr "Unten im Ort holten die Uhren die verlorene Zeit auf."
+
+#. Bosses: name, then the codex line
+msgid "The Da Vinci Tank"
+msgstr "Da Vincis Panzerwagen"
+
+#. Bosses: name, then the codex line
+msgid "A turtle of oak and iron, and the master's pride. It turns on anyone."
+msgstr "Eine Schildkröte aus Eiche und Eisen, der ganze Stolz des Meisters. Sie nimmt jeden aufs Korn."
+
+#. Bosses: name, then the codex line
+msgid "The Elephant Clock"
+msgstr "Die Elefantenuhr"
+
+#. Bosses: name, then the codex line
+msgid "Chimes the hour. In here, the hour has thirteen."
+msgstr "Sie schlägt jede Stunde. Hier drin gibt es davon dreizehn."
+
+#. Bosses: name, then the codex line
+msgid "The Giant Crossbow"
+msgstr "Die Riesenarmbrust"
+
+#. Bosses: name, then the codex line
+msgid "Drawn as big as a house, only to frighten. Then he built it."
+msgstr "So groß wie ein Haus gezeichnet, nur zur Abschreckung. Dann hat er sie gebaut."
+
+#. Bosses: name, then the codex line
+msgid "The Mainspring"
+msgstr "Die Zugfeder"
+
+#. Bosses: name, then the codex line
+msgid "The spring that drives the whole floor. It was never allowed to rest."
+msgstr "Die Feder, die das ganze Stockwerk antreibt. Ausruhen durfte sie nie."
+
+#. Bosses: name, then the codex line
+msgid "The Master Mechanism"
+msgstr "Das Meisterwerk"
+
+#. Bosses: name, then the codex line
+msgid "His thoughts on a pin barrel. It plays them back as orders."
+msgstr "Seine Gedanken auf einer Stiftwalze. Sie spielt sie als Befehle ab."
+
+#. Bosses: name, then the codex line
+msgid "The Musical Boat"
+msgstr "Das Musikantenboot"
+
+#. Bosses: name, then the codex line
+msgid "Four players, one song. They stopped taking requests."
+msgstr "Vier Musikanten, ein Lied. Musikwünsche nehmen sie nicht mehr an."
+
+#. Bosses: name, then the codex line
+msgid "The Ornithopter"
+msgstr "Der Ornithopter"
+
+#. Bosses: name, then the codex line
+msgid "The wing he never dared to fly. Now it flies itself."
+msgstr "Mit diesem Flügel abzuheben, hat er nie gewagt. Jetzt fliegt er von allein."
+
+#. Enemies: name, then the codex line
+msgid "Aerial Screw"
+msgstr "Luftschraube"
+
+#. Enemies: name, then the codex line
+msgid "Da Vinci drew it as a thought. It never came down to argue."
+msgstr "Für da Vinci war sie nur ein Gedanke. Heruntergekommen ist sie seitdem nicht mehr."
+
+#. Enemies: name, then the codex line
+msgid "Ballista"
+msgstr "Balliste"
+
+#. Enemies: name, then the codex line
+msgid "It measures twice and shoots once."
+msgstr "Zweimal messen, einmal schießen."
+
+#. Enemies: name, then the codex line
+msgid "Clock Scribe"
+msgstr "Stundenschreiber"
+
+#. Enemies: name, then the codex line
+msgid "Writes the hours down. Writes yours."
+msgstr "Schreibt die Stunden auf. Deine auch."
+
+#. Enemies: name, then the codex line
+msgid "Cog Turret"
+msgstr "Zahnradschleuder"
+
+#. Enemies: name, then the codex line
+msgid "The master's sorting wheel. It learned to throw."
+msgstr "Das Sortierrad des Meisters. Irgendwann hat es werfen gelernt."
+
+#. Enemies: name, then the codex line
+msgid "Cuckoo"
+msgstr "Kuckuck"
+
+#. Enemies: name, then the codex line
+msgid "Keeps perfect time. Keeps perfect aim, too."
+msgstr "Kommt auf die Sekunde genau. Trifft auch so."
+
+#. Enemies: name, then the codex line
+msgid "Hour Figure"
+msgstr "Stundenfigur"
+
+#. Enemies: name, then the codex line
+msgid "Only appears when it is time. It is always time."
+msgstr "Erscheint nur, wenn es Zeit ist. Es ist immer Zeit."
+
+#. Enemies: name, then the codex line
+msgid "Lantern Keeper"
+msgstr "Laternenwärter"
+
+#. Enemies: name, then the codex line
+msgid "Keeps the lamps lit for a master who isn't coming."
+msgstr "Lässt das Licht brennen, für einen Meister, der nicht mehr kommt."
+
+#. Enemies: name, then the codex line
+msgid "Organ Gun"
+msgstr "Orgelgeschütz"
+
+#. Enemies: name, then the codex line
+msgid "Five barrels, one hymn."
+msgstr "Fünf Rohre, ein Choral."
+
+#. Enemies: name, then the codex line
+msgid "Pavise Automaton"
+msgstr "Pavesenträger"
+
+#. Enemies: name, then the codex line
+msgid "It brings its own wall. Walk around it."
+msgstr "Bringt seine eigene Mauer mit. Geh außen herum."
+
+#. Enemies: name, then the codex line
+msgid "Scythed Chariot"
+msgstr "Sichelwagen"
+
+#. Enemies: name, then the codex line
+msgid "No horses, no driver, no brakes."
+msgstr "Keine Pferde, kein Kutscher, keine Bremsen."
+
+#. Enemies: name, then the codex line
+msgid "Spring Hopper"
+msgstr "Federhüpfer"
+
+#. Enemies: name, then the codex line
+msgid "A toy that jumps for joy. Or at you."
+msgstr "Ein Spielzeug, das vor Freude springt. Oder dir ins Gesicht."
+
+#. Enemies: name, then the codex line
+msgid "Spring Mine"
+msgstr "Federmine"
+
+#. Enemies: name, then the codex line
+msgid "A doorstop he wound one turn too far."
+msgstr "Ein Türstopper, einmal zu weit aufgezogen."
+
+#. Enemies: name, then the codex line
+msgid "Steam Mortar"
+msgstr "Dampfmörser"
+
+#. Enemies: name, then the codex line
+msgid "It boiled tea for the whole workshop. The pressure never came down."
+msgstr "Hat früher Tee für die ganze Werkstatt gekocht. Der Druck ging nie wieder runter."
+
+#. Enemies: name, then the codex line
+msgid "Tin Beetle"
+msgstr "Blechkäfer"
+
+#. Enemies: name, then the codex line
+msgid "It used to polish the floors. It still circles them."
+msgstr "Hat früher die Böden poliert. Seine Runden dreht er immer noch."
+
+#. Enemies: name, then the codex line
+msgid "Water Bearer"
+msgstr "Wasserträger"
+
+#. Enemies: name, then the codex line
+msgid "Pours the hour out, drop by drop."
+msgstr "Gießt die Stunde aus, Tropfen für Tropfen."
+
+#. Enemies: name, then the codex line
+msgid "Wind-up Soldier"
+msgstr "Aufziehsoldat"
+
+#. Enemies: name, then the codex line
+msgid "First of a set of twelve. He never found the other keys."
+msgstr "Der erste von zwölf. Für die anderen fand der Meister nie die Schlüssel."
+
+#. Fittings: name, codex line, effect
+msgid "Cannon Differential"
+msgstr "Kanonendifferenzial"
+
+#. Fittings: name, codex line, effect
+msgid "Taken from the Tank. Every fourth turn, a cannon."
+msgstr "Ausgebaut aus dem Panzerwagen. Jede vierte Umdrehung eine Kanone."
+
+#. Fittings: name, codex line, effect
+msgid "Every 4th shot splits into 3."
+msgstr "Jeder 4. Schuss teilt sich in 3."
+
+#. Fittings: name, codex line, effect
+msgid "Crown Wheel"
+msgstr "Kronrad"
+
+#. Fittings: name, codex line, effect
+msgid "Turns your shots on their side."
+msgstr "Lenkt deine Schüsse um."
+
+#. Fittings: name, codex line, effect
+msgid "Shots bounce once off walls."
+msgstr "Schüsse prallen einmal von Wänden ab."
+
+#. Fittings: name, codex line, effect
+msgid "Feather Vane"
+msgstr "Pfeilfeder"
+
+#. Fittings: name, codex line, effect
+msgid "Your shots feel for the wind."
+msgstr "Deine Schüsse spüren den Wind."
+
+#. Fittings: name, codex line, effect
+msgid "Shots curve slightly toward enemies."
+msgstr "Schüsse ziehen leicht zu Gegnern hin."
+
+#. Fittings: name, codex line, effect
+msgid "Fusee"
+msgstr "Kettenschnecke"
+
+#. Fittings: name, codex line, effect
+msgid "A cone of chain that winds even."
+msgstr "Ein Kegel mit Kette. Zieht von Anfang bis Ende gleichmäßig."
+
+#. Fittings: name, codex line, effect
+msgid "Spring winds 35% faster."
+msgstr "Deine Uhr zieht sich 35 % schneller auf."
+
+#. Fittings: name, codex line, effect
+msgid "Grace Note"
+msgstr "Vorschlagsnote"
+
+#. Fittings: name, codex line, effect
+msgid "Slipped in between two others."
+msgstr "Passt immer noch zwischen zwei andere."
+
+#. Fittings: name, codex line, effect
+msgid "Dashing through a bullet winds your watch a little."
+msgstr "Durch eine Kugel auszuweichen zieht deine Uhr ein Stück auf."
+
+#. Fittings: name, codex line, effect
+msgid "Grasshopper Lever"
+msgstr "Grashüpferhebel"
+
+#. Fittings: name, codex line, effect
+msgid "Jumps a tooth, gains a beat."
+msgstr "Überspringt einen Zahn, gewinnt einen Takt."
+
+#. Fittings: name, codex line, effect
+msgid "Ability 40% stronger."
+msgstr "Fähigkeit 40 % stärker."
+
+#. Fittings: name, codex line, effect
+msgid "Strike Hammer"
+msgstr "Schlaghammer"
+
+#. Fittings: name, codex line, effect
+msgid "Every strike rings twice."
+msgstr "Jeder Schlag klingt doppelt."
+
+#. Fittings: name, codex line, effect
+msgid "Ability strikes again 1.5 s later at half strength."
+msgstr "Die Fähigkeit wirkt nach 1,5 s noch einmal, halb so stark."
+
+#. Fittings: name, codex line, effect
+msgid "Thirteenth Bell"
+msgstr "Dreizehnte Glocke"
+
+#. Fittings: name, codex line, effect
+msgid "One more than the hour allows."
+msgstr "Eine mehr, als die Stunde erlaubt."
+
+#. Fittings: name, codex line, effect
+msgid "Using your watch also fires 13 shots all around you."
+msgstr "Setzt du deine Uhr ein, fliegen auch 13 Schüsse in alle Richtungen."
+
+#. Fittings: name, codex line, effect
+msgid "Tiller Latch"
+msgstr "Armbrustschloss"
+
+#. Fittings: name, codex line, effect
+msgid "Hold, hold, release."
+msgstr "Halten, halten, los."
+
+#. Fittings: name, codex line, effect
+msgid "Every 6th shot is a heavy bolt: pierces, triple damage."
+msgstr "Jeder 6. Schuss ist ein schwerer Bolzen: durchschlägt Gegner, dreifacher Schaden."
+
+#. Fittings: name, codex line, effect
+msgid "Windlass Ratchet"
+msgstr "Sperrklinke"
+
+#. Fittings: name, codex line, effect
+msgid "It never quite lets go."
+msgstr "Lässt nie ganz los."
+
+#. Fittings: name, codex line, effect
+msgid "30% of the wind stays after using the ability."
+msgstr "Nach dem Einsatz bleibt deine Uhr zu 30 % aufgezogen."
+
+#. Guns and pickups
+msgid "Brass Wheellock"
+msgstr "Radschlosspistole"
+
+#. Guns and pickups
+msgid "Crossbow"
+msgstr "Armbrust"
+
+#. Guns and pickups
+msgid "Encore"
+msgstr "Zugabe"
+
+#. Guns and pickups
+msgid "Brass Cog"
+msgstr "Messingzahnrad"
+
+#. Guns and pickups
+msgid "Brass Shield"
+msgstr "Messingschild"
+
+#. Guns and pickups
+msgid "Power Spring"
+msgstr "Kraftfeder"
+
+#. Guns and pickups
+msgid "Repair Kit"
+msgstr "Reparaturset"
+
+#. Guns and pickups
+msgid "Tick Refill"
+msgstr "Extra-Ticks"
+
+#. Boss parts: name, codex line, description
+msgid "Bowstring"
+msgstr "Armbrustsehne"
+
+#. Boss parts: name, codex line, description
+msgid "Taut enough to pull a wall."
+msgstr "Straff genug, um eine Mauer einzureißen."
+
+#. Boss parts: name, codex line, description
+msgid "Strung tight enough to hum. A crossbow now hangs on the workshop gun rack."
+msgstr "So straff gespannt, dass sie summt. Am Waffenständer in der Werkstatt hängt jetzt eine Armbrust."
+
+#. Boss parts: name, codex line, description
+msgid "Coiled Mainspring"
+msgstr "Gespannte Zugfeder"
+
+#. Boss parts: name, codex line, description
+msgid "Still warm with stored force."
+msgstr "Noch warm von all der Kraft darin."
+
+#. Boss parts: name, codex line, description
+msgid "Still warm. It remembers how to turn."
+msgstr "Noch warm. Sie weiß noch, wie man sich dreht."
+
+#. Boss parts: name, codex line, description
+msgid "Falcon Ball"
+msgstr "Falkenkugel"
+
+#. Boss parts: name, codex line, description
+msgid "Falls every hour. Someone always put it back."
+msgstr "Fällt jede Stunde. Irgendwer hat sie immer zurückgelegt."
+
+#. Boss parts: name, codex line, description
+msgid "Solid brass, worn smooth. Let it fall on the right watch and it still rings."
+msgstr "Massives Messing, ganz glatt geworden. Lässt man sie auf die richtige Uhr fallen, klingt sie noch."
+
+#. Boss parts: name, codex line, description
+msgid "Ornithopter Wing"
+msgstr "Ornithopterflügel"
+
+#. Boss parts: name, codex line, description
+msgid "Canvas, ash wood, and one good flight."
+msgstr "Leinwand, Eschenholz und ein einziger guter Flug."
+
+#. Boss parts: name, codex line, description
+msgid "The canvas still twitches when the wind changes."
+msgstr "Die Leinwand zuckt noch, wenn der Wind dreht."
+
+#. Boss parts: name, codex line, description
+msgid "Peg Drum"
+msgstr "Stiftwalze"
+
+#. Boss parts: name, codex line, description
+msgid "Move a peg and the song changes. No one ever did."
+msgstr "Versetzt man einen Stift, wird es ein anderes Lied. Das hat nie jemand getan."
+
+#. Boss parts: name, codex line, description
+msgid "A wooden cylinder full of pegs: the whole song, by heart. A gun called the Encore now hangs on the workshop gun rack."
+msgstr "Ein Holzzylinder voller Stifte: das ganze Lied, auswendig. Am Waffenständer in der Werkstatt hängt jetzt eine Waffe namens Zugabe."
+
+#. Boss parts: name, codex line, description
+msgid "Turret Ring"
+msgstr "Drehkranz"
+
+#. Boss parts: name, codex line, description
+msgid "A ring that wants to turn."
+msgstr "Ein Kranz, der sich drehen will."
+
+#. Boss parts: name, codex line, description
+msgid "It still wants to turn around something."
+msgstr "Er will sich immer noch um etwas drehen."
+
+#. Watches: name, codex line, ability
+msgid "Castle Chime"
+msgstr "Palastglocke"
+
+#. Watches: name, codex line, ability
+msgid "A chime turns nearby enemy bullets into yours"
+msgstr "Ein Glockenschlag macht Kugeln in der Nähe zu deinen"
+
+#. Watches: name, codex line, ability
+msgid "It strikes, and whatever was coming for you turns round."
+msgstr "Sie schlägt, und was auf dich zukam, kehrt um."
+
+#. Watches: name, codex line, ability
+msgid "Gearheart"
+msgstr "Zahnradherz"
+
+#. Watches: name, codex line, ability
+msgid "Next 12 shots pierce and deal double damage"
+msgstr "12 Schüsse mit doppeltem Schaden, die Gegner durchschlagen"
+
+#. Watches: name, codex line, ability
+msgid "A watch with a gun's temper. He never finished the safety."
+msgstr "Eine Uhr mit dem Gemüt einer Pistole. Die Sicherung hat er nie fertig gebaut."
+
+#. Watches: name, codex line, ability
+msgid "Mainspring Heart"
+msgstr "Federherz"
+
+#. Watches: name, codex line, ability
+msgid "Lets the spring go: a ring of 24 bullets"
+msgstr "Lässt die Feder los: ein Ring aus 24 Kugeln"
+
+#. Watches: name, codex line, ability
+msgid "Wound from the floor's own mainspring. Let it go all at once."
+msgstr "Aus der Zugfeder des ganzen Stockwerks. Lass sie auf einen Schlag los."
+
+#. Watches: name, codex line, ability
+msgid "Master's Watch"
+msgstr "Meisteruhr"
+
+#. Watches: name, codex line, ability
+msgid "Lend it to a brass copy of you: it fights beside you for 8 s"
+msgstr "Leih sie deinem Ebenbild aus Messing: 8 s Hilfe im Kampf"
+
+#. Watches: name, codex line, ability
+msgid "Unfinished. You finished it."
+msgstr "Unvollendet. Du hast sie vollendet."
+
+#. Watches: name, codex line, ability
+msgid "Orrery"
+msgstr "Planetarium"
+
+#. Watches: name, codex line, ability
+msgid "His heavens in brass, set to orbit you."
+msgstr "Sein Himmel aus Messing. Jetzt kreist er um dich."
+
+#. Watches: name, codex line, ability
+msgid "3 brass planets orbit you for 8 s and swallow enemy bullets (4 each)"
+msgstr "3 Planeten umkreisen dich 8 s und schlucken je 4 Kugeln"
+
+#. Watches: name, codex line, ability
+msgid "Pocket Bellows"
+msgstr "Taschenblasebalg"
+
+#. Watches: name, codex line, ability
+msgid "Steam blast clears nearby bullets"
+msgstr "Ein Dampfstoß fegt Kugeln in der Nähe weg"
+
+#. Watches: name, codex line, ability
+msgid "The master's first watch. Breathe on it and it breathes back."
+msgstr "Die erste Uhr des Meisters. Hauch sie an, und sie haucht zurück."
+
+#. Watches: name, codex line, ability
+msgid "Tempo Regulator"
+msgstr "Taktregler"
+
+#. Watches: name, codex line, ability
+msgid "Slows enemies and their bullets for 4 s"
+msgstr "Bremst Gegner und ihre Kugeln für 4 s"
+
+#. Watches: name, codex line, ability
+msgid "Tuned to his own heartbeat, so the world has to keep his pace."
+msgstr "Auf seinen eigenen Herzschlag gestellt. Die Welt muss sich nach ihm richten."
+
+#. Watches: name, codex line, ability
+msgid "Vitruvian Gyro"
+msgstr "Vitruvkreisel"
+
+#. Watches: name, codex line, ability
+msgid "A mini ornithopter circles you and shoots for 8 s"
+msgstr "Ein Mini-Ornithopter umkreist dich und schießt 8 s lang"
+
+#. Watches: name, codex line, ability
+msgid "A toy for the wing he never flew. It flies for you instead."
+msgstr "Ein Spielzeug nach dem Flügel, den er nie geflogen ist. Dafür fliegt es für dich."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Four chambers in a row, and not one mark on you."
+msgstr "Vier Kammern am Stück, und kein Kratzer an dir."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Every bolt in place."
+msgstr "Jede Schraube noch an ihrem Platz."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Three chambers, not one scratch on the glass."
+msgstr "Drei Kammern, und kein Kratzer auf dem Glas."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "It lies on his bench, one gear missing."
+msgstr "Sie liegt auf seiner Werkbank, ein Zahnrad fehlt."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Empty a chamber in a quarter of a minute. The ring will turn for you."
+msgstr "Leere eine Kammer in einer Viertelminute. Dann dreht sich der Ring für dich."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Wound at the workshop."
+msgstr "In der Werkstatt aufgezogen."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Outrun the second hand."
+msgstr "Sei schneller als der Sekundenzeiger."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Let the spring go eight times before the tower lets you go."
+msgstr "Lass achtmal die Feder los, bevor der Turm dich loslässt."
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 1"
+msgstr "Loses Blatt 1"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 2"
+msgstr "Loses Blatt 2"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 3"
+msgstr "Loses Blatt 3"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 4"
+msgstr "Loses Blatt 4"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 5"
+msgstr "Loses Blatt 5"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 6"
+msgstr "Loses Blatt 6"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 7"
+msgstr "Loses Blatt 7"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 8"
+msgstr "Loses Blatt 8"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 9"
+msgstr "Loses Blatt 9"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 10"
+msgstr "Loses Blatt 10"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 11"
+msgstr "Loses Blatt 11"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 12"
+msgstr "Loses Blatt 12"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "Loose page 13"
+msgstr "Loses Blatt 13"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "A loose page, in a chest or sealed case on floor I"
+msgstr "Ein loses Blatt, in einer Truhe oder versiegelten Kiste im ersten Stock"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "A loose page, in a chest or sealed case on floor II"
+msgstr "Ein loses Blatt, in einer Truhe oder versiegelten Kiste im zweiten Stock"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "A loose page, in a chest or sealed case on floor III"
+msgstr "Ein loses Blatt, in einer Truhe oder versiegelten Kiste im dritten Stock"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "A loose page, at the top of the tower"
+msgstr "Ein loses Blatt, ganz oben im Turm"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"The great clock lost an hour last night. Who took it?\""
+msgstr "„Der großen Uhr ist letzte Nacht eine Stunde abhandengekommen. Wer hat sie genommen?“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"Nobody took it. It is simply unowned. Interesting.\""
+msgstr "„Niemand hat sie genommen. Sie gehört einfach niemandem. Interessant.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"An unowned hour can be wound. I tried once. It came back thicker.\""
+msgstr "„Eine Stunde, die niemandem gehört, lässt sich aufziehen. Ich habe es einmal versucht. Sie kam zäher zurück.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"Wound it again. The village clocks lag behind now. I told no one.\""
+msgstr "„Noch einmal aufgezogen. Jetzt gehen die Uhren unten im Dorf nach. Ich habe es niemandem gesagt.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"Gave the machines one order: keep the tower running until I'm done. I should have said how long.\""
+msgstr "„Den Maschinen einen einzigen Befehl gegeben: Haltet den Turm am Laufen, bis ich fertig bin. Ich hätte sagen sollen, wie lange das dauert.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"They do not tire, they do not ask. Whoever interrupts, they stop.\""
+msgstr "„Sie werden nicht müde, sie stellen keine Fragen. Wer stört, den halten sie auf.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"A man from the village came up with a lantern, asking for his missing hour. I was too late to tell them he was a guest.\""
+msgstr "„Ein Mann aus dem Dorf kam mit einer Laterne herauf und fragte nach seiner fehlenden Stunde. Bis ich ihnen sagen konnte, dass er ein Gast ist, war es zu spät.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"The hour won't close. Someone has to hold it from inside the clock. I am wiring myself in tonight.\""
+msgstr "„Die Stunde schließt sich nicht. Jemand muss sie festhalten, von innen, aus der Uhr heraus. Heute Nacht spanne ich mich selbst ins Werk ein.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"The barrel has started pricking my thoughts into its pins. Sometimes the machines answer before I give an order.\""
+msgstr "„Die Walze hat angefangen, meine Gedanken in Stifte zu setzen. Manchmal antworten die Maschinen, bevor ich etwas befehle.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"Left the watch unfinished on the bench, one gear missing. It must not be wound by me.\""
+msgstr "„Die Uhr unfertig auf der Werkbank gelassen, ein Zahnrad fehlt. Aufziehen darf sie jeder, nur nicht ich.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"My apprentice winds slowly and listens to the springs. Good. That is how it is done.\""
+msgstr "„Mein Lehrling zieht langsam auf und hört dabei auf die Federn. Gut. Genau so macht man das.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"If you are reading this, you climbed anyway. I told you not to. Thank you.\""
+msgstr "„Wenn du das hier liest, bist du doch heraufgekommen. Ich hatte es dir verboten. Danke.“"
+
+#. Codex: the master's loose pages (his voice, dry and short)
+msgid "\"If the clock speaks in my voice, it is not me. Stop it, then wind the watch. It can hold the hour so I don't have to.\""
+msgstr "„Wenn die große Uhr mit meiner Stimme spricht, bin das nicht ich. Halte sie an und zieh dann die kleine auf. Sie kann die Stunde halten, damit ich es nicht mehr muss.“"
+
+#. Codex: story entries
+msgid "Brass cogs"
+msgstr "Messingzahnräder"
+
+#. Codex: story entries
+msgid "Brass from broken machines. The bench takes it."
+msgstr "Messing aus kaputten Maschinen. An der Werkbank kann man es immer brauchen."
+
+#. Codex: story entries
+msgid "Break a machine"
+msgstr "Mach eine Maschine kaputt"
+
+#. Codex: story entries
+msgid "The morning after"
+msgstr "Der Morgen danach"
+
+#. Codex: story entries
+msgid "The watch holds the hour now. The great clock stopped, and floor by floor the tower went quiet.\n\nThere is a second stool at the bench."
+msgstr "Jetzt hält die kleine Uhr die Stunde. Die große blieb stehen, und Stockwerk für Stockwerk wurde es still im Turm.\n\nAn der Werkbank steht ein zweiter Hocker."
+
+#. Codex: story entries
+msgid "Reach the end"
+msgstr "Erreiche das Ende"
+
+#. Codex: story entries
+msgid "The master's lessons"
+msgstr "Was der Meister mir beibrachte"
+
+#. Codex: story entries
+msgid "\"Aim with your eyes, not your hands.\"\n\n\"Roll. My tests don't miss twice.\"\n\n\"A spring you don't wind is just wire.\""
+msgstr "„Ziel mit den Augen, nicht mit den Händen.“\n\n„Roll dich ab. Ein zweites Mal schieße ich nicht daneben.“\n\n„Eine Feder, die man nicht aufzieht, ist nur Draht.“"
+
+#. Codex: story entries
+msgid "Finish the tutorial"
+msgstr "Schließ das Tutorial ab"
+
+#. Codex: story entries
+msgid "Floor I: The Master's Workshop"
+msgstr "Stockwerk I: Die Werkstatt des Meisters"
+
+#. Codex: story entries
+msgid "His own floor. Nothing here is finished.\n\nHis clocks, his springs and the first machines he ever built."
+msgstr "Sein eigenes Stockwerk. Nichts hier ist fertig.\n\nSeine Uhren, seine Federn und die ersten Maschinen, die er je gebaut hat."
+
+#. Codex: story entries
+msgid "Enter the tower"
+msgstr "Betritt den Turm"
+
+#. Codex: story entries
+msgid "Floor II: The Siege Loft"
+msgstr "Stockwerk II: Das Zeughaus"
+
+#. Codex: story entries
+msgid "Renaissance. Every drawing built, every war machine wound.\n\nHe collected Da Vinci's war and flying machines here."
+msgstr "Renaissance. Jede Zeichnung gebaut, jede Kriegsmaschine aufgezogen.\n\nHier sammelte er da Vincis Kriegs- und Flugmaschinen."
+
+#. Codex: story entries
+msgid "Climb the first gear stair"
+msgstr "Steig die erste Zahnradtreppe hinauf"
+
+#. Codex: story entries
+msgid "Floor III: The Castle Clock"
+msgstr "Stockwerk III: Die Palastuhr"
+
+#. Codex: story entries
+msgid "After al-Jazari. Water keeps the hours here.\n\nThe oldest machines in the tower, rebuilt from al-Jazari's book of 1206."
+msgstr "Nach al-Dschazari. Hier misst das Wasser die Stunden.\n\nDie ältesten Maschinen im Turm, nachgebaut aus al-Dschazaris Buch von 1206."
+
+#. Codex: story entries
+msgid "Climb the second gear stair"
+msgstr "Steig die zweite Zahnradtreppe hinauf"
+
+#. Codex: story entries
+msgid "The Top: The Tower Clock"
+msgstr "Die Spitze: Die Turmuhr"
+
+#. Codex: story entries
+msgid "The mechanism that winds them all.\n\nA dial with thirteen places and twelve numerals. Nobody built the thirteenth."
+msgstr "Das Uhrwerk, das sie alle aufzieht.\n\nEin Zifferblatt mit dreizehn Plätzen und zwölf Ziffern. Den dreizehnten Platz hat niemand gebaut."
+
+#. Codex: story entries
+msgid "Climb the third gear stair"
+msgstr "Steig die dritte Zahnradtreppe hinauf"
+
+#. Codex: story entries
+msgid "Folio: Castle Chime"
+msgstr "Folio: Palastglocke"
+
+#. Codex: story entries
+msgid "A page in the master's mirror-writing. The drawing is a watch: the Castle Chime.\n\nIn the margin: \"Four chambers in a row, and not one mark on you.\""
+msgstr "Eine Seite in der Spiegelschrift des Meisters. Die Zeichnung zeigt eine Uhr: die Palastglocke.\n\nAm Rand steht: „Vier Kammern am Stück, und kein Kratzer an dir.“"
+
+#. Codex: story entries
+msgid "Folio: Gearheart"
+msgstr "Folio: Zahnradherz"
+
+#. Codex: story entries
+msgid "A page in the master's mirror-writing. The drawing is a watch: the Gearheart.\n\nIn the margin: \"Every bolt in place.\""
+msgstr "Eine Seite in der Spiegelschrift des Meisters. Die Zeichnung zeigt eine Uhr: das Zahnradherz.\n\nAm Rand steht: „Jede Schraube noch an ihrem Platz.“"
+
+#. Codex: story entries
+msgid "Folio: Mainspring Heart"
+msgstr "Folio: Federherz"
+
+#. Codex: story entries
+msgid "A page in the master's mirror-writing. The drawing is a watch: the Mainspring Heart.\n\nIn the margin: \"Three chambers, not one scratch on the glass.\""
+msgstr "Eine Seite in der Spiegelschrift des Meisters. Die Zeichnung zeigt eine Uhr: das Federherz.\n\nAm Rand steht: „Drei Kammern, und kein Kratzer auf dem Glas.“"
+
+#. Codex: story entries
+msgid "Folio: Vitruvian Gyro"
+msgstr "Folio: Vitruvkreisel"
+
+#. Codex: story entries
+msgid "A page in the master's mirror-writing. The drawing is a watch: the Vitruvian Gyro.\n\nIn the margin: \"Let the spring go eight times before the tower lets you go.\""
+msgstr "Eine Seite in der Spiegelschrift des Meisters. Die Zeichnung zeigt eine Uhr: den Vitruvkreisel.\n\nAm Rand steht: „Lass achtmal die Feder los, bevor der Turm dich loslässt.“"
+
+#. Codex: story entries
+msgid "A folio, hidden in a chest or a sealed case"
+msgstr "Ein Folio, versteckt in einer Truhe oder versiegelten Kiste"
+
+#. Codex: story entries
+msgid "The night of thirteen"
+msgstr "Die Nacht der dreizehn Schläge"
+
+#. Codex: story entries
+msgid "The master never told me what was on the top floor.\n\nThe night he went up to finish it, the great clock struck thirteen. Since then the tower winds itself. Every hour a little tighter."
+msgstr "Der Meister hat mir nie gesagt, was ganz oben im Turm ist.\n\nIn der Nacht, in der er hinaufging, um es zu vollenden, schlug die große Uhr dreizehn. Seitdem zieht sich der Turm von selbst auf. Mit jeder Stunde ein Stück fester."
+
+#. Codex: story entries
+msgid "Watch the intro"
+msgstr "Sieh dir das Intro an"
+
+#. Codex: story entries
+msgid "The note on the watch rack"
+msgstr "Die Nachricht am Uhrenständer"
+
+#. Codex: story entries
+msgid "\"If I'm not down by morning, don't come up. If you come up anyway, take a watch and keep it wound.\"\n\nThat was forty mornings ago."
+msgstr "„Bin ich morgen früh nicht da, komm nicht nach. Kommst du doch, nimm eine Uhr. Lass sie nicht ablaufen.“\n\nSeitdem ist es vierzigmal Morgen geworden."

@@ -27,16 +27,16 @@ static func title(subject: Resource) -> String:
 static func info(subject: Resource) -> String:
 	if subject is WatchUnlock:
 		var unlock := subject as WatchUnlock
-		return "Tier %d watch\n%s\nEarly: up to -%d tick" % [unlock.tier, unlock.watch.description, unlock.watch.tick_cost]
+		return _t("Tier %d watch\n%s\nEarly: up to -%d tick") % [unlock.tier, _t(unlock.watch.description), unlock.watch.tick_cost]
 	if subject is EnemyData:
-		return "Destroyed: %d" % Unlocks.codex.kills(subject)
+		return _t("Destroyed: %d") % Unlocks.codex.kills(subject)
 	if subject is BossData:
-		return "Boss\nDefeated: %d" % Unlocks.codex.kills(subject)
+		return _t("Boss\nDefeated: %d") % Unlocks.codex.kills(subject)
 	if subject is FittingData:
 		var slot: String = ["Balance", "Barrel", "Gear train"][(subject as FittingData).slot]
-		return "%s fitting\n%s" % [slot, (subject as FittingData).description]
+		return _t("%s fitting\n%s") % [_t(slot), _t((subject as FittingData).description)]
 	if subject is PartData:
-		return "Boss part\n%s" % (subject as PartData).description
+		return _t("Boss part\n%s") % _t((subject as PartData).description)
 	return ""
 
 
@@ -46,17 +46,17 @@ static func lore(subject: Resource) -> String:
 		return (subject as StoryEntry).text
 	var source: Resource = (subject as WatchUnlock).watch if subject is WatchUnlock else subject
 	var line: String = source.get(&"lore")
-	return "\"%s\"" % line if line != "" else ""
+	return _t("\"%s\"") % _t(line) if line != "" else ""
 
 
 static func hint(subject: Resource) -> String:
 	if subject is WatchUnlock:
 		var unlock := subject as WatchUnlock
 		if unlock.is_crafted():
-			return "Tier %d watch\nAssembled at the workshop bench" % unlock.tier
+			return _t("Tier %d watch\nAssembled at the workshop bench") % unlock.tier
 		if unlock.needs_folio:
-			return "Tier %d watch\nIts folio hides in the tower" % unlock.tier
-		return "Tier %d watch\n\"%s\"" % [unlock.tier, unlock.hint]
+			return _t("Tier %d watch\nIts folio hides in the tower") % unlock.tier
+		return _t("Tier %d watch\n\"%s\"") % [unlock.tier, _t(unlock.hint)]
 	if subject is StoryEntry:
 		return (subject as StoryEntry).hint
 	if subject is EnemyData or subject is BossData:
@@ -64,6 +64,11 @@ static func hint(subject: Resource) -> String:
 	if subject is PartData:
 		return "Dropped by a boss"
 	return "Not fitted yet"
+
+
+## A static function has no tr().
+static func _t(text: String) -> String:
+	return TranslationServer.translate(text)
 
 
 ## Its picture; only the first frame of an animation sheet.

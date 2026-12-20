@@ -55,20 +55,20 @@ func open() -> void:
 
 
 func _update_stats() -> void:
-	_stats.text = "Score %d\nCogs %d\n%s" % [GameState.score, GameState.cogs, _room_text]
+	_stats.text = tr("Score %d\nCogs %d\n%s") % [GameState.score, GameState.cogs, tr(_room_text)]
 
 
 func _update_controls() -> void:
 	var k: Callable = Settings.action_label
-	var names: PackedStringArray = ["Move"]
+	var names: PackedStringArray = [tr("Move")]
 	var keys: PackedStringArray = [k.call(&"move_up") + k.call(&"move_left") + k.call(&"move_down") + k.call(&"move_right")]
 	if Pad.active:
-		names.append("Aim")
+		names.append(tr("Aim"))
 		keys = [k.call(&"move_up"), k.call(&"aim_up")]
 	for action: StringName in CONTROLS:
 		if Pad.active and action == &"restart":
 			continue  # no shortcut on a controller, see GameState
-		names.append(CONTROLS[action])
+		names.append(tr(CONTROLS[action]))
 		keys.append(k.call(action))
 	_names.text = "\n".join(names)
 	_keys.text = "\n".join(keys)

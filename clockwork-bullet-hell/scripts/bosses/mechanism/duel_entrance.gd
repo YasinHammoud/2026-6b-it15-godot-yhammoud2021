@@ -28,6 +28,12 @@ var _skipping: bool = false
 
 func _ready() -> void:
 	hide()
+	_update_keys()
+	Pad.changed.connect(_update_keys)
+
+
+func _update_keys() -> void:
+	$Bottom/SkipHint.text = Settings.fill_keys("{interact} Skip")
 
 
 func play(barrel: Sprite2D, mask: Sprite2D, eyes: Sprite2D, clone: CloneDuelist, player: Player) -> void:

@@ -17,6 +17,8 @@ const MOVES: Array[StringName] = [&"move_up", &"move_left", &"move_down", &"move
 ## many of them per pull.
 const TRIGGER_ACTIONS: Array[StringName] = [&"shoot", &"reload", &"dash", &"watch_ability", &"map"]
 
+## "en" or "de"; empty = the system's language (English if there is no translation).
+var language: String = ""
 # Audio (0..1)
 var master_volume: float = 1.0
 var music_volume: float = 1.0
@@ -51,6 +53,7 @@ func apply() -> void:
 	Fx.reduce_flashes = reduce_flashes
 	_apply_video()
 	_apply_fps()
+	_apply_language()
 	changed.emit()
 
 
@@ -116,10 +119,11 @@ func action_label(action: StringName) -> String:
 	return event_label(primary_event(action, Pad.active))
 
 
-## Fills in "{dash}" and so on with "[Space]"; also {move} and {aim}.
+## Translates the text and fills in "{dash}" and so on with "[Space]"; also {move} and {aim}.
 func fill_keys(text: String) -> String:
-	var moves: String = "[Left Stick]" if Pad.active else "".join(MOVES.map(func(a: StringName) -> String: return "[%s]" % action_label(a)))
-	text = text.replace("{move}", moves).replace("{aim}", "the right stick" if Pad.active else "the mouse")
+	text = tr(text)
+	var moves: String = "[%s]" % tr("Left Stick") if Pad.active else "".join(MOVES.map(func(a: StringName) -> String: return "[%s]" % action_label(a)))
+	text = text.replace("{move}", moves).replace("{aim}", tr("the right stick") if Pad.active else tr("the mouse"))
 	for action in InputMap.get_actions():
 		var token := "{%s}" % action
 		if text.contains(token):
@@ -168,11 +172,19 @@ func text_to_event(text: String) -> InputEvent:
 ## Readable name for a button label, e.g. "W" or "Mouse 1".
 func event_label(event: InputEvent) -> String:
 	if event is InputEventKey:
-		return OS.get_keycode_string((event as InputEventKey).physical_keycode)
+		return tr(OS.get_keycode_string(_printed_key((event as InputEventKey).physical_keycode)))
 	if event is InputEventMouseButton:
 		var index: int = (event as InputEventMouseButton).button_index
-		return ["", "LMB", "RMB", "MMB"][index] if index <= 3 else "Mouse %d" % index
-	return PadNames.label(event)
+		return tr(["", "LMB", "RMB", "MMB"][index]) if index <= 3 else tr("Mouse %d") % index
+	return tr(PadNames.label(event))
+
+
+## Keys are bound by place; this is what stands on them here (Y and Z swap on a German keyboard).
+func _printed_key(physical: Key) -> Key:
+	if DisplayServer.get_name() == "headless":
+		return physical
+	var printed: Key = DisplayServer.keyboard_get_keycode_from_physical(physical)
+	return printed if printed != KEY_NONE else physical
 
 
 func max_window_scale() -> int:
@@ -182,6 +194,7 @@ func max_window_scale() -> int:
 
 func _keys() -> Array:
 	return [
+		["game", "language"],
 		["audio", "master_volume"], ["audio", "music_volume"], ["audio", "sfx_volume"], ["audio", "muted"],
 		["video", "fullscreen"], ["video", "window_scale"], ["video", "vsync"], ["video", "show_fps"],
 		["accessibility", "shake"], ["accessibility", "reduce_flashes"]]
@@ -225,6 +238,16 @@ func _apply_video() -> void:
 	DisplayServer.window_set_size(size)
 	var screen := DisplayServer.screen_get_size()
 	DisplayServer.window_set_position(DisplayServer.screen_get_position() + (screen - size) / 2)
+
+
+## Labels translate themselves; the ones that name keys are built again.
+func _apply_language() -> void:
+	var wanted: String = language
+	if wanted == "":
+		wanted = "de" if OS.get_locale_language() == "de" else "en"
+	if TranslationServer.get_locale() != wanted:
+		TranslationServer.set_locale(wanted)
+		Pad.changed.emit()
 
 
 func _apply_fps() -> void:

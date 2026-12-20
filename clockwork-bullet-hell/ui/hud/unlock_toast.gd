@@ -23,14 +23,14 @@ func _ready() -> void:
 	Unlocks.unlocked.connect(func(u: WatchUnlock) -> void:
 		_push(u.watch.icon, "WATCH UNLOCKED", u.watch.display_name))
 	Unlocks.folio_found.connect(func(u: WatchUnlock) -> void:
-		_push(null, "CODEX FOLIO FOUND", "\"%s\"" % u.hint))
+		_push(null, "CODEX FOLIO FOUND", tr("\"%s\"") % tr(u.hint)))
 	Unlocks.page_found.connect(func(p: StoryEntry) -> void:
-		_push(p.icon, p.title.to_upper(), "Read it in the codex"))
+		_push(p.icon, tr(p.title).to_upper(), "Read it in the codex"))
 	Unlocks.part_found.connect(func(p: PartData) -> void:
 		_push(p.icon, "BOSS PART", p.display_name))
 	Unlocks.feat_done.connect(func(u: WatchUnlock) -> void:
 		if u.is_crafted():  # a tier 1 feat unlocks the watch, which has its own toast
-			_push(null, "FEAT DONE", "\"%s\"" % u.hint))
+			_push(null, "FEAT DONE", tr("\"%s\"") % tr(u.hint)))
 	Unlocks.ready_to_craft.connect(func(_u: WatchUnlock) -> void:
 		_push(null, "A RECIPE IS COMPLETE", "Assemble it at the workshop bench"))
 

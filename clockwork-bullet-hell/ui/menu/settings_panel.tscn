@@ -480,6 +480,30 @@ layout_mode = 2
 size_flags_horizontal = 0
 text = "Reset controls to defaults"
 
+[node name="Language" type="VBoxContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="Choice" type="HBoxContainer" parent="Tabs/Language"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Tabs/Language/Choice"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "Language"
+
+[node name="Option" type="OptionButton" parent="Tabs/Language/Choice"]
+auto_translate_mode = 2
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Deutsch"
+popup/item_1/id = 1
+
 [node name="Back" type="Button" parent="."]
 layout_mode = 0
 offset_left = 270.0

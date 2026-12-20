@@ -294,7 +294,8 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Yasin plays a run with a real controller (aiming, button layout, menus)
 - [x] New main menu background: the tower at night, at sunrise after the ending (Dec 19)
 - [x] Custom cursor: crosshair in fights, clock hand in menus (Dec 19)
-- [ ] Languages: pick them, move every text into a translation file, letters for the pixel font, check that all of it fits
+- [x] Languages: English and German (`translations/de.po`), umlauts in the pixel font, setting in the options (Dec 20)
+- [ ] Yasin reads the German texts in the game
 - [x] Tutorial or controls screen for first-time players (the flashback)
 - [ ] Credits screen
 

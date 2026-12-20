@@ -25,22 +25,22 @@ func refresh() -> void:
 	var done := Unlocks.is_unlocked(unlock)
 	_icon.texture = unlock.watch.icon
 	_icon.modulate = Color.WHITE if done else silhouette_color
-	_name.text = "%s  (tier %d)" % [unlock.watch.display_name if done else "???", unlock.tier]
+	_name.text = tr("%s  (tier %d)") % [tr(unlock.watch.display_name) if done else "???", unlock.tier]
 	_pieces.text = _recipe_text()
 	_assemble.disabled = not Unlocks.can_craft(unlock)
-	_assemble.text = "Assembled" if done else "Assemble  %d cogs" % unlock.cog_cost
+	_assemble.text = "Assembled" if done else tr("Assemble  %d cogs") % unlock.cog_cost
 
 
 func _recipe_text() -> String:
 	var lines: PackedStringArray = []
 	if unlock.has_challenge():
-		lines.append("%s Feat: \"%s\"" % [_mark(Unlocks.has_feat(unlock)), unlock.hint])
+		lines.append(tr("%s Feat: \"%s\"") % [_mark(Unlocks.has_feat(unlock)), tr(unlock.hint)])
 	if unlock.needs_folio:
-		lines.append("%s Codex folio" % _mark(Unlocks.has_folio(unlock)))
+		lines.append(tr("%s Codex folio") % _mark(Unlocks.has_folio(unlock)))
 	if unlock.part:
 		var owned := Unlocks.has_part(unlock)
-		lines.append("%s %s" % [_mark(owned), unlock.part.display_name if owned else "A part of a fallen boss"])
-	lines.append("%s %d banked cogs" % [_mark(Unlocks.banked >= unlock.cog_cost), unlock.cog_cost])
+		lines.append("%s %s" % [_mark(owned), tr(unlock.part.display_name if owned else "A part of a fallen boss")])
+	lines.append(tr("%s %d banked cogs") % [_mark(Unlocks.banked >= unlock.cog_cost), unlock.cog_cost])
 	return "\n".join(lines)
 
 

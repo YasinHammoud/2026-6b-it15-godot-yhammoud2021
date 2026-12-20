@@ -72,7 +72,7 @@ func _ready() -> void:
 		r.exited.connect(_on_room_exited)
 		r.enemy_killed.connect(_on_enemy_killed)
 		r.enemy_appeared.connect(func(enemy: Node) -> void: Unlocks.note_seen(enemy.get(&"data")))
-		r.wave_started.connect(func(n: int, total: int) -> void: _hud.flash_message("WAVE %d / %d" % [n, total], 1.0))
+		r.wave_started.connect(func(n: int, total: int) -> void: _hud.flash_message(tr("WAVE %d / %d") % [n, total], 1.0))
 		var lift := _lift_of(r)
 		if lift:
 			lift.used.connect(go_to_next_stage)
@@ -84,6 +84,7 @@ func _ready() -> void:
 	else:
 		GameState.rooms_total = fights
 	_hud.bind(_player)
+	Settings.changed.connect(_update_room_label)  # another language
 	floor_built.connect(_hud.set_floor)
 	room_entered.connect(_hud.visit_room)
 	floor_built.emit(_floor)
@@ -94,7 +95,7 @@ func _ready() -> void:
 	GameState.cogs_changed.connect(_on_cogs_changed)
 	_enter_room(_floor.find_key($Rooms/StartRoom), -1)
 	if carried:
-		_hud.flash_message("+%d ticks" % GameState.STAGE_BONUS_TICKS, 2.5)  # the FloorTitleCard names the floor
+		_hud.flash_message(tr("+%d ticks") % GameState.STAGE_BONUS_TICKS, 2.5)  # the FloorTitleCard names the floor
 
 
 func _process(delta: float) -> void:
@@ -183,12 +184,12 @@ func _enter_room(at: Vector2i, side: int) -> void:
 	for enemy in room.get_enemies():
 		if enemy is Boss:
 			_hud.show_boss(enemy)
-			_hud.flash_message((enemy as Boss).data.display_name.to_upper(), 2.0)
+			_hud.flash_message(tr((enemy as Boss).data.display_name).to_upper(), 2.0)
 			Unlocks.note_boss_started()
 
 
 func _update_room_label() -> void:
-	_hud.set_room_label("%s  -  rooms cleared %d / %d" % [display_name, GameState.rooms_cleared, GameState.rooms_total])
+	_hud.set_room_label(tr("%s  -  rooms cleared %d / %d") % [tr(display_name), GameState.rooms_cleared, GameState.rooms_total])
 
 
 func _on_room_exited(side: int) -> void:
@@ -216,12 +217,12 @@ func _on_room_cleared() -> void:
 	if room.get_parent() == $Rooms/BossRooms:
 		_open_lift()
 		_hud.flash_message(boss_cleared_text if boss_cleared_text != "" else
-			"BOSS DEFEATED  +%d tick\nThe gear stair is free: climb it when you are ready" % clear_refill_ticks, 3.0)
+			tr("BOSS DEFEATED  +%d tick\nThe gear stair is free: climb it when you are ready") % clear_refill_ticks, 3.0)
 	elif room.get_parent() == $Rooms/Pool and _last_fight_cleared():
 		var next_step := "The gear stair is waiting" if boss_beaten else "Only the boss is left"
-		_hud.flash_message("STAGE CLEAR  +%d tick\n%s" % [clear_refill_ticks, next_step], 2.5)
+		_hud.flash_message(tr("STAGE CLEAR  +%d tick\n%s") % [clear_refill_ticks, tr(next_step)], 2.5)
 	else:
-		_hud.flash_message("ROOM CLEARED  +%d tick" % clear_refill_ticks)
+		_hud.flash_message(tr("ROOM CLEARED  +%d tick") % clear_refill_ticks)
 	if _drop_rng.randf() < clear_drop_chance:
 		_drop_pickup(room.get_center())
 	if room.get_parent() == $Rooms/Pool:

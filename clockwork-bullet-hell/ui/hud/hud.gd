@@ -51,10 +51,10 @@ func bind(player: Player) -> void:
 		_on_ammo_changed(player.gun.ammo, player.gun.data.magazine_size, false)
 	player.gun.boost_changed.connect(func(m: float) -> void: _boost = m; _update_buffs())
 	player.health.shield_changed.connect(func(s: int) -> void: _shield = s; _update_buffs())
-	player.picked_up.connect(func(p: PickupData) -> void: flash_message(p.display_name.to_upper(), 0.8))
+	player.picked_up.connect(func(p: PickupData) -> void: flash_message(tr(p.display_name).to_upper(), 0.8))
 	$FittingIcons.bind(player.fittings)
 	_pause.bind(player.fittings)
-	player.fittings.fitted.connect(func(f: FittingData) -> void: flash_message(f.display_name.to_upper(), 1.2))
+	player.fittings.fitted.connect(func(f: FittingData) -> void: flash_message(tr(f.display_name).to_upper(), 1.2))
 	player.fittings.refused.connect(func(_f: FittingData) -> void: flash_message("NEEDS A SILVER OR GOLD WATCH", 1.2))
 	_update_buffs()
 	_on_watch_changed(player.watch_slot.watch)
@@ -135,7 +135,7 @@ func show_boss(boss: Boss) -> void:
 
 ## A boss says something (the Master Mechanism): its line low on the screen, then gone.
 func _on_boss_spoke(line: String) -> void:
-	_speech.text = "\"%s\"" % line
+	_speech.text = tr("\"%s\"") % tr(line)
 	_speech.modulate.a = 0.0
 	_speech.show()
 	var tween := create_tween()

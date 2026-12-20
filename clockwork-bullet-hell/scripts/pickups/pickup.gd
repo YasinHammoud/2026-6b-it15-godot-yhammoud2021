@@ -34,7 +34,7 @@ func fly_to_player() -> void:
 
 
 func interact_prompt() -> String:
-	return "Take %s" % data.display_name if data else ""
+	return tr("Take %s") % tr(data.display_name) if data else ""
 
 
 func interact(player: Player) -> void:

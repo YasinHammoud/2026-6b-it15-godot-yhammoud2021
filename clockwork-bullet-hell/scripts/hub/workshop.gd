@@ -59,4 +59,4 @@ func _update_hint() -> void:
 
 func _update_drawer() -> void:
 	var watch := Unlocks.selected_watch()
-	_drawer.text = "Parts drawer: %d cogs     Worn: %s" % [Unlocks.banked, watch.display_name if watch else "-"]
+	_drawer.text = tr("Parts drawer: %d cogs     Worn: %s") % [Unlocks.banked, tr(watch.display_name) if watch else "-"]

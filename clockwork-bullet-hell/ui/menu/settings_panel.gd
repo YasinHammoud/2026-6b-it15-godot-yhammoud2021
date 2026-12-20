@@ -5,6 +5,9 @@ extends Control
 
 signal closed
 
+## In the order of the Language tab's options.
+const LANGUAGES: Array[String] = ["en", "de"]
+
 var _waiting_action: StringName = &""
 ## The key asked for is the controller's.
 var _waiting_pad: bool = false
@@ -19,6 +22,7 @@ var _waiting_pad: bool = false
 @onready var _show_fps: CheckBox = $Tabs/Video/ShowFps
 @onready var _shake: HSlider = $Tabs/Accessibility/Shake/Slider
 @onready var _reduce_flashes: CheckBox = $Tabs/Accessibility/ReduceFlashes
+@onready var _language: OptionButton = $Tabs/Language/Choice/Option
 @onready var _bindings: VBoxContainer = $Tabs/Controls/Scroll/List
 
 
@@ -34,6 +38,7 @@ func _ready() -> void:
 	_connect_toggle(_show_fps, "show_fps")
 	_connect_toggle(_reduce_flashes, "reduce_flashes")
 	_scale.item_selected.connect(func(index: int) -> void: _set_value("window_scale", _scale.get_item_id(index)))
+	_language.item_selected.connect(_on_language_selected)
 	for row in _bindings.get_children():
 		(row.get_node("Key") as Button).pressed.connect(_start_rebind.bind(StringName(row.name), false))
 		(row.get_node("Pad") as Button).pressed.connect(_start_rebind.bind(StringName(row.name), true))
@@ -120,6 +125,7 @@ func _refresh() -> void:
 	_scale.disabled = Settings.fullscreen or Settings.is_embedded()
 	_fullscreen.disabled = Settings.is_embedded()
 	$Tabs/Video/EmbedNote.visible = Settings.is_embedded()
+	_language.select(LANGUAGES.find(TranslationServer.get_locale().left(2)))
 	_refresh_bindings()
 
 
@@ -137,6 +143,11 @@ func _refresh_bindings() -> void:
 func _start_rebind(action: StringName, pad: bool) -> void:
 	_waiting_action = action
 	_waiting_pad = pad
+	_refresh_bindings()
+
+
+func _on_language_selected(index: int) -> void:
+	_set_value("language", LANGUAGES[index])
 	_refresh_bindings()
 
 

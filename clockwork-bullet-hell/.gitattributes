@@ -1,0 +1,5 @@
+# Multi-line texts in scenes and data are the keys of the translation: the same line ends everywhere.
+*.tscn text eol=lf
+*.tres text eol=lf
+*.po text eol=lf
+*.gd text eol=lf

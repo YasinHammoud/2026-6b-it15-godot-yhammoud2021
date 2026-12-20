@@ -37,8 +37,8 @@ func _on_state_changed(new_state: int) -> void:
 
 
 func _ending_text() -> String:
-	var text: String = "The great clock stopped."
-	return text if _gift == "" else "%s\nThe %s waits on the watch rack." % [text, _gift]
+	var text: String = tr("The great clock stopped.")
+	return text if _gift == "" else tr("%s\nThe %s waits on the watch rack.") % [text, tr(_gift)]
 
 
 func _open(title: String, subtitle: String) -> void:
@@ -48,7 +48,7 @@ func _open(title: String, subtitle: String) -> void:
 	if GameState.state != GameState.State.WON and GameState.state != GameState.State.GAME_OVER:
 		return  # restarted or left meanwhile
 	var seconds: int = int(GameState.run_time)
-	_stats.text = "Score  %d\nRooms cleared  %d / %d\nTime  %d:%02d\nCogs banked  %d" % [
+	_stats.text = tr("Score  %d\nRooms cleared  %d / %d\nTime  %d:%02d\nCogs banked  %d") % [
 		GameState.score, GameState.rooms_cleared, GameState.rooms_total, seconds / 60, seconds % 60, Unlocks.last_banked]
 	# R (restart) works from the moment the run ends; the button names the key.
 	_update_keys()

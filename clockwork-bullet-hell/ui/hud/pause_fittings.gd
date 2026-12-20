@@ -31,7 +31,7 @@ func refresh() -> void:
 		var held: Array[FittingData] = _fittings.fittings_in(slot)
 		var cap: int = _fittings.capacity(slot)
 		if cap == 0:
-			closed.append(SLOT_NAMES[slot])
+			closed.append(tr(SLOT_NAMES[slot]))
 		for n in cap:
 			if i < _rows.size():
 				_fill(_rows[i], SLOT_NAMES[slot], held[n] if n < held.size() else null)
@@ -39,14 +39,14 @@ func refresh() -> void:
 	for r in range(i, _rows.size()):
 		_rows[r].hide()
 	_closed.visible = not closed.is_empty()
-	_closed.text = "%s slot: Silver or Gold watch" % ", ".join(closed)
+	_closed.text = tr("%s slot: Silver or Gold watch") % ", ".join(closed)
 
 
 func _fill(row: Node, slot_name: String, fitting: FittingData) -> void:
 	row.show()
 	(row.get_node("Frame/Icon") as TextureRect).texture = fitting.icon if fitting else null
-	(row.get_node("Text/Name") as Label).text = fitting.display_name if fitting else "%s: empty" % slot_name
+	(row.get_node("Text/Name") as Label).text = fitting.display_name if fitting else tr("%s: empty") % tr(slot_name)
 	var desc: Label = row.get_node("Text/Desc")
-	desc.text = fitting.description.replace("\n", " ") if fitting else ""
+	desc.text = tr(fitting.description).replace("\n", " ") if fitting else ""
 	desc.visible = fitting != null and desc.text != ""
 	row.modulate.a = 1.0 if fitting else 0.6

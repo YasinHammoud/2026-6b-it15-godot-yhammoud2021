@@ -55,7 +55,7 @@ func _ready() -> void:
 
 
 func interact_prompt() -> String:
-	return "" if sold else "Buy (%d cogs)" % price
+	return "" if sold else tr("Buy (%d cogs)") % price
 
 
 func interact_offset() -> Vector2:
@@ -83,7 +83,7 @@ func _buy(player: Player) -> void:
 		return
 	_name_label.show()
 	if GameState.cogs < price:
-		_name_label.text = "Need %d cogs" % price
+		_name_label.text = tr("Need %d cogs") % price
 		AudioManager.play(&"menu_click")
 		return
 	if _fitting:

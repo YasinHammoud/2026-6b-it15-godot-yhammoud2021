@@ -34,7 +34,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _refresh() -> void:
-	_drawer.text = "Parts drawer: %d cogs" % Unlocks.banked
+	_drawer.text = tr("Parts drawer: %d cogs") % Unlocks.banked
 	for card in _grid.get_children():
 		if card is RecipeCard:
 			(card as RecipeCard).refresh()

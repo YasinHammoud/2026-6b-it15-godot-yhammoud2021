@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 func interact_prompt() -> String:
 	if fitting == null or _time < 0.2 or not is_visible_in_tree():
 		return ""
-	return "Fit %s" % fitting.display_name
+	return tr("Fit %s") % tr(fitting.display_name)
 
 
 func interact(player: Player) -> void:

@@ -33,6 +33,6 @@ func interact(player: Player) -> void:
 	used = true
 	player.health.heal(heal_ticks)
 	_sprite.texture = used_texture
-	_label.text = "+%d ticks" % heal_ticks
+	_label.text = tr("+%d ticks") % heal_ticks
 	AudioManager.play(&"pickup")
 	Fx.spawn(self, Fx.PICKUP_FLASH, player.global_position)

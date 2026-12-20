@@ -90,5 +90,7 @@ func _stats_text() -> String:
 	var s: Dictionary = Unlocks.stats
 	var known: int = _slots.filter(func(slot: CodexSlot) -> bool: return CodexInfo.is_known(slot.subject)).size()
 	var fastest: String = "-" if s.fastest_room <= 0.0 else "%.1f s" % s.fastest_room
-	return "Found %d / %d    Runs %d    Wins %d    Bosses %d\nBest score %d    Fastest room %s    Cogs %d" % [
+	if TranslationServer.get_locale() == "de":
+		fastest = fastest.replace(".", ",")
+	return tr("Found %d / %d    Runs %d    Wins %d    Bosses %d\nBest score %d    Fastest room %s    Cogs %d") % [
 		known, _slots.size(), s.runs, s.wins, s.bosses_beaten, s.best_score, fastest, Unlocks.banked]

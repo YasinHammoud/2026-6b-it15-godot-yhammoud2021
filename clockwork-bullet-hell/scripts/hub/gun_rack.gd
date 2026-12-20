@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func interact_prompt() -> String:
 	var owned := Unlocks.owned_guns()
-	return "" if owned.size() < 2 else "Take the %s" % _next(owned).display_name
+	return "" if owned.size() < 2 else tr("Take the %s") % tr(_next(owned).display_name)
 
 
 func interact(_player: Player) -> void:
