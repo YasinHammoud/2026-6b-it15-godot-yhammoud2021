@@ -23,10 +23,14 @@
 [ext_resource type="Resource" path="res://data/enemies/organ_gun.tres" id="enemies_organ_gun"]
 [ext_resource type="Resource" path="res://data/enemies/pavise_automaton.tres" id="enemies_pavise_automaton"]
 [ext_resource type="Resource" path="res://data/enemies/scythed_chariot.tres" id="enemies_scythed_chariot"]
+[ext_resource type="Resource" path="res://data/enemies/mirror_sentry.tres" id="enemies_mirror_sentry"]
+[ext_resource type="Resource" path="res://data/enemies/drum_major.tres" id="enemies_drum_major"]
 [ext_resource type="Resource" path="res://data/enemies/water_bearer.tres" id="enemies_water_bearer"]
 [ext_resource type="Resource" path="res://data/enemies/hour_figure.tres" id="enemies_hour_figure"]
 [ext_resource type="Resource" path="res://data/enemies/lantern_keeper.tres" id="enemies_lantern_keeper"]
 [ext_resource type="Resource" path="res://data/enemies/clock_scribe.tres" id="enemies_clock_scribe"]
+[ext_resource type="Resource" path="res://data/enemies/candle_clock.tres" id="enemies_candle_clock"]
+[ext_resource type="Resource" path="res://data/enemies/peacock_fountain.tres" id="enemies_peacock_fountain"]
 [ext_resource type="Resource" path="res://data/bosses/mainspring.tres" id="bosses_mainspring"]
 [ext_resource type="Resource" path="res://data/bosses/davinci_tank.tres" id="bosses_davinci_tank"]
 [ext_resource type="Resource" path="res://data/bosses/ornithopter.tres" id="bosses_ornithopter"]
@@ -231,6 +235,14 @@ subject = ExtResource("enemies_pavise_automaton")
 layout_mode = 2
 subject = ExtResource("enemies_scythed_chariot")
 
+[node name="MirrorSentry" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_mirror_sentry")
+
+[node name="DrumMajor" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_drum_major")
+
 [node name="WaterBearer" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("enemies_water_bearer")
@@ -246,6 +258,14 @@ subject = ExtResource("enemies_lantern_keeper")
 [node name="ClockScribe" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("enemies_clock_scribe")
+
+[node name="CandleClock" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_candle_clock")
+
+[node name="PeacockFountain" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_peacock_fountain")
 
 [node name="Bosses" type="ScrollContainer" parent="Tabs"]
 visible = false

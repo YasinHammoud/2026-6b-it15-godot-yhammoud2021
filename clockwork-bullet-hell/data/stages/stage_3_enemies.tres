@@ -1,15 +1,14 @@
 [gd_resource type="Resource" script_class="StageEnemies" format=3]
 
 [ext_resource type="Script" path="res://scripts/stages/stage_enemies.gd" id="1_pool"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/cuckoo.tscn" id="2_cuckoo"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_turret"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/water_bearer.tscn" id="5_WB"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/hour_figure.tscn" id="5_HF"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/lantern_keeper.tscn" id="5_LK"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/clock_scribe.tscn" id="5_CS"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/candle_clock.tscn" id="5_CC"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/peacock_fountain.tscn" id="5_PF"]
 
 [resource]
 script = ExtResource("1_pool")
-natives = Array[PackedScene]([ExtResource("5_WB"), ExtResource("5_HF"), ExtResource("5_LK"), ExtResource("5_CS")])
-guests = Array[PackedScene]([ExtResource("2_cuckoo"), ExtResource("3_turret")])
+natives = Array[PackedScene]([ExtResource("5_WB"), ExtResource("5_HF"), ExtResource("5_LK"), ExtResource("5_CS"), ExtResource("5_CC"), ExtResource("5_PF")])
 guest_share = 0.25

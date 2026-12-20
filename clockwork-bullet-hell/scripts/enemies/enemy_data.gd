@@ -72,3 +72,13 @@ enum SizeClass { SMALL, MEDIUM, BIG }
 ## and the shield turns towards the player this fast (radians per second) while it walks.
 @export var shield_arc_degrees: float = 0.0
 @export var shield_turn_speed: float = 0.0
+@export_group("Beam, drum and candle")
+## Mirror Sentry: how long its beam shines and how far it swings in that time.
+@export var beam_time: float = 0.0
+@export var sweep_degrees: float = 0.0
+## Drum Major: enemies this close wait `boost_rate` times faster between their attacks.
+@export var boost_radius: float = 0.0
+@export var boost_rate: float = 1.0
+## Candle Clock: how long its candle burns, and the cooldown once it is burnt down.
+@export var burn_time: float = 0.0
+@export var burnt_cooldown: float = 0.0

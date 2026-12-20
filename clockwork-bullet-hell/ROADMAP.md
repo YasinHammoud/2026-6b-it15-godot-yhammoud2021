@@ -87,7 +87,10 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Boss reward choice after a boss kill (pick 1 of 2 fittings; the boss part still drops): placed `Props/BossReward` in both boss rooms
 - [x] Playtest the boss reward: spot under the lift, the treasure pool plus the boss-only Cannon Differential
 - [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
-- [ ] 3rd stage 1 boss (Yasin wants one more; pick a design, see GDD boss roster)
+- [ ] Stage 1 boss: The Toolmaker (picked by Yasin Dec 20): a workbench with two arms; hammer shockwaves, thrown gears that bounce, builds small machines you can break before they are done
+- [ ] Stage 1 boss: The Loose Gears (picked Dec 20): three giant gears bounce round the room on one health bar and fire when two touch
+- [ ] Then move The Da Vinci Tank to stage 2 and make it harder (Yasin: Da Vinci bosses only on floor 2)
+- [ ] All new bosses: keep the warnings short (Yasin)
 - [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
 - [x] More fittings on better watches: Brass 2, Silver 3, Gold 4 (2nd Gear Train), counts in `data/fittings/slot_table.tres`; a fitting is held once at most
 - [ ] Playtest Gold's 4 fittings; if runs fill up too easily, find fewer fittings per run and make them more unique
@@ -207,14 +210,17 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Give every watch its own winding sound
 - [x] Recommended Dec 18 (change in the GDD if you disagree): stage 1 = The Master's Workshop, stage 3 = The Castle Clock (al-Jazari), master only in the flashback, ending = wind his unfinished watch
 - [x] Decided Dec 18: the Mechanical Knight is stage 2's third boss
-- [ ] Stage 2 boss: The Mechanical Knight (turning shield, sword sweeps as bullet patterns, phase 2 on the self-propelled cart) + Knight's Gauntlet part
+- [ ] Stage 2 boss: The Mechanical Knight (turning shield, sword sweeps as bullet patterns and the sword itself hurts too, like the final boss's clock hands (Yasin, Dec 20), phase 2 on the self-propelled cart) + Knight's Gauntlet part
 - [x] Story bible v1 saved in the GDD (Dec 18): stolen 13th hour, the machines' order, master lost inside the hour, 13 loose pages, final boss phases; recommendations last
 - [x] Decided Dec 18: stolen hour stays as story only (no mechanics)
 - [x] Decided Dec 18: the death loop has no extra cost
 - [x] Decided Dec 18: the master wired himself into the clock; the final boss is his pin-barrel copy, the real master speaks after (GDD Story bible)
 - [ ] Decide: is the apprentice named?
 - [ ] Decide: extra floors 4-6, if any (bible picks 4, Antiquity)
-- [ ] Decide: recommended new enemies (GDD Recommendations)
+- [x] New enemies for floors 2 and 3 (Dec 20, tested by script): Mirror Sentry, Drum Major, Candle Clock, Peacock Fountain; no floor 1 enemies there any more
+- [ ] Yasin playtests the four (Test Arena, then a run): beam speed and damage, drum, candle, peacock gaps
+- [ ] Yasin's art for the four: Mirror Sentry (+ warning line, beam), Drum Major (+ floor ring), Candle Clock (4 heights), Peacock Fountain (3 tail frames)
+- [ ] Yasin picks a sound for the Mirror Sentry's beam by ear (silent for now)
 - [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
 - [x] 13 loose pages: in chests and sealed cases, saved, read in the codex Story tab (Dec 18); 1-8 can be found now, 9-13 wait for stage 3 and the top
 - [x] Playtest the loose pages: how often they turn up (chest `page_chance` 0.6, cases `chance` 0.4)
@@ -228,6 +234,7 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Stage 3 enemies: Water Bearer, Hour Figure, Lantern Keeper, Clock Scribe (Castle Scribe in the GDD), and their spawn rules (Dec 19, placeholder art)
 - [x] Playtest the 4 stage 3 enemies (Dec 19: bullets and new Hour Figure good; look redone a 3rd time after it)
 - [ ] Yasin's art for the 4 stage 3 enemies (Water Bearer + jar, Hour Figure + hammer, Lantern Keeper + lamp, Clock Scribe + pen)
+- [ ] Stage 3 boss: The Water Wheel (picked Dec 20): buckets throw streams of drops, currents push you and turn round after a warning, later they carry the bullets too
 - [x] The Elephant Clock, Falcon Ball (part) and Thirteenth Bell (boss-only fitting) (Dec 19, placeholder art and chime sound)
 - [x] Playtest the Elephant Clock: too easy (Dec 19), so it got its own mechanic: thrown balls that roll on and ring with every chime until you break them, from phase 2, plus more HP (300) and shorter pauses
 - [x] (Yasin, Dec 19: works fine) Playtest the harder Elephant Clock: balls readable? 8 damage per ball right? Thirteenth chime with 4 balls fair?

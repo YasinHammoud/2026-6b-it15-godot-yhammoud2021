@@ -48,10 +48,14 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/organ_gun.tscn" id="e_organ_gun"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/pavise_automaton.tscn" id="e_pavise_automaton"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/scythed_chariot.tscn" id="e_scythed_chariot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mirror_sentry.tscn" id="e_mirror_sentry"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/drum_major.tscn" id="e_drum_major"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/water_bearer.tscn" id="e_water_bearer"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/hour_figure.tscn" id="e_hour_figure"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/lantern_keeper.tscn" id="e_lantern_keeper"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/clock_scribe.tscn" id="e_clock_scribe"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/candle_clock.tscn" id="e_candle_clock"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/peacock_fountain.tscn" id="e_peacock_fountain"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -187,6 +191,16 @@ layout_mode = 2
 scene = ExtResource("e_scythed_chariot")
 label_text = "Scythed Chariot"
 
+[node name="MirrorSentry" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_mirror_sentry")
+label_text = "Mirror Sentry"
+
+[node name="DrumMajor" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_drum_major")
+label_text = "Drum Major"
+
 [node name="WaterBearer" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("e_water_bearer")
@@ -206,6 +220,16 @@ label_text = "Lantern Keeper"
 layout_mode = 2
 scene = ExtResource("e_clock_scribe")
 label_text = "Clock Scribe"
+
+[node name="CandleClock" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_candle_clock")
+label_text = "Candle Clock"
+
+[node name="PeacockFountain" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_peacock_fountain")
+label_text = "Peacock Fountain"
 
 [node name="Bosses" type="VBoxContainer" parent="."]
 layout_mode = 0

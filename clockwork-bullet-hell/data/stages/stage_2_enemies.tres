@@ -1,16 +1,14 @@
 [gd_resource type="Resource" script_class="StageEnemies" format=3]
 
 [ext_resource type="Script" path="res://scripts/stages/stage_enemies.gd" id="1_pool"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/ballista.tscn" id="2_ballista"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="3_mortar"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/windup_soldier.tscn" id="4_soldier"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/aerial_screw.tscn" id="5_AS"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/organ_gun.tscn" id="5_OG"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/pavise_automaton.tscn" id="5_PA"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/scythed_chariot.tscn" id="5_SC"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mirror_sentry.tscn" id="5_MS"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/drum_major.tscn" id="5_DM"]
 
 [resource]
 script = ExtResource("1_pool")
-natives = Array[PackedScene]([ExtResource("5_AS"), ExtResource("5_OG"), ExtResource("5_PA"), ExtResource("5_SC")])
-guests = Array[PackedScene]([ExtResource("2_ballista"), ExtResource("3_mortar"), ExtResource("4_soldier")])
+natives = Array[PackedScene]([ExtResource("5_AS"), ExtResource("5_OG"), ExtResource("5_PA"), ExtResource("5_SC"), ExtResource("5_MS"), ExtResource("5_DM")])
 guest_share = 0.25

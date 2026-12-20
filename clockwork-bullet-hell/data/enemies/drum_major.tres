@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/drum_major.png" id="cx_portrait"]
+
+[sub_resource type="Resource" id="Attack_main"]
+script = ExtResource("2_attack")
+bullet_scene = ExtResource("3_bullet")
+patterns = Array[int]([0])
+bullet_speed = 75.0
+ring_count = 10
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Drum Major"
+lore = "The garrison keeps step. Keep out of it."
+portrait = ExtResource("cx_portrait")
+portrait_frames = Vector2i(1, 1)
+size_class = 1
+spin_speed = 0.0
+max_hp = 20
+score = 200
+drop_chance = 0.25
+cogs = 2
+move_speed = 24.0
+keep_distance = 140.0
+acceleration = 250.0
+strafe = 0.5
+strafe_switch_time = 3.0
+flank_angle_degrees = 15.0
+windup_time = 0.5
+recover_time = 0.3
+cooldown = 1.0
+boost_radius = 110.0
+boost_rate = 1.5
+attack = SubResource("Attack_main")

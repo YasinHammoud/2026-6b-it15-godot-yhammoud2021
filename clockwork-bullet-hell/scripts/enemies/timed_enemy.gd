@@ -15,6 +15,9 @@ static var _last_windup_ms: int = -100000
 
 var phase: Phase = Phase.WAIT
 var _timer: float = 0.0
+## Waits this many times faster between attacks until the given physics frame (Drum Major).
+var _hurry_rate: float = 1.0
+var _hurry_until: int = -1
 
 
 func _ready() -> void:
@@ -31,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	delta *= TimeWarp.enemy_scale()
 	if player == null:
 		return
-	_timer -= delta
+	_timer -= delta * pace()
 	match phase:
 		Phase.WAIT:
 			if _timer <= 0.0 and _can_start_attack(player):
@@ -54,6 +57,17 @@ func take_hit(amount: int) -> bool:
 	if phase == Phase.WINDUP:
 		amount = ceili(amount * data.windup_damage_multiplier)
 	return super(amount)
+
+
+## Called every physics frame by a Drum Major close by. Two of them don't add up.
+func hurry(rate: float) -> void:
+	_hurry_rate = rate
+	_hurry_until = Engine.get_physics_frames() + 1
+
+
+## How fast its clock runs now: only the wait is hurried, never a warning.
+func pace() -> float:
+	return _hurry_rate if phase == Phase.WAIT and Engine.get_physics_frames() <= _hurry_until else 1.0
 
 
 ## True in the last `lock_time` seconds of the wind-up.

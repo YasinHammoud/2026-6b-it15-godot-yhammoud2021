@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/peacock_fountain.gd" id="1_enemy"]
+[ext_resource type="Resource" path="res://data/enemies/peacock_fountain.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/peacock_fountain.png" id="3_tex"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="5_emitter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="90_shadow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 10.0
+
+[node name="PeacockFountain" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 35
+motion_mode = 1
+script = ExtResource("1_enemy")
+data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(0, 14)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("90_shadow")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+hframes = 3
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="BulletEmitter" type="Node2D" parent="."]
+script = ExtResource("5_emitter")

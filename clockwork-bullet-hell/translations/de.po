@@ -1011,6 +1011,38 @@ msgid "Keeps the lamps lit for a master who isn't coming."
 msgstr "Lässt das Licht an, falls der Meister doch noch kommt."
 
 #. Enemies: name, then the codex line
+msgid "Mirror Sentry"
+msgstr "Spiegelwache"
+
+#. Enemies: name, then the codex line
+msgid "Catches the lamp light and aims it at you."
+msgstr "Fängt das Lampenlicht ein und schickt es dir."
+
+#. Enemies: name, then the codex line
+msgid "Drum Major"
+msgstr "Tambourmajor"
+
+#. Enemies: name, then the codex line
+msgid "The garrison keeps step. Keep out of it."
+msgstr "Die ganze Garnison hält Schritt. Halt du lieber Abstand."
+
+#. Enemies: name, then the codex line
+msgid "Candle Clock"
+msgstr "Kerzenuhr"
+
+#. Enemies: name, then the codex line
+msgid "The shorter the candle, the shorter its temper."
+msgstr "Je kürzer die Kerze, desto kürzer die Geduld."
+
+#. Enemies: name, then the codex line
+msgid "Peacock Fountain"
+msgstr "Pfauenbrunnen"
+
+#. Enemies: name, then the codex line
+msgid "Opens its tail for every guest. Nobody has stayed to clap."
+msgstr "Schlägt für jeden Gast ein Rad. Zum Klatschen ist noch keiner geblieben."
+
+#. Enemies: name, then the codex line
 msgid "Organ Gun"
 msgstr "Orgelgeschütz"
 

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/peacock_fountain.png" id="cx_portrait"]
+
+[sub_resource type="Resource" id="Attack_main"]
+script = ExtResource("2_attack")
+bullet_scene = ExtResource("3_bullet")
+patterns = Array[int]([2])
+bullet_speed = 100.0
+fan_count = 15
+fan_spread_degrees = 140.0
+repeat_count = 2
+repeat_interval = 0.6
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Peacock Fountain"
+lore = "Opens its tail for every guest. Nobody has stayed to clap."
+portrait = ExtResource("cx_portrait")
+portrait_frames = Vector2i(3, 1)
+size_class = 1
+spin_speed = 0.0
+max_hp = 18
+score = 180
+drop_chance = 0.25
+cogs = 2
+move_speed = 22.0
+keep_distance = 130.0
+acceleration = 250.0
+strafe = 0.5
+strafe_switch_time = 3.0
+flank_angle_degrees = 20.0
+windup_time = 0.9
+recover_time = 1.0
+cooldown = 2.4
+attack = SubResource("Attack_main")
