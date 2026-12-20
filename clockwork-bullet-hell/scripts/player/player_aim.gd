@@ -35,17 +35,18 @@ func point() -> Vector2:
 ## the stick's direction. The pull fades out toward the edge of the cone, so it never snaps.
 func _assist() -> float:
 	var stats: PlayerStats = _player.stats
-	var cone: float = deg_to_rad(stats.aim_assist_degrees)
+	var help: float = _player.gun.data.aim_help
+	var cone: float = deg_to_rad(stats.aim_assist_degrees * help)
 	if not Settings.aim_assist or not _player.armed or cone <= 0.0:
 		return 0.0
 	var best: float = cone
 	for enemy: Node2D in get_tree().get_nodes_in_group(&"enemies"):
 		var to: Vector2 = enemy.global_position - _player.global_position
 		var off: float = _dir.angle_to(to)
-		if absf(off) < absf(best) and to.length() < stats.aim_assist_range \
+		if absf(off) < absf(best) and to.length() < stats.aim_assist_range * help \
 				and enemy.is_visible_in_tree() and _clear_shot(enemy.global_position):
 			best = off
-	return best * stats.aim_assist_strength * (1.0 - absf(best) / cone)
+	return best * minf(stats.aim_assist_strength * help, 1.0) * (1.0 - absf(best) / cone)
 
 
 func _clear_shot(to: Vector2) -> bool:

@@ -10,6 +10,8 @@ extends Resource
 @export var spread_degrees: float = 4.0
 ## Shots fly on through enemies (walls still stop them).
 @export var pierce: bool = false
+## Controller aim assist with this gun: scales its cone, pull and reach (PlayerStats).
+@export var aim_help: float = 1.0
 ## Held-gun art (24x16, pointing right, like brass_wheellock.png). Empty = keep the scene's.
 @export var sprite: Texture2D
 ## Boss part that unlocks this gun (Unlocks); empty = always owned.
