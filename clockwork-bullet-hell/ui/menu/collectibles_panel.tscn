@@ -106,6 +106,8 @@
 [ext_resource type="Resource" path="res://data/codex/folio_runaway_gear.tres" id="codex_folio_runaway_gear"]
 [ext_resource type="Resource" path="res://data/unlocks/drafting_watch.tres" id="unlocks_drafting_watch"]
 [ext_resource type="Resource" path="res://data/codex/folio_drafting_watch.tres" id="codex_folio_drafting_watch"]
+[ext_resource type="Resource" path="res://data/unlocks/floodgate.tres" id="unlocks_floodgate"]
+[ext_resource type="Resource" path="res://data/codex/folio_floodgate.tres" id="codex_folio_floodgate"]
 
 [node name="CollectiblesPanel" type="Control" node_paths=PackedStringArray("replay_slot", "ending_slot")]
 layout_mode = 3
@@ -207,6 +209,10 @@ subject = ExtResource("unlocks_runaway_gear")
 [node name="DraftingWatch" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("unlocks_drafting_watch")
+
+[node name="Floodgate" parent="Tabs/Watches/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("unlocks_floodgate")
 
 [node name="Enemies" type="ScrollContainer" parent="Tabs"]
 visible = false
@@ -572,6 +578,10 @@ subject = ExtResource("codex_folio_runaway_gear")
 [node name="FolioDraftingWatch" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("codex_folio_drafting_watch")
+
+[node name="FolioFloodgate" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_folio_floodgate")
 
 [node name="Page01" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2

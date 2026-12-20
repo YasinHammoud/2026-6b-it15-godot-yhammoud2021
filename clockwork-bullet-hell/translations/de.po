@@ -1586,6 +1586,18 @@ msgstr "Baut für 6 s eine Messingwand quer zu deiner Zielrichtung. Gegner und i
 msgid "He measured the gap twice. Then he closed it."
 msgstr "Er hat die Lücke zweimal ausgemessen. Dann hat er sie zugemacht."
 
+#. Watches: name, codex line, ability
+msgid "Floodgate"
+msgstr "Schleuse"
+
+#. Watches: name, codex line, ability
+msgid "A wave rolls out where you aim. It washes away bullets and carries enemies off; bosses only get wet"
+msgstr "Eine Welle rollt los, wohin du zielst. Sie spült Kugeln weg und reißt Gegner mit; Bosse werden nur nass"
+
+#. Watches: name, codex line, ability
+msgid "Always half full. Pour it the right way."
+msgstr "Immer halb voll. Kipp ihn in die richtige Richtung."
+
 #. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
 msgid "Four chambers in a row, and not one mark on you."
 msgstr "Vier Räume hintereinander, ganz ohne Kratzer."
@@ -1629,6 +1641,10 @@ msgstr "Lass sie sechsmal los, auf einem einzigen Weg nach oben."
 #. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
 msgid "Measure twice. Let nothing of his touch you."
 msgstr "Zweimal messen. Und von ihm darf dich nichts treffen."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Five chambers dry: not a drop on you."
+msgstr "Fünf Räume trocken: kein Tropfen auf dir."
 
 #. Codex: the master's loose pages (his voice, dry and short)
 msgid "Loose page 1"
@@ -1889,6 +1905,14 @@ msgstr "Folio: Reißbrett"
 #. Codex: story entries
 msgid "A page in the master's mirror-writing. The drawing is a watch: the Drafting Watch.\n\nIn the margin: \"Measure twice. Let nothing of his touch you.\""
 msgstr "Ein Bauplan des Reißbretts, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Zweimal messen. Und von ihm darf dich nichts treffen.“"
+
+#. Codex: story entries
+msgid "Folio: Floodgate"
+msgstr "Folio: Schleuse"
+
+#. Codex: story entries
+msgid "A page in the master's mirror-writing. The drawing is a watch: the Floodgate.\n\nIn the margin: \"Five chambers dry: not a drop on you.\""
+msgstr "Ein Bauplan der Schleuse, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Fünf Räume trocken: kein Tropfen auf dir.“"
 
 #. Codex: story entries
 msgid "Folio: Orrery"

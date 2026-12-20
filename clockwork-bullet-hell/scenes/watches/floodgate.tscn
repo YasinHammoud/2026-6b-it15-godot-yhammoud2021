@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/watches/floodgate.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/effects/floodgate_foam.tscn" id="2_foam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/floodgate_wave.png" id="3_wave"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="4_rot"]
+
+[node name="Floodgate" type="Node2D"]
+z_index = -1
+script = ExtResource("1_script")
+splash_effect = ExtResource("2_foam")
+
+[node name="Wave" type="Sprite2D" parent="."]
+material = ExtResource("4_rot")
+position = Vector2(-12, 0)
+texture = ExtResource("3_wave")
+hframes = 2

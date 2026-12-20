@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://data/unlocks/gauntlet_watch.tres" id="u_gauntlet_watch"]
 [ext_resource type="Resource" path="res://data/unlocks/runaway_gear.tres" id="u_runaway_gear"]
 [ext_resource type="Resource" path="res://data/unlocks/drafting_watch.tres" id="u_drafting_watch"]
+[ext_resource type="Resource" path="res://data/unlocks/floodgate.tres" id="u_floodgate"]
 
 [node name="WatchSelectPanel" type="Control"]
 layout_mode = 3
@@ -110,6 +111,10 @@ unlock = ExtResource("u_runaway_gear")
 [node name="DraftingWatch" parent="Scroll/Grid" instance=ExtResource("3_card")]
 layout_mode = 2
 unlock = ExtResource("u_drafting_watch")
+
+[node name="Floodgate" parent="Scroll/Grid" instance=ExtResource("3_card")]
+layout_mode = 2
+unlock = ExtResource("u_floodgate")
 
 [node name="Back" type="Button" parent="."]
 layout_mode = 0

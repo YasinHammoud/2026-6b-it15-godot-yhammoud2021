@@ -66,6 +66,7 @@
 [ext_resource type="Resource" path="res://data/watches/gauntlet_watch.tres" id="w_gauntlet_watch"]
 [ext_resource type="Resource" path="res://data/watches/runaway_gear.tres" id="w_runaway_gear"]
 [ext_resource type="Resource" path="res://data/watches/drafting_watch.tres" id="w_drafting_watch"]
+[ext_resource type="Resource" path="res://data/watches/floodgate.tres" id="w_floodgate"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -73,7 +74,7 @@ anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_panel")
-watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro"), ExtResource("w_castle_chime"), ExtResource("w_masters_watch"), ExtResource("w_orrery"), ExtResource("w_gauntlet_watch"), ExtResource("w_runaway_gear"), ExtResource("w_drafting_watch")])
+watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro"), ExtResource("w_castle_chime"), ExtResource("w_masters_watch"), ExtResource("w_orrery"), ExtResource("w_gauntlet_watch"), ExtResource("w_runaway_gear"), ExtResource("w_drafting_watch"), ExtResource("w_floodgate")])
 guns = Array[Resource]([null, ExtResource("g_brass"), ExtResource("g_crossbow"), ExtResource("g_encore")])
 fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell"), ExtResource("f_grace"), ExtResource("f_grace_period"), ExtResource("f_compound_interest"), ExtResource("f_penalty_clause"), ExtResource("f_advance"), ExtResource("f_double_entry"), ExtResource("f_final_demand"), ExtResource("f_pommel"), ExtResource("f_paddle")])
 
@@ -335,7 +336,7 @@ offset_top = 197.0
 offset_right = 520.0
 offset_bottom = 221.0
 selected = 0
-item_count = 12
+item_count = 13
 popup/item_0/text = "Workshop pick"
 popup/item_0/id = 0
 popup/item_1/text = "Pocket Bellows"
@@ -360,6 +361,8 @@ popup/item_10/text = "Runaway Gear"
 popup/item_10/id = 10
 popup/item_11/text = "Drafting Watch"
 popup/item_11/id = 11
+popup/item_12/text = "Floodgate"
+popup/item_12/id = 12
 
 [node name="Fitting" type="OptionButton" parent="."]
 layout_mode = 0
