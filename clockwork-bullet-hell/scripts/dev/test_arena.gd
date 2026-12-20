@@ -49,6 +49,7 @@ func _ready() -> void:
 		for enemy in _room.get_enemies():
 			if enemy is Boss:
 				_hud.show_boss(enemy)
+				(enemy as Boss).start_music()
 	_camera.set_room(_room.get_rect())
 	_update_label()
 	if _setup.is_empty() and _setup.arena == "":
@@ -97,6 +98,7 @@ func _place_bosses() -> void:
 		enemies.add_child(boss)
 		if i == 0 and boss is Boss:
 			_hud.show_boss(boss)
+			(boss as Boss).start_music()
 
 
 func _update_label() -> void:

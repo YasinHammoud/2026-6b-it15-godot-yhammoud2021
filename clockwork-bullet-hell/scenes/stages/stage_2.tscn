@@ -33,6 +33,7 @@
 
 [node name="Stage" type="Node2D"]
 script = ExtResource("1_stage")
+music = &"floor_2"
 display_name = "The Siege Loft"
 next_stage = "res://scenes/main_3.tscn"
 drop_table = ExtResource("90_drops")

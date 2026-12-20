@@ -89,6 +89,7 @@ ball_ring = 10
 [resource]
 script = ExtResource("1_boss")
 display_name = "The Elephant Clock"
+music = &"boss_elephant_clock"
 lore = "Chimes the hour. In here, the hour has thirteen."
 portrait = ExtResource("cx_portrait")
 portrait_frames = Vector2i(4, 1)

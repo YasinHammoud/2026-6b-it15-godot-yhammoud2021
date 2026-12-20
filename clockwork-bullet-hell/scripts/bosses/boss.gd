@@ -83,6 +83,8 @@ func _enter_phase(index: int, pause: float) -> void:
 		health.invincible = true
 		AudioManager.play(&"boss_phase")
 		Fx.shake(self, &"boss_phase")
+		if index == data.phases.size() - 1:
+			AudioManager.heat(true)
 	phase_changed.emit(index)
 
 
@@ -91,8 +93,16 @@ func _on_died() -> void:
 	AudioManager.play(&"boss_phase")
 	Fx.spawn(self, Fx.DEATH_PUFF, global_position)
 	Fx.shake(self, &"boss_death")
+	if data.music != &"":
+		AudioManager.play_music(AudioManager.base_track, 2.0)
 	died.emit(self)
 	queue_free()
+
+
+## The entrance calls this when the name appears.
+func start_music() -> void:
+	if data.music != &"":
+		AudioManager.play_music(data.music, 0.2)
 
 
 ## Its move in the entrance (BossIntro): steps added to `intro.tween`, ending in the normal

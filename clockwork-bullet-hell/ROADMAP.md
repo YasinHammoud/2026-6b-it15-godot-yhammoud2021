@@ -300,8 +300,10 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 
 ## May 2027: audio, balance, menus
 - [ ] Final sound effects
-- [ ] Music: menu, stage, boss
-- [ ] Stop the `Music` player on quit (Godot reports `theme.wav` still in use at exit; harmless)
+- [x] Music: menu, three floors, six bosses, each floor and boss with a second layer for fights or the last phase (Dec 20, tested by script)
+- [ ] Yasin listens to the ten songs: which ones fit, what is too loud or gets annoying
+- [ ] Maybe: the final boss, duel and ending again with the same real instruments (they are still synthesised)
+- [ ] Stop the `Music` player on quit (Godot reports the theme still in use at exit; harmless)
 - [ ] Balance pass: enemy HP, damage, spawn counts, watch costs
 - [ ] Difficulty curve over the run
 - [x] Controller support (gamepad): sticks, menus, own column in the Controls tab, button names per brand (Dec 19)
@@ -312,7 +314,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [x] Languages: English and German (`translations/de.po`), umlauts in the pixel font, setting in the options (Dec 20)
 - [ ] Yasin reads the German texts in the game
 - [x] Tutorial or controls screen for first-time players (the flashback)
-- [ ] Credits screen
+- [ ] Credits screen (also name the makers of the SoundFont, see `assets/README.md`)
 
 ## June 2027: polish and hand-in
 - [ ] Full playtests, fix bugs (notes in `docs/PLAYTEST.md`)

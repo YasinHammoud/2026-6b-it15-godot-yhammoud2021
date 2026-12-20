@@ -477,7 +477,10 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/boss_bars`, `sfx/boss_slam` | Boss entrance: the bars slide in, the name slams in (Claude, Dec 20, synthesised placeholders) |
 | `sfx/win` | The run is won |
 | `sfx/game_over` | The run is lost |
-| `music/theme` | Loops in the menu and during runs |
+| `music/theme` | Menu and everything without a track of its own (Claude, Dec 20, 77 s loop): the final boss's waltz, far away, on music box and strings |
+| `music/floor_1`, `floor_2`, `floor_3` + `_hot` | The floors (Claude, Dec 20, 74 to 80 s loops): lute, recorder and harpsichord / horn, harp and field drum / oud, flute and dulcimer. `_hot` is a second layer of the same length that joins in a fight |
+| `music/boss_<name>` + `_hot` | The six floor bosses (Claude, Dec 20, 62 to 96 s loops); `_hot` joins in the last phase. Mainspring: the bass winds up step by step. Tank: heavy 3+3+2. Ornithopter: fast six-eight. Crossbow: draws for eight bars, then lets go. Elephant Clock: 13/8. Musical Boat: no beat, because its players are the rhythm |
+| (all of these) | Scores and how to render them: `docs/music/`. Instruments: MuseScore_General.sf2 (MIT; Frank Wen, Michael Cowgill, S. Christian Collins), played by FluidSynth |
 | `music/master_mechanism` | The final boss, phases 1 and 2 (Claude, Dec 19, synthesised, 50 s loop): a grim waltz in D minor with music box, low strings and a ticking clock |
 | `music/duel_low` | The duel's last quarter: same length and chords as `duel`, only heartbeat, clock and music box (Claude, Dec 19) |
 | `music/ending` | The final boss's waltz, slow and in major, on a music box (Claude, Dec 19, synthesised, 72 s loop) |

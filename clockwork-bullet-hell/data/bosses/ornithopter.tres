@@ -88,6 +88,7 @@ gust_strength = 340.0
 [resource]
 script = ExtResource("1_boss")
 display_name = "The Ornithopter"
+music = &"boss_ornithopter"
 lore = "The wing he never dared to fly. Now it flies itself."
 portrait = ExtResource("cx_portrait")
 portrait_frames = Vector2i(2, 1)

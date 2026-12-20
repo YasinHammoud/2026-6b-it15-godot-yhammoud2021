@@ -8,6 +8,8 @@ extends Resource
 ## Codex picture: its main sprite (the first frame if it is a sheet of `portrait_frames` columns x rows).
 @export var portrait: Texture2D
 @export var portrait_frames: Vector2i = Vector2i.ONE
+## Its track in assets/audio/music/ (its "_hot" layer joins in the last phase). Empty = it brings its own.
+@export var music: StringName = &""
 @export var max_hp: int = 200
 ## Points added to the score when it dies.
 @export var score: int = 100

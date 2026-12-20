@@ -42,6 +42,7 @@
 
 [node name="Stage" type="Node2D" unique_id=806686931]
 script = ExtResource("1_stage")
+music = &"floor_1"
 display_name = "The Master's Workshop"
 drop_table = ExtResource("90_drops")
 cog_scene = ExtResource("92_cog")

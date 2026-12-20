@@ -67,6 +67,7 @@ attack = SubResource("Attack_3")
 [resource]
 script = ExtResource("1_boss")
 display_name = "The Mainspring"
+music = &"boss_mainspring"
 lore = "The spring that drives the whole floor. It was never allowed to rest."
 portrait = ExtResource("cx_portrait")
 max_hp = 120

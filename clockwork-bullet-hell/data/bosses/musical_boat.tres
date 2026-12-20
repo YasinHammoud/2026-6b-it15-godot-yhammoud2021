@@ -159,6 +159,7 @@ song_parts = Array[ExtResource("6_song")]([SubResource("Part_drum3"), SubResourc
 [resource]
 script = ExtResource("1_boss")
 display_name = "The Musical Boat"
+music = &"boss_musical_boat"
 lore = "Four players, one song. They stopped taking requests."
 portrait = ExtResource("cx_portrait")
 max_hp = 300

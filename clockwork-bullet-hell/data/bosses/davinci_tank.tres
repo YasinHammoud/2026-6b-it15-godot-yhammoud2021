@@ -67,6 +67,7 @@ ram_speed = 320.0
 [resource]
 script = ExtResource("1_boss")
 display_name = "The Da Vinci Tank"
+music = &"boss_davinci_tank"
 lore = "A turtle of oak and iron, and the master's pride. It turns on anyone."
 portrait = ExtResource("cx_portrait")
 max_hp = 150

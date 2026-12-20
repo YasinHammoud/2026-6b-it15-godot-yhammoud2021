@@ -79,6 +79,8 @@ func play(boss: Boss, who: Player, hud: Hud) -> void:
 	if _camera:
 		_camera.focus = _look
 	tween = create_tween()
+	if boss.data.music != &"":
+		AudioManager.stop_music(0.5)  # quiet for its move, its music starts with the name
 	sound(&"boss_bars")
 	_move_stage(true, 0.4)
 	tween.tween_interval(0.1)
@@ -130,6 +132,7 @@ func _move_stage(on: bool, time: float) -> void:
 
 func _show_name() -> void:
 	var rest: float = _name.position.x
+	tween.tween_callback(_boss.start_music)  # also when skipped
 	sound(&"boss_slam")
 	shake(&"boss_phase")
 	_effect(func() -> void: _flash.modulate.a = 0.0 if Fx.reduce_flashes else 0.45)

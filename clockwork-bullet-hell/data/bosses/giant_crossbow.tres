@@ -102,6 +102,7 @@ bolt_telegraph = 0.6
 [resource]
 script = ExtResource("1_boss")
 display_name = "The Giant Crossbow"
+music = &"boss_giant_crossbow"
 lore = "Drawn as big as a house, only to frighten. Then he built it."
 portrait = ExtResource("cx_portrait")
 max_hp = 240

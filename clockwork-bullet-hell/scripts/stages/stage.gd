@@ -127,6 +127,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_room_time += delta
+	if room and room.get_parent() != $Rooms/BossRooms:  # a boss heats its own music (Boss)
+		AudioManager.heat(room.enemies_left > 0)
 
 
 ## One RNG for the whole run, so `run_seed` replays rooms and enemies exactly.

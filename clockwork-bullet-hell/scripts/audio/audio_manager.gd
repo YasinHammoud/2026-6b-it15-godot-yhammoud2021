@@ -2,8 +2,9 @@ extends Node
 ## Autoload "AudioManager": plays sound effects and loops music tracks by name.
 ## Sounds are files in assets/audio/sfx/<name>.wav (or .ogg / .mp3), so a new
 ## file with the same name replaces a placeholder. Missing files are skipped.
-## Music is assets/audio/music/<track>; `theme` plays in the menu and during runs, a boss
-## may ask for its own (the Master Mechanism does).
+## Music is assets/audio/music/<track>: `theme` in the menu, every Stage and boss has its own.
+## A track with a second file `<track>_hot` has two layers that run in step: `heat(true)`
+## fades the hot one in (a fight on a floor, a boss's last phase).
 ## Volumes live on the "Sfx" and "Music" buses (default_bus_layout.tres); Settings sets them.
 
 const SFX_DIR: String = "res://assets/audio/sfx/"
@@ -30,6 +31,10 @@ var _old_music: AudioStreamPlayer
 var _track: StringName = &""
 var _was_paused: bool = false
 var _fade: Tween
+## The two layers of the track that plays now (null = it has only one).
+var _layers: AudioStreamSynchronized
+var _hot: bool = false
+var _heat_fade: Tween
 
 
 func _ready() -> void:
@@ -79,15 +84,35 @@ func play_music(track: StringName = base_track, fade: float = 0.8, in_step: bool
 		return
 	if not is_inside_tree() or (track == _track and _music.playing):
 		return
-	var stream: AudioStream = _load(MUSIC_DIR + track)
+	var stream: AudioStream = _load_music(track)
 	if stream == null:
 		return
 	var from: float = _music.get_playback_position() if in_step and _music.playing else 0.0
 	stop_music(fade)
 	_track = track
+	_layers = stream as AudioStreamSynchronized
+	_hot = false
 	_music.stream = stream
 	_music.volume_db = 0.0
 	_music.play(from)
+
+
+## Fades the hot layer of the track in or out. Tracks without one don't change.
+func heat(on: bool, fade: float = 1.2) -> void:
+	if on == _hot:
+		return
+	_hot = on
+	if _heat_fade:
+		_heat_fade.kill()
+	if _layers == null:
+		return
+	var from: float = db_to_linear(_layers.get_sync_stream_volume(1))
+	_heat_fade = create_tween()
+	_heat_fade.tween_method(_set_heat.bind(_layers), from, 1.0 if on else 0.0, fade if on else fade * 2.0)
+
+
+func _set_heat(share: float, layers: AudioStreamSynchronized) -> void:
+	layers.set_sync_stream_volume(1, maxf(linear_to_db(share), SILENT_DB))
 
 
 func stop_music(fade: float = 0.8) -> void:
@@ -104,6 +129,22 @@ func stop_music(fade: float = 0.8) -> void:
 		_fade = create_tween()
 		_fade.tween_property(fading, ^"volume_db", SILENT_DB, fade)
 		_fade.tween_callback(fading.stop)
+
+
+func _load_music(track: StringName) -> AudioStream:
+	var cold: AudioStream = _load(MUSIC_DIR + track)
+	var hot: AudioStream = _load(MUSIC_DIR + track + "_hot")
+	for layer: AudioStream in [cold, hot]:
+		if layer is AudioStreamOggVorbis:
+			(layer as AudioStreamOggVorbis).loop = true
+	if cold == null or hot == null:
+		return cold
+	var both := AudioStreamSynchronized.new()
+	both.stream_count = 2
+	both.set_sync_stream(0, cold)
+	both.set_sync_stream(1, hot)
+	both.set_sync_stream_volume(1, SILENT_DB)
+	return both
 
 
 func _new_music_player() -> AudioStreamPlayer:
