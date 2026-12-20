@@ -1552,7 +1552,7 @@ msgstr "„Niemand. Die Stunde gehört einfach keinem. Interessant.“"
 
 #. Codex: the master's loose pages (his voice, dry and short)
 msgid "\"An unowned hour can be wound. I tried once. It came back thicker.\""
-msgstr "„Eine Stunde, die keinem gehört, kann man aufziehen. Ich habe es einmal versucht. Danach war sie länger als vorher.“"
+msgstr "„Ich habe die verlorene Stunde aufgezogen wie eine Uhr. Es hat funktioniert. Nur dauert sie jetzt länger als sechzig Minuten.“"
 
 #. Codex: the master's loose pages (his voice, dry and short)
 msgid "\"Wound it again. The village clocks lag behind now. I told no one.\""
