@@ -28,7 +28,8 @@ texture = ExtResource("90_shadow")
 
 [node name="Body" type="Sprite2D" parent="."]
 texture = ExtResource("3_tex")
-hframes = 3
+hframes = 4
+vframes = 3
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("4_health")

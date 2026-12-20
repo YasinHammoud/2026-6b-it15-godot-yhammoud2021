@@ -219,7 +219,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Decide: extra floors 4-6, if any (bible picks 4, Antiquity)
 - [x] New enemies for floors 2 and 3 (Dec 20, tested by script): Mirror Sentry, Drum Major, Candle Clock, Peacock Fountain; no floor 1 enemies there any more
 - [ ] Yasin playtests the four (Test Arena, then a run): beam speed and damage, drum, candle, peacock gaps
-- [ ] Yasin's art for the four: Mirror Sentry (+ warning line, beam), Drum Major (+ floor ring), Candle Clock (4 heights), Peacock Fountain (3 tail frames)
+- [ ] Yasin's art for the four: Mirror Sentry (+ warning line, beam), Drum Major (+ sticks, floor ring), Candle Clock (4 heights), Peacock Fountain (3 tail rows); Claude's 2nd pass matches the other placeholders
 - [ ] Yasin picks a sound for the Mirror Sentry's beam by ear (silent for now)
 - [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
 - [x] 13 loose pages: in chests and sealed cases, saved, read in the codex Story tab (Dec 18); 1-8 can be found now, 9-13 wait for stage 3 and the top

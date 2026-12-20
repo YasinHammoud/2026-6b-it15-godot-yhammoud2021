@@ -3,14 +3,17 @@ extends TimedEnemy
 ## Peacock Fountain, after al-Jazari's peacock basin. It opens its tail (wind-up) and sends
 ## `repeat_count` wide fans of `fan_count` places, all the same way. Every fan has a gap of
 ## GAP places on each side of the middle, and the next fan has them somewhere else.
+## The Body sheet's rows are the tail: closed, half open, open; its columns are the idle bob.
 
 const GAP: int = 2
 ## Places at the fan's edges and around its middle that are never part of a gap.
 const EDGE: int = 1
+const BOB: float = 3.5
 
 var _aim: float = 0.0
 var _fans_left: int = 0
 var _fan_timer: float = 0.0
+var _time: float = 0.0
 ## First place of the left and the right gap (-1 = none yet).
 var _gaps: Vector2i = Vector2i(-1, -1)
 
@@ -28,7 +31,8 @@ func _on_attack() -> void:
 func _update(delta: float, _player: Node2D) -> void:
 	var sprite := _body as Sprite2D
 	var open: float = 1.0 if phase == Phase.RECOVER else windup_progress()
-	sprite.frame = mini(int(open * sprite.hframes), sprite.hframes - 1)
+	_time += delta
+	sprite.frame_coords = Vector2i(int(_time * BOB) % sprite.hframes, mini(int(open * sprite.vframes), sprite.vframes - 1))
 	if _fans_left <= 0:
 		return
 	_fan_timer -= delta

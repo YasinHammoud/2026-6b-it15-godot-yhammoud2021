@@ -13,6 +13,46 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
 radius = 9.0
 
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_walk"]
+resource_name = "walk"
+length = 0.52
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.26, 0.39),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_body"]
+_data = {
+&"idle": SubResource("Animation_idle"),
+&"walk": SubResource("Animation_walk")
+}
+
 [node name="MirrorSentry" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
 collision_mask = 35
@@ -25,13 +65,15 @@ shape = SubResource("CircleShape2D_enemy")
 
 [node name="Shadow" type="Sprite2D" parent="."]
 self_modulate = Color(1, 1, 1, 0.4)
-position = Vector2(0, 12)
+position = Vector2(0, 17)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("90_shadow")
 
 [node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, 5)
 texture = ExtResource("3_tex")
-hframes = 1
+hframes = 4
+vframes = 2
 
 [node name="Line" type="Sprite2D" parent="."]
 visible = false
@@ -50,6 +92,12 @@ z_index = 1
 texture = ExtResource("7_beam")
 centered = false
 offset = Vector2(0, -7)
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_body")
+}
+autoplay = &"idle"
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("4_health")
