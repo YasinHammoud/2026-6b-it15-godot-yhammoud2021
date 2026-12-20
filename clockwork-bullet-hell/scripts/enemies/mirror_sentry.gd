@@ -103,6 +103,11 @@ func _stretch(sprite: Sprite2D, angle: float) -> void:
 	var query := PhysicsRayQueryParameters2D.create(global_position, global_position + forward * MAX_RANGE, WORLD_LAYER)
 	var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(query)
 	var length: float = MAX_RANGE if hit.is_empty() else global_position.distance_to(hit.position)
+	# A Drafting Watch wall stops the beam too.
+	for wall: Node in get_tree().get_nodes_in_group(&"drafting_walls"):
+		var cut: Variant = wall.cut(global_position, global_position + forward * length)
+		if cut != null:
+			length = minf(length, global_position.distance_to(cut))
 	sprite.position = forward * MUZZLE
 	sprite.rotation = angle
 	sprite.scale.x = maxf(length - MUZZLE, 1.0) / sprite.texture.get_width()

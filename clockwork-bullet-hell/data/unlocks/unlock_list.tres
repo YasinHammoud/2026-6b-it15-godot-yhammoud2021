@@ -12,7 +12,8 @@
 [ext_resource type="Resource" path="res://data/unlocks/orrery.tres" id="10_orrery"]
 [ext_resource type="Resource" path="res://data/unlocks/gauntlet_watch.tres" id="u_gauntlet_watch"]
 [ext_resource type="Resource" path="res://data/unlocks/runaway_gear.tres" id="u_runaway_gear"]
+[ext_resource type="Resource" path="res://data/unlocks/drafting_watch.tres" id="u_drafting_watch"]
 
 [resource]
 script = ExtResource("1_list")
-unlocks = Array[ExtResource("2_unlock")]([ExtResource("3_bellows"), ExtResource("4_tempo"), ExtResource("5_gearheart"), ExtResource("6_heart"), ExtResource("10_orrery"), ExtResource("7_gyro"), ExtResource("8_chime"), ExtResource("9_master"), ExtResource("u_gauntlet_watch"), ExtResource("u_runaway_gear")])
+unlocks = Array[ExtResource("2_unlock")]([ExtResource("3_bellows"), ExtResource("4_tempo"), ExtResource("5_gearheart"), ExtResource("6_heart"), ExtResource("10_orrery"), ExtResource("7_gyro"), ExtResource("8_chime"), ExtResource("9_master"), ExtResource("u_gauntlet_watch"), ExtResource("u_runaway_gear"), ExtResource("u_drafting_watch")])

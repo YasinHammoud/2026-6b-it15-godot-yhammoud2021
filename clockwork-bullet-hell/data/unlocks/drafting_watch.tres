@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WatchUnlock" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/watch_unlock.gd" id="1_unlock"]
+[ext_resource type="Resource" path="res://data/watches/drafting_watch.tres" id="2_watch"]
+[ext_resource type="Resource" path="res://data/parts/master_calipers.tres" id="3_part"]
+
+[resource]
+script = ExtResource("1_unlock")
+id = &"drafting_watch"
+watch = ExtResource("2_watch")
+tier = 3
+condition = 1
+needs_folio = true
+part = ExtResource("3_part")
+cog_cost = 80
+hint = "Measure twice. Let nothing of his touch you."

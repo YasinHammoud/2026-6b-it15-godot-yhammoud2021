@@ -1574,6 +1574,18 @@ msgstr "Wirft ein Zahnrad, das durch den Raum springt, Kugeln zermahlt und Gegne
 msgid "It still remembers how to roll."
 msgstr "Rollen hat es nicht verlernt."
 
+#. Watches: name, codex line, ability
+msgid "Drafting Watch"
+msgstr "Reißbrett"
+
+#. Watches: name, codex line, ability
+msgid "Builds a brass wall across your aim for 6 s. Enemies and their bullets stop at it, you and your shots pass"
+msgstr "Baut für 6 s eine Messingwand quer zu deiner Zielrichtung. Gegner und ihre Kugeln kommen nicht durch, du und deine Schüsse schon"
+
+#. Watches: name, codex line, ability
+msgid "He measured the gap twice. Then he closed it."
+msgstr "Er hat die Lücke zweimal ausgemessen. Dann hat er sie zugemacht."
+
 #. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
 msgid "Four chambers in a row, and not one mark on you."
 msgstr "Vier Räume hintereinander, ganz ohne Kratzer."
@@ -1613,6 +1625,10 @@ msgstr "Schlag zu, bevor der Raum merkt, dass du da bist."
 #. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
 msgid "Let it slip six times in one climb."
 msgstr "Lass sie sechsmal los, auf einem einzigen Weg nach oben."
+
+#. Riddles: what to do to get a watch. Clean rooms, a boss without a hit, a fast room, many uses
+msgid "Measure twice. Let nothing of his touch you."
+msgstr "Zweimal messen. Und von ihm darf dich nichts treffen."
 
 #. Codex: the master's loose pages (his voice, dry and short)
 msgid "Loose page 1"
@@ -1865,6 +1881,14 @@ msgstr "Folio: Ausreißer"
 #. Codex: story entries
 msgid "A page in the master's mirror-writing. The drawing is a watch: the Runaway Gear.\n\nIn the margin: \"Let it slip six times in one climb.\""
 msgstr "Ein Bauplan des Ausreißers, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Lass sie sechsmal los, auf einem einzigen Weg nach oben.“"
+
+#. Codex: story entries
+msgid "Folio: Drafting Watch"
+msgstr "Folio: Reißbrett"
+
+#. Codex: story entries
+msgid "A page in the master's mirror-writing. The drawing is a watch: the Drafting Watch.\n\nIn the margin: \"Measure twice. Let nothing of his touch you.\""
+msgstr "Ein Bauplan des Reißbretts, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Zweimal messen. Und von ihm darf dich nichts treffen.“"
 
 #. Codex: story entries
 msgid "Folio: Orrery"
