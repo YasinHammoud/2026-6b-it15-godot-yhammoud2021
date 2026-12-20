@@ -362,6 +362,10 @@ offset_bottom = 332.0
 theme_override_constants/separation = 8
 alignment = 1
 
+[node name="UnlockAll" type="CheckBox" parent="Buttons"]
+layout_mode = 2
+text = "Unlock all (not saved)"
+
 [node name="Fight" type="Button" parent="Buttons"]
 layout_mode = 2
 text = "Fight!"

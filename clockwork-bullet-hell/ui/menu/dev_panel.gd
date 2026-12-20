@@ -18,12 +18,14 @@ signal closed
 @onready var _gun: OptionButton = $Gun
 @onready var _fitting: OptionButton = $Fitting
 @onready var _god: CheckBox = $GodMode
+@onready var _unlock_all: CheckBox = $Buttons/UnlockAll
 
 
 func _ready() -> void:
 	_fight.pressed.connect(_on_fight)
 	$Buttons/Clear.pressed.connect(_clear)
 	$Buttons/Back.pressed.connect(close)
+	_unlock_all.toggled.connect(Unlocks.dev_unlock_all)
 
 
 func open() -> void:
@@ -36,6 +38,7 @@ func open() -> void:
 		_gun.selected = maxi(guns.find(last.gun), 0)
 		_fitting.selected = last.fitting_choice
 		_god.button_pressed = last.god_mode
+	_unlock_all.set_pressed_no_signal(Unlocks.dev_unlocked)
 	show()
 	_fight.grab_focus()
 

@@ -20,6 +20,8 @@ func _ready() -> void:
 	# The test arena (DevPanel) only exists in debug builds and the editor.
 	if OS.is_debug_build():
 		_link($Buttons/TestArena, $DevPanel)
+		$DevPanel.closed.connect(_show_dev_state)
+		_show_dev_state()
 	else:
 		var test_button: Button = $Buttons/TestArena
 		$Buttons.remove_child(test_button)  # out of the loop below too
@@ -29,6 +31,11 @@ func _ready() -> void:
 	for button: Button in $Buttons.get_children():
 		button.pressed.connect(AudioManager.play.bind(&"menu_click"))
 	_play.grab_focus()
+
+
+## A run played now would not be saved: the button says so.
+func _show_dev_state() -> void:
+	$Buttons/TestArena.text = "Dev: all unlocked" if Unlocks.dev_unlocked else "Test Arena (dev)"
 
 
 ## The button opens the panel; closing the panel gives focus back to the button.

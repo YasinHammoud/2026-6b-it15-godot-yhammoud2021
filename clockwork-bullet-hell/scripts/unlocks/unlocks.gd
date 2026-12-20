@@ -44,6 +44,9 @@ var _seen: Array[StringName] = []
 ## Enemies, bosses and fittings met so far (the codex in Collectibles).
 var codex := CodexLog.new()
 
+## Dev builds: everything is unlocked and nothing is saved (see dev_unlock_all).
+var dev_unlocked: bool = false
+
 # This run only.
 var _boss_hits: int = 0
 var _in_boss: bool = false
@@ -295,7 +298,52 @@ func _progress(u: WatchUnlock) -> void:
 
 # --- Save file ---
 
+## Dev builds only (DevPanel): everything is unlocked in memory, to read the codex or try
+## things. The save file is left alone meanwhile; switching it off loads it again.
+func dev_unlock_all(on: bool) -> void:
+	if on == dev_unlocked or not OS.is_debug_build():
+		return
+	dev_unlocked = on
+	if not on:
+		_forget()
+		_load()
+		return
+	for u: WatchUnlock in LIST.unlocks:
+		for list: Array[StringName] in [_unlocked, _feats, _folios]:
+			list.append(u.id)
+	for part: Resource in _all_in("parts"):
+		if part is PartData:
+			_parts.append((part as PartData).id)
+	for entry: Resource in _all_in("codex") + _all_in("codex/pages"):
+		if entry is StoryEntry:
+			_seen.append((entry as StoryEntry).story_part)
+	for subject: Resource in _all_in("enemies") + _all_in("bosses") + _all_in("fittings"):
+		codex.note_seen(subject)
+
+
+func _all_in(folder: String) -> Array[Resource]:
+	var found: Array[Resource] = []
+	for file: String in ResourceLoader.list_directory("res://data/%s" % folder):
+		if file.ends_with(".tres"):
+			found.append(load("res://data/%s/%s" % [folder, file]))
+	return found
+
+
+## Back to an empty collection, before the save file is read again.
+func _forget() -> void:
+	for list: Array[StringName] in [_unlocked, _feats, _folios, _parts, _seen]:
+		list.clear()
+	codex = CodexLog.new()
+	selected_id = &""
+	selected_gun_path = ""
+	banked = 0
+	for key: String in stats:
+		stats[key] = 0.0 if stats[key] is float else 0
+
+
 func save() -> void:
+	if dev_unlocked:
+		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("unlocks", "watches", _ids(_unlocked))
 	cfg.set_value("unlocks", "feats", _ids(_feats))
