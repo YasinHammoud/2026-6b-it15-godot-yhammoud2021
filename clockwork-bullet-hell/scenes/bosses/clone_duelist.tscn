@@ -16,6 +16,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/watches/mainspring_heart_burst.png" id="w4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/watches/castle_chime_wave.png" id="w5"]
 [ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
+[ext_resource type="Script" path="res://scripts/bosses/clone/clone_tricks.gd" id="t1_tricks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/orrery_planet.png" id="t2_planet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/runaway_gear.png" id="t3_gear"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/drafting_wall.png" id="t4_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/watches/floodgate_wave.png" id="t5_wave"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/bosses/clone_end.png" id="14_end"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/player_take_gear.png" id="15_take"]
@@ -85,6 +90,43 @@ texture = ExtResource("11_icon")
 [node name="Drone" type="Sprite2D" parent="Watch"]
 visible = false
 texture = ExtResource("12_drone")
+hframes = 2
+
+[node name="Tricks" type="Node2D" parent="Watch"]
+script = ExtResource("t1_tricks")
+
+[node name="Planets" type="Node2D" parent="Watch/Tricks"]
+visible = false
+
+[node name="Planet1" type="Sprite2D" parent="Watch/Tricks/Planets"]
+texture = ExtResource("t2_planet")
+
+[node name="Planet2" type="Sprite2D" parent="Watch/Tricks/Planets"]
+texture = ExtResource("t2_planet")
+
+[node name="Planet3" type="Sprite2D" parent="Watch/Tricks/Planets"]
+texture = ExtResource("t2_planet")
+
+[node name="Gear" type="Sprite2D" parent="Watch/Tricks"]
+visible = false
+top_level = true
+material = ExtResource("91_rot")
+texture = ExtResource("t3_gear")
+
+[node name="Wall" type="Sprite2D" parent="Watch/Tricks"]
+visible = false
+top_level = true
+material = ExtResource("91_rot")
+texture = ExtResource("t4_wall")
+hframes = 3
+
+[node name="Flood" type="Sprite2D" parent="Watch/Tricks"]
+visible = false
+top_level = true
+z_index = -6
+material = ExtResource("91_rot")
+texture = ExtResource("t5_wave")
+offset = Vector2(-12, 0)
 hframes = 2
 
 [node name="GearSpot" type="Area2D" parent="."]

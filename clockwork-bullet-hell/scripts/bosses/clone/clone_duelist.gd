@@ -30,6 +30,8 @@ var _fighting: bool = false
 var _doorway: Vector2 = Vector2.ZERO
 var _borrowed: bool = false
 var _frame_time: float = 0.0
+## Gauntlet Watch: a dash at the player that hurts on touch.
+var _lunging: bool = false
 
 @onready var gun: CloneGun = $Gun
 @onready var watch: CloneWatch = $Watch
@@ -43,6 +45,7 @@ func _ready() -> void:
 	gun.stats = stats
 	watch.stats = stats
 	watch.split.connect(_leave_image.bind(stats.image_shots.y))
+	watch.lunge.connect(_lunge)
 	brain = CloneBrain.new(self)
 	hide()
 	process_mode = PROCESS_MODE_DISABLED
@@ -144,8 +147,12 @@ func _physics_process(delta: float) -> void:
 	_hold -= delta
 	var walk: Vector2 = brain.walk(delta, player)
 	if _dash_left > 0.0:
-		_move = _dash_dir * stats.dash_speed
+		_move = _dash_dir * (stats.lunge_reach / stats.lunge_time if _lunging else stats.dash_speed)
+		if _lunging and global_position.distance_to(player.global_position) < 16.0:
+			_lunging = false
+			player.take_hit(1)
 	else:
+		_lunging = false
 		_move = _move.limit_length(stats.move_speed).move_toward(walk * walk_speed(), stats.acceleration * delta)
 		if _dash_cooldown <= 0.0:
 			_try_dash()
@@ -167,6 +174,14 @@ func _try_dash() -> void:
 	_dash_cooldown = stats.dash_time + stats.dash_cooldown
 	_leave_image(stats.image_shots.y if _borrowed else stats.image_shots.x)
 	AudioManager.play(&"dash", -5.0)
+
+
+func _lunge(direction: Vector2) -> void:
+	_dash_dir = direction
+	_dash_left = stats.lunge_time
+	_lunging = true
+	_iframes = maxf(_iframes, stats.lunge_time)
+	AudioManager.play(&"sword_thrust")
 
 
 func _leave_image(shots: int) -> void:

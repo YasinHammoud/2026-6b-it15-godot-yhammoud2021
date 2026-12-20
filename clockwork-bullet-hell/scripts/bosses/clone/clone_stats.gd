@@ -44,6 +44,19 @@ extends Resource
 @export var drone_time: float = 6.0
 @export var drone_interval: float = 0.6
 @export var turn_limit: int = 12
+@export_group("Boss-part watches")
+@export var orbit_time: float = 6.0
+@export var planet_hits: int = 4
+## Gauntlet Watch: how far it lunges at the player, and in how many seconds.
+@export var lunge_reach: float = 110.0
+@export var lunge_time: float = 0.2
+@export var gear_time: float = 5.0
+@export var gear_speed: float = 200.0
+@export var wall_time: float = 5.0
+@export var wall_hits: int = 30
+@export var wave_speed: float = 220.0
+## Floodgate: px the wave carries the player.
+@export var wave_carry: float = 60.0
 @export_group("Afterimage")
 @export var image_delay: float = 0.5
 ## Bullets in an afterimage's fan, in the first and second half.

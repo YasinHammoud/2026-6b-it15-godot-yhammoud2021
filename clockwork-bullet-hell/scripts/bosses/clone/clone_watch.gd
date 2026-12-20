@@ -6,11 +6,17 @@ extends Node2D
 
 ## The Master's Watch: the clone calls nobody, it only leaves an afterimage.
 signal split
+## The Gauntlet Watch: the clone lunges at the player.
+signal lunge(direction: Vector2)
 
 const POOL: Array[WatchData] = [
 	preload("res://data/watches/pocket_bellows.tres"), preload("res://data/watches/tempo_regulator.tres"),
 	preload("res://data/watches/gearheart.tres"), preload("res://data/watches/mainspring_heart.tres"),
-	preload("res://data/watches/vitruvian_gyro.tres"), preload("res://data/watches/castle_chime.tres")]
+	preload("res://data/watches/vitruvian_gyro.tres"), preload("res://data/watches/castle_chime.tres"),
+	preload("res://data/watches/orrery.tres"), preload("res://data/watches/gauntlet_watch.tres"),
+	preload("res://data/watches/runaway_gear.tres"), preload("res://data/watches/drafting_watch.tres"),
+	preload("res://data/watches/floodgate.tres")]
+const LUNGE_FROM: float = 140.0
 const SLOWED: StringName = &"clone_slowed"
 
 @export var wave_textures: Dictionary[StringName, Texture2D] = {}
@@ -30,10 +36,12 @@ var _drone_angle: float = 0.0
 @onready var _icon: Sprite2D = $Icon
 @onready var _wave: Sprite2D = $Wave
 @onready var _drone: Sprite2D = $Drone
+@onready var _tricks: CloneTricks = $Tricks
 
 
 func wear(watch: WatchData, gun: CloneGun) -> void:
 	_gun = gun
+	_tricks.stats = stats
 	watches = [watch]
 	_wait = stats.watch_first
 
@@ -54,6 +62,7 @@ func is_winding() -> bool:
 func tick(delta: float, player: Player) -> void:
 	_slow_bullets(delta)
 	_fly_drone(delta, player)
+	_tricks.tick(delta, player)
 	if watches.is_empty():
 		return
 	var watch: WatchData = watches[_next % watches.size()]
@@ -67,15 +76,19 @@ func tick(delta: float, player: Player) -> void:
 			_wait = stats.watch_every.x if watches.size() == 1 else stats.watch_every.y
 		return
 	_wait -= delta
-	if _wait <= 0.0 and (_wait < -stats.watch_patience or _is_good_moment(watch)):
+	if _wait <= 0.0 and (_wait < -stats.watch_patience or _is_good_moment(watch, player)):
 		_windup = stats.watch_windup
 		_icon.texture = watch.icon
 		_icon.show()
 		AudioManager.play(&"chime", -10.0)
 
 
-func _is_good_moment(watch: WatchData) -> bool:
+func _is_good_moment(watch: WatchData, player: Player) -> bool:
+	if _kind(watch) in CloneTricks.KINDS:
+		return _tricks.is_good_moment(_kind(watch))
 	match _kind(watch):
+		&"gauntlet_watch":
+			return global_position.distance_to(player.global_position) < LUNGE_FROM
 		&"pocket_bellows", &"castle_chime":
 			return _bullets_within(watch.radius).size() >= 2
 		&"gearheart":
@@ -86,7 +99,12 @@ func _is_good_moment(watch: WatchData) -> bool:
 func _use(watch: WatchData, player: Player) -> void:
 	AudioManager.play(&"watch_ability")
 	_show_wave(watch)
+	if _kind(watch) in CloneTricks.KINDS:
+		_tricks.use(_kind(watch), player)
+		return
 	match _kind(watch):
+		&"gauntlet_watch":
+			lunge.emit(global_position.direction_to(player.global_position))
 		&"pocket_bellows":
 			for b in _bullets_within(watch.radius):
 				b.queue_free()
