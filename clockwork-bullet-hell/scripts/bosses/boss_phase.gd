@@ -126,3 +126,23 @@ extends Resource
 @export var charge_count: int = 1
 @export var charge_warning: float = 0.5
 @export var charge_speed: float = 280.0
+@export_group("Sword and cart")
+## Mechanical Knight: seconds between two sword attacks on foot.
+@export var slash_interval: float = 2.4
+## Warning before a slash or thrust, and before every further swing of a combo.
+@export var sword_warning: float = 0.5
+@export var combo_warning: float = 0.3
+## Swings in a row (the third goes all the way round) and the rest after them.
+@export var combo_swings: int = 1
+@export var sword_recover: float = 0.5
+## Bullets per half circle, per full circle and per thrust.
+@export var slash_bullets: int = 9
+@export var spin_bullets: int = 18
+@export var thrust_bullets: int = 5
+## On foot it thrusts when the player is further away than this.
+@export var thrust_distance: float = 130.0
+## Radians per second. At 70 px the player runs round it with about 1.7.
+@export var shield_turn_speed: float = 0.8
+@export var ride_speed: float = 190.0
+## The wheels turn to the next lane for this long (the warning).
+@export var ride_turn_time: float = 0.5

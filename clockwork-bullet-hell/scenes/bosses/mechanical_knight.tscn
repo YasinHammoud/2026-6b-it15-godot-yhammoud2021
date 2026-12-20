@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/mechanical_knight.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/bosses/mechanical_knight.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/mechanical_knight.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/knight_shield.png" id="4_shield"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/knight_sword.png" id="5_sword"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/knight_sword_glow.png" id="6_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/knight_trail.png" id="7_trail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/knight_cart.png" id="8_cart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="9_shadow"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="10_health"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="11_emitter"]
+[ext_resource type="Script" path="res://scripts/bosses/knight_sword.gd" id="12_sword"]
+[ext_resource type="Script" path="res://scripts/bosses/knight_cart.gd" id="13_cart"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_knight"]
+radius = 19.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cart"]
+size = Vector2(72, 42)
+
+[node name="MechanicalKnight" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+data = ExtResource("2_data")
+
+[node name="Cart" type="Node2D" parent="."]
+z_index = -2
+position = Vector2(-210, 24)
+script = ExtResource("13_cart")
+
+[node name="Shadow" type="Sprite2D" parent="Cart"]
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(0, 8)
+scale = Vector2(6.5, 6)
+texture = ExtResource("9_shadow")
+
+[node name="Sprite" type="Sprite2D" parent="Cart"]
+material = ExtResource("91_rot")
+texture = ExtResource("8_cart")
+hframes = 3
+
+[node name="Block" type="StaticBody2D" parent="Cart"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cart/Block"]
+shape = SubResource("RectangleShape2D_cart")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_knight")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+self_modulate = Color(1, 1, 1, 0.4)
+z_index = -1
+position = Vector2(0, 29)
+scale = Vector2(2.6, 1.6)
+texture = ExtResource("9_shadow")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("3_tex")
+hframes = 4
+vframes = 3
+
+[node name="Shield" type="Sprite2D" parent="."]
+z_index = 1
+rotation = 1.5708
+material = ExtResource("91_rot")
+texture = ExtResource("4_shield")
+offset = Vector2(20, 0)
+
+[node name="Sword" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("12_sword")
+
+[node name="Trail" type="Sprite2D" parent="Sword"]
+visible = false
+texture = ExtResource("7_trail")
+hframes = 3
+
+[node name="Blade" type="Sprite2D" parent="Sword"]
+material = ExtResource("91_rot")
+texture = ExtResource("5_sword")
+centered = false
+offset = Vector2(-2, -9)
+
+[node name="Glow" type="Sprite2D" parent="Sword/Blade"]
+modulate = Color(1, 1, 1, 0)
+material = ExtResource("91_rot")
+texture = ExtResource("6_glow")
+centered = false
+offset = Vector2(-2, -9)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("10_health")
+
+[node name="BulletEmitter" type="Node2D" parent="."]
+script = ExtResource("11_emitter")

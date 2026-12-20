@@ -36,6 +36,10 @@ var heavy_sweeps: float = 0.0
 var back_shots: bool = false
 ## Damage of the last shot in the magazine, which also pierces (Final Demand; 0 = off).
 var last_multiplier: float = 0.0
+## Damage of the first shot after a dash (Pommel Weight; 0 = off); tuned it also pierces.
+var dash_multiplier: float = 0.0
+var dash_pierces: bool = false
+var _primed: bool = false
 var _shots: int = 0
 ## Where the player aims (the encore flies there).
 var _target: Vector2 = Vector2.ZERO
@@ -172,7 +176,10 @@ func try_fire() -> void:
 	var heavy: bool = heavy_every > 0 and (_shots + 1) % heavy_every == 0
 	var splits: bool = split_every > 0 and (_shots + 1) % split_every == 0
 	var bolt: float = maxf(heavy_multiplier if heavy else 0.0, last_multiplier if last else 0.0)
-	_teach(_spawn(direction, charged_shots > 0, bolt), splits, heavy)
+	var shot := _spawn(direction, charged_shots > 0, bolt)
+	if _primed:
+		_strike(shot)
+	_teach(shot, splits, heavy)
 	if back_shots:
 		_teach(_spawn(-direction, false, 0.0, global_position), false, false)
 	if charged_shots > 0:
@@ -187,6 +194,20 @@ func try_fire() -> void:
 	AudioManager.play(&"shoot", -4.0)
 	if is_last_note():
 		AudioManager.play(&"note_tambourine", -6.0)
+
+
+## The player dashed: with a Pommel Weight the gun shines until the next shot.
+func prime() -> void:
+	_primed = dash_multiplier > 0.0
+	$Sprite2D.self_modulate = Color(1.6, 1.5, 1.1) if _primed else Color.WHITE
+
+
+func _strike(shot: Bullet) -> void:
+	var pierces: bool = shot.pierce or dash_pierces
+	shot.charge(maxf(dash_multiplier, 1.0))
+	shot.pierce = pierces
+	_primed = false
+	$Sprite2D.self_modulate = Color.WHITE
 
 
 ## `count` plain shots all round from the gun's grip: no ammo used, and their hits don't

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/pommel_weight_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/pommel_weight.tres" id="3_tuned"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"pommel_weight"
+display_name = "Pommel Weight"
+lore = "The heavy end. Nobody expects the heavy end."
+slot = 2
+icon = ExtResource("2_icon")
+description = "The first shot after a dash deals triple damage."
+dash_multiplier = 3.0
+tuned = ExtResource("3_tuned")

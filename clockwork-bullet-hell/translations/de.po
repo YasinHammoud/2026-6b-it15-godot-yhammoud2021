@@ -775,6 +775,10 @@ msgid "CROSSBOW GALLERY"
 msgstr "ARMBRUSTGALERIE"
 
 #. Room titles
+msgid "TILTYARD"
+msgstr "TURNIERPLATZ"
+
+#. Room titles
 msgid "TANK FOUNDRY"
 msgstr "PANZERGIEßEREI"
 
@@ -949,6 +953,14 @@ msgstr "Die Zugfeder"
 #. Bosses: name, then the codex line
 msgid "The spring that drives the whole floor. It was never allowed to rest."
 msgstr "Treibt das ganze Stockwerk an und hatte noch nie eine Pause."
+
+#. Bosses: name, then the codex line
+msgid "The Mechanical Knight"
+msgstr "Der mechanische Ritter"
+
+#. Bosses: name, then the codex line
+msgid "Still waiting to be told the war is over. Nobody told it."
+msgstr "Wartet noch auf die Nachricht, dass der Krieg vorbei ist. Es hat ihm bloß keiner Bescheid gesagt."
 
 #. Bosses: name, then the codex line
 msgid "The Master Mechanism"
@@ -1231,6 +1243,18 @@ msgid "Using your watch also fires 13 shots all around you."
 msgstr "Setzt du deine Uhr ein, schießt du auch 13 Kugeln in alle Richtungen."
 
 #. Fittings: name, codex line, effect
+msgid "Pommel Weight"
+msgstr "Schwertknauf"
+
+#. Fittings: name, codex line, effect
+msgid "The heavy end. Nobody expects the heavy end."
+msgstr "Das schwere Ende. Mit dem rechnet nie jemand."
+
+#. Fittings: name, codex line, effect
+msgid "The first shot after a dash deals triple damage."
+msgstr "Der erste Schuss nach dem Ausweichen macht dreifachen Schaden."
+
+#. Fittings: name, codex line, effect
 msgid "Tiller Latch"
 msgstr "Armbrustschloss"
 
@@ -1369,6 +1393,18 @@ msgstr "Einem der drei fehlt er. Welchem, verrät keins."
 #. Boss parts: name, codex line, description
 msgid "Fits a gap that no longer exists."
 msgstr "Passt genau in eine Lücke, die es nicht mehr gibt."
+
+#. Boss parts: name, codex line, description
+msgid "Knight's Gauntlet"
+msgstr "Ritterhandschuh"
+
+#. Boss parts: name, codex line, description
+msgid "Still holding on to something."
+msgstr "Hält noch immer etwas fest."
+
+#. Boss parts: name, codex line, description
+msgid "The fingers close by themselves when you look away."
+msgstr "Sobald du wegschaust, schließen sich die Finger von selbst."
 
 #. Boss parts: name, codex line, description
 msgid "Turret Ring"
@@ -1805,6 +1841,10 @@ msgstr "Beim Aufprall zerspringen sie noch einmal in 3."
 #. Fittings: what tuning adds (stopped clock)
 msgid "A shot that misses turns round once."
 msgstr "Geht ein Schuss daneben, dreht er einmal um."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "That shot also pierces."
+msgstr "Dieser Schuss durchschlägt außerdem Gegner."
 
 #. Fittings: what tuning adds (stopped clock)
 msgid "The bolt sweeps enemy bullets out of its way."

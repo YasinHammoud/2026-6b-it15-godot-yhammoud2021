@@ -1,6 +1,6 @@
 # The Mechanical Knight (floor 2 boss): design
 
-Dec 20, 2026. Concept picked by Yasin (Dec 18 and 20). Not approved yet.
+Dec 20, 2026. Concept picked by Yasin (Dec 18 and 20). Approved and built the same day.
 
 ## Why
 Da Vinci really built a robot knight, so it belongs on floor 2. It is the only boss that fights up close and the only one that guards itself, so the fight is about where you stand.

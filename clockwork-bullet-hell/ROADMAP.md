@@ -89,7 +89,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Stage 1 boss: The Toolmaker (Dec 20, tested by script): a workbench with two arms; hammer rings, gears that stick in the wall and fly back, builds helpers you can break before they are done
 - [ ] Yasin plays the Toolmaker (difficulty, helpers, art, song); its sounds and the Mirror Sentry's beam are picked (Dec 20)
-- [ ] Watches for the Master Calipers (Toolmaker) and the Loose Tooth (Loose Gears), once there are good ideas
+- [ ] Watches for the Master Calipers (Toolmaker), the Loose Tooth (Loose Gears) and the Knight's Gauntlet, once there are good ideas
 - [x] Stage 1 boss: The Loose Gears (Dec 20, tested by script): three giant gears bounce round the room on one health bar and fire when two touch
 - [ ] Yasin plays the Loose Gears and the harder Tank on floor 2
 - [x] Then move The Da Vinci Tank to stage 2 and make it harder (Yasin: Da Vinci bosses only on floor 2)
@@ -213,7 +213,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Give every watch its own winding sound
 - [x] Recommended Dec 18 (change in the GDD if you disagree): stage 1 = The Master's Workshop, stage 3 = The Castle Clock (al-Jazari), master only in the flashback, ending = wind his unfinished watch
 - [x] Decided Dec 18: the Mechanical Knight is stage 2's third boss
-- [ ] Stage 2 boss: The Mechanical Knight (turning shield, sword sweeps as bullet patterns and the sword itself hurts too, like the final boss's clock hands (Yasin, Dec 20), phase 2 on the self-propelled cart) + Knight's Gauntlet part
+- [ ] Yasin plays the Mechanical Knight and picks its sounds by ear
+- [x] Stage 2 boss, Dec 20, tested by script: The Mechanical Knight (turning shield, sword sweeps as bullet patterns and the sword itself hurts too, like the final boss's clock hands (Yasin, Dec 20), phase 2 on the self-propelled cart) + Knight's Gauntlet part
 - [x] Story bible v1 saved in the GDD (Dec 18): stolen 13th hour, the machines' order, master lost inside the hour, 13 loose pages, final boss phases; recommendations last
 - [x] Decided Dec 18: stolen hour stays as story only (no mechanics)
 - [x] Decided Dec 18: the death loop has no extra cost

@@ -161,6 +161,7 @@ func _start_dash(input: Vector2) -> void:
 	_ghost_wait = 0.0
 	Fx.spawn(self, Fx.DASH_DUST, global_position + Vector2(0, 11))
 	AudioManager.play(&"dash", -3.0)
+	gun.prime()
 
 
 ## Grasshopper Lever: a long dash where you walk, untouchable; standing still you stay put.

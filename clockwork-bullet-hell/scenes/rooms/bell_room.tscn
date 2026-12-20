@@ -26,6 +26,7 @@
 [ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="f_cannon_differential"]
 [ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="f_feather_vane"]
 [ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="f_tiller_latch"]
+[ext_resource type="Resource" path="res://data/fittings/pommel_weight.tres" id="f_pommel_weight"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(544, 288)
@@ -83,7 +84,7 @@ position = Vector2(352, 232)
 [node name="BellReward" type="Node2D" parent="Props"]
 position = Vector2(352, 304)
 script = ExtResource("11_offer")
-pool = Array[ExtResource("f_script")]([ExtResource("f_grasshopper_lever"), ExtResource("f_strike_hammer"), ExtResource("f_thirteenth_bell"), ExtResource("f_fusee"), ExtResource("f_windlass_ratchet"), ExtResource("f_grace_note"), ExtResource("f_crown_wheel"), ExtResource("f_cannon_differential"), ExtResource("f_feather_vane"), ExtResource("f_tiller_latch")])
+pool = Array[ExtResource("f_script")]([ExtResource("f_grasshopper_lever"), ExtResource("f_strike_hammer"), ExtResource("f_thirteenth_bell"), ExtResource("f_fusee"), ExtResource("f_windlass_ratchet"), ExtResource("f_grace_note"), ExtResource("f_crown_wheel"), ExtResource("f_cannon_differential"), ExtResource("f_feather_vane"), ExtResource("f_tiller_latch"), ExtResource("f_pommel_weight")])
 hidden_until_open = true
 skip_worn = true
 

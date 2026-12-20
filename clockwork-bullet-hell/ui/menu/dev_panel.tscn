@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/loose_gears.tscn" id="b_loose_gears"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/ornithopter.tscn" id="b_ornithopter"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/giant_crossbow.tscn" id="b_giant_crossbow"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/mechanical_knight.tscn" id="b_mechanical_knight"]
+[ext_resource type="Resource" path="res://data/fittings/pommel_weight.tres" id="f_pommel"]
 [ext_resource type="Resource" path="res://data/watches/vitruvian_gyro.tres" id="w_vitruvian_gyro"]
 [ext_resource type="Resource" path="res://data/watches/castle_chime.tres" id="w_castle_chime"]
 [ext_resource type="Resource" path="res://data/watches/masters_watch.tres" id="w_masters_watch"]
@@ -67,7 +69,7 @@ offset_bottom = 360.0
 script = ExtResource("1_panel")
 watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro"), ExtResource("w_castle_chime"), ExtResource("w_masters_watch")])
 guns = Array[Resource]([null, ExtResource("g_brass"), ExtResource("g_crossbow"), ExtResource("g_encore")])
-fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell"), ExtResource("f_grace"), ExtResource("f_grace_period"), ExtResource("f_compound_interest"), ExtResource("f_penalty_clause"), ExtResource("f_advance"), ExtResource("f_double_entry"), ExtResource("f_final_demand")])
+fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell"), ExtResource("f_grace"), ExtResource("f_grace_period"), ExtResource("f_compound_interest"), ExtResource("f_penalty_clause"), ExtResource("f_advance"), ExtResource("f_double_entry"), ExtResource("f_final_demand"), ExtResource("f_pommel")])
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0
@@ -281,6 +283,12 @@ scene = ExtResource("b_ornithopter")
 label_text = "The Ornithopter"
 boss = true
 
+[node name="TheMechanicalKnight" parent="BossList/Bosses" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("b_mechanical_knight")
+label_text = "The Mechanical Knight"
+boss = true
+
 [node name="TheGiantCrossbow" parent="BossList/Bosses" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("b_giant_crossbow")
@@ -340,7 +348,7 @@ offset_top = 224.0
 offset_right = 520.0
 offset_bottom = 248.0
 selected = 0
-item_count = 19
+item_count = 20
 popup/item_0/text = "No fittings"
 popup/item_0/id = 0
 popup/item_1/text = "Grasshopper Lever"
@@ -375,10 +383,12 @@ popup/item_15/text = "Double Entry (Silver+)"
 popup/item_15/id = 15
 popup/item_16/text = "Final Demand (Silver+)"
 popup/item_16/id = 16
-popup/item_17/text = "All (as many as the watch holds)"
+popup/item_17/text = "Pommel Weight (Silver+)"
 popup/item_17/id = 17
-popup/item_18/text = "All, tuned"
+popup/item_18/text = "All (as many as the watch holds)"
 popup/item_18/id = 18
+popup/item_19/text = "All, tuned"
+popup/item_19/id = 19
 
 [node name="GodMode" type="CheckBox" parent="."]
 layout_mode = 0

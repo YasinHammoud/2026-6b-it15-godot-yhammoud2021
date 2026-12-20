@@ -145,6 +145,8 @@ func _update_gun() -> void:
 	gun.heavy_sweeps = best(&"heavy_sweeps")
 	gun.back_shots = best(&"back_shots") > 0.0
 	gun.last_multiplier = best(&"last_multiplier")
+	gun.dash_multiplier = best(&"dash_multiplier")
+	gun.dash_pierces = best(&"dash_pierces") > 0.0
 	for f: FittingData in all():
 		if f.split_every > 0:
 			gun.split_every = f.split_every

@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/boss_data.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/bosses/boss_phase.gd" id="2_phase"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="3_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="4_bullet"]
+[ext_resource type="Resource" path="res://data/parts/knights_gauntlet.tres" id="5_part"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/mechanical_knight.png" id="6_portrait"]
+
+[sub_resource type="Resource" id="Attack_1"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 112.0
+
+[sub_resource type="Resource" id="Phase_1"]
+script = ExtResource("2_phase")
+start_fraction = 1.0
+move_speed = 38.0
+spin_speed = 0.0
+attack = SubResource("Attack_1")
+
+
+[sub_resource type="Resource" id="Attack_2"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 120.0
+
+[sub_resource type="Resource" id="Phase_2"]
+script = ExtResource("2_phase")
+start_fraction = 0.6
+move_speed = 38.0
+spin_speed = 0.0
+attack = SubResource("Attack_2")
+sword_warning = 0.45
+slash_bullets = 11
+shield_turn_speed = 0.9
+ride_speed = 200.0
+
+[sub_resource type="Resource" id="Attack_3"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 128.0
+
+[sub_resource type="Resource" id="Phase_3"]
+script = ExtResource("2_phase")
+start_fraction = 0.25
+move_speed = 38.0
+spin_speed = 0.0
+attack = SubResource("Attack_3")
+sword_warning = 0.45
+combo_swings = 3
+sword_recover = 0.8
+slash_bullets = 11
+thrust_bullets = 7
+shield_turn_speed = 1.0
+ride_speed = 235.0
+ride_turn_time = 0.45
+
+[resource]
+script = ExtResource("1_boss")
+display_name = "The Mechanical Knight"
+lore = "Still waiting to be told the war is over. Nobody told it."
+portrait = ExtResource("6_portrait")
+portrait_frames = Vector2i(4, 3)
+music = &"boss_mechanical_knight"
+max_hp = 230
+score = 2000
+part = ExtResource("5_part")
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

@@ -39,6 +39,9 @@
 [ext_resource type="Resource" path="res://data/parts/master_calipers.tres" id="parts_master_calipers"]
 [ext_resource type="Resource" path="res://data/bosses/ornithopter.tres" id="bosses_ornithopter"]
 [ext_resource type="Resource" path="res://data/bosses/giant_crossbow.tres" id="bosses_giant_crossbow"]
+[ext_resource type="Resource" path="res://data/bosses/mechanical_knight.tres" id="bosses_mechanical_knight"]
+[ext_resource type="Resource" path="res://data/parts/knights_gauntlet.tres" id="parts_knights_gauntlet"]
+[ext_resource type="Resource" path="res://data/fittings/pommel_weight.tres" id="fittings_pommel_weight"]
 [ext_resource type="Resource" path="res://data/bosses/elephant_clock.tres" id="bosses_elephant_clock"]
 [ext_resource type="Resource" path="res://data/bosses/musical_boat.tres" id="bosses_musical_boat"]
 [ext_resource type="Resource" path="res://data/bosses/master_mechanism.tres" id="bosses_master_mechanism"]
@@ -308,6 +311,10 @@ subject = ExtResource("bosses_ornithopter")
 layout_mode = 2
 subject = ExtResource("bosses_giant_crossbow")
 
+[node name="MechanicalKnight" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_mechanical_knight")
+
 [node name="ElephantClock" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("bosses_elephant_clock")
@@ -364,6 +371,10 @@ subject = ExtResource("fittings_feather_vane")
 [node name="TillerLatch" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("fittings_tiller_latch")
+
+[node name="PommelWeight" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_pommel_weight")
 
 [node name="ThirteenthBell" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
@@ -433,6 +444,10 @@ subject = ExtResource("parts_ornithopter_wing")
 [node name="Bowstring" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("parts_bowstring")
+
+[node name="KnightsGauntlet" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("parts_knights_gauntlet")
 
 [node name="FalconBall" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2

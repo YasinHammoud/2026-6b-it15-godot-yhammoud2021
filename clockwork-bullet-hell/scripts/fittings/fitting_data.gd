@@ -92,6 +92,10 @@ enum Slot {
 @export var back_shots: int = 0
 ## Lender: the last shot in the magazine pierces and deals this many times the damage (0 = off).
 @export var last_multiplier: float = 0.0
+## The first shot after a dash deals this many times the damage (0 = off).
+@export var dash_multiplier: float = 0.0
+## Tuned: 1 = that shot also pierces.
+@export var dash_pierces: int = 0
 
 
 ## What it does, in the player's language. A tuned one has a second line.

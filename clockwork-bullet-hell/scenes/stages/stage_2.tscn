@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/siege_ornithopter_room.tscn" id="6_ornithopter"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/siege_crossbow_room.tscn" id="6b_crossbow"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/davinci_room.tscn" id="6c_davinci"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/siege_knight_room.tscn" id="6d_knight"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="8_hud"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_01.tscn" id="80_fp1"]
@@ -86,6 +87,9 @@ position = Vector2(1200, 0)
 
 [node name="DaVinciRoom" parent="Rooms/BossRooms" instance=ExtResource("6c_davinci")]
 position = Vector2(2400, 0)
+
+[node name="KnightRoom" parent="Rooms/BossRooms" instance=ExtResource("6d_knight")]
+position = Vector2(3600, 0)
 
 [node name="Shops" type="Node2D" parent="Rooms"]
 position = Vector2(0, -2400)
