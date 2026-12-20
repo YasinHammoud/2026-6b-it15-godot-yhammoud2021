@@ -1,0 +1,79 @@
+# name | loudness of the loudest 50 ms | seconds | room 0-1 | layers
+# layer: source t=start g=dB s=speed lp/hp=filter a=skip d=length in/out=fades;  source*0,0.1 = at several times
+# sources: pack/file (CC0), m:bank:program:key:velocity:seconds (MuseScore_General), nz:from:to:seconds (air)
+
+# --- played all the time: short, with variants _2 and _3
+shoot | -25.5 | 0.15 | 0.1 | sfx/shot_02 d=0.13 lp=6500 ; wood/hammer_03 g=-9 d=0.04 ; m:128:48:36:90:0.2 g=-5 d=0.09 s=1.6
+shoot_2 | -25.5 | 0.15 | 0.1 | sfx/shot_02 d=0.13 s=1.07 lp=6500 ; wood/hammer_02 g=-9 d=0.04 ; m:128:48:36:90:0.2 g=-5 d=0.09 s=1.7
+shoot_3 | -25.5 | 0.15 | 0.1 | sfx/shot_02 d=0.13 s=0.94 lp=6500 ; wood/hammer_04 g=-9 d=0.04 ; m:128:48:36:90:0.2 g=-5 d=0.09 s=1.5
+hit_enemy | -25 | 0.12 | 0 | wood/metal_hit_01 s=1.35 d=0.11 ; wood/hammer_02 g=-8 d=0.05
+hit_enemy_2 | -25 | 0.12 | 0 | wood/metal_hit_04 s=1.2 d=0.11 lp=7000 ; wood/wood_hit_04 g=-5 d=0.06
+hit_enemy_3 | -25 | 0.12 | 0 | wood/metal_sheet_02 s=1.5 d=0.11 lp=7000 ; wood/hammer_04 g=-8 d=0.05
+enemy_death | -20 | 0.6 | 0.15 | wood/metal_sheet_05 d=0.3 ; wood/metal_falling_02 g=-8 t=0.05 d=0.5 lp=7000 ; sfx/spring_04 g=-8 t=0.03 d=0.4 ; m:128:48:36:100:0.3 g=-6 d=0.2
+enemy_death_2 | -20 | 0.6 | 0.15 | wood/metal_sheet_01 d=0.3 s=0.9 ; wood/metal_falling_01 g=-8 a=0.5 t=0.05 d=0.5 lp=7000 ; sfx/spring_06 g=-8 t=0.03 s=1.3 d=0.4 ; m:128:48:36:100:0.3 g=-6 d=0.2
+enemy_death_3 | -20 | 0.6 | 0.15 | sfx/metal_03 d=0.3 ; wood/keys_03 g=-8 t=0.06 d=0.4 ; sfx/spring_03 g=-9 t=0.04 d=0.4 ; m:128:48:36:100:0.3 g=-6 d=0.2
+
+# --- the player
+player_hurt | -18 | 0.38 | 0.1 | rpg/footstep08 s=0.8 d=0.25 ; wood/metal_hit_01 g=-5 d=0.2 ; ui/glass_002 g=-7 t=0.02 d=0.13 ; m:0:47:38:110:0.3 g=-4 d=0.3
+reload | -27 | 0.42 | 0 | rpg/metalLatch d=0.2 ; sfx/switch_01 t=0.17 g=-3 d=0.2 ; wood/hammer_03 t=0.3 g=-7 d=0.06
+dash | -26 | 0.26 | 0 | nz:500:2600:0.22 ; rpg/cloth1 g=-4 s=1.6 d=0.22
+watch_ability | -20.5 | 0.85 | 0.4 | sfx/spring_06 g=-7 s=1.5 d=0.35 ; m:0:8:86:100:0.4 g=-2 d=0.6 ; m:0:8:93:96:0.4 g=-3 t=0.06 d=0.6 ; m:0:8:98:96:0.4 g=-4 t=0.12 d=0.6 ; ui/tick_004*0,0.05,0.1,0.15 g=-12
+pickup | -24 | 0.42 | 0.15 | m:0:9:86:88:0.3 d=0.3 ; m:0:9:93:92:0.3 t=0.07 d=0.34 ; rpg/handleCoins g=-12 d=0.14
+shield_block | -21 | 0.45 | 0.15 | weap/sword-knife-clash-13 d=0.42 lp=8000 ; wood/metal_sheet_05 g=-3 d=0.2
+unlock | -18 | 1.5 | 0.4 | wood/lock_open_01 d=0.6 g=-3 ; m:0:10:86:100:0.6 t=0.42 ; m:0:10:89:96:0.6 t=0.52 ; m:0:10:93:100:0.8 t=0.62 ; m:0:46:62:90:0.8 t=0.62 g=-4
+menu_click | -22 | 0.06 | 0 | wood/wood_hit_01 s=1.6 d=0.05 ; ui/tick_002 g=-6
+door_open | -21 | 0.6 | 0.15 | wood/metal_open_01 d=0.4 lp=6000 ; rpg/doorOpen_1 g=-3 a=0.12 d=0.45 ; rpg/metalLatch g=-5 d=0.1
+
+# --- jingles, all from the master's motif (D F A)
+room_clear | -16 | 1.3 | 0.45 | m:0:14:74:90:0.8 g=-3 ; m:0:9:86:88:0.4 ; m:0:9:89:90:0.4 t=0.12 ; m:0:9:93:96:0.6 t=0.24 ; m:0:46:62:92:0.8 t=0.24 g=-3 ; m:0:46:69:90:0.8 t=0.27 g=-4
+win | -17 | 3 | 0.5 | m:0:46:62:96:1 ; m:0:46:66:96:1 t=0.14 ; m:0:46:69:98:1 t=0.28 ; m:0:46:74:100:1.5 t=0.42 ; m:0:60:62:96:1.6 t=0.42 g=-2 d=2 ; m:0:60:69:92:1.6 t=0.42 g=-4 d=2 ; m:0:48:78:90:1.6 t=0.42 g=-4 d=2 ; m:0:14:74:96:1.5 t=0.42 g=-4 ; m:128:0:49:90:1 t=0.42 g=-11 d=2
+game_over | -18 | 2.6 | 0.5 | m:0:42:57:96:0.5 d=0.7 ; m:0:42:53:94:0.5 t=0.4 d=0.7 ; m:0:42:50:98:1.3 t=0.8 d=1.6 ; m:0:43:38:100:1.3 t=0.8 d=1.6 g=-3 ; m:8:14:50:90:1.5 t=0.8 g=-6 ; ui/tick_004*0,0.4,0.8,1.3 g=-13
+
+# --- bells and clocks
+chime | -13 | 1.7 | 0.35 | m:0:14:74:112:1.2 ; m:0:9:86:90:0.8 g=-8 ; sfx/gong_02 g=-9 hp=200 ; wood/hammer_02 g=-12 d=0.04
+clock_strike | -16.5 | 3.2 | 0.5 | m:8:14:57:110:2.5 ; m:0:14:62:96:2 g=-6 ; wood/metal_hit_01 g=-14 d=0.1
+wave_bell | -16 | 2.6 | 0.35 | m:0:14:69:118:2 ; m:0:14:57:100:2 g=-4 ; sfx/metal_08 g=-9 d=0.6 ; wood/hammer_02 g=-11 d=0.05
+end_bell | -10.5 | 5.5 | 0.7 | m:8:14:38:120:5 s=1 ; m:8:14:50:108:5 g=-5 ; m:0:14:50:100:4 g=-6 ; sfx/gong_02 g=-8 s=0.5 ; m:128:48:36:120:1 g=-3 s=0.8
+great_tick | -13 | 1.7 | 0.6 | wood/wood_hit_08 s=0.6 d=0.4 ; sfx/metal_08 g=-7 s=0.7 d=0.9 ; m:0:47:38:100:0.6 g=-3 d=0.6 ; wood/hammer_02 g=-12 s=0.7 d=0.07
+watch_tick | -25 | 0.3 | 0.1 | ui/tick_004 d=0.05 ; wood/hammer_03 g=-7 s=1.6 d=0.03 ; ui/tick_002 g=-8 t=0.13
+watch_wind | -22 | 0.6 | 0.05 | wood/hammer_03*0,0.075,0.15,0.225,0.3,0.375 s=1.5 d=0.04 ; ui/tick_004*0,0.075,0.15,0.225,0.3,0.375 g=-3 ; rpg/metalLatch g=-6 t=0.43 d=0.12
+copy_tick | -21.5 | 0.35 | 0.1 | wood/hammer_02 s=1.2 d=0.05 ; ui/tick_004 g=-3 ; wood/hammer_04 g=-5 t=0.15 s=1.1 d=0.05
+gear_click | -16.5 | 0.7 | 0.3 | wood/hammer_04 s=0.8 d=0.12 ; wood/metal_hit_01 g=-3 s=0.8 d=0.2 ; sfx/metal_03 g=-6 d=0.3
+
+# --- bosses
+boss_phase | -15.5 | 1.6 | 0.45 | sfx/gong_01 s=0.7 g=-2 ; m:0:47:38:124:1 ; m:0:57:38:112:0.8 g=-3 d=1.1 ; m:0:57:45:108:0.8 g=-5 d=1.1 ; m:128:0:49:96:1 g=-11 d=1.4
+boss_bars | -14 | 0.6 | 0.15 | nz:240:1100:0.5 ; weap/sword-thermos-scrape-04 g=-9 s=0.6 a=0.2 d=0.42 lp=3500 in=0.08 ; wood/metal_slam_01 g=-5 t=0.4 d=0.2
+boss_slam | -10 | 1.8 | 0.5 | m:128:48:36:124:1 ; m:0:47:38:124:1.2 g=-1 ; sfx/slam_02 g=-4 d=0.4 ; m:0:57:38:118:0.9 g=-4 d=1.2 ; m:0:57:50:112:0.9 g=-7 d=1.2 ; m:128:0:49:104:1 g=-10 d=1.6
+ram | -17 | 0.85 | 0.25 | m:0:116:38:120:0.6 ; sfx/metal_09 g=-2 d=0.6 ; sfx/slam_03 g=-4 d=0.35 ; wood/metal_falling_01 g=-13 a=0.6 t=0.08 d=0.6 lp=5000
+bow_creak | -21 | 0.78 | 0.1 | rpg/creak2 s=0.95 d=0.75 in=0.05 out=0.1 ; weap/sheath-squeeze-04 g=-7 a=0.3 d=0.75 in=0.1 lp=5000 ; rpg/creak3 g=-5 s=0.7 t=0.35 d=0.4
+wall_break | -12.5 | 1.5 | 0.35 | sfx/slam_02 ; wood/wood_falling_05 s=0.55 g=-2 lp=3200 d=1.2 ; wood/wood_falling_01 s=0.6 g=-5 t=0.12 lp=3000 d=1 ; sfx/explosion g=-5 s=0.7 ; m:128:48:36:120:1 g=-3
+
+# --- the Musical Boat's players; flute and harp also as single notes every 5 half steps from D
+note_drum | -10.5 | 0.6 | 0.2 | m:128:0:64:120:0.5 ; m:128:48:36:100:0.5 g=-3 s=1.25 d=0.45 ; rpg/footstep08 g=-9 d=0.12
+note_tek | -17 | 0.2 | 0.15 | m:128:0:60:112:0.2 d=0.18 ; m:128:0:62:104:0.2 g=-5 d=0.12
+note_tambourine | -16 | 0.45 | 0.15 | m:128:0:54:118:0.4 d=0.4 ; m:128:0:54:90:0.3 g=-7 t=0.09 d=0.3
+note_flute | -15 | 0.5 | 0.3 | m:0:73:74:104:0.28 d=0.42
+note_harp | -14 | 1.5 | 0.35 | m:0:46:62:108:1 ; m:0:46:69:106:1 t=0.03 ; m:0:46:74:106:1 t=0.06 ; m:0:46:78:108:1 t=0.09 ; m:0:46:81:110:1 t=0.12
+note_flute_0 | -15 | 0.4 | 0.3 | m:0:73:74:108:0.2 d=0.33
+note_flute_5 | -15 | 0.4 | 0.3 | m:0:73:79:108:0.2 d=0.33
+note_flute_10 | -15 | 0.4 | 0.3 | m:0:73:84:108:0.2 d=0.33
+note_flute_15 | -15 | 0.4 | 0.3 | m:0:73:89:108:0.2 d=0.33
+note_harp_0 | -15 | 1.1 | 0.3 | m:0:46:62:112:0.9 ; m:0:46:74:90:0.9 g=-9
+note_harp_5 | -15 | 1.1 | 0.3 | m:0:46:67:112:0.9 ; m:0:46:79:90:0.9 g=-9
+note_harp_10 | -15 | 1.1 | 0.3 | m:0:46:72:112:0.9 ; m:0:46:84:90:0.9 g=-9
+note_harp_15 | -15 | 1.1 | 0.3 | m:0:46:77:112:0.9 ; m:0:46:89:90:0.9 g=-9
+
+# --- the Master Mechanism and the duel
+mechanism_voice | -14 | 1.15 | 0.4 | m:0:52:38:110:0.9 d=1.05 ; m:0:52:45:104:0.9 g=-3 d=1.05 ; m:0:20:38:96:0.9 g=-5 d=1 lp=1800 ; rpg/creak1 g=-9 s=0.6 d=0.9 lp=2500 ; wood/hammer_04*0,0.24,0.5,0.74 g=-11 d=0.05
+mechanism_pins | -16 | 0.8 | 0.3 | m:0:10:86:108:0.3 ; m:0:10:89:104:0.3 t=0.07 ; m:0:10:93:104:0.3 t=0.14 ; m:0:10:94:106:0.3 t=0.21 ; m:0:10:93:106:0.4 t=0.28 ; ui/tick_004*0,0.07,0.14,0.21,0.28 g=-9
+mechanism_hand | -17.5 | 0.3 | 0.15 | wood/hammer_02 s=0.85 d=0.1 ; wood/metal_hit_01 g=-5 d=0.15 ; sfx/metal_03 g=-7 d=0.2
+mechanism_crash | -9 | 0.95 | 0.3 | sfx/slam_02 ; wood/metal_slam_01 g=-2 ; sfx/metal_12 g=-4 a=0.4 d=0.6 ; wood/metal_falling_01 g=-12 a=0.7 t=0.08 d=0.7
+mechanism_record | -17 | 0.4 | 0.15 | sfx/switch_02 s=0.9 d=0.2 ; wood/hammer_03*0,0.06,0.12 g=-5 d=0.04 ; m:0:10:81:100:0.3 g=-4 t=0.12 d=0.28
+mechanism_stop | -12 | 1.9 | 0.35 | sfx/machine_01 g=-6 s=0.5 d=1.4 in=0.02 lp=2500 ; wood/hammer_04*0,0.07,0.16,0.28,0.41,0.57,0.75,0.95,1.18 g=-3 d=0.09 ; sfx/metal_08 g=0 t=1.42 s=0.8 d=0.45 ; wood/metal_slam_01 g=-2 t=1.42
+pins_fall | -18 | 2.2 | 0.25 | weap/belt-buckle-01*0,0.13,0.3,0.42,0.58,0.8,1.05,1.4 g=-4 ; wood/keys_02 g=-3 t=0.05 ; wood/metal_falling_02 t=0.25 lp=8000 ; rpg/handleCoins g=-4 t=0.6 ; wood/keys_03 g=-8 t=1.1 ; weap/belt-buckle-04*1.55,1.75 g=-12
+gun_drop | -19 | 0.95 | 0.25 | wood/wood_hit_08 d=0.25 ; wood/metal_hit_01 g=-2 s=0.85 ; wood/metal_hit_03 g=-7 t=0.24 ; wood/hammer_04 g=-13 t=0.42 d=0.1
+copy_stops | -15 | 1.7 | 0.3 | wood/hammer_04*0,0.12,0.27,0.46,0.7,1.02 g=-3 d=0.1 ; sfx/spring_01 g=-7 t=0.1 s=0.7 d=1 ; sfx/metal_03 t=1.02 ; m:0:47:38:100:0.5 g=-3 t=1.02 d=0.5
+copy_unfold | -20 | 0.65 | 0.15 | wood/tools_12 d=0.35 ; wood/hammer_03*0.05,0.12,0.19,0.26,0.33 g=-4 d=0.04 ; wood/metal_close_01 g=-3 t=0.36 d=0.28
+copy_wake | -18 | 1.3 | 0.4 | sfx/spring_02 g=-5 s=1.1 d=0.8 ; m:0:10:74:96:0.5 t=0.15 ; m:0:10:77:98:0.5 t=0.3 ; m:0:10:81:104:0.7 t=0.45 ; m:0:46:50:96:0.8 t=0.45 g=-3 ; ui/tick_004*0,0.08,0.16,0.24,0.32,0.4 g=-10
+copy_fall | -20 | 1.3 | 0.2 | wood/metal_falling_01 a=0.35 d=1.1 lp=7000 ; wood/metal_sheet_01 g=-3 d=0.3 ; sfx/spring_03 g=-8 t=0.1 ; wood/keys_03 g=-9 t=0.5
+stool_pull | -20 | 1.25 | 0.15 | weap/sword-table-leg-scrape-02 s=0.75 a=0.2 d=0.85 in=0.06 lp=2200 ; rpg/creak3 g=-7 s=0.8 t=0.15 ; wood/wood_hit_09 g=-1 t=0.9

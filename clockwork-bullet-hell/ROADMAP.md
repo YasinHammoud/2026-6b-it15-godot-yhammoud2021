@@ -114,7 +114,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Fitting pickups show their effect under them while you stand on them
 - [x] Playtest the E pickups: reach (pickups 12 px radius), prompt spots
 - [x] Cogs get no timer: they only vanish when you leave the room; other pickups keep their 12 s timer (Yasin, Dec 17)
-- [ ] Replace the placeholder `room_clear.wav` chime (made in code as a stand-in)
+- [x] Replace the placeholder `room_clear.wav` chime (Dec 20)
 - [ ] Interact prompt art (a key icon instead of "[E]" text) in the UI art pass
 - [x] The HUD controls hint is getting long (moved to the pause screen, Dec 17)
 
@@ -173,7 +173,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Stage 2 enemies: Aerial Screw, Organ Gun, Pavise Automaton (simple), Scythed Chariot (Dec 17, placeholder art, not playtested)
 - [x] Stage 2 enemy mix and spawn rules: the 4 are `natives` in `stage_2_enemies.tres` (guests at 25%) and in all 9 siege rooms' spawn rules
 - [x] Playtest and tune the 4 stage 2 enemies (bullet counts per room, Organ Gun speed, Pavise shield turn speed)
-- [ ] Sound `sfx/shield_block` for the Pavise shield (silent until the file exists)
+- [x] Sound `sfx/shield_block` for the Pavise shield (Dec 20)
 - [ ] Yasin's art for the 4 stage 2 enemies (Aerial Screw, Organ Gun + barrels, Pavise Automaton + shield, Scythed Chariot + arrow)
 - [x] Crossbow gun, unlocked by the Bowstring (Giant Crossbow's part), picked at the workshop gun rack (Dec 17)
 - [x] Boss-only fittings Feather Vane (Ornithopter) and Tiller Latch (Crossbow) in their boss rewards (Dec 17)
@@ -299,7 +299,8 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Menu and UI art, title screen
 
 ## May 2027: audio, balance, menus
-- [ ] Final sound effects
+- [x] Sound effects remixed from real recordings and instruments; the Musical Boat's players play notes that fit its music (Dec 20, tested by script)
+- [ ] Yasin listens to the sound effects: too loud, annoying or not fitting (the shot and the hits play most)
 - [x] Music: menu, three floors, six bosses, each floor and boss with a second layer for fights or the last phase (Dec 20, tested by script)
 - [ ] Yasin listens to the ten songs: which ones fit, what is too loud or gets annoying
 - [ ] Maybe: the final boss, duel and ending again with the same real instruments (they are still synthesised)

@@ -1,7 +1,8 @@
 extends Node
 ## Autoload "AudioManager": plays sound effects and loops music tracks by name.
 ## Sounds are files in assets/audio/sfx/<name>.wav (or .ogg / .mp3), so a new
-## file with the same name replaces a placeholder. Missing files are skipped.
+## file with the same name replaces a placeholder. Missing files are skipped. Files called
+## <name>_2, <name>_3 are other takes of it: never the same one twice in a row.
 ## Music is assets/audio/music/<track>: `theme` in the menu, every Stage and boss has its own.
 ## A track with a second file `<track>_hot` has two layers that run in step: `heat(true)`
 ## fades the hot one in (a fight on a floor, a boss's last phase).
@@ -14,12 +15,19 @@ const SILENT_DB: float = -50.0
 const EXTENSIONS: Array[String] = ["ogg", "wav", "mp3"]
 ## The same sound never starts twice within this many seconds (rapid fire).
 const MIN_GAP: float = 0.035
-const VOICES: int = 12
+const VOICES: int = 24
+## Bells and tunes: they stay in tune, without `pitch_jitter`.
+const TONAL: Array[StringName] = [&"chime", &"clock_strike", &"end_bell", &"wave_bell", &"room_clear", &"win",
+	&"game_over", &"unlock", &"pickup", &"mechanism_pins", &"copy_wake", &"note_flute", &"note_harp"]
+## `play_note` has a file every this many half steps.
+const NOTE_STEP: int = 5
 
 ## Small random pitch change so repeated sounds don't feel robotic.
 @export var pitch_jitter: float = 0.06
 
+## Sound name -> its takes (Array[AudioStream], empty = no file).
 var _streams: Dictionary = {}
+var _last_take: Dictionary = {}
 var _last_played: Dictionary = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
@@ -64,16 +72,40 @@ func play(sound: StringName, volume_db: float = 0.0) -> void:
 	var now: float = Time.get_ticks_msec() / 1000.0
 	if now - float(_last_played.get(sound, -1.0)) < MIN_GAP:
 		return
-	var stream: AudioStream = _stream(sound)
-	if stream == null:
+	var takes: Array[AudioStream] = _takes(sound)
+	if takes.is_empty():
 		return
 	_last_played[sound] = now
+	var take: int = randi() % takes.size()
+	if takes.size() > 1 and take == int(_last_take.get(sound, -1)):
+		take = (take + 1) % takes.size()
+	_last_take[sound] = take
+	_start(takes[take], volume_db, 1.0 if sound in TONAL else 1.0 + randf_range(-pitch_jitter, pitch_jitter))
+
+
+## One note of an instrument, `half_steps` above its lowest file (<instrument>_0, _5, _10...).
+func play_note(instrument: StringName, half_steps: int, volume_db: float = 0.0) -> void:
+	var file: int = maxi(roundi(float(half_steps) / NOTE_STEP) * NOTE_STEP, 0)
+	var takes: Array[AudioStream] = _takes(StringName("%s_%d" % [instrument, file]))
+	if not takes.is_empty():
+		_start(takes[0], volume_db, pow(2.0, (half_steps - file) / 12.0))
+
+
+func _start(stream: AudioStream, volume_db: float, pitch: float) -> void:
 	var voice: AudioStreamPlayer = _voices[_next_voice]
 	_next_voice = (_next_voice + 1) % VOICES
 	voice.stream = stream
 	voice.volume_db = volume_db
-	voice.pitch_scale = 1.0 + randf_range(-pitch_jitter, pitch_jitter)
+	voice.pitch_scale = pitch
 	voice.play()
+
+
+## Seconds into the track that plays now (it starts over with every loop).
+func music_position() -> float:
+	if not _music.playing or _music.stream == null:
+		return 0.0
+	var length: float = _layers.get_sync_stream(0).get_length() if _layers else _music.stream.get_length()
+	return fmod(_music.get_playback_position(), maxf(length, 0.01))
 
 
 ## Loops `track`, while the one before fades out in `fade` seconds. `in_step` starts it where
@@ -155,9 +187,14 @@ func _new_music_player() -> AudioStreamPlayer:
 	return player
 
 
-func _stream(sound: StringName) -> AudioStream:
+func _takes(sound: StringName) -> Array[AudioStream]:
 	if not _streams.has(sound):
-		_streams[sound] = _load(SFX_DIR + sound)
+		var takes: Array[AudioStream] = []
+		var next: AudioStream = _load(SFX_DIR + sound)
+		while next:
+			takes.append(next)
+			next = _load("%s%s_%d" % [SFX_DIR, sound, takes.size() + 1])
+		_streams[sound] = takes
 	return _streams[sound]
 
 

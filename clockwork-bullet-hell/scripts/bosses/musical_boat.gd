@@ -9,6 +9,12 @@ extends Boss
 
 ## How far it drifts from where it was placed.
 @export var drift: Vector2 = Vector2(150.0, 55.0)
+## The chords of its music (docs/music, Boat), one every `chord_time` s: 0 D, 1 Gm, 2 Cm, 3 Eb.
+@export var harmony: Array[int] = [0, 0, 1, 1, 2, 2, 0, 0, 1, 2, 3, 3, 1, 2, 0, 0, 0, 3, 1, 1, 2, 3, 0, 0]
+@export var chord_time: float = 4.0
+
+## Notes of those chords in half steps above D.
+const CHORDS: Array[PackedInt32Array] = [[0, 4, 7], [0, 5, 8], [1, 5, 10], [1, 5, 8]]
 
 var _home: Vector2
 var _sail: float = 0.0
@@ -83,9 +89,16 @@ func _step(share: float, move_share: float) -> float:
 func _play_beat(phase: BossPhase) -> void:
 	_encore_done = false
 	_hull.frame = posmod(_beat, _hull.hframes)  # the peg cylinder turns on
+	AudioManager.play(&"note_tek", -9.0 if _beat % 2 == 1 else -14.0)  # a soft hand drum on every beat
 	for part in phase.song_parts:
 		if part.beats.has(_beat % phase.song_beats):
-			_players[part.player].play(part.attack)
+			_players[part.player].play(part.attack, _chord())
+
+
+## The notes that fit its music right now.
+func _chord() -> PackedInt32Array:
+	var bar: int = floori(AudioManager.music_position() / chord_time)
+	return CHORDS[harmony[bar % harmony.size()]]
 
 
 func _on_beat(phase: BossPhase, beat: int) -> Array[BoatMusician]:

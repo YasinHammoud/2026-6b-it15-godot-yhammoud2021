@@ -443,38 +443,41 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 
 | File | When it plays |
 |---|---|
-| `sfx/shoot` | Player fires (very short, plays a lot) |
-| `sfx/hit_enemy` | A player bullet hits an enemy or boss |
-| `sfx/enemy_death` | An enemy or boss dies |
+| (all `sfx/`) | Remixed Dec 20 (Claude) from real recordings and sampled instruments; the recipe of every sound is a line in `docs/sfx/sfx.txt`. Recordings, all CC0 from opengameart.org: 100 CC0 metal and wood SFX, 100 CC0 SFX, Fantasy Weapons and Apparel (Jan Schupke), 50 RPG sound effects and Interface Sounds (Kenney). Instruments: as in `music/`. `<name>_2`, `<name>_3` are other takes of a sound, picked at random |
+| `sfx/shoot`, `_2`, `_3` | Player fires (very short, plays a lot) |
+| `sfx/hit_enemy`, `_2`, `_3` | A player bullet hits an enemy or boss |
+| `sfx/enemy_death`, `_2`, `_3` | An enemy or boss dies |
 | `sfx/player_hurt` | The player loses a tick (or a shield) to a hit |
-| `sfx/reload` | A reload starts (no file yet, so it is silent) |
-| `sfx/chime` | The Elephant Clock strikes its cymbal (Claude, Dec 19, placeholder bell tone) |
-| `sfx/mechanism_voice` | The Master Mechanism speaks (Claude, Dec 19, synthesised like the five below) |
+| `sfx/reload` | A reload starts |
+| `sfx/chime` | The Elephant Clock strikes its cymbal |
+| `sfx/mechanism_voice` | The Master Mechanism speaks |
 | `sfx/mechanism_pins` | A pin row rolls out (music-box notes) |
 | `sfx/mechanism_hand` | The short hand jumps, a numeral lights up |
 | `sfx/mechanism_crash` | A fallen numeral hits the dial |
 | `sfx/mechanism_record` | The barrel records you, the ghost appears |
 | `sfx/mechanism_stop` | The barrel runs down before the duel |
-| `sfx/end_bell`, `pins_fall`, `gun_drop`, `copy_tick`, `gear_click`, `copy_stops` | The kill of the final boss, in this order (Claude, Dec 19, synthesised) |
+| `sfx/end_bell`, `pins_fall`, `gun_drop`, `copy_tick`, `gear_click`, `copy_stops` | The kill of the final boss, in this order |
 | `sfx/great_tick` | The great clock in the room behind the dial |
-| `sfx/copy_unfold`, `copy_wake`, `copy_fall` | The Master's Watch copy: it rises, gets the watch, falls apart (Claude, Dec 19, synthesised) |
+| `sfx/copy_unfold`, `copy_wake`, `copy_fall` | The Master's Watch copy: it rises, gets the watch, falls apart |
 | `sfx/watch_tick`, `watch_wind`, `stool_pull` | The ending's pictures: the master's watch, winding it, the second stool |
-| `sfx/note_drum`, `note_flute`, `note_harp`, `note_tambourine` | One player of the Musical Boat plays (Claude, Dec 19, placeholders) |
-| `sfx/shield_block` | A player bullet hits the Pavise Automaton's shield (no file yet, so it is silent) |
+| `sfx/note_drum`, `note_tek`, `note_tambourine` | The Musical Boat's drummer, the soft hand drum on every beat, the tambourine |
+| `sfx/note_flute_0` to `_15`, `note_harp_0` to `_15` | Single notes of its flute and harp, 0, 5, 10 and 15 half steps above D; `AudioManager.play_note` bends the nearest one to the note it needs |
+| `sfx/note_flute`, `note_harp` | One flute note and a full harp chord (the boat's entrance, the Encore gun) |
+| `sfx/shield_block` | A player bullet hits the Pavise Automaton's shield |
 | `sfx/dash` | Dash starts |
 | `sfx/watch_ability` | A watch ability is used |
 | `sfx/pickup` | A pickup is collected |
 | `sfx/door_open` | A room's exit door unlocks |
-| `sfx/room_clear` | The last enemy of a room dies (short rising chime; placeholder) |
+| `sfx/room_clear` | The last enemy of a room dies (short rising chime) |
 | `sfx/boss_phase` | A boss enters a new phase (and when it dies) |
 | `sfx/ram` | The Da Vinci Tank starts its ram |
-| `sfx/bow_creak` | The Giant Crossbow draws its string before the giant bolts (0.75 s, placeholder) |
+| `sfx/bow_creak` | The Giant Crossbow draws its string before the giant bolts |
 | `sfx/menu_click` | Any main menu button |
-| `sfx/unlock` | A watch unlocks, or a folio, boss part or feat is gained (no file yet, so it is silent) |
-| `sfx/clock_strike` | The tower clock at the end of the flashback (bell, placeholder) |
-| `sfx/wave_bell` | The bell room's bell is rung (Claude, Dec 20, synthesised placeholder) |
-| `sfx/wall_break` | A secret room's wall breaks (Claude, Dec 20, synthesised placeholder); its ticking is `watch_tick` |
-| `sfx/boss_bars`, `sfx/boss_slam` | Boss entrance: the bars slide in, the name slams in (Claude, Dec 20, synthesised placeholders) |
+| `sfx/unlock` | A watch unlocks, or a folio, boss part or feat is gained |
+| `sfx/clock_strike` | The tower clock at the end of the flashback |
+| `sfx/wave_bell` | The bell room's bell is rung |
+| `sfx/wall_break` | A secret room's wall breaks; its ticking is `watch_tick` |
+| `sfx/boss_bars`, `sfx/boss_slam` | Boss entrance: the bars slide in, the name slams in |
 | `sfx/win` | The run is won |
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Menu and everything without a track of its own (Claude, Dec 20, 77 s loop): the final boss's waltz, far away, on music box and strings |
