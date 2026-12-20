@@ -5,6 +5,8 @@ extends Sprite2D
 ## controller (the mouse has its own, see Cursor). An untouched right stick keeps its
 ## last direction; after `follow_delay` without aiming or shooting you look where you walk.
 
+const WORLD_LAYER: int = 1
+
 @export var distance: float = 110.0
 @export var follow_delay: float = 0.6
 
@@ -25,7 +27,29 @@ func point() -> Vector2:
 	var stick: Vector2 = Pad.aim_stick()
 	if stick != Vector2.ZERO:
 		_dir = stick.normalized()
-	return _player.global_position + _dir * distance
+	return _player.global_position + _dir.rotated(_assist()) * distance
+
+
+## Light aim assist, controller only: how far the aim leans toward the enemy nearest to
+## the stick's direction. The pull fades out toward the edge of the cone, so it never snaps.
+func _assist() -> float:
+	var stats: PlayerStats = _player.stats
+	var cone: float = deg_to_rad(stats.aim_assist_degrees)
+	if not Settings.aim_assist or not _player.armed or cone <= 0.0:
+		return 0.0
+	var best: float = cone
+	for enemy: Node2D in get_tree().get_nodes_in_group(&"enemies"):
+		var to: Vector2 = enemy.global_position - _player.global_position
+		var off: float = _dir.angle_to(to)
+		if absf(off) < absf(best) and to.length() < stats.aim_assist_range \
+				and enemy.is_visible_in_tree() and _clear_shot(enemy.global_position):
+			best = off
+	return best * stats.aim_assist_strength * (1.0 - absf(best) / cone)
+
+
+func _clear_shot(to: Vector2) -> bool:
+	var query := PhysicsRayQueryParameters2D.create(_player.global_position, to, WORLD_LAYER)
+	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func _process(delta: float) -> void:

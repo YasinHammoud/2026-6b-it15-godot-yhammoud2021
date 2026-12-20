@@ -22,6 +22,7 @@ var _waiting_pad: bool = false
 @onready var _show_fps: CheckBox = $Tabs/Video/ShowFps
 @onready var _shake: HSlider = $Tabs/Accessibility/Shake/Slider
 @onready var _reduce_flashes: CheckBox = $Tabs/Accessibility/ReduceFlashes
+@onready var _aim_assist: CheckBox = $Tabs/Accessibility/AimAssist
 @onready var _language: OptionButton = $Tabs/Language/Choice/Option
 @onready var _bindings: VBoxContainer = $Tabs/Controls/Scroll/List
 
@@ -37,6 +38,7 @@ func _ready() -> void:
 	_connect_toggle(_vsync, "vsync")
 	_connect_toggle(_show_fps, "show_fps")
 	_connect_toggle(_reduce_flashes, "reduce_flashes")
+	_connect_toggle(_aim_assist, "aim_assist")
 	_scale.item_selected.connect(func(index: int) -> void: _set_value("window_scale", _scale.get_item_id(index)))
 	_language.item_selected.connect(_on_language_selected)
 	for row in _bindings.get_children():
@@ -118,6 +120,7 @@ func _refresh() -> void:
 	_vsync.set_pressed_no_signal(Settings.vsync)
 	_show_fps.set_pressed_no_signal(Settings.show_fps)
 	_reduce_flashes.set_pressed_no_signal(Settings.reduce_flashes)
+	_aim_assist.set_pressed_no_signal(Settings.aim_assist)
 	var max_scale: int = Settings.max_window_scale()
 	for i in _scale.item_count:
 		_scale.set_item_disabled(i, _scale.get_item_id(i) > max_scale)

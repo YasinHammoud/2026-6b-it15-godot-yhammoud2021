@@ -87,6 +87,10 @@ msgid "Screenshake"
 msgstr "Bildschirmwackeln"
 
 #. Main menu and settings
+msgid "Aim assist (controller)"
+msgstr "Zielhilfe (Controller)"
+
+#. Main menu and settings
 msgid "Reduce flashes (softer hit flashes, no pickup flash)"
 msgstr "Weniger Blitze (sanftere Treffer, kein Aufleuchten)"
 

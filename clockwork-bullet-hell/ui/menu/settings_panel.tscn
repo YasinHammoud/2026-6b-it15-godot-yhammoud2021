@@ -195,6 +195,10 @@ text = "100%"
 layout_mode = 2
 text = "Reduce flashes (softer hit flashes, no pickup flash)"
 
+[node name="AimAssist" type="CheckBox" parent="Tabs/Accessibility"]
+layout_mode = 2
+text = "Aim assist (controller)"
+
 [node name="Controls" type="VBoxContainer" parent="Tabs"]
 visible = false
 layout_mode = 2

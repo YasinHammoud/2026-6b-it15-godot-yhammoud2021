@@ -69,7 +69,7 @@ Dev tests (headless, never loaded by the game): `scripts/dev/hazard_sync_test.gd
 
 ## Controller and cursor
 - `scripts/pad.gd` is the autoload `Pad`: `active` says whether the last thing touched was a controller; `changed` makes every label that names a key update itself. Always name keys through `Settings.action_label(action)` or `Settings.fill_keys("Hold {interact}")` (also `{move}` and `{aim}`), never by hand. `PadNames` has the Xbox, PlayStation and Nintendo names.
-- Aiming goes through `Player.aim` (`PlayerAim`, node `Aim`): `point()` is the mouse, or a point along the right stick (with the crosshair sprite). Never read the mouse position directly.
+- Aiming goes through `Player.aim` (`PlayerAim`, node `Aim`): `point()` is the mouse, or a point along the right stick (with the crosshair sprite). Never read the mouse position directly. With a controller the aim leans a little toward an enemy near the stick's direction and in clear sight (`aim_assist_*` in `player_stats.tres`, can be switched off under Accessibility); the mouse gets no help.
 - Defaults (Xbox names): left stick or D-pad moves, right stick aims, RT shoots, LB dashes, LT uses the watch, X reloads, A uses, Y holds the map (and retries after a run), View skips or goes to the menu, Menu pauses. In menus A accepts, B goes back, LB/RB turn the tabs. In the pause menu Y and View do nothing, so a slip can't end a run. Triggers only fit `Settings.TRIGGER_ACTIONS`. Unplugging the controller in a fight pauses.
 - `scripts/cursor.gd` is the autoload `Cursor`: the system cursor with our PNGs, scaled with the window; a crosshair while you can shoot, a clock hand otherwise.
 

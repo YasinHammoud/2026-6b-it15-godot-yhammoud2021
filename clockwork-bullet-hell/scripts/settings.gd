@@ -35,6 +35,8 @@ var show_fps: bool = false
 var shake: float = 1.0
 ## Softer, shorter hit flashes and no effect flashes.
 var reduce_flashes: bool = false
+## With a controller the aim leans a little toward enemies (PlayerAim).
+var aim_assist: bool = true
 
 var _fps_counter: CanvasLayer
 
@@ -197,7 +199,8 @@ func _keys() -> Array:
 		["game", "language"],
 		["audio", "master_volume"], ["audio", "music_volume"], ["audio", "sfx_volume"], ["audio", "muted"],
 		["video", "fullscreen"], ["video", "window_scale"], ["video", "vsync"], ["video", "show_fps"],
-		["accessibility", "shake"], ["accessibility", "reduce_flashes"]]
+		["accessibility", "shake"], ["accessibility", "reduce_flashes"],
+		["accessibility", "aim_assist"]]
 
 
 func _set_bus(bus: StringName, linear: float) -> void:
