@@ -1,6 +1,6 @@
 # Special rooms, the stopped clock and tuned fittings
 
-Status: waiting for Yasin's approval. Nothing of this is built.
+Status: approved by Yasin on Dec 20, 2026. Plan: `docs/superpowers/plans/2026-12-20-special-rooms.md`.
 
 ## Why
 Playing a run is only a search for the boss door. Fight rooms pay almost nothing that lasts, a floor has a single special room, and rewards stop mattering once the watch's fitting slots are full. Skipping a room should feel like missing out.
