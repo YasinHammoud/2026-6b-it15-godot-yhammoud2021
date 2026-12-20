@@ -91,6 +91,11 @@ func _process(delta: float) -> void:
 	_reload_bar.value = gun.reload_progress()
 
 
+## The time lender keeps `count` ticks of your maximum (0 = they are back, but empty).
+func lend_ticks(count: int) -> void:
+	health.set_max(stats.max_hp - count)
+
+
 func is_dashing() -> bool:
 	return _dash_left > 0.0
 

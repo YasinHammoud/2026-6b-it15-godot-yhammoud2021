@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/bell_room.tscn" id="1_room"]
+[ext_resource type="TileSet" path="res://scenes/rooms/room_tileset_castle.tres" id="2_tiles"]
+[ext_resource type="Script" path="res://scripts/rooms/room_spawns.gd" id="6_spawns"]
+[ext_resource type="Resource" path="res://data/rooms/bell_3_1.tres" id="r_1"]
+[ext_resource type="Resource" path="res://data/rooms/bell_3_2.tres" id="r_2"]
+[ext_resource type="Resource" path="res://data/rooms/bell_3_3.tres" id="r_3"]
+
+[node name="CastleBellRoom" instance=ExtResource("1_room")]
+rounds = Array[ExtResource("6_spawns")]([ExtResource("r_1"), ExtResource("r_2"), ExtResource("r_3")])
+
+[node name="Walls" parent="."]
+tileset = ExtResource("2_tiles")

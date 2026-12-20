@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/rooms/bell_room.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_bell.png" id="mm_icon"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/wave_bell.tscn" id="3_bell"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/bell_post.tscn" id="4_post"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="5_area"]
+[ext_resource type="Script" path="res://scripts/rooms/room_spawns.gd" id="6_spawns"]
+[ext_resource type="Resource" path="res://data/rooms/bell_1_1.tres" id="r_1"]
+[ext_resource type="Resource" path="res://data/rooms/bell_1_2.tres" id="r_2"]
+[ext_resource type="Resource" path="res://data/rooms/bell_1_3.tres" id="r_3"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/brass_cog.tscn" id="7_cog"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/repair_kit.tscn" id="8_kit"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="10_pillar"]
+[ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="11_offer"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="12_fitting"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="f_script"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="f_grasshopper_lever"]
+[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="f_strike_hammer"]
+[ext_resource type="Resource" path="res://data/fittings/thirteenth_bell.tres" id="f_thirteenth_bell"]
+[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="f_fusee"]
+[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="f_windlass_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/grace_note.tres" id="f_grace_note"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="f_crown_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="f_cannon_differential"]
+[ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="f_feather_vane"]
+[ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="f_tiller_latch"]
+
+[sub_resource type="RectangleShape2D" id="Rect_area1"]
+size = Vector2(544, 288)
+
+[node name="BellRoom" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+rounds = Array[ExtResource("6_spawns")]([ExtResource("r_1"), ExtResource("r_2"), ExtResource("r_3")])
+cog_scene = ExtResource("7_cog")
+kit_scene = ExtResource("8_kit")
+title = "THE ALARM BELL"
+map_icon = ExtResource("mm_icon")
+surprise_id = &"bell"
+
+[node name="Walls" parent="."]
+size = Vector2(704, 432)
+doors = 15
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(352, 382)
+
+[node name="Pillar1" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(176, 160)
+
+[node name="Pillar2" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(528, 160)
+
+[node name="Pillar3" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(176, 320)
+
+[node name="Pillar4" parent="Obstacles" instance=ExtResource("10_pillar")]
+position = Vector2(528, 320)
+
+[node name="BellPostL" parent="Obstacles" instance=ExtResource("4_post")]
+position = Vector2(329, 227)
+
+[node name="BellPostR" parent="Obstacles" instance=ExtResource("4_post")]
+position = Vector2(375, 227)
+
+[node name="Area1" type="Area2D" parent="SpawnAreas"]
+position = Vector2(352, 240)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("5_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
+shape = SubResource("Rect_area1")
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Bell" parent="Props" instance=ExtResource("3_bell")]
+position = Vector2(352, 232)
+
+[node name="BellReward" type="Node2D" parent="Props"]
+position = Vector2(352, 304)
+script = ExtResource("11_offer")
+pool = Array[ExtResource("f_script")]([ExtResource("f_grasshopper_lever"), ExtResource("f_strike_hammer"), ExtResource("f_thirteenth_bell"), ExtResource("f_fusee"), ExtResource("f_windlass_ratchet"), ExtResource("f_grace_note"), ExtResource("f_crown_wheel"), ExtResource("f_cannon_differential"), ExtResource("f_feather_vane"), ExtResource("f_tiller_latch")])
+hidden_until_open = true
+skip_worn = true
+
+[node name="ChoiceA" parent="Props/BellReward" instance=ExtResource("12_fitting")]
+position = Vector2(-72, 0)
+fitting = ExtResource("f_thirteenth_bell")
+
+[node name="ChoiceB" parent="Props/BellReward" instance=ExtResource("12_fitting")]
+fitting = ExtResource("f_fusee")
+
+[node name="ChoiceC" parent="Props/BellReward" instance=ExtResource("12_fitting")]
+position = Vector2(72, 0)
+fitting = ExtResource("f_crown_wheel")

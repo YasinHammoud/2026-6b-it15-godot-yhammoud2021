@@ -145,12 +145,21 @@ func _next_wave() -> void:
 	if spawns and wave < spawns.waves:
 		_next_wave()  # nothing fitted this wave; go on
 		return
+	_finish()
+
+
+## No wave is left (or there never was one). A BellRoom gives its prize here instead.
+func _finish() -> void:
 	is_cleared = true
-	for side in 4:
-		if _walls.has_door(side):
-			_door_node(side).open(not _enemies_list.is_empty())
+	_open_doors(not _enemies_list.is_empty())
 	if not _enemies_list.is_empty():
 		cleared.emit()
+
+
+func _open_doors(animate: bool) -> void:
+	for side in 4:
+		if _walls.has_door(side):
+			_door_node(side).open(animate)
 
 
 func _spawn_wave() -> void:

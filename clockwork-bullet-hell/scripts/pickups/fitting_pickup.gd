@@ -14,6 +14,8 @@ signal taken(pickup: FittingPickup)
 		fitting = value
 		_refresh()
 
+## > 0: the time lender's, taking it lends him this many ticks (TimeLender).
+var loan: int = 0
 var _time: float = 0.0
 
 @onready var _sprite: Sprite2D = $Sprite2D
@@ -41,6 +43,8 @@ func _physics_process(delta: float) -> void:
 func interact_prompt() -> String:
 	if fitting == null or _time < 0.2 or not is_visible_in_tree():
 		return ""
+	if loan > 0:
+		return tr("Sign for %s (lends %d ticks)") % [tr(fitting.display_name), loan]
 	return tr("Fit %s") % tr(fitting.display_name)
 
 

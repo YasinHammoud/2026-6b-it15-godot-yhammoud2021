@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://scenes/pickups/brass_cog.tscn" id="92_cog"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/siege_shop_room.tscn" id="93_shop"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/siege_rest_room.tscn" id="94b_rest"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/siege_bell_room.tscn" id="94c_bell"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/siege_lender_room.tscn" id="94d_lender"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/siege_treasure_room.tscn" id="94_treasure"]
 [ext_resource type="PackedScene" path="res://ui/story/floor_title_card.tscn" id="st_title"]
 [ext_resource type="Resource" path="res://data/floors/floor_recipe_2.tres" id="fl_recipe"]
@@ -92,6 +94,12 @@ position = Vector2(0, -3200)
 position = Vector2(0, -4000)
 
 [node name="RestRoom" parent="Rooms/Surprise" instance=ExtResource("94b_rest")]
+
+[node name="BellRoom" parent="Rooms/Surprise" instance=ExtResource("94c_bell")]
+position = Vector2(1200, 0)
+
+[node name="LenderRoom" parent="Rooms/Surprise" instance=ExtResource("94d_lender")]
+position = Vector2(2400, 0)
 
 [node name="FloorPlans" type="Node2D" parent="."]
 position = Vector2(-1600, -3200)

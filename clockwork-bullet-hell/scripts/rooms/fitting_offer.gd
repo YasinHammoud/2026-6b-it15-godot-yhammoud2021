@@ -5,16 +5,27 @@ extends Node2D
 ## worn watch has a slot for). Taking one removes the others.
 ## A boss room's `Props/BossReward` is one with `hidden_until_open`: shown in the
 ## editor, hidden in game until the Stage calls `open()` after the boss dies.
+## The time lender's offer (`loan`) and the bell's prize deal when they are opened, so they
+## leave out what you wear (`skip_worn`).
+
+## One of them was fitted.
+signal chosen
 
 @export var pool: Array[FittingData] = []
 ## Hidden (and its pickups can't be taken) until `open()` is called.
 @export var hidden_until_open: bool = false
+## Never offers a fitting you wear when it opens. Needs `hidden_until_open`.
+@export var skip_worn: bool = false
 
 
 func _ready() -> void:
 	if hidden_until_open:
 		hide()
-	var picks := FittingSlots.usable(pool)
+	if not skip_worn:
+		_deal(FittingSlots.usable(pool))
+
+
+func _deal(picks: Array[FittingData]) -> void:
 	picks.shuffle()
 	var i := 0
 	for pickup in _pickups():
@@ -29,14 +40,25 @@ func _ready() -> void:
 func open() -> void:
 	if visible:
 		return
+	if skip_worn:
+		var worn: FittingSlots = (get_tree().get_first_node_in_group(&"player") as Player).fittings
+		_deal(FittingSlots.usable(pool.filter(func(f: FittingData) -> bool: return not worn.has(f))))
 	show()
 	Fx.spawn(self, Fx.PICKUP_FLASH, global_position)
 
 
-func _on_taken(chosen: FittingPickup) -> void:
+## The time lender's price, named in every prompt.
+func set_loan(ticks: int) -> void:
 	for pickup in _pickups():
-		if pickup != chosen:
+		pickup.loan = ticks
+
+
+func _on_taken(taken: FittingPickup) -> void:
+	taken.loan = 0  # what it swapped out is yours
+	for pickup in _pickups():
+		if pickup != taken:
 			pickup.queue_free()
+	chosen.emit()
 
 
 func _pickups() -> Array[FittingPickup]:

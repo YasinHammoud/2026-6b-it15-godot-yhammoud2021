@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/face.png" id="3_face"]
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tick_lit.png" id="4_lit"]
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tick_dim.png" id="5_dim"]
+[ext_resource type="Texture2D" path="res://assets/ui/wristwatch/tick_locked.png" id="5b_locked"]
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/hand_hour.png" id="6_hour"]
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/hand_second.png" id="7_second"]
 [ext_resource type="Texture2D" path="res://assets/ui/wristwatch/hub.png" id="8_hub"]
@@ -40,6 +41,7 @@ mouse_filter = 2
 script = ExtResource("2_watch")
 tick_lit = ExtResource("4_lit")
 tick_dim = ExtResource("5_dim")
+tick_locked = ExtResource("5b_locked")
 
 [node name="Face" type="Sprite2D" parent="Wristwatch"]
 position = Vector2(32, 32)

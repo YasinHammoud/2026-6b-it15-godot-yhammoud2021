@@ -31,6 +31,15 @@ func open(animate: bool = false) -> void:
 		_show_opening()
 
 
+## Shuts it again (the bell room's waves).
+func close() -> void:
+	if not is_open:
+		return
+	is_open = false
+	_sprite.texture = locked_texture
+	_blocker.set_deferred("disabled", false)
+
+
 ## A short squash and glow so an opening door is easy to spot.
 func _show_opening() -> void:
 	Fx.spawn(self, Fx.PICKUP_FLASH, global_position)

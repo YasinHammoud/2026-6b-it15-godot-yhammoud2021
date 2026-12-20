@@ -1785,3 +1785,51 @@ msgstr "Was bekommt den Feinschliff?"
 #. Stopped clock in the treasure room
 msgid "The clock in the treasure vault strikes"
 msgstr "Die Uhr in der Schatzkammer schlägt"
+
+#. Bell room
+msgid "Ring the bell (12 cogs)"
+msgstr "Glocke läuten (12 Zahnräder)"
+
+#. Bell room
+msgid "Ring again (repair kit, 8 cogs)"
+msgstr "Noch mal läuten (Reparaturset, 8 Zahnräder)"
+
+#. Bell room
+msgid "Ring again (pick 1 of 3 fittings)"
+msgstr "Noch mal läuten (1 von 3 Bauteilen)"
+
+#. Bell room
+msgid "WAVE BEATEN\nRing again or leave"
+msgstr "WELLE GESCHAFFT\nNoch mal läuten oder gehen?"
+
+#. Bell room
+msgid "WAVE BEATEN\nPick a fitting"
+msgstr "WELLE GESCHAFFT\nSuch dir ein Bauteil aus"
+
+#. Room titles
+msgid "THE ALARM BELL"
+msgstr "DIE ALARMGLOCKE"
+
+#. Room titles
+msgid "THE TIME LENDER"
+msgstr "DER ZEITVERLEIHER"
+
+#. Time lender
+msgid "One fitting for %d of your ticks,\nuntil this floor's boss is dead"
+msgstr "Ein Bauteil gegen %d deiner Ticks,\nbis der Boss hier im Stockwerk besiegt ist"
+
+#. Time lender
+msgid "Sign for %s (lends %d ticks)"
+msgstr "%s nehmen (%d Ticks als Pfand)"
+
+#. Time lender
+msgid "Signed. %d ticks are mine\nuntil the boss is dead"
+msgstr "Abgemacht. %d Ticks behalte ich,\nbis der Boss besiegt ist"
+
+#. Time lender
+msgid "Closed"
+msgstr "Geschlossen"
+
+#. Time lender
+msgid "The lender returns your %d ticks, empty"
+msgstr "Deine %d Ticks sind zurück, aber leer"

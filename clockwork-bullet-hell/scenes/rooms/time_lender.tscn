@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/time_lender.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/time_lender.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="11_offer"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="12_fitting"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="f_script"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="f_grasshopper_lever"]
+[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="f_strike_hammer"]
+[ext_resource type="Resource" path="res://data/fittings/thirteenth_bell.tres" id="f_thirteenth_bell"]
+[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="f_fusee"]
+[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="f_windlass_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/grace_note.tres" id="f_grace_note"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="f_crown_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="f_cannon_differential"]
+[ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="f_feather_vane"]
+[ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="f_tiller_latch"]
+
+[sub_resource type="RectangleShape2D" id="Rect_counter"]
+size = Vector2(60, 22)
+
+[node name="TimeLender" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("Rect_counter")
+
+[node name="Sign" type="Label" parent="."]
+offset_left = -140.0
+offset_top = -50.0
+offset_right = 140.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 10
+text = "One fitting for 3 of your ticks,
+until this floor's boss is dead"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Offers" type="Node2D" parent="."]
+position = Vector2(0, 80)
+script = ExtResource("11_offer")
+pool = Array[ExtResource("f_script")]([ExtResource("f_grasshopper_lever"), ExtResource("f_strike_hammer"), ExtResource("f_thirteenth_bell"), ExtResource("f_fusee"), ExtResource("f_windlass_ratchet"), ExtResource("f_grace_note"), ExtResource("f_crown_wheel"), ExtResource("f_cannon_differential"), ExtResource("f_feather_vane"), ExtResource("f_tiller_latch")])
+hidden_until_open = true
+skip_worn = true
+
+[node name="OfferA" parent="Offers" instance=ExtResource("12_fitting")]
+position = Vector2(-56, 0)
+fitting = ExtResource("f_feather_vane")
+
+[node name="OfferB" parent="Offers" instance=ExtResource("12_fitting")]
+position = Vector2(56, 0)
+fitting = ExtResource("f_grace_note")

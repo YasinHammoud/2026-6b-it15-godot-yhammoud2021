@@ -49,10 +49,14 @@ var _floor: Dictionary[Vector2i, Room] = {}
 var _busy: bool = false
 ## The treasure room's clock, or null on a floor without one.
 var _clock: StoppedClock
+## This floor's time lender, or null.
+var _lender: TimeLender
 ## Kinds of surprise rooms this run had (Room.surprise_id), this floor's too.
 var _surprises: Array[StringName] = []
 ## True once the boss is dead: the run goes on until the player climbs the gear stair.
 var boss_beaten: bool = false
+## Ticks the time lender gave back when the boss died.
+var _returned: int = 0
 ## Seconds since the current room was entered (for the fast-clear challenge).
 var _room_time: float = 0.0
 
@@ -87,6 +91,10 @@ func _ready() -> void:
 			_surprises.append(r.surprise_id)
 		if r.has_node(^"Props/StoppedClock"):
 			_clock = r.get_node(^"Props/StoppedClock")
+		if r.has_node(^"Props/TimeLender"):
+			_lender = r.get_node(^"Props/TimeLender")
+		if r is BellRoom:
+			(r as BellRoom).round_won.connect(_on_bell_round_won.bind(r))
 	var fights: int = _floor.values().filter(_is_fight).size()
 	var carried: bool = GameState.carry != null
 	if carried:  # a later stage: the run's rooms add up
@@ -260,8 +268,11 @@ func _on_room_cleared() -> void:
 	_update_room_label()
 	if room.get_parent() == $Rooms/BossRooms:
 		_open_lift()
-		_hud.flash_message(boss_cleared_text if boss_cleared_text != "" else
-			tr("BOSS DEFEATED  +%d tick\nThe gear stair is free: climb it when you are ready") % clear_refill_ticks, 3.0)
+		var text: String = tr(boss_cleared_text) if boss_cleared_text != "" else \
+			tr("BOSS DEFEATED  +%d tick\nThe gear stair is free: climb it when you are ready") % clear_refill_ticks
+		if _returned > 0:
+			text += "\n" + tr("The lender returns your %d ticks, empty") % _returned
+		_hud.flash_message(text, 3.0)
 	elif room.get_parent() == $Rooms/Pool and _last_fight_cleared():
 		var next_step := "The gear stair is waiting" if boss_beaten else "Only the boss is left"
 		if _update_clock():
@@ -274,6 +285,24 @@ func _on_room_cleared() -> void:
 		_drop_pickup(room.get_center())
 	if room.get_parent() == $Rooms/Pool:
 		Unlocks.note_room_cleared(_room_time)
+
+
+## A bell wave was beaten: calm again, but it is no cleared room (no tick, no count).
+func _on_bell_round_won(_number: int, bell_room: BellRoom) -> void:
+	_clear_bullets()
+	AudioManager.play(&"room_clear")
+	_call_cogs.call_deferred()
+	var last: bool = bell_room.rounds_won >= bell_room.rounds.size()
+	_hud.flash_message("WAVE BEATEN\nPick a fitting" if last else "WAVE BEATEN\nRing again or leave", 2.0)
+
+
+## The boss is dead: the time lender closes and you get your ticks back, empty.
+func _end_loan() -> void:
+	if _lender == null:
+		return
+	_returned = _player.stats.max_hp - _player.health.max_hp
+	_player.lend_ticks(0)
+	_lender.close()
 
 
 ## The boss room's way up (its `Props/Lift`, a gear stair), or null for other rooms.
@@ -329,6 +358,7 @@ func _on_enemy_killed(enemy: Node) -> void:
 	Unlocks.codex.note_killed(enemy.get(&"data"))
 	if enemy is Boss:
 		boss_beaten = true
+		_end_loan()
 		GameState.add_score((enemy as Boss).data.score)
 		Unlocks.note_boss_killed((enemy as Boss).data)  # also drops its boss part
 	elif enemy is Enemy:

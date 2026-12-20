@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="Rect_post"]
+size = Vector2(10, 10)
+
+[node name="BellPost" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_post")

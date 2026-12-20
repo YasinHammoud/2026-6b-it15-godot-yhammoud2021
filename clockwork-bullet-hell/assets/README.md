@@ -211,6 +211,9 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Oak chest with brass bands and a clockwork dial lock. |
 | `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest open: lid flipped back, brass glints inside. |
 | `rooms/stopped_clock.png` | 96x72 (3 frames of 32x72) | centre | `scenes/rooms/stopped_clock.tscn` | Tall oak clock with a brass dial and an empty middle for the hand. Frame 0: pendulum hangs still, 1 and 2: it swings. |
+| `rooms/wave_bell_frame.png` | 64x58 | centre | `scenes/rooms/wave_bell.tscn` (Frame) | Claude, Dec 20: oak frame with iron braces for the bell room's bell. Its two posts are solid (`bell_post.tscn`). |
+| `rooms/wave_bell.png` | 32x34 | 3 px below the top | `scenes/rooms/wave_bell.tscn` (Bell) | Claude, Dec 20: the brass bell with its clapper, swung by code (clean rotate). |
+| `rooms/time_lender.png` | 128x42 (2 frames of 64x42) | centre | `scenes/rooms/time_lender.tscn` | Claude, Dec 20: clockwork clerk behind his counter. Frame 1: closed, he is gone, a cloth and a sign. |
 | `rooms/stopped_clock_hand.png` | 3x9 | bottom | `scenes/rooms/stopped_clock.tscn` | The clock's only hand, turned by code. |
 | `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench with a vise, gears, a file and a lit brass lamp. |
 | `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting: tools boxed away, lamp off. |
@@ -247,6 +250,7 @@ under "Wristwatch art".
 | `face.png` | 64x64 | centre | Strap, case, bezel and dial. Leave the dial area plain: ticks and hands sit on top. |
 | `tick_lit.png` | 3x6 | top centre | One full HP pip. Draw it as the 12 o'clock tick: the top edge is the outer rim and it reaches down toward the centre. The 12 tick sprites are placed and rotated in `ui/hud/hud.tscn`. |
 | `tick_dim.png` | 3x3 | top centre | One empty HP pip. Same rules as `tick_lit.png`. |
+| `tick_locked.png` | 5x5 | top centre | A tick the time lender keeps: crossed iron. Shared by all watches (Claude, Dec 20). |
 | `hand_hour.png` | 2x14 | bottom centre | Points at the current HP. Draw it pointing **up**. Any size works; the pivot is kept at the bottom centre. |
 | `hand_second.png` | 2x20 | bottom centre | Decorative ticking hand. Draw it pointing **up**. Any size works, like the hour hand. |
 | `hub.png` | 5x5 | centre | Cap over the centre of the hands. |
@@ -324,7 +328,7 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | `cell_current.png` | 12x9 | top-left | The room you are in (bright). |
 | `link_h.png` | 2x3 | top-left | Door link between two rooms side by side. |
 | `link_v.png` | 3x2 | top-left | Door link between two rooms above each other. |
-| `icon_start_v2.png` (flag), `icon_shop_v2.png` (cog), `icon_treasure_v2.png` (chest), `icon_rest_v2.png` (moon), `icon_boss_v2.png` (skull), `icon_clock.png` (dial: the stopped clock strikes) | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. Redrawn Dec 17; the originals without `_v2` are kept. |
+| `icon_start_v2.png` (flag), `icon_shop_v2.png` (cog), `icon_treasure_v2.png` (chest), `icon_rest_v2.png` (moon), `icon_boss_v2.png` (skull), `icon_clock.png` (dial: the stopped clock strikes), `icon_bell.png`, `icon_lender.png` (hourglass) | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. Redrawn Dec 17; the originals without `_v2` are kept. |
 | `icon_exit_v2.png` | 7x7 | top-left | Replaces the boss icon once the boss is dead and the lift is open (set as `map_icon` on `stage_lift.tscn`; placeholder: an up arrow). |
 
 ## Main menu (`assets/ui/menu/`)
@@ -458,6 +462,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/menu_click` | Any main menu button |
 | `sfx/unlock` | A watch unlocks, or a folio, boss part or feat is gained (no file yet, so it is silent) |
 | `sfx/clock_strike` | The tower clock at the end of the flashback (bell, placeholder) |
+| `sfx/wave_bell` | The bell room's bell is rung (Claude, Dec 20, synthesised placeholder) |
 | `sfx/win` | The run is won |
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Loops in the menu and during runs |

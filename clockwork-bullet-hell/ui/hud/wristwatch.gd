@@ -8,6 +8,8 @@ extends Control
 
 @export var tick_lit: Texture2D
 @export var tick_dim: Texture2D
+## A tick the time lender keeps.
+@export var tick_locked: Texture2D
 
 var _ticks: Array[Sprite2D] = []
 var _hp: int = 0
@@ -64,6 +66,6 @@ func _on_health_changed(hp: int, max_hp: int) -> void:
 	_max_hp = max_hp
 	for i in _ticks.size():
 		var tick: Sprite2D = _ticks[i]
-		tick.texture = tick_lit if i < hp else tick_dim
+		tick.texture = tick_lit if i < hp else (tick_dim if i < max_hp else tick_locked)
 		tick.offset.x = -tick.texture.get_width() / 2.0  # keep it centred
-	_hour_hand.rotation = TAU * hp / maxi(max_hp, 1)
+	_hour_hand.rotation = TAU * hp / maxi(_ticks.size(), 1)  # at the last lit tick

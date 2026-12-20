@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/wave_bell.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/wave_bell_frame.png" id="2_frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/wave_bell.png" id="3_bell"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="4_clean"]
+
+[sub_resource type="RectangleShape2D" id="Rect_reach"]
+size = Vector2(64, 40)
+
+[node name="WaveBell" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_script")
+offers = Array[String](["Ring the bell (12 cogs)", "Ring again (repair kit, 8 cogs)", "Ring again (pick 1 of 3 fittings)"])
+
+[node name="Frame" type="Sprite2D" parent="."]
+position = Vector2(0, -29)
+texture = ExtResource("2_frame")
+
+[node name="Bell" type="Sprite2D" parent="."]
+material = ExtResource("4_clean")
+position = Vector2(0, -49)
+texture = ExtResource("3_bell")
+offset = Vector2(0, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("Rect_reach")

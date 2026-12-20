@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="RoomSpawns" format=3]
+
+[ext_resource type="Script" uid="uid://cmsiag8hs6m58" path="res://scripts/rooms/room_spawns.gd" id="1_spawns"]
+[ext_resource type="Script" uid="uid://gbf5tpipbokt" path="res://scripts/rooms/spawn_rule.gd" id="2_rule"]
+[ext_resource type="PackedScene" uid="uid://bciwafsu2xntw" path="res://scenes/enemies/ballista.tscn" id="3_B"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cuckoo.tscn" id="3_C"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spring_hopper.tscn" id="3_H"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/steam_mortar.tscn" id="3_M"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spring_mine.tscn" id="3_S"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/tin_beetle.tscn" id="3_tin_beetle"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/windup_soldier.tscn" id="3_W"]
+
+[sub_resource type="Resource" id="Rule_T"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_T")
+
+[sub_resource type="Resource" id="Rule_H"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_H")
+
+[sub_resource type="Resource" id="Rule_M"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_M")
+max_per_wave = 1
+
+[sub_resource type="Resource" id="Rule_W"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_W")
+max_per_wave = 2
+
+[sub_resource type="Resource" id="Rule_S"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_S")
+max_per_wave = 2
+
+[sub_resource type="Resource" id="Rule_C"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_C")
+max_per_wave = 1
+
+[sub_resource type="Resource" id="Rule_B"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_B")
+max_per_wave = 1
+
+[sub_resource type="Resource" id="Rule_tin_beetle"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_tin_beetle")
+max_per_wave = 2
+
+[resource]
+script = ExtResource("1_spawns")
+min_enemies = 5
+max_enemies = 5
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_T"), SubResource("Rule_H"), SubResource("Rule_M"), SubResource("Rule_W"), SubResource("Rule_S"), SubResource("Rule_C"), SubResource("Rule_B"), SubResource("Rule_tin_beetle")])

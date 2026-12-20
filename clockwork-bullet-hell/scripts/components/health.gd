@@ -36,6 +36,12 @@ func reset() -> void:
 	_set_hp(max_hp)
 
 
+## A new maximum; HP above it is lost, and a higher one gives none.
+func set_max(value: int) -> void:
+	max_hp = value
+	_set_hp(hp)
+
+
 func is_alive() -> bool:
 	return hp > 0
 
