@@ -1819,6 +1819,14 @@ msgid "A page in the master's mirror-writing. The drawing is a watch: the Vitruv
 msgstr "Ein Bauplan des Vitruvkreisels, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Achtmal ausgelöst, und das an einem einzigen Abend.“"
 
 #. Codex: story entries
+msgid "Folio: Orrery"
+msgstr "Folio: Planetarium"
+
+#. Codex: story entries
+msgid "A page in the master's mirror-writing. The drawing is a watch: the Orrery.\n\nIn the margin: \"Empty a chamber in a quarter of a minute. The ring will turn for you.\""
+msgstr "Ein Bauplan des Planetariums, in der Spiegelschrift des Meisters.\n\nAm Rand steht: „Ein Raum, eine Viertelminute. Mehr Zeit hast du nicht.“"
+
+#. Codex: story entries
 msgid "A folio, hidden in a chest or a sealed case"
 msgstr "Liegt in einer Truhe oder versiegelten Kiste"
 

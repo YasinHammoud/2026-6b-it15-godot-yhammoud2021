@@ -21,6 +21,7 @@
 [ext_resource type="Resource" path="res://data/watches/vitruvian_gyro.tres" id="w_vitruvian_gyro"]
 [ext_resource type="Resource" path="res://data/watches/castle_chime.tres" id="w_castle_chime"]
 [ext_resource type="Resource" path="res://data/watches/masters_watch.tres" id="w_masters_watch"]
+[ext_resource type="Resource" path="res://data/watches/orrery.tres" id="w_orrery"]
 [ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="f_vane"]
 [ext_resource type="Resource" path="res://data/fittings/grace_period.tres" id="f_grace_period"]
 [ext_resource type="Resource" path="res://data/fittings/compound_interest.tres" id="f_compound_interest"]
@@ -69,7 +70,7 @@ anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("1_panel")
-watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro"), ExtResource("w_castle_chime"), ExtResource("w_masters_watch")])
+watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro"), ExtResource("w_castle_chime"), ExtResource("w_masters_watch"), ExtResource("w_orrery")])
 guns = Array[Resource]([null, ExtResource("g_brass"), ExtResource("g_crossbow"), ExtResource("g_encore")])
 fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell"), ExtResource("f_grace"), ExtResource("f_grace_period"), ExtResource("f_compound_interest"), ExtResource("f_penalty_clause"), ExtResource("f_advance"), ExtResource("f_double_entry"), ExtResource("f_final_demand"), ExtResource("f_pommel"), ExtResource("f_paddle")])
 
@@ -331,7 +332,7 @@ offset_top = 197.0
 offset_right = 520.0
 offset_bottom = 221.0
 selected = 0
-item_count = 8
+item_count = 9
 popup/item_0/text = "Workshop pick"
 popup/item_0/id = 0
 popup/item_1/text = "Pocket Bellows"
@@ -348,6 +349,8 @@ popup/item_6/text = "Castle Chime"
 popup/item_6/id = 6
 popup/item_7/text = "Master's Watch"
 popup/item_7/id = 7
+popup/item_8/text = "Orrery"
+popup/item_8/id = 8
 
 [node name="Fitting" type="OptionButton" parent="."]
 layout_mode = 0

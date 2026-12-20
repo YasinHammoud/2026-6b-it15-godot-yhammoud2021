@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://data/unlocks/vitruvian_gyro.tres" id="20_gyro"]
 [ext_resource type="Resource" path="res://data/unlocks/castle_chime.tres" id="21_chime"]
 [ext_resource type="Resource" path="res://data/unlocks/masters_watch.tres" id="22_master"]
+[ext_resource type="Resource" path="res://data/unlocks/orrery.tres" id="23_orrery"]
 
 [node name="WatchSelectPanel" type="Control"]
 layout_mode = 3
@@ -77,6 +78,10 @@ unlock = ExtResource("6_gearheart")
 [node name="MainspringHeart" parent="Scroll/Grid" instance=ExtResource("3_card")]
 layout_mode = 2
 unlock = ExtResource("7_heart")
+
+[node name="Orrery" parent="Scroll/Grid" instance=ExtResource("3_card")]
+layout_mode = 2
+unlock = ExtResource("23_orrery")
 
 [node name="VitruvianGyro" parent="Scroll/Grid" instance=ExtResource("3_card")]
 layout_mode = 2

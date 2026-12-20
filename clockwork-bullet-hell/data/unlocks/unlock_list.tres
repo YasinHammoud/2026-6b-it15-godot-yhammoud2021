@@ -9,7 +9,8 @@
 [ext_resource type="Resource" path="res://data/unlocks/vitruvian_gyro.tres" id="7_gyro"]
 [ext_resource type="Resource" path="res://data/unlocks/castle_chime.tres" id="8_chime"]
 [ext_resource type="Resource" path="res://data/unlocks/masters_watch.tres" id="9_master"]
+[ext_resource type="Resource" path="res://data/unlocks/orrery.tres" id="10_orrery"]
 
 [resource]
 script = ExtResource("1_list")
-unlocks = Array[ExtResource("2_unlock")]([ExtResource("3_bellows"), ExtResource("4_tempo"), ExtResource("5_gearheart"), ExtResource("6_heart"), ExtResource("7_gyro"), ExtResource("8_chime"), ExtResource("9_master")])
+unlocks = Array[ExtResource("2_unlock")]([ExtResource("3_bellows"), ExtResource("4_tempo"), ExtResource("5_gearheart"), ExtResource("6_heart"), ExtResource("10_orrery"), ExtResource("7_gyro"), ExtResource("8_chime"), ExtResource("9_master")])
