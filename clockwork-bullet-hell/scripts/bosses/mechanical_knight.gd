@@ -133,7 +133,7 @@ func _mount() -> void:
 	_sprite.position.y = -seat_height * share - 26.0 * sin(PI * share)
 	if share >= 1.0:
 		_cart.carry()
-		AudioManager.play(&"ram", -6.0)
+		AudioManager.play(&"cart_mount")
 		Fx.spawn(self, Fx.DASH_DUST, _cart.global_position)
 		_next_lane()
 
@@ -173,7 +173,7 @@ func _next_lane() -> void:
 	_slashed = false
 	_thrusted = false
 	_set_mode(Mode.TURN, current_phase().ride_turn_time)
-	AudioManager.play(&"gear_click")
+	AudioManager.play(&"cart_turn")
 
 
 func _set_mode(new_mode: Mode, time: float = 0.0) -> void:
@@ -199,11 +199,11 @@ func play_intro(intro: BossIntro) -> void:
 	intro.sound(&"gear_click")
 	intro.tween.tween_callback(_sprite.set_frame.bind(9))
 	intro.tween.tween_interval(0.35)
-	intro.sound(&"bow_creak")
+	intro.sound(&"sword_warn")
 	for frame in [10, 11]:
 		intro.tween.tween_callback(_sprite.set_frame.bind(frame))
 		intro.tween.tween_interval(0.16)
-	intro.sound(&"dash")
+	intro.sound(&"sword_swing")
 	intro.tween.tween_method(_sword.show_swing, PI / 2.0, PI / 2.0 + TAU, 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	intro.shake(&"volley")
 	intro.tween.tween_method(_sword.pose, PI / 2.0, -PI / 2.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

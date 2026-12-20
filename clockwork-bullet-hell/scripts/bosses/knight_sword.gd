@@ -65,7 +65,7 @@ func thrust(player: Player, phase: BossPhase) -> void:
 	_begin(player, phase)
 	_swings = 0
 	_set_step(Step.POINT, phase.sword_warning)
-	AudioManager.play(&"bow_creak")
+	AudioManager.play(&"sword_warn")
 
 
 ## Lets go of whatever it was doing.
@@ -126,7 +126,7 @@ func _begin(player: Player, phase: BossPhase) -> void:
 func _warn(time: float) -> void:
 	_arc = TAU if _swings == 1 and _done == 2 else PI
 	_set_step(Step.WARN, time)
-	AudioManager.play(&"bow_creak")
+	AudioManager.play(&"sword_warn")
 
 
 func _draw_back(share: float) -> void:
@@ -143,7 +143,7 @@ func _strike() -> void:
 	_fired = 0
 	_landed = false
 	rotation = _start
-	AudioManager.play(&"dash", 2.0)
+	AudioManager.play(&"sword_thrust" if step == Step.POINT else &"sword_swing")
 	if step == Step.POINT:
 		_arc = 0.0
 		_set_step(Step.STAB, STAB_TIME)

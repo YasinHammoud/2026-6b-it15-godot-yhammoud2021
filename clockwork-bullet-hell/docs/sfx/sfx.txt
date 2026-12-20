@@ -72,3 +72,10 @@ bench_wall | -18 | 0.6 | 0.2 | wood/metal_hit_01 d=0.4 ; wood/wood_hit_08 g=-3 s
 bench_build | -22 | 0.5 | 0.1 | wood/hammer_02*0,0.14,0.28 d=0.06 ; wood/tools_12 g=-7 d=0.35
 bench_done | -19 | 0.8 | 0.15 | sfx/spring_02 g=-3 d=0.6 ; wood/metal_close_01 g=-4 t=0.3 d=0.3
 light_beam | -20 | 2.2 | 0.15 | fx:tr:440:415:2.1 ; fx:sq:880:830:2.1 g=-9 lp=3500 ; fx:si:110:104:2.1 g=-2
+
+# --- the Mechanical Knight (picked Dec 20)
+sword_warn | -22 | 0.5 | 0.15 | weap/sword-thermos-scrape-04 s=1.2 a=0.1 d=0.42 hp=600 in=0.05
+sword_swing | -18 | 0.4 | 0.1 | nz:500:3200:0.26 ; weap/sword-knife-clash-13 g=-12 t=0.04 d=0.3 hp=1500
+sword_thrust | -17 | 0.45 | 0.15 | nz:900:4200:0.16 ; weap/sword-thermos-scrape-04 g=-3 s=1.6 a=0.15 d=0.25 hp=800 ; m:128:48:36:104:0.2 g=-6 d=0.15
+cart_turn | -19 | 0.9 | 0.15 | rpg/creak3 s=0.9 d=0.6 ; wood/wood_hit_08 s=0.6 g=-3 d=0.3 ; wood/tools_12 g=-6 t=0.15 d=0.5
+cart_mount | -15 | 0.8 | 0.25 | wood/metal_slam_01 d=0.5 ; wood/wood_hit_08 s=0.5 g=-1 d=0.35 ; wood/keys_02 g=-9 t=0.08 d=0.5
