@@ -81,7 +81,7 @@ func play_intro(intro: BossIntro) -> void:
 	for i in 2:
 		intro.tween.tween_method(_hammer.lift, 0.0, 1.0, 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		intro.tween.tween_method(_hammer.lift, 1.0, 0.0, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		intro.sound(&"ram")
+		intro.sound(&"bench_hammer")
 		intro.shake(&"ram_stun")
 		intro.puff(_hammer.position + _hammer.rest + Vector2(0, 14))
 		intro.tween.tween_interval(0.15)

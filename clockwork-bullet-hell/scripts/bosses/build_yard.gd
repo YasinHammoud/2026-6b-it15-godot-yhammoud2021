@@ -71,7 +71,7 @@ func _build_on(plate: Node2D, phase: BossPhase) -> void:
 	build.start(randi() % helpers.size(), phase.build_time, phase.build_hp)
 	build.finished.connect(_on_finished)
 	_builds.append(build)
-	AudioManager.play(&"reload")
+	AudioManager.play(&"bench_build")
 
 
 func _on_finished(build: HalfBuilt) -> void:
@@ -80,7 +80,7 @@ func _on_finished(build: HalfBuilt) -> void:
 	build.get_parent().add_child(helper)
 	_alive.append(helper)
 	Fx.spawn(self, Fx.DASH_DUST, build.global_position)
-	AudioManager.play(&"watch_wind")
+	AudioManager.play(&"bench_done")
 
 
 func _is_used(plate: Node) -> bool:

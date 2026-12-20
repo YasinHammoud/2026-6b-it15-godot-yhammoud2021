@@ -100,6 +100,6 @@ func _slam() -> void:
 	for i in side * _phase.hammer_gaps:
 		if i % side >= _phase.hammer_gap_size:
 			emitter.fire(offset + TAU * i / (side * _phase.hammer_gaps), _spot)
-	AudioManager.play(&"ram")
+	AudioManager.play(&"bench_hammer")
 	Fx.spawn(self, Fx.DASH_DUST, _spot)
 	Fx.shake(self, &"volley")

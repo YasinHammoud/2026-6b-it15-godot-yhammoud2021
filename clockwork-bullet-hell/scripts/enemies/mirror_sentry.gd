@@ -24,6 +24,7 @@ var _landed: bool = false
 @onready var _line: Sprite2D = $Line
 @onready var _arrow: Sprite2D = $Arrow
 @onready var _beam: Sprite2D = $Beam
+@onready var _hum: AudioStreamPlayer = $Hum  # its own player, so it ends with the beam
 
 
 func is_shining() -> bool:
@@ -50,6 +51,7 @@ func _on_attack() -> void:
 	_line.hide()
 	_arrow.hide()
 	_beam.show()
+	_hum.play()
 	_beam_left = data.beam_time
 	_landed = false
 
@@ -73,8 +75,10 @@ func _warn() -> void:
 
 func _shine(delta: float, player: Node2D) -> void:
 	_beam_left -= delta
+	_hum.pitch_scale = TimeWarp.enemy_scale()  # slowed light hums lower and longer
 	if not is_shining():
 		_beam.hide()
+		_hum.stop()
 		return
 	var share: float = 1.0 - _beam_left / data.beam_time
 	_stretch(_beam, _start + _side * deg_to_rad(data.sweep_degrees) * share)

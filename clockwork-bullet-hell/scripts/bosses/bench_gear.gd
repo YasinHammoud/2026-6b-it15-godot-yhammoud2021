@@ -71,7 +71,7 @@ func _fly(delta: float) -> void:
 	global_position = (hit.position as Vector2) - _way * BITE
 	step = Step.STUCK
 	_left = _stick_time
-	AudioManager.play(&"shield_block")
+	AudioManager.play(&"bench_wall")
 	Fx.spawn(self, Fx.DASH_DUST, global_position)
 
 

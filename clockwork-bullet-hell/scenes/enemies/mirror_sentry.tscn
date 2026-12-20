@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/light_beam.wav" id="95_hum"]
 [ext_resource type="Script" path="res://scripts/enemies/mirror_sentry.gd" id="1_enemy"]
 [ext_resource type="Resource" path="res://data/enemies/mirror_sentry.tres" id="2_data"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/mirror_sentry.png" id="3_tex"]
@@ -104,3 +105,7 @@ script = ExtResource("4_health")
 
 [node name="BulletEmitter" type="Node2D" parent="."]
 script = ExtResource("5_emitter")
+
+[node name="Hum" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("95_hum")
+bus = &"Sfx"
