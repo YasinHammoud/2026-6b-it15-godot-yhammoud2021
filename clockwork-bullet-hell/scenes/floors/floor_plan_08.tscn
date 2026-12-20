@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_start_v2.png" id="5_S"]
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_boss_v2.png" id="6_B"]
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_shop_v2.png" id="7_H"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_rest_v2.png" id="9_Q"]
 
 [node name="FloorPlan08" type="Node2D"]
 script = ExtResource("1_plan")
@@ -92,3 +93,13 @@ role = 4
 
 [node name="Icon" type="Sprite2D" parent="Boss"]
 texture = ExtResource("6_B")
+
+[node name="Surprise" type="Sprite2D" parent="."]
+position = Vector2(256, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("3_cell")
+script = ExtResource("2_slot")
+role = 5
+
+[node name="Icon" type="Sprite2D" parent="Surprise"]
+texture = ExtResource("9_Q")

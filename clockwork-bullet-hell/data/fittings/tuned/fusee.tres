@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/fusee_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"fusee"
+display_name = "Fusee"
+lore = "A cone of chain that winds even."
+slot = 1
+icon = ExtResource("2_icon")
+description = "A full spring winds on and stores a second use."
+stored_uses = 1
+is_tuned = true
+tuned_text = "With both full, the stored one takes a hit for you."
+stored_blocks = 1

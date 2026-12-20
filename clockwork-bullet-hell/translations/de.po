@@ -1171,8 +1171,8 @@ msgid "A cone of chain that winds even."
 msgstr "Sorgt dafür, dass die Feder immer gleich stark zieht."
 
 #. Fittings: name, codex line, effect
-msgid "Spring winds 35% faster."
-msgstr "Deine Uhr zieht sich 35 % schneller auf."
+msgid "A full spring winds on and stores a second use."
+msgstr "Ist die Feder voll, kannst du einen zweiten Einsatz aufsparen."
 
 #. Fittings: name, codex line, effect
 msgid "Grace Note"
@@ -1195,8 +1195,8 @@ msgid "Jumps a tooth, gains a beat."
 msgstr "Ein kleiner Sprung, und schon ist man dem Takt voraus."
 
 #. Fittings: name, codex line, effect
-msgid "Ability 40% stronger."
-msgstr "Fähigkeit 40 % stärker."
+msgid "Using your watch makes you leap where you walk. Your dash is ready again."
+msgstr "Setzt du deine Uhr ein, springst du in Laufrichtung und kannst sofort wieder ausweichen."
 
 #. Fittings: name, codex line, effect
 msgid "Strike Hammer"
@@ -1243,8 +1243,8 @@ msgid "It never quite lets go."
 msgstr "Lässt nie so ganz locker."
 
 #. Fittings: name, codex line, effect
-msgid "30% of the wind stays after using the ability."
-msgstr "Nach dem Einsatz bleibt deine Uhr zu 30 % aufgezogen."
+msgid "Reloading winds your watch a little."
+msgstr "Nachladen zieht deine Uhr ein Stück auf."
 
 #. Guns and pickups
 msgid "Brass Wheellock"
@@ -1737,3 +1737,67 @@ msgstr "Der Zettel am Uhrenständer"
 #. Codex: story entries
 msgid "\"If I'm not down by morning, don't come up. If you come up anyway, take a watch and keep it wound.\"\n\nThat was forty mornings ago."
 msgstr "„Bin ich morgen nicht zurück, bleib unten. Kommst du trotzdem, nimm eine Uhr mit und halt sie am Laufen.“\n\nSeitdem sind 40 Tage vergangen."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Landing pushes bullets near you away."
+msgstr "Bei der Landung stößt du Kugeln in der Nähe weg."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "The second strike freezes enemy bullets for a moment."
+msgstr "Der zweite Schlag lässt gegnerische Kugeln kurz stillstehen."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "The shots fly back to you and hit again."
+msgstr "Die Kugeln kommen zurück und treffen noch einmal."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "With both full, the stored one takes a hit for you."
+msgstr "Sind beide voll, fängt der gesparte einen Treffer ab."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Using your watch fills the magazine."
+msgstr "Setzt du deine Uhr ein, ist das Magazin sofort voll."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "It also loads a bullet."
+msgstr "Dazu gibt es einen Schuss zurück ins Magazin."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "After a bounce they curve to the nearest enemy."
+msgstr "Danach fliegen sie auf den nächsten Gegner zu."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Split shots burst into 3 more where they hit."
+msgstr "Beim Aufprall zerspringen sie noch einmal in 3."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "A shot that misses turns round once."
+msgstr "Geht ein Schuss daneben, dreht er einmal um."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "The bolt sweeps enemy bullets out of its way."
+msgstr "Der Bolzen räumt gegnerische Kugeln aus dem Weg."
+
+#. Codex: a fitting that was tuned once
+msgid "Tuned: %s"
+msgstr "Feinschliff: %s"
+
+#. Stopped clock in the treasure room
+msgid "%d of %d fights cleared"
+msgstr "%d von %d Kämpfen geschafft"
+
+#. Stopped clock in the treasure room
+msgid "Tune a fitting"
+msgstr "Bauteil feinstellen"
+
+#. Stopped clock in the treasure room
+msgid "You wear nothing it could tune"
+msgstr "Kein Bauteil zum Feinstellen"
+
+#. Stopped clock in the treasure room
+msgid "Which fitting should it tune?"
+msgstr "Was bekommt den Feinschliff?"
+
+#. Stopped clock in the treasure room
+msgid "The clock in the treasure vault strikes"
+msgstr "Die Uhr in der Schatzkammer schlägt"

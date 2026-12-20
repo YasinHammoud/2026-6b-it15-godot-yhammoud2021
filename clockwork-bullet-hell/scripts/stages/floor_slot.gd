@@ -4,10 +4,11 @@ extends Sprite2D
 ## (FloorPlan.CELL px per cell); slots next to each other are joined by a door.
 ## The sprite (and its Icon child) only show the plan in the editor.
 
-enum Role { START, FIGHT, SPECIAL, SHOP, BOSS }
+## SPECIAL is the treasure room, SURPRISE a rest, bell or lender room.
+enum Role { START, FIGHT, SPECIAL, SHOP, BOSS, SURPRISE }
 
 ## Which stage rooms may fill this slot: StartRoom, Rooms/Pool, Rooms/Special,
-## Rooms/Shops or Rooms/BossRooms.
+## Rooms/Shops, Rooms/BossRooms or Rooms/Surprise.
 @export var role: Role = Role.FIGHT
 
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/thirteenth_bell_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/thirteenth_bell.tres" id="3_tuned"]
 
 [resource]
 script = ExtResource("1_fitting")
@@ -12,3 +13,4 @@ slot = 0
 icon = ExtResource("2_icon")
 description = "Using your watch also fires 13 shots all around you."
 bell_shots = 13
+tuned = ExtResource("3_tuned")

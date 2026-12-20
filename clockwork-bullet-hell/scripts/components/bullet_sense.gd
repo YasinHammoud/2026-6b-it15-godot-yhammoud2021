@@ -85,4 +85,4 @@ func is_blocked(to: Vector2, layers: int) -> bool:
 func _flight(bullet: Bullet) -> Vector2:
 	if bullet is PlayerNote and (bullet as PlayerNote).is_hanging():
 		return Vector2.ZERO
-	return bullet.velocity * (TimeWarp.enemy_scale() if bullet.affected_by_time_warp else 1.0)
+	return bullet.velocity * (TimeWarp.bullet_scale() if bullet.affected_by_time_warp else 1.0)

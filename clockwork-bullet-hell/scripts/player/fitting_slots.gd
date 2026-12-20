@@ -105,60 +105,58 @@ func restore(list: Array[FittingData]) -> void:
 	changed.emit()
 
 
+## The worn fittings that can still be tuned.
+func tunable() -> Array[FittingData]:
+	return Array(all().filter(func(f: FittingData) -> bool: return f.tuned != null), TYPE_OBJECT, &"Resource", FittingData)
+
+
+## Swaps a worn fitting for its tuned version, in the same place.
+func tune(fitting: FittingData) -> void:
+	if fitting == null or fitting.tuned == null:
+		return
+	var list: Array = _fitted.get(fitting.slot, [])
+	var at: int = list.find(fitting)
+	if at < 0:
+		return
+	list[at] = fitting.tuned
+	_update_gun()
+	fitted.emit(fitting.tuned)
+	changed.emit()
+
+
+## The strongest `effect` (a FittingData number) among the worn fittings, 0 without one.
+func best(effect: StringName) -> float:
+	var most := 0.0
+	for f: FittingData in all():
+		most = maxf(most, float(f.get(effect)))
+	return most
+
+
 func _update_gun() -> void:
 	if gun == null:
 		return
-	gun.bounces = 0
 	gun.split_every = 0
-	gun.homing = 0.0
 	gun.heavy_every = 0
+	gun.bounces = int(best(&"bounces"))
+	gun.homing = best(&"homing")
+	gun.bounce_homing = best(&"bounce_homing")
+	gun.burst_count = int(best(&"burst_count"))
+	gun.turn_after = best(&"turn_after")
+	gun.heavy_sweeps = best(&"heavy_sweeps")
 	for f: FittingData in all():
-		gun.bounces += f.bounces
 		if f.split_every > 0:
 			gun.split_every = f.split_every
 			gun.split_count = f.split_count
-		gun.homing = maxf(gun.homing, f.homing)
 		if f.heavy_every > 0:
 			gun.heavy_every = f.heavy_every
 			gun.heavy_multiplier = f.heavy_multiplier
 
 
-## Multiplier for the ability's duration, radius or count.
-func strength() -> float:
-	var s := 1.0
-	for f: FittingData in all():
-		s *= f.strength_multiplier
-	return s
-
-
-func wind_multiplier() -> float:
-	var m := 1.0
-	for f: FittingData in all():
-		m *= f.wind_multiplier
-	return m
-
-
-## Wind for a bullet dashed through (Grace Note), 0..1.
-func dodge_wind() -> float:
-	var wind := 0.0
-	for f: FittingData in all():
-		wind += f.dodge_wind
-	return wind
-
-
-## Share of the wind kept after a use (Windlass Ratchet), 0..1.
-func wind_kept() -> float:
-	var kept := 0.0
-	for f: FittingData in all():
-		kept = maxf(kept, f.wind_kept)
-	return kept
-
-
 ## Thirteenth Bell: a ring of gun shots round the player when the ability is used.
 func ring_bell() -> void:
-	for f: FittingData in all():
-		if gun and f.bell_shots > 0:
-			gun.fire_ring(f.bell_shots)
+	var shots := int(best(&"bell_shots"))
+	if gun and shots > 0:
+		gun.fire_ring(shots, best(&"bell_return"))
 
 
 ## The fitting that makes the ability fire again, or null.

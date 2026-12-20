@@ -317,7 +317,7 @@ func dev_unlock_all(on: bool) -> void:
 	for entry: Resource in _all_in("codex") + _all_in("codex/pages"):
 		if entry is StoryEntry:
 			_seen.append((entry as StoryEntry).story_part)
-	for subject: Resource in _all_in("enemies") + _all_in("bosses") + _all_in("fittings"):
+	for subject: Resource in _all_in("enemies") + _all_in("bosses") + _all_in("fittings") + _all_in("fittings/tuned"):
 		codex.note_seen(subject)
 
 

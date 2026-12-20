@@ -45,8 +45,9 @@ func refresh() -> void:
 func _fill(row: Node, slot_name: String, fitting: FittingData) -> void:
 	row.show()
 	(row.get_node("Frame/Icon") as TextureRect).texture = fitting.icon if fitting else null
+	(row.get_node("Frame/Icon/Tuned") as TextureRect).visible = fitting != null and fitting.is_tuned
 	(row.get_node("Text/Name") as Label).text = fitting.display_name if fitting else tr("%s: empty") % tr(slot_name)
 	var desc: Label = row.get_node("Text/Desc")
-	desc.text = tr(fitting.description).replace("\n", " ") if fitting else ""
+	desc.text = fitting.effect_text().replace("\n", " ") if fitting else ""
 	desc.visible = fitting != null and desc.text != ""
 	row.modulate.a = 1.0 if fitting else 0.6

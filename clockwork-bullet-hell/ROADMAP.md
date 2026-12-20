@@ -72,6 +72,11 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Use the ABILITY_USES challenge for a watch unlock
 - [x] 1-2 more challenges (CLEAN_ROOMS)
 - [x] Non-combat rooms: item (treasure) room and rest room
+- Special rooms (plan: `docs/superpowers/plans/2026-12-20-special-rooms.md`):
+  - [x] Step 1: stopped clock that tunes a fitting after all fights, 5-6 fights, a treasure and a surprise room on every floor (Dec 20)
+  - [ ] Yasin plays step 1: fitting effects, is the clock worth a full clear, are bosses too easy now
+  - [ ] Step 2: bell room and time lender
+  - [ ] Step 3: secret rooms
 - [x] Brass cog currency dropped by enemies, shop room before the boss
 - [x] Playtest cog income vs shop prices and tune them
 - [ ] More shop stock: random items per run, watches or permanent upgrades for sale
@@ -175,7 +180,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Rooms dock: water in "Build in open room", and pick the stage when creating a room (the headless `--stage 2` and `--stage 3` work; the dock only places in stage 1)
 - [ ] Stage 2 door art (timber door) and boss rewards from the stage 2 fittings once they exist
 - [ ] Stage 2 rooms: give them more siege identity once its enemies exist (hazards, props like crates, ropes, canvas)
-- [ ] Later: more unique fittings that change how you play
+- [x] Fittings that change how you play: new effects for Grasshopper Lever, Fusee and Windlass Ratchet, a tuned version of all 10 (Dec 20)
 - [ ] 5th-6th watch (no watch cap)
 - [x] Tutorial as a flashback (`scenes/story/flashback.tscn`): the master trains you (move, shoot, dodge, reload, wind, use the watch, E), then the clock strikes and he is gone; first launch, skippable, Tutorial button in the menu (Dec 18)
 - [x] Playtest the flashback: lesson amounts, test shot speed, text readability

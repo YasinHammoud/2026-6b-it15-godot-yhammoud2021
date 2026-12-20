@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://ui/hud/pause_screen.gd" id="1_pause"]
 [ext_resource type="Script" path="res://ui/hud/pause_fittings.gd" id="2_fit"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/slot_frame.png" id="3_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/tuned_mark.png" id="31_mark"]
 
 [node name="PauseScreen" type="Control"]
 layout_mode = 3
@@ -105,6 +106,16 @@ layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 
+[node name="Tuned" type="TextureRect" parent="Fittings/List/Rows/Row1/Frame/Icon"]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = -2.0
+offset_right = 18.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("31_mark")
+
 [node name="Text" type="VBoxContainer" parent="Fittings/List/Rows/Row1"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -118,6 +129,7 @@ text = "Fitting"
 [node name="Desc" type="Label" parent="Fittings/List/Rows/Row1/Text"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+theme_override_constants/line_spacing = 0
 text = "What it does"
 autowrap_mode = 3
 
@@ -136,6 +148,16 @@ layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 
+[node name="Tuned" type="TextureRect" parent="Fittings/List/Rows/Row2/Frame/Icon"]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = -2.0
+offset_right = 18.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("31_mark")
+
 [node name="Text" type="VBoxContainer" parent="Fittings/List/Rows/Row2"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -149,6 +171,7 @@ text = "Fitting"
 [node name="Desc" type="Label" parent="Fittings/List/Rows/Row2/Text"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+theme_override_constants/line_spacing = 0
 text = "What it does"
 autowrap_mode = 3
 
@@ -167,6 +190,16 @@ layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 
+[node name="Tuned" type="TextureRect" parent="Fittings/List/Rows/Row3/Frame/Icon"]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = -2.0
+offset_right = 18.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("31_mark")
+
 [node name="Text" type="VBoxContainer" parent="Fittings/List/Rows/Row3"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -180,6 +213,7 @@ text = "Fitting"
 [node name="Desc" type="Label" parent="Fittings/List/Rows/Row3/Text"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+theme_override_constants/line_spacing = 0
 text = "What it does"
 autowrap_mode = 3
 
@@ -198,6 +232,16 @@ layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 
+[node name="Tuned" type="TextureRect" parent="Fittings/List/Rows/Row4/Frame/Icon"]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = -2.0
+offset_right = 18.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("31_mark")
+
 [node name="Text" type="VBoxContainer" parent="Fittings/List/Rows/Row4"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -211,6 +255,7 @@ text = "Fitting"
 [node name="Desc" type="Label" parent="Fittings/List/Rows/Row4/Text"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+theme_override_constants/line_spacing = 0
 text = "What it does"
 autowrap_mode = 3
 [node name="Closed" type="Label" parent="Fittings/List"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/windlass_ratchet_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/windlass_ratchet.tres" id="3_tuned"]
 
 [resource]
 script = ExtResource("1_fitting")
@@ -10,5 +11,6 @@ display_name = "Windlass Ratchet"
 lore = "It never quite lets go."
 slot = 1
 icon = ExtResource("2_icon")
-description = "30% of the wind stays after using the ability."
-wind_kept = 0.3
+description = "Reloading winds your watch a little."
+reload_wind = 0.12
+tuned = ExtResource("3_tuned")

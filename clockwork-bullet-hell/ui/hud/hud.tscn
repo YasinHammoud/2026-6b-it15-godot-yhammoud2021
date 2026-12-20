@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://ui/hud/minimap.tscn" id="23_minimap"]
 [ext_resource type="Script" path="res://ui/hud/fitting_icons.gd" id="24_fittings"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/slot_frame.png" id="25_slot"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/tuned_mark.png" id="31_mark"]
+[ext_resource type="PackedScene" path="res://ui/hud/tune_panel.tscn" id="32_tune"]
 [ext_resource type="PackedScene" path="res://ui/hud/pause_screen.tscn" id="27_pause"]
 [ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_cog.png" id="28_cog"]
 [ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_shield.png" id="29_shield"]
@@ -164,6 +166,18 @@ step = 0.0
 texture_under = ExtResource("wind_under")
 texture_progress = ExtResource("wind_fill")
 
+[node name="WindStored" type="TextureProgressBar" parent="."]
+visible = false
+offset_left = 68.0
+offset_top = 43.0
+offset_right = 84.0
+offset_bottom = 46.0
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+texture_under = ExtResource("wind_under")
+texture_progress = ExtResource("wind_fill")
+
 [node name="WindFull" type="TextureRect" parent="."]
 visible = false
 offset_left = 67.0
@@ -205,6 +219,16 @@ offset_right = 16.0
 offset_bottom = 16.0
 mouse_filter = 2
 
+[node name="Tuned" type="TextureRect" parent="FittingIcons/Slot1/Icon"]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = -2.0
+offset_right = 18.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("31_mark")
+
 [node name="Slot2" type="TextureRect" parent="FittingIcons"]
 layout_mode = 0
 offset_left = 20.0
@@ -219,6 +243,16 @@ offset_right = 16.0
 offset_bottom = 16.0
 mouse_filter = 2
 
+[node name="Tuned" type="TextureRect" parent="FittingIcons/Slot2/Icon"]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = -2.0
+offset_right = 18.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("31_mark")
+
 [node name="Slot3" type="TextureRect" parent="FittingIcons"]
 layout_mode = 0
 offset_left = 40.0
@@ -232,6 +266,16 @@ layout_mode = 0
 offset_right = 16.0
 offset_bottom = 16.0
 mouse_filter = 2
+
+[node name="Tuned" type="TextureRect" parent="FittingIcons/Slot3/Icon"]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = -2.0
+offset_right = 18.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("31_mark")
 
 [node name="Extra" type="Label" parent="FittingIcons"]
 visible = false
@@ -386,6 +430,9 @@ scale = Vector2(3, 3)
 visible = false
 
 [node name="UnlockToast" parent="." instance=ExtResource("21_toast")]
+visible = false
+
+[node name="TunePanel" parent="." instance=ExtResource("32_tune")]
 visible = false
 
 [node name="PauseScreen" parent="." instance=ExtResource("27_pause")]

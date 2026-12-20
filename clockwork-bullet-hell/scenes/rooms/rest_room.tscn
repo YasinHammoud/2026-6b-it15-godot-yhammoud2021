@@ -7,6 +7,7 @@
 
 [node name="RestRoom" instance=ExtResource("1_base")]
 map_icon = ExtResource("mm_icon")
+surprise_id = &"rest"
 title = "WATCHMAKER'S REST"
 
 [node name="Walls" parent="."]

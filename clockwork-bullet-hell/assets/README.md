@@ -210,6 +210,8 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `rooms/shop_pedestal.png` | 20x20 | centre | `scenes/rooms/shop_pedestal.tscn` (Base) | Stone column with a brass top plate that an item for sale floats on; price tag below. |
 | `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Oak chest with brass bands and a clockwork dial lock. |
 | `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest open: lid flipped back, brass glints inside. |
+| `rooms/stopped_clock.png` | 96x72 (3 frames of 32x72) | centre | `scenes/rooms/stopped_clock.tscn` | Tall oak clock with a brass dial and an empty middle for the hand. Frame 0: pendulum hangs still, 1 and 2: it swings. |
+| `rooms/stopped_clock_hand.png` | 3x9 | bottom | `scenes/rooms/stopped_clock.tscn` | The clock's only hand, turned by code. |
 | `rooms/rest_bench.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` | Watchmaker's bench with a vise, gears, a file and a lit brass lamp. |
 | `rooms/rest_bench_used.png` | 32x20 | centre | `scenes/rooms/rest_bench.tscn` (`used_texture`) | Same bench after resting: tools boxed away, lamp off. |
 | `rooms/stage_lift.png` | 32x32 | centre | (not used any more; replaced by `escapement_stair.png`) | Old lift hatch: brass frame, iron grate, gear hub, arrows pointing down. |
@@ -290,6 +292,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `thirteenth_bell_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/thirteenth_bell.tres` `icon` | Claude, Dec 19: brass bell (using the watch fires 13 shots all round). |
 | `grace_note_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/grace_note.tres` `icon` | Claude, Dec 19: small brass note with a slash (dashing through bullets winds the watch). |
 | `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
+| `tuned_mark.png` | 7x7 | centre | HUD, pause screen, `fitting_pickup.tscn` | Small brass bead on the corner of a tuned fitting's icon. |
 | `slot_closed.png` | 16x16 | top-left | same | The Gear Train slot on a Brass watch (closed). |
 
 ## Workshop (`assets/sprites/workshop/`)
@@ -321,7 +324,7 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | `cell_current.png` | 12x9 | top-left | The room you are in (bright). |
 | `link_h.png` | 2x3 | top-left | Door link between two rooms side by side. |
 | `link_v.png` | 3x2 | top-left | Door link between two rooms above each other. |
-| `icon_start_v2.png` (flag), `icon_shop_v2.png` (cog), `icon_treasure_v2.png` (chest), `icon_rest_v2.png` (moon), `icon_boss_v2.png` (skull) | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. Redrawn Dec 17; the originals without `_v2` are kept. |
+| `icon_start_v2.png` (flag), `icon_shop_v2.png` (cog), `icon_treasure_v2.png` (chest), `icon_rest_v2.png` (moon), `icon_boss_v2.png` (skull), `icon_clock.png` (dial: the stopped clock strikes) | 7x7 | top-left | Drawn on top of the cell (transparent background). Set as `map_icon` on the room. Redrawn Dec 17; the originals without `_v2` are kept. |
 | `icon_exit_v2.png` | 7x7 | top-left | Replaces the boss icon once the boss is dead and the lift is open (set as `map_icon` on `stage_lift.tscn`; placeholder: an up arrow). |
 
 ## Main menu (`assets/ui/menu/`)

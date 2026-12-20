@@ -6,6 +6,7 @@ extends RefCounted
 
 static var _factor: float = 1.0
 static var _until_msec: int = 0
+static var _frozen_until_msec: int = 0
 
 
 ## Slow enemies to `factor` (e.g. 0.35) for `seconds` real seconds. A second
@@ -27,9 +28,20 @@ static func enemy_scale() -> float:
 	return _factor if is_slowed() else 1.0
 
 
+## Enemy bullets stand still in the air for seconds (tuned Strike Hammer).
+static func freeze_bullets(seconds: float) -> void:
+	_frozen_until_msec = Time.get_ticks_msec() + int(seconds * 1000.0)
+
+
+## The time scale of enemy bullets: enemy_scale(), or 0 while they are frozen.
+static func bullet_scale() -> float:
+	return 0.0 if Time.get_ticks_msec() < _frozen_until_msec else enemy_scale()
+
+
 static func is_slowed() -> bool:
 	return Time.get_ticks_msec() < _until_msec
 
 
 static func reset() -> void:
 	_until_msec = 0
+	_frozen_until_msec = 0

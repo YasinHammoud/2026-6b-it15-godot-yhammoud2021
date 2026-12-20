@@ -7,9 +7,11 @@ extends Resource
 @export_range(0.0, 1.0) var generated_chance: float = 0.75
 @export var min_fights: int = 5
 @export var max_fights: int = 7
-## Treasure or rest rooms (Rooms/Special), each a dead end off a fight room.
+## Treasure rooms (Rooms/Special), each a dead end off a fight room.
 @export var specials: int = 1
 @export var shops: int = 1
+## Surprise rooms (Rooms/Surprise), dead ends too.
+@export var surprises: int = 1
 ## The boss room is at least this many rooms away from the start.
 @export var min_boss_distance: int = 4
 ## Most fight rooms with 3 or 4 doors (few fight rooms have that many door spots).

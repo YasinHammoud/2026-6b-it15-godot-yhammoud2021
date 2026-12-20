@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/treasure_chest.tscn" id="8_treasure_chest"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/stopped_clock.tscn" id="19_clock"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="9_wall"]
 [ext_resource type="PackedScene" path="res://scenes/hazards/pendulum.tscn" id="10_pendulum"]
 [ext_resource type="PackedScene" path="res://scenes/hazards/steam_vent.tscn" id="11_vent"]
@@ -159,6 +160,9 @@ danger_radius = 32.0
 [node name="TreasureChest" parent="Props" index="0" unique_id=588358027 instance=ExtResource("8_treasure_chest")]
 position = Vector2(352, 88)
 pages = ExtResource("lp_pages")
+
+[node name="StoppedClock" parent="Props" instance=ExtResource("19_clock")]
+position = Vector2(456, 80)
 
 [node name="FittingOffer" type="Node2D" parent="Props" index="1" unique_id=843281477]
 position = Vector2(352, 136)

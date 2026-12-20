@@ -10,3 +10,5 @@ var shield: int = 0
 ## The watch's spring, 0..1.
 var wind: float = 0.0
 var fittings: Array[FittingData] = []
+## The kinds of surprise rooms the run had so far (Room.surprise_id).
+var surprises: Array[StringName] = []

@@ -27,6 +27,8 @@ const ENEMY_SPACING: float = 28.0
 @export var title: String = ""
 ## Icon on the minimap (shop, treasure, boss...). Empty = a plain room.
 @export var map_icon: Texture2D
+## Kind of surprise room (Rooms/Surprise), e.g. `rest`: a run never has the same one twice. Empty = none.
+@export var surprise_id: StringName = &""
 
 ## The stage's enemy mix (set by the Stage; null = every SpawnRule as written).
 var enemy_pool: StageEnemies

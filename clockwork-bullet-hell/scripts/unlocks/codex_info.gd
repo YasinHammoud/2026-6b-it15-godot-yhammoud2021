@@ -34,10 +34,17 @@ static func info(subject: Resource) -> String:
 		return _t("Boss\nDefeated: %d") % Unlocks.codex.kills(subject)
 	if subject is FittingData:
 		var slot: String = ["Balance", "Barrel", "Gear train"][(subject as FittingData).slot]
-		return _t("%s fitting\n%s") % [_t(slot), _t((subject as FittingData).description)]
+		return _t("%s fitting\n%s") % [_t(slot), _t((subject as FittingData).description)] + _tuned_text(subject)
 	if subject is PartData:
 		return _t("Boss part\n%s") % _t((subject as PartData).description)
 	return ""
+
+
+## What tuning it adds, once it was tuned.
+static func _tuned_text(fitting: FittingData) -> String:
+	if fitting.tuned == null or not Unlocks.codex.has_seen(fitting.tuned):
+		return ""
+	return "\n" + _t("Tuned: %s") % _t(fitting.tuned.tuned_text)
 
 
 ## The story line, in the master's or the apprentice's words.

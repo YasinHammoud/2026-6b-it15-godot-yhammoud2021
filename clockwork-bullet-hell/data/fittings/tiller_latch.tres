@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/tiller_latch_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/tiller_latch.tres" id="3_tuned"]
 
 [resource]
 script = ExtResource("1_fitting")
@@ -13,3 +14,4 @@ icon = ExtResource("2_icon")
 description = "Every 6th shot is a heavy bolt: pierces, triple damage."
 heavy_every = 6
 heavy_multiplier = 3.0
+tuned = ExtResource("3_tuned")

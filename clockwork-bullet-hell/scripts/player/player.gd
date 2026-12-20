@@ -23,6 +23,10 @@ var _dash_left: float = 0.0
 var _dash_iframes_left: float = 0.0
 var _dash_cooldown: float = 0.0
 var _dash_dir: Vector2 = Vector2.ZERO
+## Speed of the running dash; a leap (Grasshopper Lever) is a longer one.
+var _dash_speed: float = 0.0
+## > 0: a leap that pushes enemy bullets this close away where it lands.
+var _land_clear: float = 0.0
 var _ghost_wait: float = 0.0
 ## Seconds left of the red "got hit" flash.
 var _hurt_flash: float = 0.0
@@ -60,7 +64,10 @@ func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if is_dashing():
 		_dash_left -= delta
-		velocity = _dash_dir * stats.dash_speed
+		velocity = _dash_dir * _dash_speed
+		if _dash_left <= 0.0 and _land_clear > 0.0:
+			_push_bullets(_land_clear)
+			_land_clear = 0.0
 	else:
 		velocity = input * stats.move_speed
 		if can_dash and Input.is_action_just_pressed("dash") and _dash_cooldown <= 0.0:
@@ -105,7 +112,10 @@ func hold(on: bool) -> void:
 
 ## Called by enemy bullets. Returns false if the hit was ignored.
 func take_hit(amount: int) -> bool:
-	var landed: bool = health.take_damage(amount)
+	var blocked: bool = not health.is_invulnerable() and health.is_alive() and watch_slot.spend_stored()
+	if blocked:
+		health.start_invulnerable()
+	var landed: bool = blocked or health.take_damage(amount)
 	if landed:
 		_hurt_flash = 0.18
 		AudioManager.play(&"player_hurt")
@@ -138,12 +148,35 @@ func apply_pickup(pickup: PickupData) -> bool:
 func _start_dash(input: Vector2) -> void:
 	_dash_dir = input if input != Vector2.ZERO else global_position.direction_to(aim.point())
 	_dash_left = stats.dash_time
+	_dash_speed = stats.dash_speed
+	_land_clear = 0.0
 	_dash_iframes_left = stats.dash_time + stats.dash_iframes_extra
 	_dash_cooldown = stats.dash_time + stats.dash_cooldown
 	health.invincible = true
 	_ghost_wait = 0.0
 	Fx.spawn(self, Fx.DASH_DUST, global_position + Vector2(0, 11))
 	AudioManager.play(&"dash", -3.0)
+
+
+## Grasshopper Lever: a long dash where you walk, untouchable; standing still you stay put.
+## Either way your next dash is ready at once.
+func leap(distance: float, clear: float) -> void:
+	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if input != Vector2.ZERO:
+		_start_dash(input.normalized())
+		_dash_speed = distance / stats.dash_time
+		_land_clear = clear
+	_dash_cooldown = 0.0
+
+
+## Enemy bullets within `radius` turn round and fly away from you.
+func _push_bullets(radius: float) -> void:
+	Fx.spawn(self, Fx.DASH_DUST, global_position + Vector2(0, 11))
+	for bullet: Node2D in get_tree().get_nodes_in_group(&"enemy_bullets"):
+		if bullet is Bullet and bullet.global_position.distance_to(global_position) <= radius:
+			var shot := bullet as Bullet
+			shot.velocity = global_position.direction_to(shot.global_position) * shot.velocity.length()
+			shot.rotation = shot.velocity.angle()
 
 
 func _leave_ghosts(delta: float) -> void:

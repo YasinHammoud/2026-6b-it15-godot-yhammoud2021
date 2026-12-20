@@ -30,5 +30,6 @@ func refresh() -> void:
 		var fitting: FittingData = held[i] if i < held.size() else null
 		_frames[i].visible = i < slots
 		(_frames[i].get_node("Icon") as TextureRect).texture = fitting.icon if fitting else null
+		(_frames[i].get_node("Icon/Tuned") as TextureRect).visible = fitting != null and fitting.is_tuned
 	_extra.visible = held.size() > SHOWN
 	_extra.text = "+%d" % (held.size() - SHOWN)

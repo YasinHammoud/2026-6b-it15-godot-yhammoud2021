@@ -44,6 +44,11 @@ func is_invulnerable() -> bool:
 	return invincible or god_mode or _invuln_left > 0.0
 
 
+## The short safe time after a hit (also when something else took it).
+func start_invulnerable() -> void:
+	_invuln_left = hit_invuln_time
+
+
 ## Returns true if the damage landed.
 func take_damage(amount: int) -> bool:
 	if is_invulnerable() or not is_alive():

@@ -29,6 +29,9 @@ static func generate(recipe: FloorRecipe, rng: RandomNumberGenerator) -> Diction
 	for i in recipe.specials:
 		if not _attach_random(cells, FloorSlot.Role.SPECIAL, recipe, rng):
 			return {}
+	for i in recipe.surprises:
+		if not _attach_random(cells, FloorSlot.Role.SURPRISE, recipe, rng):
+			return {}
 	return cells
 
 

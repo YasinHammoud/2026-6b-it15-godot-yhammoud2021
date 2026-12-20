@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/fusee_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/fusee.tres" id="3_tuned"]
 
 [resource]
 script = ExtResource("1_fitting")
@@ -10,5 +11,6 @@ display_name = "Fusee"
 lore = "A cone of chain that winds even."
 slot = 1
 icon = ExtResource("2_icon")
-description = "Spring winds 35% faster."
-wind_multiplier = 1.35
+description = "A full spring winds on and stores a second use."
+stored_uses = 1
+tuned = ExtResource("3_tuned")

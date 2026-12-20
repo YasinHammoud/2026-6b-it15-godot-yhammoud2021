@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/strike_hammer_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/strike_hammer.tres" id="3_tuned"]
 
 [resource]
 script = ExtResource("1_fitting")
@@ -13,3 +14,4 @@ icon = ExtResource("2_icon")
 description = "Ability strikes again 1.5 s later at half strength."
 echo_delay = 1.5
 echo_strength = 0.5
+tuned = ExtResource("3_tuned")

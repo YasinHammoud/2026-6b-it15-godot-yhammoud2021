@@ -88,8 +88,10 @@ position = Vector2(0, -3200)
 
 [node name="TreasureRoom" parent="Rooms/Special" instance=ExtResource("94_treasure")]
 
-[node name="RestRoom" parent="Rooms/Special" instance=ExtResource("94b_rest")]
-position = Vector2(1200, 0)
+[node name="Surprise" type="Node2D" parent="Rooms"]
+position = Vector2(0, -4000)
+
+[node name="RestRoom" parent="Rooms/Surprise" instance=ExtResource("94b_rest")]
 
 [node name="FloorPlans" type="Node2D" parent="."]
 position = Vector2(-1600, -3200)

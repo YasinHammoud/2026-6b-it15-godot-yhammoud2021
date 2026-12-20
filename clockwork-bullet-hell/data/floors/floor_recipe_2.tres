@@ -6,9 +6,10 @@
 script = ExtResource("1_recipe")
 generated_chance = 0.8
 min_fights = 5
-max_fights = 7
+max_fights = 6
 specials = 1
 shops = 1
+surprises = 1
 min_boss_distance = 4
 max_junctions = 2
 max_crossings = 1

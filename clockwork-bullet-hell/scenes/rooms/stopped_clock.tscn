@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/stopped_clock.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/stopped_clock.png" id="2_case"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rooms/stopped_clock_hand.png" id="3_hand"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_clock.png" id="4_icon"]
+
+[sub_resource type="RectangleShape2D" id="Rect_reach"]
+size = Vector2(44, 28)
+
+[sub_resource type="RectangleShape2D" id="Rect_case"]
+size = Vector2(28, 12)
+
+[node name="StoppedClock" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_script")
+map_icon = ExtResource("4_icon")
+
+[node name="Case" type="Sprite2D" parent="."]
+position = Vector2(0, -36)
+texture = ExtResource("2_case")
+hframes = 3
+
+[node name="Hand" type="Sprite2D" parent="."]
+position = Vector2(0, -52)
+texture = ExtResource("3_hand")
+offset = Vector2(0, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 12)
+shape = SubResource("Rect_reach")
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -4)
+shape = SubResource("Rect_case")

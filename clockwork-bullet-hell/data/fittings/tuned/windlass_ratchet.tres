@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/windlass_ratchet_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"windlass_ratchet"
+display_name = "Windlass Ratchet"
+lore = "It never quite lets go."
+slot = 1
+icon = ExtResource("2_icon")
+description = "Reloading winds your watch a little."
+reload_wind = 0.12
+is_tuned = true
+tuned_text = "Using your watch fills the magazine."
+use_reloads = 1

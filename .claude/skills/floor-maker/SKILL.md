@@ -13,7 +13,7 @@ The game is in `clockwork-bullet-hell/` (Godot 4.7). Read its `PROJECT.md` first
 2. Otherwise, or when no random layout could be filled, it shuffles the placed `FloorPlan`s under `FloorPlans` in `scenes/stages/stage.tscn` and takes the first one that can be filled.
 3. `FloorBuilder.build()` fills every cell with an **unused placed room** of the cell's role that has a door spot towards every neighbour (most constrained cells first, backtracking). Door spots without a neighbour become wall.
 
-A layout is only a `Dictionary[Vector2i, FloorSlot.Role]` on a grid of at most `FloorPlan.MAX_SIZE` (5x5, the minimap grid). Roles: START, FIGHT, SPECIAL, SHOP, BOSS; pools: `StartRoom`, `Rooms/Pool`, `Rooms/Special`, `Rooms/Shops`, `Rooms/BossRooms`.
+A layout is only a `Dictionary[Vector2i, FloorSlot.Role]` on a grid of at most `FloorPlan.MAX_SIZE` (5x5, the minimap grid). Roles: START, FIGHT, SPECIAL (treasure), SHOP, BOSS, SURPRISE; pools: `StartRoom`, `Rooms/Pool`, `Rooms/Special`, `Rooms/Shops`, `Rooms/BossRooms`, `Rooms/Surprise`.
 
 **Hard rule (CLAUDE.md):** randomness only picks among placed scenes. The generator may choose which cell holds which role; it never makes rooms, walls or props. Never add code that builds or edits rooms at runtime.
 
@@ -21,8 +21,8 @@ A layout is only a `Dictionary[Vector2i, FloorSlot.Role]` on a grid of at most `
 | Field | Now | Effect |
 |---|---|---|
 | `generated_chance` | 0.75 | Share of runs with a random layout; the rest use placed plans. |
-| `min_fights`/`max_fights` | 5/7 | Fight rooms per floor. More = longer runs and more door combos needed. |
-| `specials`, `shops` | 1, 1 | Dead ends hung off fight rooms. Each needs a free room in its pool. |
+| `min_fights`/`max_fights` | 5/6 | Fight rooms per floor. More = longer runs and more door combos needed. |
+| `specials`, `shops`, `surprises` | 1, 1, 1 | Dead ends hung off fight rooms. Each needs a free room in its pool. |
 | `min_boss_distance` | 4 | Boss at least this many rooms from the start. Too high with few fights = more stuck tries. |
 | `max_junctions`/`max_crossings` | 2/1 | Caps fight rooms with 3+/4 doors, because few fight rooms have 3-4 door spots. |
 | `straightness` | 0.6 | High = long corridors of rooms, low = bushy. |

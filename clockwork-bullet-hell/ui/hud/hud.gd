@@ -19,6 +19,8 @@ extends CanvasLayer
 
 @onready var _watch_icon: TextureRect = $WatchIcon
 @onready var _wind_gauge: TextureProgressBar = $WindGauge
+## A second use the spring can store (Fusee).
+@onready var _wind_stored: TextureProgressBar = $WindStored
 ## Glowing bar shown over the gauge while the spring is fully wound.
 @onready var _wind_full: TextureRect = $WindFull
 ## HP ticks the ability costs right now, hidden while it is free.
@@ -71,6 +73,8 @@ func _on_watch_changed(watch: WatchData) -> void:
 func _update_wind(slot: WatchSlot) -> void:
 	var price: int = slot.cost()
 	_wind_gauge.value = slot.gauge()
+	_wind_stored.visible = slot.max_wind() > 1.0
+	_wind_stored.value = slot.stored()
 	_wind_full.visible = slot.watch != null and price == 0 and not slot.is_lent()
 	_watch_cost.visible = price > 0
 	_watch_cost.text = "-%d" % price
@@ -79,6 +83,11 @@ func _update_wind(slot: WatchSlot) -> void:
 func _on_charged_shots_changed(count: int) -> void:
 	_charges.visible = count > 0
 	_charges.text = str(count)
+
+
+## The stopped clock struck and the player uses it.
+func open_tuning(clock: StoppedClock, fittings: FittingSlots) -> void:
+	($TunePanel as TunePanel).open(fittings, clock)
 
 
 ## The stage name and rooms cleared, shown on the pause screen.

@@ -107,11 +107,13 @@ position = Vector2(0, -3200)
 
 [node name="TreasureRoom" parent="Rooms/Special" unique_id=2023446340 instance=ExtResource("94_treasure")]
 
-[node name="RestRoom" parent="Rooms/Special" unique_id=1605001777 instance=ExtResource("94b_rest")]
+[node name="TreasureGauntlet" parent="Rooms/Special" unique_id=323995191 instance=ExtResource("rt_treasure_gauntlet")]
 position = Vector2(1200, 0)
 
-[node name="TreasureGauntlet" parent="Rooms/Special" unique_id=323995191 instance=ExtResource("rt_treasure_gauntlet")]
-position = Vector2(2400, 0)
+[node name="Surprise" type="Node2D" parent="Rooms"]
+position = Vector2(0, -4000)
+
+[node name="RestRoom" parent="Rooms/Surprise" unique_id=1605001777 instance=ExtResource("94b_rest")]
 
 [node name="FloorPlans" type="Node2D" parent="." unique_id=7899631]
 position = Vector2(-1600, -3200)

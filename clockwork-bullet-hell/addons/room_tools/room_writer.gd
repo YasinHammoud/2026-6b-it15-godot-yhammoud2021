@@ -8,7 +8,7 @@ const ROOMS_DIR := "res://scenes/rooms/"
 const SPAWNS_DIR := "res://data/rooms/"
 const KINDS: Array[String] = ["fight", "treasure", "rest", "special", "shop", "boss"]
 ## Stage pool kind per room kind (treasure and rest rooms are special rooms).
-const POOL_KIND := {"fight": "fight", "treasure": "special", "rest": "special", "special": "special",
+const POOL_KIND := {"fight": "fight", "treasure": "special", "rest": "surprise", "special": "special",
 	"shop": "shop", "boss": "boss"}
 const DEFAULT_TITLE := {"treasure": "TREASURE VAULT", "rest": "WATCHMAKER'S REST", "shop": "WATCHMAKER'S SHOP"}
 const ICON := {"treasure": "icon_treasure", "rest": "icon_rest", "shop": "icon_shop", "boss": "icon_boss"}

@@ -17,6 +17,7 @@ signal taken(pickup: FittingPickup)
 var _time: float = 0.0
 
 @onready var _sprite: Sprite2D = $Sprite2D
+@onready var _mark: Sprite2D = $Sprite2D/Tuned
 @onready var _name: Label = $Name
 
 
@@ -64,5 +65,6 @@ func _refresh() -> void:
 	if not is_node_ready():
 		return
 	_sprite.texture = fitting.icon if fitting else null
+	_mark.visible = fitting != null and fitting.is_tuned
 	# Under the pickup while you stand on it: what it does (the prompt names it).
-	_name.text = (fitting.description if fitting.description != "" else fitting.display_name) if fitting else "?"
+	_name.text = fitting.effect_text() if fitting else "?"

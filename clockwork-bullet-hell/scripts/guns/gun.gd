@@ -9,6 +9,8 @@ signal boost_changed(multiplier: float)
 
 ## Emitted when the ammo count or reload state changes (for the HUD).
 signal ammo_changed(ammo: int, magazine_size: int, reloading: bool)
+## A reload is done; share (0..1) of the magazine was empty.
+signal reloaded(share: float)
 
 @export var data: GunData
 
@@ -25,6 +27,11 @@ var homing: float = 0.0
 ## Every `heavy_every`th shot is a heavy bolt: pierces, `heavy_multiplier` damage (Tiller Latch; 0 = off).
 var heavy_every: int = 0
 var heavy_multiplier: float = 3.0
+# What tuned Gear Train fittings add (FittingData, BulletTricks).
+var bounce_homing: float = 0.0
+var burst_count: int = 0
+var turn_after: float = 0.0
+var heavy_sweeps: float = 0.0
 var _shots: int = 0
 ## Where the player aims (the encore flies there).
 var _target: Vector2 = Vector2.ZERO
@@ -59,6 +66,7 @@ func _process(delta: float) -> void:
 	if _reload_left > 0.0:
 		_reload_left -= delta
 		if _reload_left <= 0.0:
+			reloaded.emit(1.0 - float(ammo) / data.magazine_size)
 			ammo = data.magazine_size
 			ammo_changed.emit(ammo, data.magazine_size, false)
 	if _boost_left > 0.0:
@@ -105,6 +113,15 @@ func reload_progress() -> float:
 	return 1.0 - _reload_left / data.reload_time
 
 
+## count bullets more in the magazine (Grace Note), all of them without a number (Windlass).
+func add_ammo(count: int = 1000) -> void:
+	if data == null or data.magazine_size <= 0 or (is_reloading() and count < data.magazine_size):
+		return
+	_reload_left = 0.0
+	ammo = mini(ammo + count, data.magazine_size)
+	ammo_changed.emit(ammo, data.magazine_size, false)
+
+
 ## Starts a reload unless one is running or the magazine is full.
 func reload() -> void:
 	if data == null or data.magazine_size <= 0 or is_reloading() or ammo >= data.magazine_size:
@@ -148,29 +165,48 @@ func try_fire() -> void:
 	var spread: float = deg_to_rad(randf_range(-data.spread_degrees, data.spread_degrees))
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
 	var heavy: bool = heavy_every > 0 and (_shots + 1) % heavy_every == 0
-	_spawn(direction, charged_shots > 0, heavy)
+	var splits: bool = split_every > 0 and (_shots + 1) % split_every == 0
+	_teach(_spawn(direction, charged_shots > 0, heavy), splits, heavy)
 	if charged_shots > 0:
 		charged_shots -= 1
 		charged_shots_changed.emit(charged_shots)
 	_shots += 1
-	if split_every > 0 and _shots % split_every == 0:
+	if splits:
 		# Cannon Differential: plain extra bullets either side (a charge is never copied).
 		for i in range(1, split_count):
 			var side: float = SPLIT_ANGLE * ceili(i / 2.0) * (1 if i % 2 == 1 else -1)
-			_spawn(direction.rotated(side), false)
+			_teach(_spawn(direction.rotated(side), false), true, false)
 	AudioManager.play(&"shoot", -4.0)
 	if is_last_note():
 		AudioManager.play(&"note_tambourine", -6.0)
 
 
 ## `count` plain shots all round from the gun's grip: no ammo used, and their hits don't
-## wind the watch (Thirteenth Bell, so the ability can't pay for itself).
-func fire_ring(count: int) -> void:
+## wind the watch (Thirteenth Bell, so the ability can't pay for itself). With
+## `return_after` they pierce and fly back to the player after that many seconds.
+func fire_ring(count: int, return_after: float = 0.0) -> void:
 	for i in count:
 		var bullet := _spawn(Vector2.from_angle(TAU * i / count), false, false, global_position)
 		bullet.winds_watch = false
+		if return_after > 0.0:
+			bullet.pierce = true
+			bullet.bounces = 0
+			bullet.tricks = BulletTricks.new()
+			bullet.tricks.return_after = return_after
+			bullet.tricks.home = self
 		if bullet is PlayerNote:
 			(bullet as PlayerNote).hang_distance = 0.0  # the ring flies on
+
+
+## Gives a shot what the tuned fittings add to it.
+func _teach(bullet: Bullet, splits: bool, heavy: bool) -> void:
+	var tricks := BulletTricks.new()
+	tricks.bounce_homing = deg_to_rad(bounce_homing)
+	tricks.turn_after = turn_after
+	tricks.burst_count = burst_count if splits else 0
+	tricks.sweeps = heavy_sweeps if heavy else 0.0
+	if not tricks.is_idle():
+		bullet.tricks = tricks
 
 
 func _spawn(direction: Vector2, charged: bool, heavy: bool = false, from: Vector2 = _muzzle.global_position) -> Bullet:

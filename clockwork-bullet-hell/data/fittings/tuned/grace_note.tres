@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/grace_note_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"grace_note"
+display_name = "Grace Note"
+lore = "Slipped in between two others."
+slot = 1
+icon = ExtResource("2_icon")
+description = "Dashing through a bullet winds your watch a little."
+dodge_wind = 0.08
+is_tuned = true
+tuned_text = "It also loads a bullet."
+dodge_ammo = 1

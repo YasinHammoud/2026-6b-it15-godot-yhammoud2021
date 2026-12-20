@@ -10,7 +10,7 @@ signal closed
 @export var watches: Array[Resource] = []
 ## Same order as the items of `Gun`; item 0 is "Workshop gun" (null).
 @export var guns: Array[Resource] = []
-## Same order as the items of `Fitting` after item 0 ("No fittings"); the last item fits all of them.
+## Same order as the items of `Fitting` after item 0 ("No fittings"); then "All", then "All, tuned".
 @export var fittings: Array[FittingData] = []
 
 @onready var _fight: Button = $Buttons/Fight
@@ -64,7 +64,9 @@ func _on_fight() -> void:
 	setup.watch = watches[_watch.selected] as WatchData if _watch.selected < watches.size() else null
 	setup.gun = guns[_gun.selected] as GunData if _gun.selected < guns.size() else null
 	setup.fitting_choice = _fitting.selected
-	if _fitting.selected > fittings.size():
+	if _fitting.selected > fittings.size() + 1:
+		setup.fittings = Array(fittings.map(func(f: FittingData) -> FittingData: return f.tuned), TYPE_OBJECT, &"Resource", FittingData)
+	elif _fitting.selected > fittings.size():
 		setup.fittings = fittings.duplicate()
 	elif _fitting.selected > 0:
 		setup.fittings = [fittings[_fitting.selected - 1]]

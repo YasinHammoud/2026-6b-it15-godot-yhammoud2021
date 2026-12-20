@@ -3,7 +3,8 @@ extends Node2D
 ## A stage is one scene with every room placed in it (see stage.tscn), so all
 ## rooms are visible in the editor. Each run picks one of the placed FloorPlans
 ## and fills its slots with rooms (FloorBuilder): Rooms/StartRoom, fights from
-## Rooms/Pool, a treasure or rest room from Rooms/Special, a shop from Rooms/Shops and one
+## Rooms/Pool, a treasure room from Rooms/Special, a shop from Rooms/Shops, one surprise
+## room from Rooms/Surprise (never the same kind twice in a run) and one
 ## boss room from Rooms/BossRooms. Neighbouring rooms are joined by doors; walking
 ## through one fades to that room. Cleared rooms stay cleared when you come back.
 ## Only the current room runs.
@@ -46,6 +47,10 @@ var room: Room
 var cell: Vector2i
 var _floor: Dictionary[Vector2i, Room] = {}
 var _busy: bool = false
+## The treasure room's clock, or null on a floor without one.
+var _clock: StoppedClock
+## Kinds of surprise rooms this run had (Room.surprise_id), this floor's too.
+var _surprises: Array[StringName] = []
 ## True once the boss is dead: the run goes on until the player climbs the gear stair.
 var boss_beaten: bool = false
 ## Seconds since the current room was entered (for the fast-clear challenge).
@@ -62,6 +67,8 @@ func _ready() -> void:
 	TimeWarp.reset()  # a restart never inherits a running slow-time
 	AudioManager.base_track = music
 	var rng := make_rng()
+	if GameState.carry != null:
+		_surprises = GameState.carry.surprises.duplicate()
 	_floor = build_floor(rng)
 	for c in _floor:
 		var r: Room = _floor[c]
@@ -76,6 +83,10 @@ func _ready() -> void:
 		var lift := _lift_of(r)
 		if lift:
 			lift.used.connect(go_to_next_stage)
+		if r.surprise_id != &"":
+			_surprises.append(r.surprise_id)
+		if r.has_node(^"Props/StoppedClock"):
+			_clock = r.get_node(^"Props/StoppedClock")
 	var fights: int = _floor.values().filter(_is_fight).size()
 	var carried: bool = GameState.carry != null
 	if carried:  # a later stage: the run's rooms add up
@@ -84,6 +95,9 @@ func _ready() -> void:
 	else:
 		GameState.rooms_total = fights
 	_hud.bind(_player)
+	if _clock:
+		_clock.tune_asked.connect(_hud.open_tuning.bind(_player.fittings))
+		_update_clock()
 	Settings.changed.connect(_update_room_label)  # another language
 	floor_built.connect(_hud.set_floor)
 	room_entered.connect(_hud.visit_room)
@@ -121,6 +135,7 @@ func build_floor(rng: RandomNumberGenerator) -> Dictionary[Vector2i, Room]:
 		FloorSlot.Role.SPECIAL: _rooms_under($Rooms/Special),
 		FloorSlot.Role.SHOP: _rooms_under($Rooms/Shops),
 		FloorSlot.Role.BOSS: _rooms_under($Rooms/BossRooms),
+		FloorSlot.Role.SURPRISE: _new_surprises(),
 	}
 	if floor_recipe != null and rng.randf() < floor_recipe.generated_chance:
 		for i in floor_recipe.attempts:
@@ -149,10 +164,39 @@ func _is_fight(r: Room) -> bool:
 
 ## True when every combat room of the floor is cleared (only the boss is left).
 func _last_fight_cleared() -> bool:
+	return _pool_rooms().all(func(r: Room) -> bool: return r.is_cleared)
+
+
+## This floor's fights without the boss.
+func _pool_rooms() -> Array[Room]:
+	return Array(_floor.values().filter(func(r: Room) -> bool: return r.get_parent() == $Rooms/Pool), TYPE_OBJECT, &"Node2D", Room)
+
+
+## The clock in the treasure room counts the fights. True if it strikes now.
+func _update_clock() -> bool:
+	if _clock == null:
+		return false
+	var fights := _pool_rooms()
+	var done: int = fights.filter(func(r: Room) -> bool: return r.is_cleared).size()
+	if not _clock.set_progress(done, fights.size()):
+		return false
 	for r: Room in _floor.values():
-		if r.get_parent() == $Rooms/Pool and not r.is_cleared:
-			return false
+		if r.is_ancestor_of(_clock):
+			r.map_icon = _clock.map_icon
+	_hud.visit_room(cell)  # redraws both maps with the new icon
 	return true
+
+
+## Surprise rooms of a kind this run didn't have yet (all of them once it had every kind).
+func _new_surprises() -> Array[Room]:
+	if not has_node(^"Rooms/Surprise"):
+		return []
+	var rooms := _rooms_under($Rooms/Surprise)
+	var fresh: Array[Room] = []
+	for r in rooms:
+		if not r.surprise_id in _surprises:
+			fresh.append(r)
+	return rooms if fresh.is_empty() else fresh
 
 
 func _rooms_under(parent: Node) -> Array[Room]:
@@ -220,8 +264,11 @@ func _on_room_cleared() -> void:
 			tr("BOSS DEFEATED  +%d tick\nThe gear stair is free: climb it when you are ready") % clear_refill_ticks, 3.0)
 	elif room.get_parent() == $Rooms/Pool and _last_fight_cleared():
 		var next_step := "The gear stair is waiting" if boss_beaten else "Only the boss is left"
+		if _update_clock():
+			next_step = "The clock in the treasure vault strikes"
 		_hud.flash_message(tr("STAGE CLEAR  +%d tick\n%s") % [clear_refill_ticks, tr(next_step)], 2.5)
 	else:
+		_update_clock()
 		_hud.flash_message(tr("ROOM CLEARED  +%d tick") % clear_refill_ticks)
 	if _drop_rng.randf() < clear_drop_chance:
 		_drop_pickup(room.get_center())
@@ -263,6 +310,7 @@ func go_to_next_stage() -> void:
 	out.shield = _player.health.shield
 	out.wind = _player.watch_slot.wind
 	out.fittings = _player.fittings.all()
+	out.surprises = _surprises
 	GameState.next_stage(out, next_stage)
 
 

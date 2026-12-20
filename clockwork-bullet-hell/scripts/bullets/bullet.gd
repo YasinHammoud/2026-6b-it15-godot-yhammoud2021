@@ -24,6 +24,8 @@ var homing_range: float = 140.0
 ## Wall bounces left (Crown Wheel fitting); 0 = a wall stops it.
 var bounces: int = 0
 const HOMING_CONE: float = 0.5  # cos of ~60 degrees
+## What tuned fittings add to a gun shot, or null.
+var tricks: BulletTricks
 
 
 func setup(start: Vector2, start_velocity: Vector2, hit_damage: int) -> void:
@@ -47,10 +49,12 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if affected_by_time_warp:
-		delta *= TimeWarp.enemy_scale()
-		modulate = SLOW_TINT if TimeWarp.is_slowed() else Color.WHITE
+		delta *= TimeWarp.bullet_scale()
+		modulate = SLOW_TINT if TimeWarp.bullet_scale() < 1.0 else Color.WHITE
 	if homing > 0.0:
 		_steer(delta)
+	if tricks:
+		tricks.tick(self, delta)
 	var motion: Vector2 = velocity * delta
 	var hit: Dictionary = _world_hit(motion)
 	if not hit.is_empty():
@@ -91,16 +95,24 @@ func _world_hit(motion: Vector2) -> Dictionary:
 ## Bounces off the wall if any `bounces` are left (Crown Wheel), else stops.
 func _bounce_or_free(hit: Dictionary) -> void:
 	var normal: Vector2 = hit.normal
+	if tricks and tricks.turns_at_wall(self, normal):
+		return
 	if bounces <= 0 or normal == Vector2.ZERO:  # zero normal: started inside the wall
+		if tricks:
+			tricks.burst(self, normal, null)
 		queue_free()
 		return
 	bounces -= 1
+	if tricks:
+		tricks.on_bounce()
 	velocity = velocity.bounce(normal)
 	rotation = velocity.angle()
 	global_position = hit.position + normal * 2.0
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if tricks and body == tricks.ignored:
+		return
 	if body.has_method("blocks_bullet") and body.blocks_bullet(self):
 		queue_free()  # a shield took it (Pavise Automaton): no damage, no winding
 		return
@@ -112,6 +124,8 @@ func _on_body_entered(body: Node2D) -> void:
 			return
 		if winds_watch and is_in_group(&"player_bullets"):
 			GameState.report_damage(damage)
+		if tricks:
+			tricks.on_hit(self, body)
 		if pierce:
 			return
 	queue_free()

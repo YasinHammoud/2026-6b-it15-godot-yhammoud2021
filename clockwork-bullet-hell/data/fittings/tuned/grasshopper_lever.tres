@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/grasshopper_lever_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"grasshopper_lever"
+display_name = "Grasshopper Lever"
+lore = "Jumps a tooth, gains a beat."
+slot = 0
+icon = ExtResource("2_icon")
+description = "Using your watch makes you leap where you walk. Your dash is ready again."
+leap = 90.0
+is_tuned = true
+tuned_text = "Landing pushes bullets near you away."
+leap_clear = 48.0
