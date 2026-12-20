@@ -819,26 +819,6 @@ msgid "That was forty mornings ago."
 msgstr "Seitdem sind 40 Tage vergangen."
 
 #. Flashback (tutorial): tasks, then the master's lines to his apprentice
-msgid "Set the bench clock"
-msgstr "Uhr auf der Werkbank stellen"
-
-#. Flashback (tutorial): tasks, then the master's lines to his apprentice
-msgid "{move}  Walk around the workshop"
-msgstr "{move}  Sieh dich in der Werkstatt um"
-
-#. Flashback (tutorial): tasks, then the master's lines to his apprentice
-msgid "{shoot}  Shoot the practice automata, aim with {aim}"
-msgstr "{shoot}  Schieß auf die Übungsautomaten, ziele mit {aim}"
-
-#. Flashback (tutorial): tasks, then the master's lines to his apprentice
-msgid "{dash}  Dash through his test shots"
-msgstr "{dash}  Weich durch seine Testschüsse aus"
-
-#. Flashback (tutorial): tasks, then the master's lines to his apprentice
-msgid "{reload}  Reload"
-msgstr "{reload}  Lade nach"
-
-#. Flashback (tutorial): tasks, then the master's lines to his apprentice
 msgid "Hit the automata until the watch is fully wound (bar next to the dial)"
 msgstr "Triff die Automaten, bis die Uhr voll aufgezogen ist (Balken oben links)"
 
@@ -847,20 +827,12 @@ msgid "{watch_ability}  Use the wound watch: it blows his shots away"
 msgstr "{watch_ability}  Setz die Uhr ein: Sie pustet seine Schüsse weg"
 
 #. Flashback (tutorial): tasks, then the master's lines to his apprentice
-msgid "{interact}  Use the bench on the left"
-msgstr "{interact}  Geh links an die Werkbank"
-
-#. Flashback (tutorial): tasks, then the master's lines to his apprentice
 msgid "Aim with your eyes, not your hands."
 msgstr "Ziel mit den Augen, nicht mit den Händen."
 
 #. Flashback (tutorial): tasks, then the master's lines to his apprentice
 msgid "Roll. My tests don't miss twice."
 msgstr "Roll dich ab. Ein zweites Mal schieße ich nicht daneben."
-
-#. Flashback (tutorial): tasks, then the master's lines to his apprentice
-msgid "Good. Again, faster."
-msgstr "Gut. Noch mal, schneller."
 
 #. Flashback (tutorial): tasks, then the master's lines to his apprentice
 msgid "A spring you don't wind is just wire."
@@ -1917,3 +1889,43 @@ msgstr "Die ganze Geschichte"
 #. Codex: the story summary after the ending, told by the apprentice
 msgid "It began with an hour that went missing from the great clock. It belonged to nobody, so my master wound it up like a watch. It worked, and he did it again and again. Each time the hour came back longer, and down in the village the clocks fell behind. He told no one.\n\nHis machines had one order: keep the tower running until I'm done. A man came up with a lantern, looking for his lost hour. They stopped him too.\n\nIn the end the hour would not close any more. Someone had to hold it from the inside, so he wired himself into the tower clock. That night it struck thirteen.\n\nThe clock pricked his thoughts into its barrel, pin by pin, until it spoke with his voice. It thought it was him. It kept the tower running and wound it tighter every hour.\n\nAfter forty mornings I took a watch and went up: through the workshop, the siege loft and the castle clock. Whenever my watch ran down, the hour put me back at the bench, and I started again.\n\nAt the top I silenced the voice. Inside the machine I found a gear, and behind the dial I found my master, thin and grey, but awake.\n\nOn his bench lay a small watch with one gear missing. He had built it for me. I set the gear and wound it, and now the watch holds the hour, so he doesn't have to.\n\nThe great clock stopped. The machines stood still, floor by floor, and in the village the clocks were right again.\n\nHe is too weak for the stairs, so there is still a light at the top of the tower. I look after the bench now. The second stool is for anyone who comes in with a broken clock."
 msgstr "Alles fing damit an, dass der großen Uhr eine Stunde fehlte. Sie gehörte niemandem, also zog mein Meister sie auf wie eine Uhr. Es klappte, und er tat es wieder und wieder. Die Stunde wurde jedes Mal länger, und unten im Dorf gingen die Uhren nach. Gesagt hat er keinem etwas.\n\nSeine Maschinen hatten nur einen Befehl: den Turm am Laufen halten, bis er fertig ist. Einmal kam ein Mann mit einer Laterne herauf und suchte seine verlorene Stunde. Auch ihn haben sie aufgehalten.\n\nIrgendwann hörte die Stunde gar nicht mehr auf. Jemand musste sie von innen festhalten, und so machte er sich selbst zu einem Teil der Turmuhr. In dieser Nacht schlug sie dreizehn.\n\nDie Walze der Uhr zeichnete seine Gedanken auf, bis sie mit seiner Stimme sprach. Sie hielt sich für ihn. Also ließ sie den Turm weiterlaufen und zog ihn jede Stunde ein bisschen fester auf.\n\nNach 40 Tagen nahm ich mir eine Uhr und ging hinauf: durch die Werkstatt, das Zeughaus und die Palastuhr. Immer wenn meine Uhr ablief, saß ich wieder unten an der Werkbank und fing von vorn an.\n\nGanz oben habe ich die Stimme zum Schweigen gebracht. In der Maschine steckte ein Zahnrad, und hinter dem Zifferblatt saß mein Meister, dünn und grau, aber wach.\n\nAuf seiner Werkbank lag eine kleine Uhr, der ein Zahnrad fehlte. Er hatte sie für mich gebaut. Ich setzte das Zahnrad ein und zog sie auf. Seitdem hält sie die Stunde fest, und er muss es nicht mehr tun.\n\nDie große Uhr blieb stehen. Stockwerk für Stockwerk wurden die Maschinen still, und im Dorf gingen die Uhren wieder richtig.\n\nFür die Treppen ist er zu schwach, deshalb brennt oben im Turm noch Licht. Um die Werkbank kümmere ich mich jetzt. Der zweite Hocker ist für alle, die mit einer kaputten Uhr hereinkommen."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "{move}  Walk around\n{shoot}  Shoot the practice automata, aim with {aim}"
+msgstr "{move}  Lauf herum\n{shoot}  Schieß auf die Übungsautomaten, ziele mit {aim}"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "{dash}  Roll through his shots, not away from them"
+msgstr "{dash}  Roll dich durch seine Schüsse, nicht davon weg"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "Fully wound, it costs you nothing."
+msgstr "Voll aufgezogen kostet sie dich nichts."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "{watch_ability}  Use it again before it is wound: that costs you ticks"
+msgstr "{watch_ability}  Setz sie noch mal ein, bevor sie voll ist: Das kostet Ticks"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "And now too early. Keep an eye on your dial."
+msgstr "Und jetzt zu früh. Behalt dein Zifferblatt im Auge."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "That was a tick of your life. Only pay it when you have to."
+msgstr "Das war ein Tick deines Lebens. Gib ihn nur her, wenn es sein muss."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "The watch is your health: stop the machines before it runs out\n{reload}  Reload when it is quiet"
+msgstr "Die Uhr ist dein Leben: Halt die Maschinen auf, bevor sie abläuft\n{reload}  Lade nach, wenn es gerade ruhig ist"
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "Enough practice. These ones shoot back."
+msgstr "Genug geübt. Die hier schießen zurück."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "Good. You kept it wound."
+msgstr "Gut. Sie läuft noch."
+
+#. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
+msgid "Careful. When your ticks run out, so do you."
+msgstr "Vorsicht. Ohne Ticks ist es auch mit dir vorbei."

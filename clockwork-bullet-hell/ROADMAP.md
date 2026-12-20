@@ -188,6 +188,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] 5th-6th watch (no watch cap)
 - [x] Tutorial as a flashback (`scenes/story/flashback.tscn`): the master trains you (move, shoot, dodge, reload, wind, use the watch, E), then the clock strikes and he is gone; first launch, skippable, Tutorial button in the menu (Dec 18)
 - [x] Playtest the flashback: lesson amounts, test shot speed, text readability
+- [x] Tutorial redone: rolling through shots counts, the watch is your health and early use costs ticks, a real fight at the end; reload and E lessons dropped (Dec 20, tested by script)
+- [ ] Yasin plays the new tutorial: is the fight fair for a beginner, are the texts clear
 - [ ] Contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
 - [x] Master inventor NPC sprite for the flashback (placeholder by Claude, Dec 18)
 - [x] Story text written in the GDD (Dec 18): opening card, floor title cards, watch lore, item lines, ending

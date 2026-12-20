@@ -13,10 +13,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/workshop/rug.png" id="11_rug"]
 [ext_resource type="Texture2D" path="res://assets/sprites/workshop/wall_clock.png" id="12_clock"]
 [ext_resource type="Texture2D" path="res://assets/sprites/workshop/wall_shelf.png" id="13_shelf"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="14_area"]
+[ext_resource type="Resource" path="res://data/story/flashback_fight.tres" id="15_fight"]
+
+[sub_resource type="RectangleShape2D" id="Rect_area"]
+size = Vector2(150, 150)
 
 [node name="Flashback" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 lent_watch = ExtResource("3_watch")
+fight = ExtResource("15_fight")
 
 [node name="Walls" parent="." index="1"]
 doors = 1
@@ -52,7 +58,6 @@ position = Vector2(320, 84)
 [node name="Bench" parent="Props" instance=ExtResource("6_station")]
 position = Vector2(110, 210)
 monitoring = false
-prompt = "Set the bench clock"
 
 [node name="Dummies" type="Node2D" parent="Props"]
 
@@ -72,54 +77,76 @@ position = Vector2(320, 270)
 position = Vector2(320, 184)
 script = ExtResource("9_camera")
 
-[node name="Steps" type="Node" parent="."]
+[node name="Left" type="Area2D" parent="SpawnAreas"]
+position = Vector2(160, 190)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("14_area")
 
-[node name="Move" type="Node" parent="Steps"]
-script = ExtResource("10_step")
-goal = 0
-amount = 160.0
-prompt = "{move}  Walk around the workshop"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Left"]
+shape = SubResource("Rect_area")
+
+[node name="Right" type="Area2D" parent="SpawnAreas"]
+position = Vector2(510, 190)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("14_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Right"]
+shape = SubResource("Rect_area")
+
+[node name="Steps" type="Node" parent="."]
 
 [node name="Shoot" type="Node" parent="Steps"]
 script = ExtResource("10_step")
-goal = 1
+goal = 0
 amount = 5.0
 show_count = true
-prompt = "{shoot}  Shoot the practice automata, aim with {aim}"
+prompt = "{move}  Walk around
+{shoot}  Shoot the practice automata, aim with {aim}"
 master_line = "Aim with your eyes, not your hands."
 
 [node name="Dodge" type="Node" parent="Steps"]
 script = ExtResource("10_step")
-goal = 2
+goal = 1
 amount = 3.0
 show_count = true
-prompt = "{dash}  Dash through his test shots"
+prompt = "{dash}  Roll through his shots, not away from them"
 master_line = "Roll. My tests don't miss twice."
 test_shots = true
 
-[node name="Reload" type="Node" parent="Steps"]
-script = ExtResource("10_step")
-goal = 3
-prompt = "{reload}  Reload"
-master_line = "Good. Again, faster."
-
 [node name="Wind" type="Node" parent="Steps"]
 script = ExtResource("10_step")
-goal = 4
+goal = 2
 prompt = "Hit the automata until the watch is fully wound (bar next to the dial)"
 master_line = "A spring you don't wind is just wire."
 
 [node name="UseWatch" type="Node" parent="Steps"]
 script = ExtResource("10_step")
-goal = 5
+goal = 3
 prompt = "{watch_ability}  Use the wound watch: it blows his shots away"
-master_line = "Good. Again, faster."
+master_line = "Fully wound, it costs you nothing."
 test_shots = true
 
-[node name="Interact" type="Node" parent="Steps"]
+[node name="UseEarly" type="Node" parent="Steps"]
 script = ExtResource("10_step")
-goal = 6
-prompt = "{interact}  Use the bench on the left"
+goal = 4
+prompt = "{watch_ability}  Use it again before it is wound: that costs you ticks"
+master_line = "And now too early. Keep an eye on your dial."
+done_line = "That was a tick of your life. Only pay it when you have to."
+test_shots = true
+
+[node name="Fight" type="Node" parent="Steps"]
+script = ExtResource("10_step")
+goal = 5
+prompt = "The watch is your health: stop the machines before it runs out
+{reload}  Reload when it is quiet"
+master_line = "Enough practice. These ones shoot back."
+done_line = "Good. You kept it wound."
 
 [node name="UI" type="CanvasLayer" parent="."]
 
@@ -128,12 +155,14 @@ offset_left = 90.0
 offset_top = 312.0
 offset_right = 550.0
 offset_bottom = 344.0
+grow_vertical = 0
 mouse_filter = 2
 
 [node name="Prompt" type="Label" parent="UI/Panel"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
-text = "[W][A][S][D]  Walk around the workshop"
+text = "[W][A][S][D]  Walk around
+[Left Mouse]  Shoot the practice automata, aim with the mouse"
 horizontal_alignment = 1
 
 [node name="Skip" type="Label" parent="UI"]
