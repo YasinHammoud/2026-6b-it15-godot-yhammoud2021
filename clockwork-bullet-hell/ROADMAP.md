@@ -89,7 +89,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Stage 1 boss: The Toolmaker (Dec 20, tested by script): a workbench with two arms; hammer rings, gears that stick in the wall and fly back, builds helpers you can break before they are done
 - [ ] Yasin plays the Toolmaker (difficulty, helpers, art, song); its sounds and the Mirror Sentry's beam are picked (Dec 20)
-- [ ] Watches for the Master Calipers (Toolmaker), the Loose Tooth (Loose Gears), the Knight's Gauntlet and the Lifting Bucket (Water Wheel): ideas approved Dec 20 (Drafting Watch, Runaway Gear, Gauntlet Watch, Floodgate; `docs/superpowers/specs/2026-12-20-boss-part-watches-ideas.md`); full design next, after the Water Wheel fix
+- [ ] Watches for the Master Calipers (Toolmaker), the Loose Tooth (Loose Gears), the Knight's Gauntlet and the Lifting Bucket (Water Wheel): ideas approved Dec 20 (Drafting Watch, Runaway Gear, Gauntlet Watch, Floodgate; `docs/superpowers/specs/2026-12-20-boss-part-watches-ideas.md`); full design drafted Dec 20 (`2026-12-20-boss-part-watches-design.md`), waiting for Yasin's approval
 - [x] Stage 1 boss: The Loose Gears (Dec 20, tested by script): three giant gears bounce round the room on one health bar and fire when two touch
 - [ ] Yasin plays the Loose Gears and the harder Tank on floor 2
 - [x] Then move The Da Vinci Tank to stage 2 and make it harder (Yasin: Da Vinci bosses only on floor 2)
