@@ -213,7 +213,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Give every watch its own winding sound
 - [x] Recommended Dec 18 (change in the GDD if you disagree): stage 1 = The Master's Workshop, stage 3 = The Castle Clock (al-Jazari), master only in the flashback, ending = wind his unfinished watch
 - [x] Decided Dec 18: the Mechanical Knight is stage 2's third boss
-- [ ] Yasin plays the Mechanical Knight (difficulty, cart, art, song); its sounds are picked (Dec 20)
+- [ ] Yasin plays the Mechanical Knight (difficulty, cart, furious 4th phase, art, song); its sounds are picked (Dec 20), except the breaking cart
 - [x] Stage 2 boss, Dec 20, tested by script: The Mechanical Knight (turning shield, sword sweeps as bullet patterns and the sword itself hurts too, like the final boss's clock hands (Yasin, Dec 20), phase 2 on the self-propelled cart) + Knight's Gauntlet part
 - [x] Story bible v1 saved in the GDD (Dec 18): stolen 13th hour, the machines' order, master lost inside the hour, 13 loose pages, final boss phases; recommendations last
 - [x] Decided Dec 18: stolen hour stays as story only (no mechanics)

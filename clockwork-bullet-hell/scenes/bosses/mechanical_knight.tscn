@@ -13,6 +13,8 @@
 [ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="11_emitter"]
 [ext_resource type="Script" path="res://scripts/bosses/knight_sword.gd" id="12_sword"]
 [ext_resource type="Script" path="res://scripts/bosses/knight_cart.gd" id="13_cart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/knight_cart_wreck.png" id="14_wreck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/knight_cart_wheel.png" id="15_wheel"]
 [ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_knight"]
@@ -44,6 +46,21 @@ material = ExtResource("91_rot")
 texture = ExtResource("8_cart")
 hframes = 3
 
+[node name="Wreck" type="Sprite2D" parent="Cart"]
+visible = false
+material = ExtResource("91_rot")
+texture = ExtResource("14_wreck")
+
+[node name="WheelA" type="Sprite2D" parent="Cart"]
+visible = false
+material = ExtResource("91_rot")
+texture = ExtResource("15_wheel")
+
+[node name="WheelB" type="Sprite2D" parent="Cart"]
+visible = false
+material = ExtResource("91_rot")
+texture = ExtResource("15_wheel")
+
 [node name="Block" type="StaticBody2D" parent="Cart"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cart/Block"]
@@ -62,7 +79,7 @@ texture = ExtResource("9_shadow")
 [node name="Body" type="Sprite2D" parent="."]
 texture = ExtResource("3_tex")
 hframes = 4
-vframes = 3
+vframes = 4
 
 [node name="Shield" type="Sprite2D" parent="."]
 z_index = 1

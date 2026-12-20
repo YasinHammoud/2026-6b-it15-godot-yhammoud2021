@@ -18,6 +18,8 @@ var _turned: float = 1.0
 
 @onready var _sprite: Sprite2D = $Sprite
 @onready var _block: CollisionShape2D = $Block/CollisionShape2D
+@onready var _wreck: Sprite2D = $Wreck
+@onready var _wheels: Array[Sprite2D] = [$WheelA, $WheelB]
 
 
 func _ready() -> void:
@@ -50,6 +52,26 @@ func turn_to(angle: float, share: float) -> void:
 func roll(distance: float) -> void:
 	_rolled += distance * ROLL_FPS
 	_sprite.frame = int(_rolled) % _sprite.hframes
+
+
+## Falls apart where it is. The wreck stays on the floor, flat, and two wheels roll off.
+func break_apart() -> void:
+	var at: Vector2 = global_position
+	top_level = true
+	global_position = at
+	_block.set_deferred(&"disabled", true)
+	_sprite.hide()
+	_wreck.rotation = _sprite.rotation
+	_wreck.show()
+	Fx.spawn(self, Fx.DEATH_PUFF, at)
+	for i in _wheels.size():
+		var wheel: Sprite2D = _wheels[i]
+		wheel.show()
+		var way := Vector2.from_angle(_sprite.rotation + PI / 2.0 + PI * i + 0.4) * 95.0
+		var tween := wheel.create_tween()
+		tween.tween_property(wheel, ^"position", way, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(wheel, ^"rotation", 9.0, 0.9).set_ease(Tween.EASE_OUT)
+		tween.tween_property(wheel, ^"modulate:a", 0.0, 0.4)
 
 
 func touches(player: Node2D) -> bool:

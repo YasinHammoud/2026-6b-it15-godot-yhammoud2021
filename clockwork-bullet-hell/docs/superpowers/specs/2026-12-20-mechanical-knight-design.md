@@ -51,6 +51,13 @@ The cart has been standing in the room since the start. The Knight climbs on whi
 - The cart is faster and the shield turns a bit faster.
 - After a combo the blade needs 0.8 s to come back. That is the best moment to attack.
 
+### Phase 4 (below 20%), furious on foot (added by Yasin after the first build)
+The cart falls apart under it. It jumps off with steam coming out of its shoulders and keeps shield and sword.
+- It walks twice as fast as in phase 1 and keeps coming while it swings.
+- Near: the combo of three, 0.4 s warning, then 0.25 s each, the full circle with 22 bullets.
+- Far: three long lunges in a row, each aimed anew.
+- With four phases the steps are 65, 40 and 20%, and health is 260 instead of 230.
+
 ## Entrance
 It kneels, leaning on its sword. Light behind the visor, it stands up, swings once and salutes. Then the name.
 

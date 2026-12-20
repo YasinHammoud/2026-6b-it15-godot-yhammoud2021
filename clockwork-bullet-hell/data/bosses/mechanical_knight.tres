@@ -27,7 +27,7 @@ bullet_speed = 120.0
 
 [sub_resource type="Resource" id="Phase_2"]
 script = ExtResource("2_phase")
-start_fraction = 0.6
+start_fraction = 0.65
 move_speed = 38.0
 spin_speed = 0.0
 attack = SubResource("Attack_2")
@@ -43,7 +43,7 @@ bullet_speed = 128.0
 
 [sub_resource type="Resource" id="Phase_3"]
 script = ExtResource("2_phase")
-start_fraction = 0.25
+start_fraction = 0.4
 move_speed = 38.0
 spin_speed = 0.0
 attack = SubResource("Attack_3")
@@ -56,14 +56,40 @@ shield_turn_speed = 1.0
 ride_speed = 235.0
 ride_turn_time = 0.45
 
+[sub_resource type="Resource" id="Attack_4"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 138.0
+
+[sub_resource type="Resource" id="Phase_4"]
+script = ExtResource("2_phase")
+start_fraction = 0.2
+move_speed = 80.0
+spin_speed = 0.0
+attack = SubResource("Attack_4")
+slash_interval = 3.0
+sword_warning = 0.4
+combo_warning = 0.25
+combo_swings = 3
+sword_recover = 0.55
+slash_bullets = 11
+spin_bullets = 22
+thrust_bullets = 7
+thrust_count = 3
+thrust_distance = 110.0
+lunge_speed = 380.0
+slash_step = 55.0
+shield_turn_speed = 1.1
+breaks_cart = true
+
 [resource]
 script = ExtResource("1_boss")
 display_name = "The Mechanical Knight"
 lore = "Still waiting to be told the war is over. Nobody told it."
 portrait = ExtResource("6_portrait")
-portrait_frames = Vector2i(4, 3)
+portrait_frames = Vector2i(4, 4)
 music = &"boss_mechanical_knight"
-max_hp = 230
+max_hp = 260
 score = 2000
 part = ExtResource("5_part")
-phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3"), SubResource("Phase_4")])

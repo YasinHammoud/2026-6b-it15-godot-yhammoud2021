@@ -139,6 +139,13 @@ extends Resource
 @export var slash_bullets: int = 9
 @export var spin_bullets: int = 18
 @export var thrust_bullets: int = 5
+## Thrusts in a row, each aimed anew, and how fast it lunges on foot.
+@export var thrust_count: int = 1
+@export var lunge_speed: float = 260.0
+## On foot it keeps walking at the player this fast while it slashes.
+@export var slash_step: float = 0.0
+## The cart breaks when this phase starts: back on foot, and furious.
+@export var breaks_cart: bool = false
 ## On foot it thrusts when the player is further away than this.
 @export var thrust_distance: float = 130.0
 ## Radians per second. At 70 px the player runs round it with about 1.7.

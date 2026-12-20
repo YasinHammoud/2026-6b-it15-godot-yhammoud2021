@@ -30,6 +30,10 @@ static func pick(knight: CharacterBody2D, player: Vector2) -> Vector2:
 	return best
 
 
+static func centre(knight: Node) -> Vector2:
+	return _floor(knight).get_center()
+
+
 static func _floor(knight: Node) -> Rect2:
 	var node: Node = knight.get_parent()
 	while node and not node is Room:

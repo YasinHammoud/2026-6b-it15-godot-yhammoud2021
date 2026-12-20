@@ -49,6 +49,10 @@ func is_free() -> bool:
 	return step == Step.REST
 
 
+func is_slashing() -> bool:
+	return step == Step.WARN or step == Step.SWING
+
+
 func is_stabbing() -> bool:
 	return step == Step.STAB
 
@@ -61,11 +65,11 @@ func slash(player: Player, phase: BossPhase) -> void:
 	_warn(phase.sword_warning)
 
 
+## `thrust_count` thrusts in a row, each aimed anew.
 func thrust(player: Player, phase: BossPhase) -> void:
 	_begin(player, phase)
-	_swings = 0
-	_set_step(Step.POINT, phase.sword_warning)
-	AudioManager.play(&"sword_warn")
+	_swings = phase.thrust_count
+	_point(phase.sword_warning)
 
 
 ## Lets go of whatever it was doing.
@@ -91,7 +95,7 @@ func tick(delta: float) -> void:
 		Step.STAB:
 			_stab(share)
 			if _left <= 0.0:
-				_set_step(Step.BACK, _phase.sword_recover)
+				_after_stab()
 		Step.BACK:
 			_glow.modulate.a = 0.0
 			_blade.position.x = move_toward(_blade.position.x, 0.0, 80.0 * delta)
@@ -129,6 +133,11 @@ func _warn(time: float) -> void:
 	AudioManager.play(&"sword_warn")
 
 
+func _point(time: float) -> void:
+	_set_step(Step.POINT, time)
+	AudioManager.play(&"sword_warn")
+
+
 func _draw_back(share: float) -> void:
 	if _left > LOCK_TIME or share < 0.1:
 		var aim: float = global_position.angle_to_point(_player.global_position)
@@ -136,7 +145,7 @@ func _draw_back(share: float) -> void:
 	rotation = lerp_angle(_from, _start, minf(share * 1.8, 1.0))
 	_glow.modulate.a = share
 	if step == Step.POINT:
-		_blade.position.x = -8.0 * share
+		_blade.position.x = lerpf(_blade.position.x, -8.0, share)
 
 
 func _strike() -> void:
@@ -172,6 +181,15 @@ func _after_swing() -> void:
 		_side = -_side
 		_trail.hide()
 		_warn(_phase.combo_warning)
+	else:
+		_set_step(Step.BACK, _phase.sword_recover)
+
+
+func _after_stab() -> void:
+	_swings -= 1
+	_done += 1
+	if _swings > 0 and _player.visible:
+		_point(_phase.combo_warning)
 	else:
 		_set_step(Step.BACK, _phase.sword_recover)
 

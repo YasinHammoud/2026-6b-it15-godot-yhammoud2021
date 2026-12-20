@@ -4,12 +4,14 @@ extends Boss
 ## player slower than they can run round it; its sword (`KnightSword`) hurts by itself and
 ## throws bullets. Phase 1 on foot: slashes up close, lunges from afar. Then it climbs on the
 ## cart (`KnightCart`) that stood in the room and rides lanes past the player, slashing on
-## their side and thrusting at the end. Numbers: BossPhase "Sword and cart".
+## their side and thrusting at the end. In the last phase (`breaks_cart`) the cart falls apart
+## under it: it jumps off, furious, and hunts the player on foot with combos and chains of
+## lunges. Numbers: BossPhase "Sword and cart".
 
-enum Mode { WALK, MOUNT, TURN, RIDE, STOP }
+enum Mode { WALK, MOUNT, TURN, RIDE, STOP, JUMP_OFF }
 
 const MOUNT_TIME: float = 0.8
-const LUNGE_SPEED: float = 260.0
+const JUMP_OFF_DISTANCE: float = 60.0
 ## On foot it stops this close to the player.
 const CLOSE: float = 56.0
 ## It starts to draw back this much before the player is beside it.
@@ -66,6 +68,8 @@ func _physics_process(delta: float) -> void:
 				_walk(player, phase)
 		Mode.MOUNT:
 			_mount()
+		Mode.JUMP_OFF:
+			_jump_off()
 		Mode.TURN:
 			_cart.turn_to(_way.angle(), delta / phase.ride_turn_time)
 			if _left <= 0.0:
@@ -96,7 +100,8 @@ func _process(delta: float) -> void:
 		arm.z_index = 1 if sin(arm.rotation) > -0.3 else -1
 	var walking: bool = mode == Mode.WALK and velocity.length() > 5.0
 	_frame_time += delta * TimeWarp.enemy_scale() * FPS
-	_sprite.frame = int(_frame_time) % _sprite.hframes + (_sprite.hframes if walking else 0)
+	var row: int = 3 if current_phase().breaks_cart else 1 if walking else 0
+	_sprite.frame = int(_frame_time * (2.0 if row == 3 else 1.0)) % _sprite.hframes + _sprite.hframes * row
 
 
 ## Called by a player bullet before it hits: true when the shield takes it.
@@ -112,11 +117,13 @@ func blocks_bullet(bullet: Bullet) -> bool:
 
 func _walk(player: Player, phase: BossPhase) -> void:
 	if _sword.is_stabbing():
-		velocity = Vector2.from_angle(_sword.rotation) * LUNGE_SPEED
-		return
-	if not _sword.is_free():
+		velocity = Vector2.from_angle(_sword.rotation) * phase.lunge_speed
 		return
 	var gap: float = global_position.distance_to(player.global_position)
+	if not _sword.is_free():
+		if _sword.is_slashing() and gap > CLOSE:
+			velocity = global_position.direction_to(player.global_position) * phase.slash_step
+		return
 	if _slash_left <= 0.0:
 		_slash_left = phase.slash_interval
 		if gap > phase.thrust_distance:
@@ -136,6 +143,18 @@ func _mount() -> void:
 		AudioManager.play(&"cart_mount")
 		Fx.spawn(self, Fx.DASH_DUST, _cart.global_position)
 		_next_lane()
+
+
+## The cart is gone: it jumps towards the middle of the room, where there is space to land.
+func _jump_off() -> void:
+	var share: float = 1.0 - maxf(_left, 0.0) / MOUNT_TIME
+	velocity = _way * JUMP_OFF_DISTANCE / MOUNT_TIME
+	_sprite.position.y = -seat_height * (1.0 - share) - 30.0 * sin(PI * share)
+	if share >= 1.0:
+		Fx.spawn(self, Fx.DASH_DUST, global_position + Vector2(0, 28))
+		Fx.shake(self, &"ram_stun")
+		_slash_left = 0.3
+		_set_mode(Mode.WALK)
 
 
 func _ride(player: Player, phase: BossPhase, delta: float) -> void:
@@ -182,12 +201,23 @@ func _set_mode(new_mode: Mode, time: float = 0.0) -> void:
 
 
 func _on_phase_changed(index: int) -> void:
+	if data.phases[index].breaks_cart:
+		_break_cart()
+		return
 	if index == 0 or mode != Mode.WALK:
 		return
 	_sword.drop()
 	_cart.free_way()
 	_from = global_position
 	_set_mode(Mode.MOUNT, MOUNT_TIME)
+
+
+func _break_cart() -> void:
+	_sword.drop()
+	_cart.break_apart()
+	AudioManager.play(&"ram")
+	_way = global_position.direction_to(KnightLanes.centre(self))
+	_set_mode(Mode.JUMP_OFF, MOUNT_TIME)
 
 
 ## Entrance: it kneels on its sword, its visor lights up, it stands, swings once and salutes.
