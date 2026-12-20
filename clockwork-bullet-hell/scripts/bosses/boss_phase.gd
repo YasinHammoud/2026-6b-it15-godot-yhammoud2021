@@ -83,3 +83,31 @@ extends Resource
 @export var encore_every: int = 0
 @export var encore_hold: float = 1.0
 @export var encore_speed: float = 1.2
+@export_group("Workbench")
+## Toolmaker: seconds between two hammer attacks, and strikes in a row per attack.
+@export var hammer_interval: float = 2.6
+@export var hammer_hits: int = 1
+## Seconds the mark shows where it lands, and how far the arm reaches.
+@export var hammer_warning: float = 0.6
+@export var hammer_reach: float = 210.0
+## Places in the ring of every strike, how many gaps it has and how many places each gap takes.
+@export var hammer_ring: int = 24
+@export var hammer_gaps: int = 3
+@export var hammer_gap_size: int = 2
+## Seconds between two throws, gears per throw and the angle between them.
+@export var gear_interval: float = 4.0
+@export var gear_count: int = 1
+@export var gear_spread_degrees: float = 25.0
+@export var gear_warning: float = 0.5
+@export var gear_speed: float = 260.0
+## Seconds a gear stays in the wall before it flies back.
+@export var gear_stick_time: float = 1.0
+## Both arms may attack at the same time.
+@export var arms_together: bool = false
+## Seconds between the starts of two builds (0 = it builds nothing) and how long one takes.
+@export var build_interval: float = 0.0
+@export var build_time: float = 5.0
+@export var build_hp: int = 10
+## Plates used at once, and most helpers (finished or not) at the same time.
+@export var build_plates: int = 1
+@export var helper_limit: int = 2

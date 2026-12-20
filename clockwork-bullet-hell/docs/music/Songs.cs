@@ -7,7 +7,7 @@ public static class Songs {
     const string GALLOP = "0/r/.4/104 .5/r/.2/74 .75/r/.2/78 1/r/.4/92 1.5/r/.2/72 1.75/r/.2/76 2/r/.4/100 2.5/r/.2/74 2.75/r/.2/78 3/r/.4/92 3.5/f/.4/84";
 
     public static List<Song> All() {
-        var all = new List<Song> { Theme(), Floor1(), Floor2(), Floor3(), Mainspring(), Tank(), Ornithopter(), Crossbow(), Elephant(), Boat() };
+        var all = new List<Song> { Theme(), Floor1(), Floor2(), Floor3(), Mainspring(), Toolmaker(), Tank(), Ornithopter(), Crossbow(), Elephant(), Boat() };
         foreach (Song s in all) foreach (Part d in s.Parts.ToArray()) if (d.Name == "drum") {  // 41 to 53 are kettledrums in the orchestra kit: toms of the normal kit instead
             var toms = d.Notes.FindAll(n => n.Key > 40); if (toms.Count == 0) continue;
             d.Notes.RemoveAll(n => n.Key > 40); s.P(d.Layer, "toms", 128, 0, d.Db - 3, 0.1, 55).Notes.AddRange(toms);
@@ -137,6 +137,33 @@ public static class Songs {
         s.P(1, "high", 0, 48, -7, -0.35, 50).Sing(0, a, 92, 12).Sing(8, a, 92, 12).Sing(24, a, 96, 12).Play(16, 24, 74, "0/c/3.9/90").Play(32, 48, 74, "0/c/3.9/90");
         s.P(1, "taiko", 0, 116, -3, 0.1, 50).Hit(0, 48, "0/38/112 .5/43/66 1/43/78 1.5/38/94 2/43/74 2.5/38/96 3/43/84 3.5/43/90");
         s.P(1, "choir", 0, 52, -7, 0, 80, true).Play(0, 48, 57, "0/c/3.9/90");
+        return s;
+    }
+
+    // The Toolmaker: a work song. Hammer on two and four, wood ticking in between.
+    static Song Toolmaker() {
+        const string A = "Dm Dm Gm A Dm Bb Eb A ", B = "F C Dm Bb Gm Dm Eb A ", W = "Dm Eb F Gm Bb C Eb A ";
+        var s = new Song("boss_toolmaker", 144, 4, -24.5, A + A + B + W + A + B);
+        const string a = "D4:1 F4:.5 A4:.5 Bb4:1 A4:1 | F4:1.5 E4:.5 D4:2 | G4:1 Bb4:.5 D5:.5 Eb5:1 D5:1 | C#5:1.5 Bb4:.5 A4:2 | D5:1 A4:.5 F4:.5 D4:1 F4:1 | Bb4:1 D5:.5 F5:.5 D5:2 | G4:.5 Bb4:.5 Eb5:1 D5:1 Bb4:1 | A4:1 C#5:1 E5:2";
+        const string b = "F5:2 C5:1 A4:1 | E5:1.5 D5:.5 C5:2 | D5:1 F5:1 A5:2 | Bb5:1 A5:1 F5:2 | G5:1.5 F5:.5 D5:2 | F5:1 E5:1 D5:2 | Eb5:1 G5:1 Bb5:2 | A5:1 G5:1 E5:1 C#5:1";
+        const string w = "D5:1 A4:1 D5:2 | Eb5:1 Bb4:1 Eb5:2 | F5:1 C5:1 F5:2 | G5:1 D5:1 G5:2 | Bb4:1 F5:1 Bb5:2 | C5:1 G5:1 C6:2 | Bb5:1 G5:1 Eb5:2 | A4:1 C#5:1 E5:1 A5:1";
+        s.P(0, "low", 40, 48, -2, 0.2, 35).Play(0, 48, 38, "0/r/.4/110 1/r/.3/78 1.5/f/.3/74 2/r/.4/102 3/f/.3/82 3.5/o/.3/80");
+        s.P(0, "bass", 50, 45, -5, 0, 35).Play(0, 48, 26, "0/r/.5/110 2/r/.5/100 3.5/f/.4/80");
+        s.P(0, "bassoon", 0, 70, -1, -0.2, 45).Sing(0, a, 98).Sing(8, a, 100).Sing(32, a, 102);
+        s.P(0, "clarinet", 0, 71, -3, 0.25, 45).Sing(8, a, 92, 12).Sing(16, b, 94).Sing(32, a, 94, 12).Sing(40, b, 98);
+        s.P(0, "violins", 20, 48, -1, -0.3, 50).Sing(16, b, 92).Sing(24, w, 92).Sing(40, b, 100);
+        s.P(0, "horns", 0, 60, -4, 0.1, 60, true).Play(8, 16, 50, "0/c/1.8/84 2/c/1.8/80").Sing(24, w, 92, -12).Play(32, 48, 50, "0/c/1.8/90 2/c/1.8/84");
+        s.P(0, "pizz", 0, 45, -5, 0.35, 45).Play(0, 48, 57, "0/0/.4/88 .5/2/.4/62 1/1/.4/74 1.5/2/.4/62 2/0/.4/84 2.5/3/.4/64 3/1/.4/74 3.5/2/.4/64");
+        s.P(0, "wood", 0, 115, -9, -0.45, 30).Hit(0, 48, "0/79/80 .5/84/56 .75/84/50 1.5/84/58 2/79/76 2.5/84/56 2.75/84/52 3.5/84/62").Hit(24, 32, "1/88/64 1.25/88/60 3/88/68 3.25/88/64");
+        s.P(0, "anvil", 0, 113, -8, 0.4, 65).Hit(0, 48, "1/86/104 3/86/96").Hit(8, 48, "3.5/93/66").Hit(24, 32, "0/81/84 2/81/88");
+        s.P(0, "ring", 128, 0, -12, 0.4, 70).Hit(0, 48, "1/81/92 3/81/84");
+        s.P(0, "drum", 128, 48, -3, 0, 45).Hit(0, 48, "0/36/112 2/36/102 2.5/36/74").Roll(15 * 4 + 2, 2, 0.25, 41, 60, 100).Roll(31 * 4, 4, 0.25, 41, 50, 108);
+        s.P(0, "cymbal", 128, 0, -10, 0.3, 70).Hit(0, 48, "0/49/94", 1, 8);
+        s.P(1, "brass", 0, 57, -3, 0.2, 50).Play(0, 48, 45, "0/c/.3/106 1/c/.25/92 1.5/c/.25/84 2/c/.3/100 3/c/.25/92 3.5/c/.25/88");
+        s.P(1, "strings", 0, 48, -4, -0.3, 45).Play(0, 48, 62, "0/0/.25/96 .25/1/.25/68 .5/2/.25/76 .75/1/.25/68 1/3/.25/86 1.25/2/.25/68 1.5/1/.25/74 1.75/2/.25/68 2/0/.25/92 2.25/1/.25/68 2.5/2/.25/76 2.75/1/.25/68 3/3/.25/86 3.25/2/.25/70 3.5/1/.25/76 3.75/2/.25/72");
+        s.P(1, "taiko", 0, 116, -3, 0, 50).Hit(0, 48, "0/38/114 .75/43/70 1/43/92 2/38/104 2.5/38/80 3/43/94 3.5/43/82");
+        s.P(1, "trumpets", 0, 56, -4, 0.15, 60).Sing(0, a, 92, 12).Sing(16, b, 94).Sing(24, w, 94).Sing(40, b, 98);
+        s.P(1, "choir", 0, 52, -8, 0, 80, true).Play(0, 48, 57, "0/c/3.9/88");
         return s;
     }
 

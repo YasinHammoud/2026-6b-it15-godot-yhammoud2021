@@ -1,6 +1,6 @@
 # The Toolmaker (floor 1 boss): design
 
-Dec 20, 2026. Concept picked by Yasin: a workbench with two arms that still builds. Not approved yet.
+Dec 20, 2026. Concept picked by Yasin: a workbench with two arms that still builds. Approved and built the same day, with up to 4 helpers in phase 3.
 
 ## Why
 Floor 1 should only have the master's own clockwork (Da Vinci bosses belong on floor 2), and one more boss makes runs differ more.
@@ -38,8 +38,8 @@ All numbers are starting values in `data/bosses/toolmaker.tres`.
 - One at a time, and at most 2 finished helpers alive.
 
 ### Phase 3 (below 25%)
-- Both arms at once: the hammer strikes twice in a row, the second time where the player is then, and two gears fly out 25 degrees apart.
-- It builds on both plates, 4 s each. Still at most 2 helpers alive.
+- Both arms at once: the hammer strikes twice in a row, the second time where the player is then, and two gears fly out 25 degrees apart, one straight at the player and one to the side they run to.
+- It builds on both plates, 4 s each, and up to 4 helpers (finished or not) at once (Yasin: 3 or 4).
 
 ### Rules
 - Helpers and half-built machines break when the boss dies. They give no cogs, pickups or points, so waiting never pays.
@@ -65,7 +65,7 @@ The lamp on the bench goes on, the arms unfold, the hammer strikes the anvil twi
 - **Art:** Claude draws the bench, arms, gear and half-built machine in the style of the other placeholders, with animations. Yasin's own drawings replace them later.
 
 ## Done when
-- A script test shows: every attack warns first; the gear comes back; a broken build gives nothing; a finished one joins in; never more than 2 helpers; nothing is left after the kill.
+- A script test shows: every attack warns first; the gear comes back; a broken build gives nothing; a finished one joins in; never more than 2 helpers (4 in phase 3); nothing is left after the kill.
 - The room checker reports no errors, and both languages work, also after switching mid-game.
 - Yasin has fought it in the test arena and in a run.
 

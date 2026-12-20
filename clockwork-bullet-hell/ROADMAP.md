@@ -87,7 +87,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Boss reward choice after a boss kill (pick 1 of 2 fittings; the boss part still drops): placed `Props/BossReward` in both boss rooms
 - [x] Playtest the boss reward: spot under the lift, the treasure pool plus the boss-only Cannon Differential
 - [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
-- [ ] Stage 1 boss: The Toolmaker (picked by Yasin Dec 20): a workbench with two arms; hammer shockwaves, thrown gears that bounce, builds small machines you can break before they are done
+- [x] Stage 1 boss: The Toolmaker (Dec 20, tested by script): a workbench with two arms; hammer rings, gears that stick in the wall and fly back, builds helpers you can break before they are done
+- [ ] Yasin plays the Toolmaker (difficulty, helpers, art, song) and picks its sounds and the Mirror Sentry's beam sound by ear
+- [ ] A watch for the Master Calipers (the Toolmaker's part), once there is a good idea
 - [ ] Stage 1 boss: The Loose Gears (picked Dec 20): three giant gears bounce round the room on one health bar and fire when two touch
 - [ ] Then move The Da Vinci Tank to stage 2 and make it harder (Yasin: Da Vinci bosses only on floor 2)
 - [ ] All new bosses: keep the warnings short (Yasin)

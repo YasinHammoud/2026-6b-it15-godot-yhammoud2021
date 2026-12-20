@@ -899,6 +899,14 @@ msgid "Down in the town, the clocks caught up."
 msgstr "Unten im Dorf gingen die Uhren wieder richtig."
 
 #. Bosses: name, then the codex line
+msgid "The Toolmaker"
+msgstr "Der Werkzeugmacher"
+
+#. Bosses: name, then the codex line
+msgid "It still finishes what he started. Nobody checks the plans."
+msgstr "Es baut noch immer fertig, was er angefangen hat. Die Pläne prüft keiner mehr."
+
+#. Bosses: name, then the codex line
 msgid "The Da Vinci Tank"
 msgstr "Da Vincis Panzerwagen"
 
@@ -1325,6 +1333,18 @@ msgstr "Ein Stift an anderer Stelle, und schon ist es ein neues Lied. Probiert h
 #. Boss parts: name, codex line, description
 msgid "A wooden cylinder full of pegs: the whole song, by heart. A gun called the Encore now hangs on the workshop gun rack."
 msgstr "Eine Holzwalze voller Stifte, in der das ganze Lied steckt. In der Werkstatt hängt jetzt eine neue Waffe am Waffenständer: die Zugabe."
+
+#. Boss parts: name, codex line, description
+msgid "Master Calipers"
+msgstr "Messzange des Meisters"
+
+#. Boss parts: name, codex line, description
+msgid "Measures to a hair. Argues about the hair."
+msgstr "Misst aufs Haar genau. Und streitet dann über das Haar."
+
+#. Boss parts: name, codex line, description
+msgid "Still set to the width of something he never finished."
+msgstr "Noch auf ein Maß eingestellt. Das Stück dazu ist nie fertig geworden."
 
 #. Boss parts: name, codex line, description
 msgid "Turret Ring"

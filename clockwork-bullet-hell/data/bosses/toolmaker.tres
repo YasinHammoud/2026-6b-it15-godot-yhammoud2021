@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/boss_data.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/bosses/boss_phase.gd" id="2_phase"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="3_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="4_bullet"]
+[ext_resource type="Resource" path="res://data/parts/master_calipers.tres" id="5_part"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/toolmaker.png" id="6_portrait"]
+
+[sub_resource type="Resource" id="Attack_1"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 85.0
+
+[sub_resource type="Resource" id="Phase_1"]
+script = ExtResource("2_phase")
+start_fraction = 1.0
+move_speed = 25.0
+spin_speed = 0.0
+attack = SubResource("Attack_1")
+hammer_interval = 2.6
+
+[sub_resource type="Resource" id="Attack_2"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 95.0
+
+[sub_resource type="Resource" id="Phase_2"]
+script = ExtResource("2_phase")
+start_fraction = 0.6
+move_speed = 35.0
+spin_speed = 0.0
+attack = SubResource("Attack_2")
+hammer_interval = 2.3
+hammer_warning = 0.55
+gear_interval = 3.6
+gear_speed = 280.0
+build_interval = 6.5
+
+[sub_resource type="Resource" id="Attack_3"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 105.0
+
+[sub_resource type="Resource" id="Phase_3"]
+script = ExtResource("2_phase")
+start_fraction = 0.25
+move_speed = 45.0
+spin_speed = 0.0
+attack = SubResource("Attack_3")
+hammer_interval = 2.6
+hammer_hits = 2
+hammer_warning = 0.5
+hammer_ring = 27
+gear_interval = 3.2
+gear_count = 2
+gear_speed = 300.0
+arms_together = true
+build_interval = 2.5
+build_time = 4.0
+build_plates = 2
+helper_limit = 4
+
+[resource]
+script = ExtResource("1_boss")
+display_name = "The Toolmaker"
+lore = "It still finishes what he started. Nobody checks the plans."
+portrait = ExtResource("6_portrait")
+portrait_frames = Vector2i(4, 2)
+music = &"boss_toolmaker"
+max_hp = 135
+score = 1200
+part = ExtResource("5_part")
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

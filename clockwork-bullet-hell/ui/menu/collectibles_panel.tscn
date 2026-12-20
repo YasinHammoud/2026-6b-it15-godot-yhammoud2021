@@ -33,6 +33,8 @@
 [ext_resource type="Resource" path="res://data/enemies/peacock_fountain.tres" id="enemies_peacock_fountain"]
 [ext_resource type="Resource" path="res://data/bosses/mainspring.tres" id="bosses_mainspring"]
 [ext_resource type="Resource" path="res://data/bosses/davinci_tank.tres" id="bosses_davinci_tank"]
+[ext_resource type="Resource" path="res://data/bosses/toolmaker.tres" id="bosses_toolmaker"]
+[ext_resource type="Resource" path="res://data/parts/master_calipers.tres" id="parts_master_calipers"]
 [ext_resource type="Resource" path="res://data/bosses/ornithopter.tres" id="bosses_ornithopter"]
 [ext_resource type="Resource" path="res://data/bosses/giant_crossbow.tres" id="bosses_giant_crossbow"]
 [ext_resource type="Resource" path="res://data/bosses/elephant_clock.tres" id="bosses_elephant_clock"]
@@ -284,6 +286,10 @@ columns = 5
 layout_mode = 2
 subject = ExtResource("bosses_mainspring")
 
+[node name="Toolmaker" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_toolmaker")
+
 [node name="DavinciTank" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("bosses_davinci_tank")
@@ -401,6 +407,10 @@ columns = 5
 [node name="CoiledMainspring" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("parts_coiled_mainspring")
+
+[node name="MasterCalipers" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("parts_master_calipers")
 
 [node name="TurretRing" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
