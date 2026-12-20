@@ -247,6 +247,8 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Final boss: the Master Mechanism, 3 phases on the giant dial, top floor after stage 3, art and sounds
 - [x] Yasin's first playtest of the final boss, and what came out of it: a rail closes the dial from phase 2, an entrance before the duel, music for the boss and the duel
 - [ ] Yasin plays those changes (rail, entrance, music, difficulty of the duel on the closed dial)
+- [x] Short entrance for every boss: bars, zoom, its own move, name and line; every run, skippable (Dec 20, tested by script)
+- [ ] Yasin watches all seven entrances: length, effects, does each move fit its boss
 - [x] The real master has a plainer voice than the boss (small ivory text over his head)
 - [x] Loose page 13 at the top, before the fight (`pages_top.tres`)
 - [x] Ending, step 1: the kill, taking the gear, light and low-health music, first room at the top, the room behind the dial (design: `docs/ENDING.md`)

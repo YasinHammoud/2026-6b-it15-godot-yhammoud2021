@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/secret_3.tscn" id="94e_secret"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/castle_treasure_room.tscn" id="94_treasure"]
 [ext_resource type="PackedScene" path="res://ui/story/floor_title_card.tscn" id="st_title"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/boss_intro.tscn" id="in_intro"]
 [ext_resource type="Resource" path="res://data/floors/floor_recipe_3.tres" id="fl_recipe"]
 [ext_resource type="Resource" path="res://data/stages/stage_3_enemies.tres" id="st_enemies"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/castle_01.tscn" id="rt_castle_01"]
@@ -130,6 +131,8 @@ floor_number = "FLOOR III"
 floor_name = "THE CASTLE CLOCK"
 era_line = "After al-Jazari. Water keeps the hours here."
 story_part = &"floor_3"
+
+[node name="BossIntro" parent="." instance=ExtResource("in_intro")]
 
 [node name="Fade" type="CanvasLayer" parent="."]
 layer = 10

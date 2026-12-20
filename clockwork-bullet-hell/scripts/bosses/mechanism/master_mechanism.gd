@@ -231,3 +231,29 @@ func _on_gear_taken() -> void:
 	room.move_child(_clone, -1)
 	died.emit(self)
 	queue_free()
+
+
+## Entrance: the dial lights up from I to XII, and where the thirteenth should be it speaks.
+func play_intro(intro: BossIntro) -> void:
+	var numerals: Array[Node] = $Dial/Strike/Numerals.get_children()
+	numerals.append(numerals.pop_front())  # XII is placed first
+	for numeral: Sprite2D in numerals:
+		intro.tween.parallel().tween_property(numeral, ^"modulate", Color(0.3, 0.3, 0.35), 0.2)
+	for i in numerals.size():
+		intro.sound(&"great_tick" if i % 3 == 2 else &"gear_click", -6.0)
+		intro.tween.tween_property(numerals[i], ^"modulate", Color(1.9, 1.7, 1.3), 0.04)
+		intro.tween.tween_property(_barrel, ^"frame", i % TURN_FRAMES, 0.0)
+		intro.tween.tween_interval(0.07)
+	for numeral: Sprite2D in numerals:
+		intro.tween.parallel().tween_property(numeral, ^"modulate", Color.WHITE, 0.25)
+	intro.sound(&"mechanism_voice")
+	for i in 6:
+		intro.tween.tween_property(_mask, ^"frame", 1 - i % 2, 0.0)
+		intro.tween.tween_interval(0.06)
+	intro.tween.tween_callback(func() -> void:
+		_line_wait = 0.0  # said already
+		_wait = 1.0)
+
+
+func intro_line() -> String:
+	return tr("\"%s\"") % tr((current_phase() as MechanismPhase).line)

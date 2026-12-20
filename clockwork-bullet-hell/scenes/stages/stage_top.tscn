@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/components/follow_camera.gd" id="91_follow"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/brass_cog.tscn" id="92_cog"]
 [ext_resource type="PackedScene" path="res://ui/story/floor_title_card.tscn" id="st_title"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/boss_intro.tscn" id="in_intro"]
 
 [node name="Stage" type="Node2D"]
 script = ExtResource("1_stage")
@@ -59,6 +60,8 @@ floor_number = "THE TOP"
 floor_name = "THE TOWER CLOCK"
 era_line = "The mechanism that winds them all."
 story_part = &"floor_top"
+
+[node name="BossIntro" parent="." instance=ExtResource("in_intro")]
 
 [node name="Fade" type="CanvasLayer" parent="."]
 layer = 10

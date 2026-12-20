@@ -7,6 +7,8 @@ signal died(boss: Node)
 signal phase_changed(index: int)
 
 @export var data: BossData
+## How close the camera goes in its entrance (whole numbers keep the pixels even).
+@export var intro_zoom: float = 2.0
 
 var phase_index: int = -1
 var _time: float = 0.0
@@ -91,3 +93,29 @@ func _on_died() -> void:
 	Fx.shake(self, &"boss_death")
 	died.emit(self)
 	queue_free()
+
+
+## Its move in the entrance (BossIntro): steps added to `intro.tween`, ending in the normal
+## pose. This one is the Mainspring's: it winds itself tighter, shakes and springs back.
+func play_intro(intro: BossIntro) -> void:
+	var rest: Vector2 = _body.position
+	for i in 6:
+		intro.sound(&"gear_click", -4.0 + i)
+		intro.tween.tween_property(_body, ^"rotation", -0.35 * (i + 1), 0.07).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		intro.tween.parallel().tween_property(_body, ^"scale", Vector2.ONE * (1.0 - 0.03 * (i + 1)), 0.07)
+		intro.tween.tween_interval(0.12 - i * 0.014)
+	for i in 10:
+		intro.tween.tween_property(_body, ^"position", rest + Vector2(1.5 if i % 2 == 0 else -1.5, 0), 0.03)
+	intro.tween.tween_property(_body, ^"position", rest, 0.0)
+	intro.sound(&"ram")
+	intro.shake(&"ram_stun")
+	intro.puff(Vector2(-30, 22))
+	intro.puff(Vector2(30, 22))
+	intro.tween.tween_property(_body, ^"rotation", TAU, 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	intro.tween.parallel().tween_property(_body, ^"scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	intro.tween.tween_property(_body, ^"rotation", 0.0, 0.0)
+
+
+## What stands under its name in the entrance.
+func intro_line() -> String:
+	return tr(data.lore)

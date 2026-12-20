@@ -138,3 +138,20 @@ func _on_phase_changed(index: int) -> void:
 	_song_time = -data.phase_change_pause if index > 0 else -0.6
 	for musician in _players:
 		musician.hush()
+
+
+## Entrance: the players join in one after another, then all play at once and stop.
+func play_intro(intro: BossIntro) -> void:
+	for musician in _players:
+		intro.sound(BoatMusician.SOUNDS[musician.instrument], -3.0)
+		intro.tween.tween_callback(musician.pose.bind(true))
+		intro.tween.tween_property(_hull, ^"frame", (_hull.frame + 1) % _hull.hframes, 0.0)
+		intro.tween.tween_interval(0.28)
+		intro.tween.tween_callback(musician.pose.bind(false))
+	for musician in _players:
+		intro.sound(BoatMusician.SOUNDS[musician.instrument], -5.0)
+		intro.tween.tween_callback(musician.pose.bind(true))
+	intro.shake(&"volley")
+	intro.tween.tween_interval(0.35)
+	for musician in _players:
+		intro.tween.tween_callback(musician.pose.bind(false))

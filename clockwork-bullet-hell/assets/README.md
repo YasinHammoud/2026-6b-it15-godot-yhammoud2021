@@ -184,6 +184,9 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/mechanism_mask.png` | 144x46 (4 frames of 36x46) | centre | `master_mechanism.tscn` (Body/Mask) | The old master's face in brass: calm, speaking, awake, dead. |
 | `bosses/mechanism_rail.png` | 1620x552 (3 frames of 540x552, each cut in a far and a near half) | centre | `master_mechanism.tscn` (Dial/Rail) | Claude, Dec 19: brass rail that rises round the dial in phase 2. The near half is drawn in front of the player. |
 | `bosses/clone_eyes.png` | 9x4 | centre | `master_mechanism.tscn` (Body/Eyes) | Two lit eyes in the dark doorway before the duel. |
+| `assets/ui/boss_intro/edges.png` | 640x360 | top-left | `scenes/bosses/boss_intro.tscn` | Claude, Dec 20: dithered dark edges round the boss. |
+| `assets/ui/boss_intro/rule.png` | 320x11 | centre | `scenes/bosses/boss_intro.tscn` | Claude, Dec 20: brass line with a cog under the boss's name, grows from the middle. |
+| `assets/ui/boss_intro/mote.png` | 2x2 | centre | `scenes/bosses/boss_intro.tscn` | Claude, Dec 20: a speck of drifting dust. |
 | `bosses/mechanism_lamp.png` | 20x9 (2 frames of 10x9) | centre | `master_mechanism.tscn` (Ghost/Lamp) | Red lamp, off and on: it is recording. |
 | `bosses/mechanism_hand_long.png`, `mechanism_hand_short.png` | 244x23, 156x27 | left centre | `master_mechanism.tscn` (Dial/Hands) | The clock hands, pointing right at rotation 0; their width is their reach. |
 | `bosses/mechanism_fall_mark.png` | 48x48 | centre | `falling_numeral.tscn` | Where a numeral lands (warning colours). |
@@ -471,6 +474,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/clock_strike` | The tower clock at the end of the flashback (bell, placeholder) |
 | `sfx/wave_bell` | The bell room's bell is rung (Claude, Dec 20, synthesised placeholder) |
 | `sfx/wall_break` | A secret room's wall breaks (Claude, Dec 20, synthesised placeholder); its ticking is `watch_tick` |
+| `sfx/boss_bars`, `sfx/boss_slam` | Boss entrance: the bars slide in, the name slams in (Claude, Dec 20, synthesised placeholders) |
 | `sfx/win` | The run is won |
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Loops in the menu and during runs |

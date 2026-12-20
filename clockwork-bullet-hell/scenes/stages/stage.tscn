@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_13.tscn" id="rt_room_13"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/treasure_gauntlet.tscn" id="rt_treasure_gauntlet"]
 [ext_resource type="PackedScene" path="res://ui/story/floor_title_card.tscn" id="st_title"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/boss_intro.tscn" id="in_intro"]
 [ext_resource type="Resource" path="res://data/floors/floor_recipe.tres" id="fl_recipe"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_06.tscn" id="fl_fp6"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_07.tscn" id="fl_fp7"]
@@ -163,6 +164,8 @@ target = NodePath("../Player")
 [node name="Hud" parent="." unique_id=2022186426 instance=ExtResource("8_hud")]
 
 [node name="FloorTitleCard" parent="." instance=ExtResource("st_title")]
+
+[node name="BossIntro" parent="." instance=ExtResource("in_intro")]
 
 [node name="Fade" type="CanvasLayer" parent="." unique_id=1504134049]
 layer = 10

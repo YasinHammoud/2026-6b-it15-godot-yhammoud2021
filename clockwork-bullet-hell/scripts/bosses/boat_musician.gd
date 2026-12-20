@@ -47,6 +47,12 @@ func play(attack: AttackData) -> void:
 			_emitter.perform(BulletEmitter.Pattern.FAN)
 
 
+## Holds the playing pose, lit up, without a note (the boat's entrance).
+func pose(on: bool) -> void:
+	_sprite.frame = 1 if on else 0
+	warn(1.0 if on else 0.0)
+
+
 ## Stops a run halfway (the encore silences everyone).
 func hush() -> void:
 	_run_left = 0

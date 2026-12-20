@@ -65,6 +65,7 @@ var _room_time: float = 0.0
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Camera2D
 @onready var _hud: Hud = $Hud
+@onready var _intro: BossIntro = $BossIntro
 @onready var _fade: ColorRect = $Fade/ColorRect
 
 
@@ -109,6 +110,7 @@ func _ready() -> void:
 	if _clock:
 		_clock.tune_asked.connect(_hud.open_tuning.bind(_player.fittings))
 		_update_clock()
+	_intro.finished.connect(_hud.show_boss)
 	Settings.changed.connect(_update_room_label)  # another language
 	floor_built.connect(_hud.set_floor)
 	room_entered.connect(_hud.visit_room)
@@ -265,9 +267,9 @@ func _enter_room(at: Vector2i, side: int) -> void:
 		_open_lift()  # a boss room without its boss yet (stage 2 placeholders)
 	for enemy in room.get_enemies():
 		if enemy is Boss:
-			_hud.show_boss(enemy)
-			_hud.flash_message(tr((enemy as Boss).data.display_name).to_upper(), 2.0)
 			Unlocks.note_boss_started()
+			$FloorTitleCard.hide()
+			_intro.play(enemy, _player, _hud)  # the boss bar comes when it is over
 
 
 func _update_room_label() -> void:

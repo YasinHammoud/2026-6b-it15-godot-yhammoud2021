@@ -174,3 +174,29 @@ func _animate(delta: float) -> void:
 func _on_died() -> void:
 	_balls.burst()
 	super._on_died()
+
+
+## Entrance: one chime without bullets, the ball rolls down and the cymbal rings.
+func play_intro(intro: BossIntro) -> void:
+	intro.sound(&"gear_click")
+	intro.tween.tween_method(_roll_in_intro, 0.0, 1.0, 1.0)
+	intro.sound(&"chime", 0.0)
+	intro.shake(&"ram_stun")
+	intro.tween.tween_callback(_ball.hide)
+	intro.tween.tween_method(_swing_in_intro, 1.0, 0.0, 0.6)
+	intro.tween.tween_method(_roll_in_intro, 0.0, 0.0, 0.0)
+	intro.tween.tween_callback(_ball.show)
+
+
+func _roll_in_intro(rolled: float) -> void:
+	_ball.progress_ratio = minf(pow(rolled, 1.5), 0.999)
+	_mallet.rotation = lerpf(MALLET_REST, MALLET_UP, rolled)
+	_cymbal.scale = Vector2.ONE * (1.0 + 0.35 * rolled)
+	_glow.modulate.a = rolled * 0.6
+
+
+func _swing_in_intro(left: float) -> void:
+	_mallet.rotation = lerpf(MALLET_REST, MALLET_DOWN, left)
+	_cymbal.rotation = sin(left * 25.0) * 0.4 * left
+	_cymbal.scale = Vector2.ONE * (1.0 + 0.35 * left)
+	_glow.modulate.a = left * 0.6

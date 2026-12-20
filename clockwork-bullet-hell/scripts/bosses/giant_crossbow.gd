@@ -138,3 +138,20 @@ func _set_mode(new_mode: Mode, time: float) -> void:
 	_mode_time = maxf(time, 0.01)
 	if mode == Mode.AIM:
 		_bolt_timer = current_phase().bolt_interval
+
+
+## Entrance: the bow swings round to you and is drawn, rattles, and is let down again.
+func play_intro(intro: BossIntro) -> void:
+	var turn: float = wrapf(global_position.angle_to_point(intro.player.global_position) - _bow.rotation, -PI, PI)
+	intro.sound(&"gear_click")
+	intro.tween.tween_property(_bow, ^"rotation", _bow.rotation + turn, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
+	intro.sound(&"bow_creak")
+	intro.tween.tween_method(_draw_in_intro, 0.0, 1.0, 1.0)
+	intro.shake(&"volley")
+	intro.sound(&"gear_click")
+	intro.tween.tween_method(_draw_in_intro, 1.0, 0.0, 0.25)
+
+
+func _draw_in_intro(progress: float) -> void:
+	_mode_left = progress  # what the rattle of the drawn bow runs on
+	_show_draw(progress)

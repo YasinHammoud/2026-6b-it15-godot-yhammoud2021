@@ -94,3 +94,21 @@ func _set_mode(new_mode: Mode, time: float) -> void:
 		AudioManager.play(&"ram")
 	if mode == Mode.ROLL:
 		_ram_timer = current_phase().ram_interval
+
+
+## Entrance: the turret turns once all the way round, cannon by cannon, and stops on you.
+func play_intro(intro: BossIntro) -> void:
+	var from: float = _spinner.rotation
+	var to: float = from + TAU + wrapf(global_position.angle_to_point(intro.player.global_position) - from, 0.0, TAU)
+	var rest: Vector2 = _body.position
+	for i in 10:
+		intro.sound(&"gear_click", -6.0)
+		intro.tween.tween_property(_spinner, ^"rotation", lerpf(from, to, (i + 1) / 10.0), 0.08)
+		intro.tween.parallel().tween_property(_body, ^"position", rest + Vector2(0, i % 2), 0.0)
+		intro.tween.tween_interval(0.02 + i * 0.007)
+	intro.tween.tween_property(_body, ^"position", rest, 0.0)
+	intro.sound(&"ram")
+	intro.shake(&"ram_stun")
+	for side: float in [-1.0, 1.0]:
+		intro.puff(Vector2(38.0 * side, 20.0))
+	intro.tween.tween_interval(0.3)

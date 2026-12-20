@@ -213,3 +213,32 @@ func _find_bounds() -> void:
 
 func _clamp_to_box(point: Vector2) -> Vector2:
 	return point.clamp(_bounds.position, _bounds.end) if _bounds.has_area() else point
+
+
+## Entrance: it looks at you, beats its wings three times and a gust blows your way.
+func play_intro(intro: BossIntro) -> void:
+	var dir: Vector2 = global_position.direction_to(intro.player.global_position)
+	var turn: float = wrapf(dir.angle() + PI / 2.0 - _body_sprite.rotation, -PI, PI)
+	intro.tween.tween_property(_body_sprite, ^"rotation", _body_sprite.rotation + turn, 0.25)
+	for i in 3:
+		intro.tween.tween_property(_body_sprite, ^"frame", 1, 0.0)
+		intro.sound(&"dash", -4.0 + i * 2.0)
+		intro.puff(Vector2(-34, 26))
+		intro.puff(Vector2(34, 26))
+		intro.tween.tween_property(_body_sprite, ^"position:y", -8.0 - i * 4.0, 0.12).set_ease(Tween.EASE_OUT)
+		intro.tween.tween_property(_body_sprite, ^"frame", 0, 0.0)
+		intro.tween.tween_property(_body_sprite, ^"position:y", 0.0, 0.14).set_ease(Tween.EASE_IN)
+	intro.shake(&"volley")
+	intro.tween.tween_callback(_aim_intro_gust.bind(dir))
+	intro.tween.tween_method(_blow_intro_gust, 0.0, GUST_TIME, 0.8)
+
+
+func _aim_intro_gust(dir: Vector2) -> void:
+	_gust_dir = dir
+	_gust.global_position = global_position + dir * 70.0
+	_gust.rotation = dir.angle()
+
+
+func _blow_intro_gust(time: float) -> void:
+	_gust_left = GUST_TIME - time
+	_animate_gust()
