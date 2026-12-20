@@ -52,6 +52,13 @@ All bands flow the same way, 40 px/s. The wheel turns round every 8 s.
 - The wheel turns round every 6 s.
 - **Flood:** every third turn all buckets tip at once while the water stands still: a wide fan of 20 drops, which the new current then bends.
 
+## Fix after Yasin's first play (Dec 20, approved, not built yet)
+Yasin: the water pushes far too weakly, only left and right, and you can simply walk off it onto the dry strips.
+- **Stronger current:** 60, 75 and 90 px/s per phase instead of 40, 50 and 65. Walking is 120, so you can still walk against it, slowly.
+- **Slanted currents (option A, Yasin's pick):** the bands still lie across the room, but the water also pulls towards or away from the wheel at a slant, so it drags you out of your band too. The arrows show the slant. The one rule stays: the water flows the way the wheel turns. (Options not taken: every band its own direction, too hard to read; a whirl round the room, too close to the Musical Boat's pool.)
+- **Dry floor is no hiding place:** after about 1.5 s off the water the floor around you darkens for 0.5 s; walk back in and nothing happens. Otherwise a wide splash lands on you. It is water, not a bullet: a dash does not avoid it and it costs no tick. It shoves you into the nearest band and soaks you for 2 s, walking at 80 instead of 120, so the current takes over while the buckets keep throwing. Yasin rejected a splash you can dodge: it would not punish, only annoy.
+- Tests to add: the splash always lands after the warning and only on dry floor, a dash does not avoid it, soaking ends after 2 s, and you can still walk against every current.
+
 ## Entrance
 The wheel stands still and dry. Water runs into the channel, the first bucket fills and tips, the wheel starts to turn with a groan, and the bands on the floor fill up. Then the name.
 

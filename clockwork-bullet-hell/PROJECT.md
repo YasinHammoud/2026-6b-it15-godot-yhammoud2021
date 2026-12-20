@@ -216,4 +216,4 @@ Everything below is committed on main (Dec 13: press-E interaction and QoL pass)
 - Tools: Rooms dock + room/floor checkers, Enemies dock + enemy checker, headless create/check commands, dev test arena, dev tests (hazard sync, floor generation), art scale test scene.
 - QoL (Dec 13): press E to pick up and use things (one `Interactor`), cogs fly to you after a clear, room-clear chime and door glow, pause menu fittings list, restart key on the run-end screen. Yasin playtested everything before this; the E pickups are new and not playtested yet.
 - Controller support, cursor and tower menu (Dec 19): tested with simulated input, not yet with a real controller.
-- Next (see ROADMAP.md): the Orrery (uses the Turret Ring), more watches, tile art, stage 2.
+- Next (see ROADMAP.md, Dec 20): the approved Water Wheel fix, then the design of four new Gold watches for the Master Calipers, Loose Tooth, Knight's Gauntlet and Lifting Bucket, together with finishing the Orrery (its data exists, but bench, rack and codex don't show it).
