@@ -79,3 +79,10 @@ sword_swing | -18 | 0.4 | 0.1 | nz:500:3200:0.26 ; weap/sword-knife-clash-13 g=-
 sword_thrust | -17 | 0.45 | 0.15 | nz:900:4200:0.16 ; weap/sword-thermos-scrape-04 g=-3 s=1.6 a=0.15 d=0.25 hp=800 ; m:128:48:36:104:0.2 g=-6 d=0.15
 cart_turn | -19 | 0.9 | 0.15 | rpg/creak3 s=0.9 d=0.6 ; wood/wood_hit_08 s=0.6 g=-3 d=0.3 ; wood/tools_12 g=-6 t=0.15 d=0.5
 cart_mount | -15 | 0.8 | 0.25 | wood/metal_slam_01 d=0.5 ; wood/wood_hit_08 s=0.5 g=-1 d=0.35 ; wood/keys_02 g=-9 t=0.08 d=0.5
+
+# --- the Water Wheel and the Knight's breaking cart (picked Dec 20)
+bucket_pour | -19 | 0.6 | 0.15 | sfx/splash_01 d=0.5 ; nz:900:3200:0.3 g=-9
+wheel_wave | -16 | 1.0 | 0.3 | m:0:47:38:118:0.5 ; m:128:49:49:70:0.6 g=-8 d=0.8 ; sfx/splash_02 s=0.8 g=-4 d=0.7
+wheel_turn | -19 | 0.9 | 0.15 | rpg/creak3 s=0.7 d=0.8 ; wood/wood_hit_08 s=0.5 g=-4 t=0.5 d=0.35
+wheel_flood | -14 | 1.4 | 0.3 | sfx/splash_01 s=0.5 d=1.1 ; sfx/splash_02 s=0.7 t=0.05 d=0.9 ; wood/metal_slam_01 g=-5 d=0.5 ; fx:si:70:34:0.5 g=-2
+cart_break | -15 | 1.3 | 0.2 | wood/wood_hit_08 s=0.55 d=0.35 ; wood/metal_falling_01 g=-4 t=0.06 a=0.2 d=1.0 ; wood/wood_hit_09 s=0.8 t=0.14 g=-2 d=0.3 ; rpg/creak3 g=-7 t=0.2 d=0.6

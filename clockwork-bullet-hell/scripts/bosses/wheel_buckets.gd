@@ -84,7 +84,7 @@ func _run(pour: Pour, delta: float) -> void:
 		pour.warning -= delta
 		bucket.rotation = sin(_time * 45.0) * SHAKE
 		if pour.warning <= 0.0:
-			AudioManager.play(&"dash", -7.0)
+			AudioManager.play(&"bucket_pour")
 		return
 	if pour.drops <= 0:
 		bucket.frame = 1
@@ -110,7 +110,7 @@ func _pour_flood(phase: BossPhase) -> void:
 	for i in phase.flood_drops:
 		var angle: float = lerpf(FLOOD_EDGE, PI - FLOOD_EDGE, float(i) / (phase.flood_drops - 1))
 		emitter.fire(angle, global_position + Vector2(0, 40), 1.0 if i % 2 == 0 else 0.75)
-	AudioManager.play(&"ram")
+	AudioManager.play(&"wheel_flood")
 	Fx.shake(self, &"boss_phase")
 
 

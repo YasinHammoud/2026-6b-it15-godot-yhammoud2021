@@ -100,7 +100,7 @@ func _work(delta: float, phase: BossPhase) -> void:
 		_turns += 1
 		_slack_left = phase.turn_warning
 		_river.stop()
-		AudioManager.play(&"bow_creak")
+		AudioManager.play(&"wheel_turn")
 		if phase.flood_every > 0 and _turns % phase.flood_every == 0:
 			_buckets.flood(phase)
 		return
@@ -162,7 +162,7 @@ func _send_wave(phase: BossPhase) -> void:
 			var drop := emitter.fire(PI / 2.0, Vector2(x, _floor.position.y + 10.0), phase.wave_speed)
 			drop.add_to_group(River.STRAIGHT)
 		x += DROP_SPACING
-	AudioManager.play(&"ram", -4.0)
+	AudioManager.play(&"wheel_wave")
 	Fx.shake(self, &"volley")
 
 
@@ -177,10 +177,10 @@ func play_intro(intro: BossIntro) -> void:
 	intro.tween.parallel().tween_property(_splash, ^"modulate:a", 1.0, 0.55)
 	intro.sound(&"bow_creak")
 	intro.tween.tween_method(_buckets.show_tip, 0.0, 1.0, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	intro.sound(&"dash", -6.0)
+	intro.sound(&"bucket_pour")
 	intro.puff(Vector2(44, 40))
 	intro.tween.tween_method(_buckets.show_tip, 1.0, 0.0, 0.25)
-	intro.sound(&"bow_creak")
+	intro.sound(&"wheel_turn")
 	intro.shake(&"volley")
 	intro.tween.tween_method(_show_angle, 0.0, -PI / 2.0, 0.95).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	intro.tween.parallel().tween_method(_river.reveal, 0.0, 1.0, 0.95)

@@ -215,7 +215,7 @@ func _on_phase_changed(index: int) -> void:
 func _break_cart() -> void:
 	_sword.drop()
 	_cart.break_apart()
-	AudioManager.play(&"ram")
+	AudioManager.play(&"cart_break")
 	_way = global_position.direction_to(KnightLanes.centre(self))
 	_set_mode(Mode.JUMP_OFF, MOUNT_TIME)
 
