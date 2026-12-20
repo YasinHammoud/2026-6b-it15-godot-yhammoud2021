@@ -75,7 +75,7 @@ Dev tests (headless, never loaded by the game): `scripts/dev/hazard_sync_test.gd
 - English and German. The English text in the scene, `.tres` or script is the key; `translations/de.po` (registered in `project.godot`) holds the German, grouped with a comment on where each text shows up. After changing an English text, change its `msgid` too, or it stays English.
 - Labels and buttons translate themselves when their text is a key. Text put together in code needs `tr("Need %d cogs") % price`, and names inside it `tr(data.display_name)`; static functions use `TranslationServer.translate`. `Settings.fill_keys()` translates too.
 - `Settings.language` (tab Language): empty follows the system, English if it is not German. A new language = a new `.po`, its letters in the font, and an entry in `SettingsPanel.LANGUAGES`, its option and `Settings._apply_language()`.
-- German wording: `du`; `keep it wound` is always `nicht ablaufen lassen`; watchmaking words are the real ones (Unruh, Federhaus, Räderwerk, Zugfeder). German is longer, so look at the screen after every new text. Dev tools stay English.
+- German wording: `du`; write what a German would say in that moment, not the English sentence (jokes may change, the meaning stays); `keep it wound` is `am Laufen halten`, its opposite `stehen bleiben`; watchmaking words are the real ones (Unruh, Federhaus, Räderwerk, Zugfeder). German is longer, so look at the screen after every new text. Dev tools stay English.
 - `.gitattributes` keeps LF line ends: with CRLF a multi-line text no longer matches its key.
 
 ## Settings
