@@ -20,6 +20,14 @@ public static class Sfx {
         for (int i = 0; i < o.Length; i++) { double t = i / (double)o.Length, f = 2 * Math.Sin(Math.PI * f0 * Math.Pow(f1 / f0, t) / SR), hi = (r.NextDouble() * 2 - 1) - lo - 0.7 * bd; bd += f * hi; lo += f * bd; o[i] = (float)(bd * Math.Pow(Math.Sin(Math.PI * Math.Pow(t, 0.6)), 2)); }
         return o;
     }
+    // fx:wave:from:to:seconds  a retro tone (sq square, tr triangle, si sine) or stepped noise (nz) gliding in pitch, fading out
+    static float[] Chip(string src) {
+        string[] p = src.Split(':'); double f0 = D(p[2]), f1 = D(p[3]), s = D(p[4]), ph = 0; var r = new Random(9); var o = new float[(int)(s * SR)]; double hold = 0;
+        for (int i = 0; i < o.Length; i++) { double t = i / (double)o.Length, f = f0 * Math.Pow(f1 / f0, t), before = ph; ph += f / SR; double q = ph - Math.Floor(ph), v;
+            if (p[1] == "nz") { if (Math.Floor(ph) != Math.Floor(before) || i == 0) hold = r.NextDouble() * 2 - 1; v = hold; } else if (p[1] == "sq") v = q < 0.5 ? 0.7 : -0.7; else if (p[1] == "tr") v = 1 - 4 * Math.Abs(q - 0.5); else v = Math.Sin(2 * Math.PI * ph);
+            o[i] = (float)(v * Math.Pow(1 - t, 0.7)); }
+        return o;
+    }
     static float[] Layer(string spec, double[] at) {
         string[] w = spec.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); var o = w.Skip(1).ToDictionary(kv => kv.Split('=')[0], kv => D(kv.Split('=')[1]));
         Func<string, double, double> get = (k, d) => o.ContainsKey(k) ? o[k] : d; float[] x = Cache[w[0]]; double s = get("s", 1); if (s != 1) x = Snd.Speed(x, s);
@@ -48,7 +56,7 @@ public static class Sfx {
         }
         string[] src = jobs.SelectMany(j => j.Item5).Select(l => l.Split(' ')[0]).Distinct().ToArray(); var got = new float[src.Length][];
         Parallel.For(0, src.Length, new ParallelOptions { MaxDegreeOfParallelism = 5 }, i => { string q = src[i];
-            if (q.StartsWith("m:")) got[i] = Instrument(q, exe, font, tmp); else if (q.StartsWith("nz:")) got[i] = Air(q);
+            if (q.StartsWith("m:")) got[i] = Instrument(q, exe, font, tmp); else if (q.StartsWith("nz:")) got[i] = Air(q); else if (q.StartsWith("fx:")) got[i] = Chip(q);
             else { string[] p = q.Split('/'); string f = Directory.GetFiles(Path.Combine(packs, "dl_" + p[0], "files"), p[1] + ".*").FirstOrDefault(); if (f == null) throw new Exception("no " + q); got[i] = Snd.Read(f); } });
         for (int i = 0; i < src.Length; i++) { if (got[i].Length == 0 || got[i].Max(v => Math.Abs(v)) < 1e-4) throw new Exception("silent " + src[i]); Cache[src[i]] = got[i]; }
         foreach (var j in jobs) {

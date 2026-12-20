@@ -18,7 +18,8 @@ const MIN_GAP: float = 0.035
 const VOICES: int = 24
 ## Bells and tunes: they stay in tune, without `pitch_jitter`.
 const TONAL: Array[StringName] = [&"chime", &"clock_strike", &"end_bell", &"wave_bell", &"room_clear", &"win",
-	&"game_over", &"unlock", &"pickup", &"mechanism_pins", &"copy_wake", &"note_flute", &"note_harp"]
+	&"game_over", &"unlock", &"pickup", &"mechanism_pins", &"copy_wake", &"note_flute", &"note_harp",
+	&"boss_slam", &"boss_phase", &"watch_ability"]
 ## `play_note` has a file every this many half steps.
 const NOTE_STEP: int = 5
 

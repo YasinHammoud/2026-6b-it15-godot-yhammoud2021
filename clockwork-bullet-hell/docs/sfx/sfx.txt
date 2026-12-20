@@ -1,27 +1,23 @@
 # name | loudness of the loudest 50 ms | seconds | room 0-1 | layers
 # layer: source t=start g=dB s=speed lp/hp=filter a=skip d=length in/out=fades;  source*0,0.1 = at several times
-# sources: pack/file (CC0), m:bank:program:key:velocity:seconds (MuseScore_General), nz:from:to:seconds (air)
+# sources: pack/file (CC0), m:bank:program:key:velocity:seconds (MuseScore_General), nz:from:to:seconds (air),
+#   fx:sq|tr|si|nz:from:to:seconds (retro tone or noise)
+# Yasin picked these by ear on Dec 20. hit_enemy and menu_click are the old files, so they have no recipe
 
 # --- played all the time: short, with variants _2 and _3
-shoot | -25.5 | 0.15 | 0.1 | sfx/shot_02 d=0.13 lp=6500 ; wood/hammer_03 g=-9 d=0.04 ; m:128:48:36:90:0.2 g=-5 d=0.09 s=1.6
-shoot_2 | -25.5 | 0.15 | 0.1 | sfx/shot_02 d=0.13 s=1.07 lp=6500 ; wood/hammer_02 g=-9 d=0.04 ; m:128:48:36:90:0.2 g=-5 d=0.09 s=1.7
-shoot_3 | -25.5 | 0.15 | 0.1 | sfx/shot_02 d=0.13 s=0.94 lp=6500 ; wood/hammer_04 g=-9 d=0.04 ; m:128:48:36:90:0.2 g=-5 d=0.09 s=1.5
-hit_enemy | -25 | 0.12 | 0 | wood/metal_hit_01 s=1.35 d=0.11 ; wood/hammer_02 g=-8 d=0.05
-hit_enemy_2 | -25 | 0.12 | 0 | wood/metal_hit_04 s=1.2 d=0.11 lp=7000 ; wood/wood_hit_04 g=-5 d=0.06
-hit_enemy_3 | -25 | 0.12 | 0 | wood/metal_sheet_02 s=1.5 d=0.11 lp=7000 ; wood/hammer_04 g=-8 d=0.05
+shoot | -27 | 0.1 | 0 | fx:sq:820:190:0.08 lp=4500 ; fx:nz:7000:2500:0.04 g=-7
 enemy_death | -20 | 0.6 | 0.15 | wood/metal_sheet_05 d=0.3 ; wood/metal_falling_02 g=-8 t=0.05 d=0.5 lp=7000 ; sfx/spring_04 g=-8 t=0.03 d=0.4 ; m:128:48:36:100:0.3 g=-6 d=0.2
 enemy_death_2 | -20 | 0.6 | 0.15 | wood/metal_sheet_01 d=0.3 s=0.9 ; wood/metal_falling_01 g=-8 a=0.5 t=0.05 d=0.5 lp=7000 ; sfx/spring_06 g=-8 t=0.03 s=1.3 d=0.4 ; m:128:48:36:100:0.3 g=-6 d=0.2
 enemy_death_3 | -20 | 0.6 | 0.15 | sfx/metal_03 d=0.3 ; wood/keys_03 g=-8 t=0.06 d=0.4 ; sfx/spring_03 g=-9 t=0.04 d=0.4 ; m:128:48:36:100:0.3 g=-6 d=0.2
 
 # --- the player
-player_hurt | -18 | 0.38 | 0.1 | rpg/footstep08 s=0.8 d=0.25 ; wood/metal_hit_01 g=-5 d=0.2 ; ui/glass_002 g=-7 t=0.02 d=0.13 ; m:0:47:38:110:0.3 g=-4 d=0.3
-reload | -27 | 0.42 | 0 | rpg/metalLatch d=0.2 ; sfx/switch_01 t=0.17 g=-3 d=0.2 ; wood/hammer_03 t=0.3 g=-7 d=0.06
+player_hurt | -18 | 0.28 | 0 | fx:sq:310:85:0.24 lp=3000 ; fx:nz:2500:500:0.14 g=-5 lp=4000
+reload | -26 | 0.32 | 0 | fx:sq:440:440:0.035 lp=4000 ; fx:sq:587:587:0.035 t=0.12 lp=4000 ; fx:sq:880:880:0.06 t=0.24 lp=4000
 dash | -26 | 0.26 | 0 | nz:500:2600:0.22 ; rpg/cloth1 g=-4 s=1.6 d=0.22
-watch_ability | -20.5 | 0.85 | 0.4 | sfx/spring_06 g=-7 s=1.5 d=0.35 ; m:0:8:86:100:0.4 g=-2 d=0.6 ; m:0:8:93:96:0.4 g=-3 t=0.06 d=0.6 ; m:0:8:98:96:0.4 g=-4 t=0.12 d=0.6 ; ui/tick_004*0,0.05,0.1,0.15 g=-12
-pickup | -24 | 0.42 | 0.15 | m:0:9:86:88:0.3 d=0.3 ; m:0:9:93:92:0.3 t=0.07 d=0.34 ; rpg/handleCoins g=-12 d=0.14
+watch_ability | -20 | 0.6 | 0.1 | fx:tr:587:587:0.08 ; fx:tr:740:740:0.08 t=0.06 ; fx:tr:880:880:0.08 t=0.12 ; fx:tr:1175:1175:0.35 t=0.18 ; fx:sq:1175:1180:0.3 g=-10 t=0.18 lp=3500
+pickup | -23 | 0.5 | 0.25 | m:0:10:86:100:0.3 d=0.3 ; m:0:10:93:108:0.4 t=0.08 d=0.4
 shield_block | -21 | 0.45 | 0.15 | weap/sword-knife-clash-13 d=0.42 lp=8000 ; wood/metal_sheet_05 g=-3 d=0.2
 unlock | -18 | 1.5 | 0.4 | wood/lock_open_01 d=0.6 g=-3 ; m:0:10:86:100:0.6 t=0.42 ; m:0:10:89:96:0.6 t=0.52 ; m:0:10:93:100:0.8 t=0.62 ; m:0:46:62:90:0.8 t=0.62 g=-4
-menu_click | -22 | 0.06 | 0 | wood/wood_hit_01 s=1.6 d=0.05 ; ui/tick_002 g=-6
 door_open | -21 | 0.6 | 0.15 | wood/metal_open_01 d=0.4 lp=6000 ; rpg/doorOpen_1 g=-3 a=0.12 d=0.45 ; rpg/metalLatch g=-5 d=0.1
 
 # --- jingles, all from the master's motif (D F A)
@@ -43,7 +39,7 @@ gear_click | -16.5 | 0.7 | 0.3 | wood/hammer_04 s=0.8 d=0.12 ; wood/metal_hit_01
 # --- bosses
 boss_phase | -15.5 | 1.6 | 0.45 | sfx/gong_01 s=0.7 g=-2 ; m:0:47:38:124:1 ; m:0:57:38:112:0.8 g=-3 d=1.1 ; m:0:57:45:108:0.8 g=-5 d=1.1 ; m:128:0:49:96:1 g=-11 d=1.4
 boss_bars | -14 | 0.6 | 0.15 | nz:240:1100:0.5 ; weap/sword-thermos-scrape-04 g=-9 s=0.6 a=0.2 d=0.42 lp=3500 in=0.08 ; wood/metal_slam_01 g=-5 t=0.4 d=0.2
-boss_slam | -10 | 1.8 | 0.5 | m:128:48:36:124:1 ; m:0:47:38:124:1.2 g=-1 ; sfx/slam_02 g=-4 d=0.4 ; m:0:57:38:118:0.9 g=-4 d=1.2 ; m:0:57:50:112:0.9 g=-7 d=1.2 ; m:128:0:49:104:1 g=-10 d=1.6
+boss_slam | -11 | 1.8 | 0.5 | m:0:47:38:126:1.2 ; m:128:48:36:124:1 g=-1 ; m:0:57:38:118:0.9 g=-3 d=1.2 ; m:0:57:45:114:0.9 g=-6 d=1.2 ; m:0:57:50:112:0.9 g=-6 d=1.2 ; m:128:0:49:100:1 g=-11 d=1.6
 ram | -17 | 0.85 | 0.25 | m:0:116:38:120:0.6 ; sfx/metal_09 g=-2 d=0.6 ; sfx/slam_03 g=-4 d=0.35 ; wood/metal_falling_01 g=-13 a=0.6 t=0.08 d=0.6 lp=5000
 bow_creak | -21 | 0.78 | 0.1 | rpg/creak2 s=0.95 d=0.75 in=0.05 out=0.1 ; weap/sheath-squeeze-04 g=-7 a=0.3 d=0.75 in=0.1 lp=5000 ; rpg/creak3 g=-5 s=0.7 t=0.35 d=0.4
 wall_break | -12.5 | 1.5 | 0.35 | sfx/slam_02 ; wood/wood_falling_05 s=0.55 g=-2 lp=3200 d=1.2 ; wood/wood_falling_01 s=0.6 g=-5 t=0.12 lp=3000 d=1 ; sfx/explosion g=-5 s=0.7 ; m:128:48:36:120:1 g=-3
