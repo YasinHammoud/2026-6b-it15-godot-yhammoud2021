@@ -2,10 +2,12 @@
 # layer: source t=start g=dB s=speed lp/hp=filter a=skip d=length in/out=fades;  source*0,0.1 = at several times
 # sources: pack/file (CC0), m:bank:program:key:velocity:seconds (MuseScore_General), nz:from:to:seconds (air),
 #   fx:sq|tr|si|nz:from:to:seconds (retro tone or noise)
-# Yasin picked these by ear on Dec 20. hit_enemy and menu_click are the old files, so they have no recipe
+# Yasin picked these by ear on Dec 20. Sounds without a line here are
+# the older synthesised files: menu_click, boss_phase, bow_creak, gear_click, watch_tick, watch_wind, mechanism_voice, mechanism_pins, mechanism_record, mechanism_stop, copy_stops
 
 # --- played all the time: short, with variants _2 and _3
-shoot | -27 | 0.1 | 0 | fx:sq:820:190:0.08 lp=4500 ; fx:nz:7000:2500:0.04 g=-7
+shoot | -25.5 | 0.13 | 0 | fx:sq:760:150:0.07 lp=3500 ; fx:si:190:55:0.11 g=1 ; fx:nz:9000:3000:0.02 g=-5
+hit_enemy | -26 | 0.06 | 0 | fx:sq:660:990:0.04 lp=4500 ; fx:nz:8000:5000:0.012 g=-8
 enemy_death | -20 | 0.6 | 0.15 | wood/metal_sheet_05 d=0.3 ; wood/metal_falling_02 g=-8 t=0.05 d=0.5 lp=7000 ; sfx/spring_04 g=-8 t=0.03 d=0.4 ; m:128:48:36:100:0.3 g=-6 d=0.2
 enemy_death_2 | -20 | 0.6 | 0.15 | wood/metal_sheet_01 d=0.3 s=0.9 ; wood/metal_falling_01 g=-8 a=0.5 t=0.05 d=0.5 lp=7000 ; sfx/spring_06 g=-8 t=0.03 s=1.3 d=0.4 ; m:128:48:36:100:0.3 g=-6 d=0.2
 enemy_death_3 | -20 | 0.6 | 0.15 | sfx/metal_03 d=0.3 ; wood/keys_03 g=-8 t=0.06 d=0.4 ; sfx/spring_03 g=-9 t=0.04 d=0.4 ; m:128:48:36:100:0.3 g=-6 d=0.2
@@ -31,17 +33,12 @@ clock_strike | -16.5 | 3.2 | 0.5 | m:8:14:57:110:2.5 ; m:0:14:62:96:2 g=-6 ; woo
 wave_bell | -16 | 2.6 | 0.35 | m:0:14:69:118:2 ; m:0:14:57:100:2 g=-4 ; sfx/metal_08 g=-9 d=0.6 ; wood/hammer_02 g=-11 d=0.05
 end_bell | -10.5 | 5.5 | 0.7 | m:8:14:38:120:5 s=1 ; m:8:14:50:108:5 g=-5 ; m:0:14:50:100:4 g=-6 ; sfx/gong_02 g=-8 s=0.5 ; m:128:48:36:120:1 g=-3 s=0.8
 great_tick | -13 | 1.7 | 0.6 | wood/wood_hit_08 s=0.6 d=0.4 ; sfx/metal_08 g=-7 s=0.7 d=0.9 ; m:0:47:38:100:0.6 g=-3 d=0.6 ; wood/hammer_02 g=-12 s=0.7 d=0.07
-watch_tick | -25 | 0.3 | 0.1 | ui/tick_004 d=0.05 ; wood/hammer_03 g=-7 s=1.6 d=0.03 ; ui/tick_002 g=-8 t=0.13
-watch_wind | -22 | 0.6 | 0.05 | wood/hammer_03*0,0.075,0.15,0.225,0.3,0.375 s=1.5 d=0.04 ; ui/tick_004*0,0.075,0.15,0.225,0.3,0.375 g=-3 ; rpg/metalLatch g=-6 t=0.43 d=0.12
 copy_tick | -21.5 | 0.35 | 0.1 | wood/hammer_02 s=1.2 d=0.05 ; ui/tick_004 g=-3 ; wood/hammer_04 g=-5 t=0.15 s=1.1 d=0.05
-gear_click | -16.5 | 0.7 | 0.3 | wood/hammer_04 s=0.8 d=0.12 ; wood/metal_hit_01 g=-3 s=0.8 d=0.2 ; sfx/metal_03 g=-6 d=0.3
 
 # --- bosses
-boss_phase | -15.5 | 1.6 | 0.45 | sfx/gong_01 s=0.7 g=-2 ; m:0:47:38:124:1 ; m:0:57:38:112:0.8 g=-3 d=1.1 ; m:0:57:45:108:0.8 g=-5 d=1.1 ; m:128:0:49:96:1 g=-11 d=1.4
 boss_bars | -14 | 0.6 | 0.15 | nz:240:1100:0.5 ; weap/sword-thermos-scrape-04 g=-9 s=0.6 a=0.2 d=0.42 lp=3500 in=0.08 ; wood/metal_slam_01 g=-5 t=0.4 d=0.2
-boss_slam | -11 | 1.8 | 0.5 | m:0:47:38:126:1.2 ; m:128:48:36:124:1 g=-1 ; m:0:57:38:118:0.9 g=-3 d=1.2 ; m:0:57:45:114:0.9 g=-6 d=1.2 ; m:0:57:50:112:0.9 g=-6 d=1.2 ; m:128:0:49:100:1 g=-11 d=1.6
+boss_slam | -11 | 2.4 | 0.55 | m:8:14:38:124:2 ; m:8:14:50:112:2 g=-6 ; m:0:47:38:126:1.2 ; m:128:48:36:126:1 g=-1 ; fx:si:80:36:0.9 g=-3
 ram | -17 | 0.85 | 0.25 | m:0:116:38:120:0.6 ; sfx/metal_09 g=-2 d=0.6 ; sfx/slam_03 g=-4 d=0.35 ; wood/metal_falling_01 g=-13 a=0.6 t=0.08 d=0.6 lp=5000
-bow_creak | -21 | 0.78 | 0.1 | rpg/creak2 s=0.95 d=0.75 in=0.05 out=0.1 ; weap/sheath-squeeze-04 g=-7 a=0.3 d=0.75 in=0.1 lp=5000 ; rpg/creak3 g=-5 s=0.7 t=0.35 d=0.4
 wall_break | -12.5 | 1.5 | 0.35 | sfx/slam_02 ; wood/wood_falling_05 s=0.55 g=-2 lp=3200 d=1.2 ; wood/wood_falling_01 s=0.6 g=-5 t=0.12 lp=3000 d=1 ; sfx/explosion g=-5 s=0.7 ; m:128:48:36:120:1 g=-3
 
 # --- the Musical Boat's players; flute and harp also as single notes every 5 half steps from D
@@ -60,15 +57,10 @@ note_harp_10 | -15 | 1.1 | 0.3 | m:0:46:72:112:0.9 ; m:0:46:84:90:0.9 g=-9
 note_harp_15 | -15 | 1.1 | 0.3 | m:0:46:77:112:0.9 ; m:0:46:89:90:0.9 g=-9
 
 # --- the Master Mechanism and the duel
-mechanism_voice | -14 | 1.15 | 0.4 | m:0:52:38:110:0.9 d=1.05 ; m:0:52:45:104:0.9 g=-3 d=1.05 ; m:0:20:38:96:0.9 g=-5 d=1 lp=1800 ; rpg/creak1 g=-9 s=0.6 d=0.9 lp=2500 ; wood/hammer_04*0,0.24,0.5,0.74 g=-11 d=0.05
-mechanism_pins | -16 | 0.8 | 0.3 | m:0:10:86:108:0.3 ; m:0:10:89:104:0.3 t=0.07 ; m:0:10:93:104:0.3 t=0.14 ; m:0:10:94:106:0.3 t=0.21 ; m:0:10:93:106:0.4 t=0.28 ; ui/tick_004*0,0.07,0.14,0.21,0.28 g=-9
 mechanism_hand | -17.5 | 0.3 | 0.15 | wood/hammer_02 s=0.85 d=0.1 ; wood/metal_hit_01 g=-5 d=0.15 ; sfx/metal_03 g=-7 d=0.2
 mechanism_crash | -9 | 0.95 | 0.3 | sfx/slam_02 ; wood/metal_slam_01 g=-2 ; sfx/metal_12 g=-4 a=0.4 d=0.6 ; wood/metal_falling_01 g=-12 a=0.7 t=0.08 d=0.7
-mechanism_record | -17 | 0.4 | 0.15 | sfx/switch_02 s=0.9 d=0.2 ; wood/hammer_03*0,0.06,0.12 g=-5 d=0.04 ; m:0:10:81:100:0.3 g=-4 t=0.12 d=0.28
-mechanism_stop | -12 | 1.9 | 0.35 | sfx/machine_01 g=-6 s=0.5 d=1.4 in=0.02 lp=2500 ; wood/hammer_04*0,0.07,0.16,0.28,0.41,0.57,0.75,0.95,1.18 g=-3 d=0.09 ; sfx/metal_08 g=0 t=1.42 s=0.8 d=0.45 ; wood/metal_slam_01 g=-2 t=1.42
 pins_fall | -18 | 2.2 | 0.25 | weap/belt-buckle-01*0,0.13,0.3,0.42,0.58,0.8,1.05,1.4 g=-4 ; wood/keys_02 g=-3 t=0.05 ; wood/metal_falling_02 t=0.25 lp=8000 ; rpg/handleCoins g=-4 t=0.6 ; wood/keys_03 g=-8 t=1.1 ; weap/belt-buckle-04*1.55,1.75 g=-12
 gun_drop | -19 | 0.95 | 0.25 | wood/wood_hit_08 d=0.25 ; wood/metal_hit_01 g=-2 s=0.85 ; wood/metal_hit_03 g=-7 t=0.24 ; wood/hammer_04 g=-13 t=0.42 d=0.1
-copy_stops | -15 | 1.7 | 0.3 | wood/hammer_04*0,0.12,0.27,0.46,0.7,1.02 g=-3 d=0.1 ; sfx/spring_01 g=-7 t=0.1 s=0.7 d=1 ; sfx/metal_03 t=1.02 ; m:0:47:38:100:0.5 g=-3 t=1.02 d=0.5
 copy_unfold | -20 | 0.65 | 0.15 | wood/tools_12 d=0.35 ; wood/hammer_03*0.05,0.12,0.19,0.26,0.33 g=-4 d=0.04 ; wood/metal_close_01 g=-3 t=0.36 d=0.28
 copy_wake | -18 | 1.3 | 0.4 | sfx/spring_02 g=-5 s=1.1 d=0.8 ; m:0:10:74:96:0.5 t=0.15 ; m:0:10:77:98:0.5 t=0.3 ; m:0:10:81:104:0.7 t=0.45 ; m:0:46:50:96:0.8 t=0.45 g=-3 ; ui/tick_004*0,0.08,0.16,0.24,0.32,0.4 g=-10
 copy_fall | -20 | 1.3 | 0.2 | wood/metal_falling_01 a=0.35 d=1.1 lp=7000 ; wood/metal_sheet_01 g=-3 d=0.3 ; sfx/spring_03 g=-8 t=0.1 ; wood/keys_03 g=-9 t=0.5

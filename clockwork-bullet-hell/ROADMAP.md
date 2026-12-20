@@ -300,7 +300,8 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 
 ## May 2027: audio, balance, menus
 - [x] Sound effects remixed from real recordings and instruments; the Musical Boat's players play notes that fit its music (Dec 20, tested by script)
-- [ ] Yasin listens to the sound effects: too loud, annoying or not fitting (the shot and the hits play most)
+- [x] Yasin picked the sound effects by ear on a listening page (Dec 20)
+- [ ] Yasin plays with the picked sounds: which ones clash or feel off
 - [x] Music: menu, three floors, six bosses, each floor and boss with a second layer for fights or the last phase (Dec 20, tested by script)
 - [ ] Yasin listens to the ten songs: which ones fit, what is too loud or gets annoying
 - [ ] Maybe: the final boss, duel and ending again with the same real instruments (they are still synthesised)

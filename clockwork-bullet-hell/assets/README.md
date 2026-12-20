@@ -443,7 +443,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 
 | File | When it plays |
 |---|---|
-| (all `sfx/`) | Remixed Dec 20 (Claude) from real recordings and sampled instruments; the recipe of every sound is a line in `docs/sfx/sfx.txt` (`hit_enemy` and `menu_click` are the older synthesised files; Yasin picks by ear). Recordings, all CC0 from opengameart.org: 100 CC0 metal and wood SFX, 100 CC0 SFX, Fantasy Weapons and Apparel (Jan Schupke), 50 RPG sound effects and Interface Sounds (Kenney). Instruments: as in `music/`. `<name>_2`, `<name>_3` are other takes of a sound, picked at random |
+| (all `sfx/`) | Remixed Dec 20 (Claude) from real recordings and sampled instruments; the recipe of every sound is a line in `docs/sfx/sfx.txt` (sounds without a line there are the older synthesised files; Yasin picked them all by ear). Recordings, all CC0 from opengameart.org: 100 CC0 metal and wood SFX, 100 CC0 SFX, Fantasy Weapons and Apparel (Jan Schupke), 50 RPG sound effects and Interface Sounds (Kenney). Instruments: as in `music/`. `<name>_2`, `<name>_3` are other takes of a sound, picked at random |
 | `sfx/shoot` | Player fires (very short, plays a lot) |
 | `sfx/hit_enemy` | A player bullet hits an enemy or boss |
 | `sfx/enemy_death`, `_2`, `_3` | An enemy or boss dies |
