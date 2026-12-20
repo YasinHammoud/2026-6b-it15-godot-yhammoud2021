@@ -69,6 +69,11 @@ enum Slot {
 ## Lender: wind (0..1 of the spring) for entering a room that is not cleared yet.
 @export var room_wind: float = 0.0
 
+## Wind (0..1 of the spring) per second of walking in a fight.
+@export var walk_wind: float = 0.0
+## Tuned: wind for every dash in a fight.
+@export var dash_wind: float = 0.0
+
 @export_group("Gear Train effects")
 ## Wall bounces per gun shot.
 @export var bounces: int = 0

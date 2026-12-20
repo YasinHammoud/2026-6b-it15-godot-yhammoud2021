@@ -89,7 +89,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Stage 1 boss: The Toolmaker (Dec 20, tested by script): a workbench with two arms; hammer rings, gears that stick in the wall and fly back, builds helpers you can break before they are done
 - [ ] Yasin plays the Toolmaker (difficulty, helpers, art, song); its sounds and the Mirror Sentry's beam are picked (Dec 20)
-- [ ] Watches for the Master Calipers (Toolmaker), the Loose Tooth (Loose Gears) and the Knight's Gauntlet, once there are good ideas
+- [ ] Watches for the Master Calipers (Toolmaker), the Loose Tooth (Loose Gears), the Knight's Gauntlet and the Lifting Bucket (Water Wheel), once there are good ideas
 - [x] Stage 1 boss: The Loose Gears (Dec 20, tested by script): three giant gears bounce round the room on one health bar and fire when two touch
 - [ ] Yasin plays the Loose Gears and the harder Tank on floor 2
 - [x] Then move The Da Vinci Tank to stage 2 and make it harder (Yasin: Da Vinci bosses only on floor 2)
@@ -238,7 +238,8 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Stage 3 enemies: Water Bearer, Hour Figure, Lantern Keeper, Clock Scribe (Castle Scribe in the GDD), and their spawn rules (Dec 19, placeholder art)
 - [x] Playtest the 4 stage 3 enemies (Dec 19: bullets and new Hour Figure good; look redone a 3rd time after it)
 - [ ] Yasin's art for the 4 stage 3 enemies (Water Bearer + jar, Hour Figure + hammer, Lantern Keeper + lamp, Clock Scribe + pen)
-- [ ] Stage 3 boss: The Water Wheel (picked Dec 20): buckets throw streams of drops, currents push you and turn round after a warning, later they carry the bullets too
+- [ ] Yasin plays the Water Wheel (current, waves, art, song) and picks its sounds by ear
+- [x] Stage 3 boss, Dec 20, tested by script: The Water Wheel (picked Dec 20): buckets throw streams of drops, currents push you and turn round after a warning, later they carry the bullets too
 - [x] The Elephant Clock, Falcon Ball (part) and Thirteenth Bell (boss-only fitting) (Dec 19, placeholder art and chime sound)
 - [x] Playtest the Elephant Clock: too easy (Dec 19), so it got its own mechanic: thrown balls that roll on and ring with every chime until you break them, from phase 2, plus more HP (300) and shorter pauses
 - [x] (Yasin, Dec 19: works fine) Playtest the harder Elephant Clock: balls readable? 8 damage per ball right? Thirteenth chime with 4 balls fair?

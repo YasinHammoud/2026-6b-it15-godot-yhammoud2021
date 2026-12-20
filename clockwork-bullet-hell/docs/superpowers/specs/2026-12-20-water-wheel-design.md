@@ -1,6 +1,6 @@
 # The Water Wheel (floor 3 boss): design
 
-Dec 20, 2026. Concept picked by Yasin. Not approved yet.
+Dec 20, 2026. Concept picked by Yasin. Approved and built the same day.
 
 ## Why
 Al-Jazari built machines that lift water, so it belongs on floor 3, where water keeps the hours. It is the only boss that moves *you*: the fight is about walking against the floor while you dodge.
@@ -39,7 +39,7 @@ Health 320 (Elephant Clock and Musical Boat 300). Starting values, they go in `d
 
 ### Phase 1 (100 to 65%)
 All bands flow the same way, 40 px/s. The wheel turns round every 8 s.
-- **Buckets:** every 1.2 s the bucket at the top tips over, after it shook for 0.4 s. It throws a stream of 6 drops that sweeps to the side the wheel turns to.
+- **Buckets:** every 1.2 s the bucket at the side tips over, after it shook for 0.4 s. It throws a stream of 6 drops that sweeps to the side the wheel turns to.
 - **Wave:** every 6 s the wheel dips in deep (0.5 s warning) and pushes a row of drops down across the whole room, with two gaps. The current pulls you past the gaps, so you have to walk against it or go along at the right moment.
 
 ### Phase 2 (65 to 30%)
@@ -48,7 +48,7 @@ All bands flow the same way, 40 px/s. The wheel turns round every 8 s.
 - Two waves follow each other, with their gaps in different places.
 
 ### Phase 3 (below 30%)
-- The currents carry the bullets too. Drops bend to the side in every band, so a straight stream becomes a snake. 65 px/s for you, a bit less for bullets.
+- The currents carry the bullets too. Drops of streams and floods bend to the side in every band, so a straight stream becomes a snake. 65 px/s for you, a bit less for bullets. Waves stay straight: in split bands their gaps would run away from you as fast as you can walk (found in testing).
 - The wheel turns round every 6 s.
 - **Flood:** every third turn all buckets tip at once while the water stands still: a wide fan of 20 drops, which the new current then bends.
 
@@ -64,7 +64,7 @@ The wheel stands still and dry. Water runs into the channel, the first bucket fi
 - A fitting only this boss gives, like the other floor 3 bosses: **Paddle Wheel** / **Schaufelrad** (barrel, works on every watch): walking during a fight winds your watch a little. Only your own steps count, not being carried. Tuned: dashing winds it too.
 
 ## Also needed
-- A big room with castle tiles and no cover: **THE RIVER ROOM** / **DER FLUSSRAUM**. The bands belong to the boss scene, so the test arena has them too.
+- A room with castle tiles and no cover, low enough (960x448) that you always see the wheel: **THE RIVER ROOM** / **DER FLUSSRAUM**. The bands belong to the boss scene, so the test arena has them too.
 - The bands need their own look: pale and flat with moving foam lines, so nobody takes them for the deep water you can't cross. No blue from the bullet colours.
 - Codex slots, a row in the test arena, all texts in English and German.
 - **Music:** a flowing song with real instruments, with the louder layer in the last phase.

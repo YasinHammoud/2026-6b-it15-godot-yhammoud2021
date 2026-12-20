@@ -7,7 +7,7 @@ public static class Songs {
     const string GALLOP = "0/r/.4/104 .5/r/.2/74 .75/r/.2/78 1/r/.4/92 1.5/r/.2/72 1.75/r/.2/76 2/r/.4/100 2.5/r/.2/74 2.75/r/.2/78 3/r/.4/92 3.5/f/.4/84";
 
     public static List<Song> All() {
-        var all = new List<Song> { Theme(), Floor1(), Floor2(), Floor3(), Mainspring(), Toolmaker(), LooseGears(), Tank(), Knight(), Ornithopter(), Crossbow(), Elephant(), Boat() };
+        var all = new List<Song> { Theme(), Floor1(), Floor2(), Floor3(), Mainspring(), Toolmaker(), LooseGears(), Tank(), Knight(), Ornithopter(), Crossbow(), Elephant(), Boat(), WaterWheel() };
         foreach (Song s in all) foreach (Part d in s.Parts.ToArray()) if (d.Name == "drum") {  // 41 to 53 are kettledrums in the orchestra kit: toms of the normal kit instead
             var toms = d.Notes.FindAll(n => n.Key > 40); if (toms.Count == 0) continue;
             d.Notes.RemoveAll(n => n.Key > 40); s.P(d.Layer, "toms", 128, 0, d.Db - 3, 0.1, 55).Notes.AddRange(toms);
@@ -319,6 +319,31 @@ public static class Songs {
         s.P(1, "taiko", 0, 116, -3, 0, 50).Hit(0, 32, "0/38/116 .5/43/64 1/43/74 1.5/38/100 2.5/43/76 3/38/108 3.5/43/64 4/43/76 4.5/38/104 5/43/82 5.5/38/108 6/43/94");
         s.P(1, "riq", 128, 0, -12, -0.4, 45).Hit(0, 32, "0/54/88 .5/54/50 1/54/58 1.5/54/78 2/54/50 2.5/54/58 3/54/84 3.5/54/50 4/54/58 4.5/54/80 5/54/62 5.5/54/82 6/54/66");
         s.P(1, "choir", 0, 52, -7, 0, 85, true).Play(0, 32, 57, "0/c/4.4/94 4.5/c/1.9/94");
+        return s;
+    }
+
+    // The Water Wheel: three in a bar and never still, the harp and dulcimer run like water.
+    static Song WaterWheel() {
+        const string A = "D D Gm Gm Cm Cm D D ", B = "Gm Gm Cm D Eb Eb Cm D ";
+        var s = new Song("boss_water_wheel", 152, 3, -24.5, A + A + B + A + B + A);
+        const string a = "D5:2 Eb5:1 | F#5:2 G5:1 | Bb5:2 A5:1 | G5:3 | G5:1 F5:1 Eb5:1 | C5:2 Eb5:1 | D5:1 C5:1 Eb5:1 | D5:3";
+        const string b = "Bb5:2 A5:1 | G5:2 D5:1 | C6:1 Bb5:1 G5:1 | A5:1 G5:1 F#5:1 | G5:2 Bb5:1 | Eb5:2 G5:1 | C5:1 D5:1 Eb5:1 | F#5:1 Eb5:1 D5:1";
+        s.P(0, "harp", 0, 46, -2, -0.45, 70).Play(0, 48, 50, "0/0/.9/92 .5/1/.9/70 1/2/.9/80 1.5/3/.9/72 2/4/.9/82 2.5/2/.9/68");
+        s.P(0, "dulcimer", 0, 15, -7, 0.5, 70).Play(8, 48, 62, ".25/2/.5/58 .75/1/.5/50 1.25/3/.5/60 1.75/2/.5/50 2.25/4/.5/60 2.75/1/.5/50");
+        s.P(0, "low", 0, 43, -1, 0.1, 40).Play(0, 48, 31, "0/r/1.6/104 2/f/.7/84");
+        s.P(0, "cellos", 0, 42, -5, -0.2, 50).Play(0, 48, 43, "0/r/2.9/84");
+        s.P(0, "strings", 20, 48, -4, 0.3, 65).Play(16, 48, 57, "0/c/2.9/80");
+        s.P(0, "oboe", 0, 68, 0, 0.15, 60).Sing(0, a, 96).Sing(8, a, 100).Sing(24, a, 100).Sing(40, a, 102);
+        s.P(0, "violins", 20, 48, 0, -0.1, 60).Sing(16, b, 100).Sing(32, b, 106).Sing(40, a, 84, 0);
+        s.P(0, "frame", 0, 116, -8, 0, 45).Hit(0, 48, "0/45/104 1/52/60 1.5/52/54 2/50/78 2.5/52/56");
+        s.P(0, "shaker", 128, 0, -14, 0.4, 35).Hit(0, 48, "0/70/70 .5/70/46 1/70/58 1.5/70/46 2/70/62 2.5/70/46");
+        s.P(0, "timp", 0, 47, -6, 0, 60).Hit(0, 48, "0/38/92", 0, 4).Roll(23 * 3, 3, 0.25, 38, 50, 100).Roll(39 * 3, 3, 0.25, 38, 50, 104);
+        s.P(1, "run", 0, 48, -4, -0.3, 45).Play(0, 48, 62, "0/0/.28/96 .333/1/.28/72 .667/2/.28/78 1/3/.28/90 1.333/2/.28/72 1.667/1/.28/76 2/4/.28/92 2.333/3/.28/72 2.667/2/.28/78");
+        s.P(1, "taiko", 0, 116, -2, 0.1, 50).Hit(0, 48, "0/38/116 .75/43/74 1.5/40/98 2/43/90 2.5/43/82");
+        s.P(1, "drum", 128, 48, -5, 0, 40).Hit(0, 48, "0/36/108 1/38/78 1.5/36/90 2/38/96 2.5/38/70");
+        s.P(1, "brass", 0, 57, -4, -0.2, 55).Play(0, 48, 45, "0/c/.35/102 1.5/c/.35/92");
+        s.P(1, "horns", 0, 60, -2, 0.25, 65).Sing(0, a, 92, -12).Sing(8, a, 92, -12).Sing(16, b, 92, -12).Sing(24, a, 94, -12).Sing(32, b, 96, -12).Sing(40, a, 96, -12);
+        s.P(1, "choir", 0, 52, -7, 0, 85, true).Play(0, 48, 57, "0/c/2.95/88");
         return s;
     }
 

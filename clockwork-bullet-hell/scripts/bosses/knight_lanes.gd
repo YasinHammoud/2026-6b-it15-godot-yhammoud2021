@@ -12,7 +12,7 @@ const FREE_WAY: float = 140.0
 
 static func pick(knight: CharacterBody2D, player: Vector2) -> Vector2:
 	var from: Vector2 = knight.global_position
-	var floor_rect: Rect2 = _floor(knight).grow(-MARGIN)
+	var floor_rect: Rect2 = Room.around(knight).floor_rect().grow(-MARGIN)
 	var best: Vector2 = floor_rect.get_center()
 	var best_score: float = INF
 	for i in 9:
@@ -31,11 +31,4 @@ static func pick(knight: CharacterBody2D, player: Vector2) -> Vector2:
 
 
 static func centre(knight: Node) -> Vector2:
-	return _floor(knight).get_center()
-
-
-static func _floor(knight: Node) -> Rect2:
-	var node: Node = knight.get_parent()
-	while node and not node is Room:
-		node = node.get_parent()
-	return (node as Room).floor_rect()
+	return Room.around(knight).floor_rect().get_center()

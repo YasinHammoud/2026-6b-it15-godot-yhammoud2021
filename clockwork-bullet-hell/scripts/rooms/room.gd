@@ -116,6 +116,13 @@ func floor_rect() -> Rect2:
 	return Rect2(global_position + inner.position, inner.size)
 
 
+## The room `node` is in.
+static func around(node: Node) -> Room:
+	while node and not node is Room:
+		node = node.get_parent()
+	return node as Room
+
+
 ## Enemies (and bosses) fighting in this room right now.
 func get_enemies() -> Array[Node]:
 	var alive: Array[Node] = []

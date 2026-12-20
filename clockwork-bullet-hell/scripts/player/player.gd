@@ -9,6 +9,7 @@ signal picked_up(pickup: PickupData)
 signal hit
 ## Emitted once for every enemy bullet the player dashes through (see Bullet; Grace Note).
 signal dodged_bullet
+signal dashed
 
 @export var stats: PlayerStats
 ## Afterimage left behind while dashing, one every `ghost_every` seconds.
@@ -19,6 +20,9 @@ signal dodged_bullet
 ## False behind the dial: only walking.
 @export var can_dash: bool = true
 
+## What carries the player along, px/s (the Water Wheel's river). A dash ignores it.
+var drift: Vector2 = Vector2.ZERO
+var _walking: bool = false
 var _dash_left: float = 0.0
 var _dash_iframes_left: float = 0.0
 var _dash_cooldown: float = 0.0
@@ -62,6 +66,7 @@ func _physics_process(delta: float) -> void:
 		if _dash_iframes_left <= 0.0:
 			health.invincible = false
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	_walking = input != Vector2.ZERO and not is_dashing()
 	if is_dashing():
 		_dash_left -= delta
 		velocity = _dash_dir * _dash_speed
@@ -69,7 +74,7 @@ func _physics_process(delta: float) -> void:
 			_push_bullets(_land_clear)
 			_land_clear = 0.0
 	else:
-		velocity = input * stats.move_speed
+		velocity = input * stats.move_speed + drift
 		if can_dash and Input.is_action_just_pressed("dash") and _dash_cooldown <= 0.0:
 			_start_dash(input)
 	move_and_slide()
@@ -94,6 +99,11 @@ func _process(delta: float) -> void:
 ## The time lender keeps `count` ticks of your maximum (0 = they are back, but empty).
 func lend_ticks(count: int) -> void:
 	health.set_max(stats.max_hp - count)
+
+
+## On their own feet: being carried doesn't count.
+func is_walking() -> bool:
+	return _walking
 
 
 func is_dashing() -> bool:
@@ -162,6 +172,7 @@ func _start_dash(input: Vector2) -> void:
 	Fx.spawn(self, Fx.DASH_DUST, global_position + Vector2(0, 11))
 	AudioManager.play(&"dash", -3.0)
 	gun.prime()
+	dashed.emit()
 
 
 ## Grasshopper Lever: a long dash where you walk, untouchable; standing still you stay put.
@@ -205,7 +216,7 @@ func _update_look() -> void:
 		if not is_zero_approx(_dash_dir.x):
 			faces_right = _dash_dir.x > 0.0
 	else:
-		_anim.play(&"walk" if velocity.length() > 1.0 else &"idle")
+		_anim.play(&"walk" if _walking else &"idle")
 	(_body as Sprite2D).flip_h = faces_right  # the art faces left
 	_hurt_flash = maxf(_hurt_flash - get_process_delta_time(), 0.0)
 	if _hurt_flash > 0.0:

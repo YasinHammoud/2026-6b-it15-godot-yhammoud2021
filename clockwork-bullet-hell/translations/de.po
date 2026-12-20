@@ -779,6 +779,10 @@ msgid "TILTYARD"
 msgstr "TURNIERPLATZ"
 
 #. Room titles
+msgid "THE RIVER ROOM"
+msgstr "DER FLUSSRAUM"
+
+#. Room titles
 msgid "TANK FOUNDRY"
 msgstr "PANZERGIEßEREI"
 
@@ -961,6 +965,14 @@ msgstr "Der mechanische Ritter"
 #. Bosses: name, then the codex line
 msgid "Still waiting to be told the war is over. Nobody told it."
 msgstr "Wartet noch auf die Nachricht, dass der Krieg vorbei ist. Es hat ihm bloß keiner Bescheid gesagt."
+
+#. Bosses: name, then the codex line
+msgid "The Water Wheel"
+msgstr "Das Wasserrad"
+
+#. Bosses: name, then the codex line
+msgid "It lifts the river, spills it, and starts again. Nobody asked for water."
+msgstr "Schöpft den Fluss nach oben, kippt ihn aus und fängt von vorn an. Wasser wollte keiner."
 
 #. Bosses: name, then the codex line
 msgid "The Master Mechanism"
@@ -1255,6 +1267,18 @@ msgid "The first shot after a dash deals triple damage."
 msgstr "Der erste Schuss nach dem Ausweichen macht dreifachen Schaden."
 
 #. Fittings: name, codex line, effect
+msgid "Paddle Wheel"
+msgstr "Schaufelrad"
+
+#. Fittings: name, codex line, effect
+msgid "It goes nowhere, all day, very well."
+msgstr "Kommt den ganzen Tag nicht vom Fleck. Das aber richtig gut."
+
+#. Fittings: name, codex line, effect
+msgid "Walking during a fight winds your watch a little."
+msgstr "Beim Laufen im Kampf zieht sich deine Uhr ein wenig auf."
+
+#. Fittings: name, codex line, effect
 msgid "Tiller Latch"
 msgstr "Armbrustschloss"
 
@@ -1405,6 +1429,18 @@ msgstr "Hält noch immer etwas fest."
 #. Boss parts: name, codex line, description
 msgid "The fingers close by themselves when you look away."
 msgstr "Sobald du wegschaust, schließen sich die Finger von selbst."
+
+#. Boss parts: name, codex line, description
+msgid "Lifting Bucket"
+msgstr "Schöpfeimer"
+
+#. Boss parts: name, codex line, description
+msgid "Always half full. It checks."
+msgstr "Immer halb voll. Er passt genau auf."
+
+#. Boss parts: name, codex line, description
+msgid "Pour it out and look again. Half full."
+msgstr "Kipp ihn aus und schau noch mal hin: halb voll."
 
 #. Boss parts: name, codex line, description
 msgid "Turret Ring"
@@ -1845,6 +1881,10 @@ msgstr "Geht ein Schuss daneben, dreht er einmal um."
 #. Fittings: what tuning adds (stopped clock)
 msgid "That shot also pierces."
 msgstr "Dieser Schuss durchschlägt außerdem Gegner."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "So does every dash."
+msgstr "Jedes Ausweichen auch."
 
 #. Fittings: what tuning adds (stopped clock)
 msgid "The bolt sweeps enemy bullets out of its way."

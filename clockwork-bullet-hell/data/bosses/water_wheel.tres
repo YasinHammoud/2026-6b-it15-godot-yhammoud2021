@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/boss_data.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/bosses/boss_phase.gd" id="2_phase"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="3_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="4_bullet"]
+[ext_resource type="Resource" path="res://data/parts/lifting_bucket.tres" id="5_part"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/water_wheel_portrait.png" id="6_portrait"]
+
+[sub_resource type="Resource" id="Attack_1"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 108.0
+
+[sub_resource type="Resource" id="Phase_1"]
+script = ExtResource("2_phase")
+start_fraction = 1.0
+move_speed = 30.0
+spin_speed = 0.0
+attack = SubResource("Attack_1")
+current_speed = 40.0
+
+[sub_resource type="Resource" id="Attack_2"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 114.0
+
+[sub_resource type="Resource" id="Phase_2"]
+script = ExtResource("2_phase")
+start_fraction = 0.65
+move_speed = 38.0
+spin_speed = 0.0
+attack = SubResource("Attack_2")
+current_speed = 50.0
+split_river = true
+turn_interval = 7.0
+bucket_interval = 1.4
+bucket_sides = 2
+wave_count = 2
+wave_interval = 6.0
+
+[sub_resource type="Resource" id="Attack_3"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 118.0
+
+[sub_resource type="Resource" id="Phase_3"]
+script = ExtResource("2_phase")
+start_fraction = 0.3
+move_speed = 48.0
+spin_speed = 0.0
+attack = SubResource("Attack_3")
+current_speed = 65.0
+split_river = true
+bullet_drift = 0.75
+turn_interval = 6.0
+bucket_interval = 1.2
+bucket_sides = 2
+bucket_drops = 7
+wave_count = 2
+wave_interval = 5.0
+flood_every = 3
+
+[resource]
+script = ExtResource("1_boss")
+display_name = "The Water Wheel"
+lore = "It lifts the river, spills it, and starts again. Nobody asked for water."
+portrait = ExtResource("6_portrait")
+portrait_frames = Vector2i(1, 1)
+music = &"boss_water_wheel"
+max_hp = 320
+score = 2500
+part = ExtResource("5_part")
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

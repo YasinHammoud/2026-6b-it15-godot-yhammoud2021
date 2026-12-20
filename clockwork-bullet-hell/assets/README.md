@@ -188,6 +188,15 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/knight_sword.png`, `knight_sword_glow.png` | 84x18 | the knight's middle is 2 px right of the left edge | `scenes/bosses/mechanical_knight.tscn` (Sword/Blade, Glow) | Claude, Dec 20: points **right**, tip at 79 px; the glow version fades in as the warning. |
 | `bosses/knight_trail.png` | 504x168 (3 frames of 168x168) | centre | `scenes/bosses/mechanical_knight.tscn` (Sword/Trail) | Claude, Dec 20: wedge the blade leaves behind, ends at angle 0; mirrored for the other way round. |
 | `bosses/knight_shield.png` | 24x52 | centre (drawn 20 px out) | `scenes/bosses/mechanical_knight.tscn` (Shield) | Claude, Dec 20: shield from above, its outside to the **right**. |
+| `bosses/water_wheel.png` | 108x108 | centre | `scenes/bosses/water_wheel.tscn` (Body/Wheel) | Claude, Dec 20: wooden wheel with bronze rims, 8 paddles; looks the same after every eighth of a turn. |
+| `bosses/water_wheel_portrait.png` | 132x132 | centre | `data/bosses/water_wheel.tres` `portrait` | Claude, Dec 20: wheel, buckets and stand in one picture for the codex. |
+| `bosses/wheel_bucket.png` | 36x20 (2 frames of 18x20) | centre, drawn 6 px lower | `scenes/bosses/water_wheel.tscn` (Body/Buckets) | Claude, Dec 20: bronze bucket, full and empty; hangs upright, tips by rotation. |
+| `bosses/wheel_stand.png` | 132x84 | centre | `scenes/bosses/water_wheel.tscn` (Stand) | Claude, Dec 20: the two legs in front of the wheel, axle at (65, 20). |
+| `bosses/wheel_splash.png` | 480x20 (4 frames of 120x20) | centre | `scenes/bosses/water_wheel.tscn` (Splash) | Claude, Dec 20: foam where the wheel dips in. |
+| `bosses/river_water.png` | 96x32 | top-left, repeats | `scenes/bosses/river_band.tscn` (Water) | Claude, Dec 20: shallow water, shown at 60% so the floor shines through. |
+| `bosses/river_foam.png` | 128x48 | top-left, repeats | `scenes/bosses/river_band.tscn` (Foam) | Claude, Dec 20: foam lines that run with the current. |
+| `bosses/river_shore.png` | 64x8 | top-left, repeats sideways | `scenes/bosses/river_band.tscn` (ShoreTop, ShoreBottom) | Claude, Dec 20: edge of a band, the dry side up. |
+| `bosses/river_arrows.png` | 96x24 | top-left, repeats sideways | `scenes/bosses/river_band.tscn` (Arrows) | Claude, Dec 20: pointing **right**: the way the water flows next. |
 | `bosses/knight_cart_wreck.png` | 84x64 | centre | `scenes/bosses/mechanical_knight.tscn` (Cart/Wreck) | Claude, Dec 20: what is left of the cart in phase 4, lies flat on the floor. |
 | `bosses/knight_cart_wheel.png` | 24x24 | centre | `scenes/bosses/mechanical_knight.tscn` (Cart/WheelA, WheelB) | Claude, Dec 20: wheel that rolls off when the cart breaks. |
 | `bosses/knight_cart.png` | 252x64 (3 frames of 84x64) | centre | `scenes/bosses/mechanical_knight.tscn` (Cart/Sprite) | Claude, Dec 20: self-propelled cart from above, driving **right**, 3 wheel steps. |
@@ -319,6 +328,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `parts/turret_ring.png` | 16x16 | top-left | `data/parts/turret_ring.tres` | Boss part from The Da Vinci Tank, shown in the unlock banner (placeholder: copy of the Crown Wheel icon). |
 | `parts/master_calipers.png` | 16x16 | top-left | `data/parts/master_calipers.tres` | Boss part from The Toolmaker: brass calipers (Claude, Dec 20). |
 | `parts/loose_tooth.png` | 16x16 | top-left | `data/parts/loose_tooth.tres` | Boss part from The Loose Gears: a broken brass tooth (Claude, Dec 20). |
+| `parts/lifting_bucket.png` | 16x16 | top-left | `data/parts/lifting_bucket.tres` | Boss part from The Water Wheel: half full bronze bucket (Claude, Dec 20). |
 | `parts/knights_gauntlet.png` | 16x16 | top-left | `data/parts/knights_gauntlet.tres` | Boss part from The Mechanical Knight: steel glove (Claude, Dec 20). |
 | `parts/coiled_mainspring.png` | 16x16 | top-left | `data/parts/coiled_mainspring.tres` | Boss part from The Mainspring, shown in the unlock banner (placeholder: copy of the Tempo Regulator icon). One PNG per boss part. |
 | `parts/ornithopter_wing.png` | 16x16 | top-left | `data/parts/ornithopter_wing.tres` | Claude, Dec 17: boss part from The Ornithopter: folded pleated canvas batwing on a wooden spar. |
@@ -333,6 +343,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `<name>_icon.png` / `<name>.png` for `grasshopper_lever`, `strike_hammer`, `fusee`, `crown_wheel`, `windlass_ratchet`, `cannon_differential` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<name>.tres` `icon` | One icon per fitting: on the floor (`fitting_pickup.tscn`, bobbing), on the shop pedestal and in its HUD slot. Redrawn Dec 17 as `<name>_icon.png` (what the .tres uses); Yasin's originals `<name>.png` are kept. |
 | `feather_vane_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/feather_vane.tres` `icon` | Claude, Dec 17: brass weather vane with a feather tail (shots curve toward enemies). No Yasin original. |
 | `tiller_latch_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/tiller_latch.tres` `icon` | Claude, Dec 17: brass crossbow trigger latch (nut and lever) under a bolt (every 6th shot is a heavy bolt). No Yasin original. |
+| `paddle_wheel_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/paddle_wheel.tres` `icon` | Claude, Dec 20: small wooden paddle wheel. |
 | `pommel_weight_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/pommel_weight.tres` `icon` | Claude, Dec 20: sword hilt with a heavy brass pommel. |
 | `thirteenth_bell_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/thirteenth_bell.tres` `icon` | Claude, Dec 19: brass bell (using the watch fires 13 shots all round). |
 | `grace_period_icon.png`, `compound_interest_icon.png`, `penalty_clause_icon.png`, `advance_icon.png`, `double_entry_icon.png`, `final_demand_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<id>.tres` `icon` | Claude, Dec 20: the time lender's own: hourglass, stacks of coins, contract with a seal, tied purse, open ledger, sealed letter. Purple is his colour. |
@@ -514,7 +525,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Menu and everything without a track of its own (Claude, Dec 20, 77 s loop): the final boss's waltz, far away, on music box and strings |
 | `music/floor_1`, `floor_2`, `floor_3` + `_hot` | The floors (Claude, Dec 20, 74 to 80 s loops): lute, recorder and harpsichord / horn, harp and field drum / oud, flute and dulcimer. `_hot` is a second layer of the same length that joins in a fight |
-| `music/boss_<name>` + `_hot` | The nine floor bosses (Claude, Dec 20, 62 to 96 s loops); `_hot` joins in the last phase. Mainspring: the bass winds up step by step. Toolmaker: a work song, anvil on two and four. Loose Gears: limping five-four. Knight: a canter with horn calls. Tank: heavy 3+3+2. Ornithopter: fast six-eight. Crossbow: draws for eight bars, then lets go. Elephant Clock: 13/8. Musical Boat: no beat, because its players are the rhythm |
+| `music/boss_<name>` + `_hot` | The ten floor bosses (Claude, Dec 20, 62 to 96 s loops); `_hot` joins in the last phase. Mainspring: the bass winds up step by step. Toolmaker: a work song, anvil on two and four. Loose Gears: limping five-four. Knight: a canter with horn calls. Water Wheel: a running three-four for harp and dulcimer. Tank: heavy 3+3+2. Ornithopter: fast six-eight. Crossbow: draws for eight bars, then lets go. Elephant Clock: 13/8. Musical Boat: no beat, because its players are the rhythm |
 | (all of these) | Scores and how to render them: `docs/music/`. Instruments: MuseScore_General.sf2 (MIT; Frank Wen, Michael Cowgill, S. Christian Collins), played by FluidSynth |
 | `music/master_mechanism` | The final boss, phases 1 and 2 (Claude, Dec 19, synthesised, 50 s loop): a grim waltz in D minor with music box, low strings and a ticking clock |
 | `music/duel_low` | The duel's last quarter: same length and chords as `duel`, only heartbeat, clock and music box (Claude, Dec 19) |

@@ -146,6 +146,31 @@ extends Resource
 @export var slash_step: float = 0.0
 ## The cart breaks when this phase starts: back on foot, and furious.
 @export var breaks_cart: bool = false
+@export_group("Water wheel")
+## Water Wheel: how fast the water carries the player, px/s (they walk 120).
+@export var current_speed: float = 40.0
+## The middle band flows against the other two.
+@export var split_river: bool = false
+## Bullets in the water are carried at this share of that speed (0 = not at all).
+@export var bullet_drift: float = 0.0
+## Seconds until the wheel turns round, and how long everything stands still before that.
+@export var turn_interval: float = 8.0
+@export var turn_warning: float = 0.6
+## Seconds between buckets, buckets at once (2 = one to each side), the warning, drops each.
+@export var bucket_interval: float = 1.2
+@export var bucket_sides: int = 1
+@export var bucket_warning: float = 0.4
+@export var bucket_drops: int = 6
+## Seconds between waves, rows per wave, the warning, the gaps' width and the speed as a
+## share of `attack.bullet_speed`.
+@export var wave_interval: float = 6.0
+@export var wave_count: int = 1
+@export var wave_warning: float = 0.5
+@export var wave_gap: float = 90.0
+@export var wave_speed: float = 0.85
+## Every this many turns all buckets empty at once (0 = never), and their drops.
+@export var flood_every: int = 0
+@export var flood_drops: int = 20
 ## On foot it thrusts when the player is further away than this.
 @export var thrust_distance: float = 130.0
 ## Radians per second. At 70 px the player runs round it with about 1.7.

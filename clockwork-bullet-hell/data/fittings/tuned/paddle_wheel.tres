@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/paddle_wheel_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"paddle_wheel"
+display_name = "Paddle Wheel"
+lore = "It goes nowhere, all day, very well."
+slot = 1
+icon = ExtResource("2_icon")
+description = "Walking during a fight winds your watch a little."
+walk_wind = 0.025
+is_tuned = true
+tuned_text = "So does every dash."
+dash_wind = 0.04

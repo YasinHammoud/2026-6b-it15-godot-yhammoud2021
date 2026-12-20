@@ -36,6 +36,7 @@ func _ready() -> void:
 	if user is Player:
 		(user as Player).dodged_bullet.connect(_on_dodged_bullet)
 		(user as Player).hit.connect(_wind_for.bind(&"hit_wind"))
+		(user as Player).dashed.connect(_on_dashed)
 		(user as Player).get_node(^"Gun").connect(&"reloaded", _on_reloaded)
 	if fittings:
 		fittings.changed.connect(_on_fittings_changed)
@@ -43,6 +44,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
+	_wind_by_walking(delta)
 
 
 ## HP ticks the ability costs right now (0 when fully wound).
@@ -173,6 +175,23 @@ func _on_dodged_bullet() -> void:
 func _on_reloaded(share: float) -> void:
 	if fittings:
 		_wind_by(fittings.best(&"reload_wind") * share)
+
+
+## Paddle Wheel: your own steps wind the spring, but only in a fight.
+func _wind_by_walking(delta: float) -> void:
+	var share: float = fittings.best(&"walk_wind") if fittings else 0.0
+	if share > 0.0 and user is Player and (user as Player).is_walking() and _in_fight():
+		_wind_by(minf(share * delta, 1.0 - wind))
+
+
+func _on_dashed() -> void:
+	if fittings and fittings.best(&"dash_wind") > 0.0 and _in_fight():
+		_wind_for(&"dash_wind")
+
+
+## Enemies in the other rooms are paused.
+func _in_fight() -> bool:
+	return get_tree().get_nodes_in_group(&"enemies").any(func(enemy: Node) -> bool: return enemy.can_process())
 
 
 ## The player walked into a room that is not cleared yet (Stage).

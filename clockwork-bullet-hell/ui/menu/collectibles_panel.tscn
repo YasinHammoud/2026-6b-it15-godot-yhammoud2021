@@ -44,6 +44,9 @@
 [ext_resource type="Resource" path="res://data/fittings/pommel_weight.tres" id="fittings_pommel_weight"]
 [ext_resource type="Resource" path="res://data/bosses/elephant_clock.tres" id="bosses_elephant_clock"]
 [ext_resource type="Resource" path="res://data/bosses/musical_boat.tres" id="bosses_musical_boat"]
+[ext_resource type="Resource" path="res://data/bosses/water_wheel.tres" id="bosses_water_wheel"]
+[ext_resource type="Resource" path="res://data/parts/lifting_bucket.tres" id="parts_lifting_bucket"]
+[ext_resource type="Resource" path="res://data/fittings/paddle_wheel.tres" id="fittings_paddle_wheel"]
 [ext_resource type="Resource" path="res://data/bosses/master_mechanism.tres" id="bosses_master_mechanism"]
 [ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="fittings_grasshopper_lever"]
 [ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="fittings_strike_hammer"]
@@ -323,6 +326,10 @@ subject = ExtResource("bosses_elephant_clock")
 layout_mode = 2
 subject = ExtResource("bosses_musical_boat")
 
+[node name="WaterWheel" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_water_wheel")
+
 [node name="MasterMechanism" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("bosses_master_mechanism")
@@ -383,6 +390,10 @@ subject = ExtResource("fittings_thirteenth_bell")
 [node name="GraceNote" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("fittings_grace_note")
+
+[node name="PaddleWheel" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_paddle_wheel")
 
 [node name="GracePeriod" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
@@ -456,6 +467,10 @@ subject = ExtResource("parts_falcon_ball")
 [node name="PegDrum" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("parts_peg_drum")
+
+[node name="LiftingBucket" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("parts_lifting_bucket")
 
 [node name="Story" type="ScrollContainer" parent="Tabs"]
 visible = false

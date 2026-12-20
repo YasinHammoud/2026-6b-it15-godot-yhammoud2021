@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/water_wheel.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/bosses/water_wheel.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/water_wheel.png" id="3_wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/wheel_stand.png" id="4_stand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/wheel_splash.png" id="5_splash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/wheel_bucket.png" id="6_bucket"]
+[ext_resource type="Script" path="res://scripts/bosses/wheel_buckets.gd" id="7_buckets"]
+[ext_resource type="Script" path="res://scripts/bosses/river.gd" id="8_river"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/river_band.tscn" id="9_band"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="10_health"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="11_emitter"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/water_channel.tscn" id="12_channel"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wheel"]
+size = Vector2(90, 72)
+
+[node name="WaterWheel" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_script")
+data = ExtResource("2_data")
+
+[node name="River" type="Node2D" parent="."]
+script = ExtResource("8_river")
+
+[node name="Channel" parent="River" instance=ExtResource("12_channel")]
+size = Vector2(448, 64)
+
+[node name="Bands" type="Node2D" parent="River"]
+z_index = -7
+
+[node name="BandA" parent="River/Bands" instance=ExtResource("9_band")]
+
+[node name="BandB" parent="River/Bands" instance=ExtResource("9_band")]
+
+[node name="BandC" parent="River/Bands" instance=ExtResource("9_band")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 22)
+shape = SubResource("RectangleShape2D_wheel")
+
+[node name="Body" type="Node2D" parent="."]
+
+[node name="Wheel" type="Sprite2D" parent="Body"]
+material = ExtResource("91_rot")
+texture = ExtResource("3_wheel")
+
+[node name="Buckets" type="Node2D" parent="Body"]
+script = ExtResource("7_buckets")
+[node name="Bucket1" type="Sprite2D" parent="Body/Buckets"]
+material = ExtResource("91_rot")
+texture = ExtResource("6_bucket")
+offset = Vector2(0, 6)
+hframes = 2
+
+[node name="Bucket2" type="Sprite2D" parent="Body/Buckets"]
+material = ExtResource("91_rot")
+texture = ExtResource("6_bucket")
+offset = Vector2(0, 6)
+hframes = 2
+
+[node name="Bucket3" type="Sprite2D" parent="Body/Buckets"]
+material = ExtResource("91_rot")
+texture = ExtResource("6_bucket")
+offset = Vector2(0, 6)
+hframes = 2
+
+[node name="Bucket4" type="Sprite2D" parent="Body/Buckets"]
+material = ExtResource("91_rot")
+texture = ExtResource("6_bucket")
+offset = Vector2(0, 6)
+hframes = 2
+
+[node name="Bucket5" type="Sprite2D" parent="Body/Buckets"]
+material = ExtResource("91_rot")
+texture = ExtResource("6_bucket")
+offset = Vector2(0, 6)
+hframes = 2
+
+[node name="Bucket6" type="Sprite2D" parent="Body/Buckets"]
+material = ExtResource("91_rot")
+texture = ExtResource("6_bucket")
+offset = Vector2(0, 6)
+hframes = 2
+
+[node name="Bucket7" type="Sprite2D" parent="Body/Buckets"]
+material = ExtResource("91_rot")
+texture = ExtResource("6_bucket")
+offset = Vector2(0, 6)
+hframes = 2
+
+[node name="Bucket8" type="Sprite2D" parent="Body/Buckets"]
+material = ExtResource("91_rot")
+texture = ExtResource("6_bucket")
+offset = Vector2(0, 6)
+hframes = 2
+
+[node name="Stand" type="Sprite2D" parent="."]
+position = Vector2(0, 22)
+texture = ExtResource("4_stand")
+
+[node name="Splash" type="Sprite2D" parent="."]
+position = Vector2(0, 48)
+texture = ExtResource("5_splash")
+hframes = 4
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("10_health")
+
+[node name="BulletEmitter" type="Node2D" parent="."]
+script = ExtResource("11_emitter")

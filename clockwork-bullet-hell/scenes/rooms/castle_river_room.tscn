@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_boss_v2.png" id="mm_icon"]
+[ext_resource type="TileSet" path="res://scenes/rooms/room_tileset_castle.tres" id="2_tiles"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/escapement_stair.tscn" id="3_lift"]
+[ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="4_offer"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="5_fitting"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="6_fdata"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="7_lever"]
+[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="8_hammer"]
+[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="9_fusee"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="10_crown"]
+[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="11_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="12_diff"]
+[ext_resource type="Resource" path="res://data/fittings/paddle_wheel.tres" id="13_paddle"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/water_wheel.tscn" id="14_boss"]
+
+[node name="RiverRoom" instance=ExtResource("1_base")]
+title = "THE RIVER ROOM"
+map_icon = ExtResource("mm_icon")
+
+[node name="Walls" parent="."]
+size = Vector2(960, 448)
+doors = 15
+door_at_top = 0.9
+tileset = ExtResource("2_tiles")
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(480, 404)
+
+[node name="WaterWheel" parent="Enemies" instance=ExtResource("14_boss")]
+position = Vector2(480, 84)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Lift" parent="Props" instance=ExtResource("3_lift")]
+position = Vector2(768, 72)
+
+[node name="BossReward" type="Node2D" parent="Props"]
+position = Vector2(480, 320)
+script = ExtResource("4_offer")
+pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff"), ExtResource("13_paddle")])
+hidden_until_open = true
+
+[node name="ChoiceA" parent="Props/BossReward" instance=ExtResource("5_fitting")]
+position = Vector2(-40, 0)
+fitting = ExtResource("7_lever")
+
+[node name="ChoiceB" parent="Props/BossReward" instance=ExtResource("5_fitting")]
+position = Vector2(40, 0)
+fitting = ExtResource("9_fusee")
