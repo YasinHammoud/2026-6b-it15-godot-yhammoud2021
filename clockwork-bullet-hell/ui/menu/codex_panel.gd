@@ -6,6 +6,13 @@ extends Control
 
 signal closed
 
+## Where the page starts and ends for a long read (no picture, no button).
+const LONG_NAME_TOP: float = 0.0
+const LONG_TOP: float = 28.0
+const LONG_BOTTOM: float = 240.0
+## Px per second the right stick scrolls the page.
+const SCROLL_SPEED: float = 220.0
+
 ## The slot whose page has the "Replay intro" button.
 @export var replay_slot: CodexSlot
 ## The same for the ending.
@@ -13,15 +20,22 @@ signal closed
 
 var _slots: Array[CodexSlot] = []
 var _shown: CodexSlot
+## Part of a pixel left over from scrolling with the stick.
+var _scroll_rest: float = 0.0
 
 @onready var _tabs: TabContainer = $Tabs
 @onready var _page_box: Control = $Page
 @onready var _picture: CodexPicture = $Page/PictureBox/Picture
 @onready var _name: Label = $Page/Name
+@onready var _scroll: ScrollContainer = $Page/Scroll
 @onready var _info: Label = $Page/Scroll/Text/Info
 @onready var _lore: Label = $Page/Scroll/Text/Lore
 @onready var _replay: Button = $Page/Replay
 @onready var _stats: Label = $Stats
+## The placed page: top of the name, top and bottom of the text.
+@onready var _name_top: float = _name.position.y
+@onready var _text_top: float = _scroll.position.y
+@onready var _text_bottom: float = _scroll.position.y + _scroll.size.y
 
 
 func _ready() -> void:
@@ -55,6 +69,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 
 
+## A controller reads on with the right stick (the left one picks the slots).
+func _process(delta: float) -> void:
+	if not is_visible_in_tree() or not Pad.active:
+		return
+	_scroll_rest += Pad.aim_stick().y * SCROLL_SPEED * delta
+	_scroll.scroll_vertical += int(_scroll_rest)
+	_scroll_rest -= int(_scroll_rest)
+
+
 func _show_first() -> void:
 	if not is_visible_in_tree():
 		return
@@ -76,7 +99,16 @@ func _show_page(slot: CodexSlot) -> void:
 	_shown = slot
 	_replay.visible = known and slot in [replay_slot, ending_slot]
 	_replay.text = "Replay ending" if slot == ending_slot else "Replay intro"
-	($Page/Scroll as ScrollContainer).scroll_vertical = 0
+	_lay_out(known and subject is StoryEntry and (subject as StoryEntry).long_read)
+	_scroll.scroll_vertical = 0
+
+
+func _lay_out(long: bool) -> void:
+	($Page/PictureBox as Control).visible = not long
+	_name.position.y = LONG_NAME_TOP if long else _name_top
+	_scroll.position.y = LONG_TOP if long else _text_top
+	_scroll.size.y = (LONG_BOTTOM if long else _text_bottom) - _scroll.position.y
+	_lore.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if long else HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _on_replay() -> void:

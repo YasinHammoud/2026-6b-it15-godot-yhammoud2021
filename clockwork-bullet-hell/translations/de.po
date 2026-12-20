@@ -1833,3 +1833,87 @@ msgstr "Geschlossen"
 #. Time lender
 msgid "The lender returns your %d ticks, empty"
 msgstr "Deine %d Ticks sind zurück, aber leer"
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Grace Period"
+msgstr "Schonfrist"
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Time to pay. Just not yet."
+msgstr "Bezahlt wird. Nur eben nicht sofort."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "After using your watch nothing can hit you for 1.5 s."
+msgstr "Setzt du deine Uhr ein, kann dich 1,5 s lang nichts treffen."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Compound Interest"
+msgstr "Zinseszins"
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "It always comes back as more."
+msgstr "Am Ende ist es immer mehr, als man dachte."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Using your watch doubles the damage of your shots for 4 s."
+msgstr "Setzt du deine Uhr ein, machen deine Schüsse 4 s lang doppelten Schaden."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Penalty Clause"
+msgstr "Strafklausel"
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Page nine, in very small print."
+msgstr "Seite neun, ganz klein gedruckt."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Getting hit winds your watch all the way up."
+msgstr "Wirst du getroffen, ist deine Uhr sofort voll aufgezogen."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Advance"
+msgstr "Vorschuss"
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Spend it first, earn it later."
+msgstr "Erst ausgeben, dann verdienen."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Your watch is fully wound whenever you enter a new room."
+msgstr "In jedem neuen Raum ist deine Uhr sofort voll aufgezogen."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Double Entry"
+msgstr "Doppelte Buchführung"
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Everything gets written down twice."
+msgstr "Hier wird alles zweimal aufgeschrieben."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Every shot also fires one behind you."
+msgstr "Bei jedem Schuss fliegt auch einer nach hinten."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "Final Demand"
+msgstr "Letzte Mahnung"
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "There is no friendly letter after this one."
+msgstr "Danach kommt kein netter Brief mehr."
+
+#. Fittings: name, codex line, effect (the time lender's own)
+msgid "The last shot in the magazine pierces and deals 4 times the damage."
+msgstr "Der letzte Schuss im Magazin durchschlägt Gegner und macht vierfachen Schaden."
+
+#. Codex: a fitting only the lender has, not found yet
+msgid "Only the time lender has it"
+msgstr "Gibt es nur beim Zeitverleiher"
+
+#. Codex: the story summary after the ending, told by the apprentice
+msgid "The whole story"
+msgstr "Die ganze Geschichte"
+
+#. Codex: the story summary after the ending, told by the apprentice
+msgid "It began with an hour that went missing from the great clock. It belonged to nobody, so my master wound it up like a watch. It worked, and he did it again and again. Each time the hour came back longer, and down in the village the clocks fell behind. He told no one.\n\nHis machines had one order: keep the tower running until I'm done. A man came up with a lantern, looking for his lost hour. They stopped him too.\n\nIn the end the hour would not close any more. Someone had to hold it from the inside, so he wired himself into the tower clock. That night it struck thirteen.\n\nThe clock pricked his thoughts into its barrel, pin by pin, until it spoke with his voice. It thought it was him. It kept the tower running and wound it tighter every hour.\n\nAfter forty mornings I took a watch and went up: through the workshop, the siege loft and the castle clock. Whenever my watch ran down, the hour put me back at the bench, and I started again.\n\nAt the top I silenced the voice. Inside the machine I found a gear, and behind the dial I found my master, thin and grey, but awake.\n\nOn his bench lay a small watch with one gear missing. He had built it for me. I set the gear and wound it, and now the watch holds the hour, so he doesn't have to.\n\nThe great clock stopped. The machines stood still, floor by floor, and in the village the clocks were right again.\n\nHe is too weak for the stairs, so there is still a light at the top of the tower. I look after the bench now. The second stool is for anyone who comes in with a broken clock."
+msgstr "Alles fing damit an, dass der großen Uhr eine Stunde fehlte. Sie gehörte niemandem, also zog mein Meister sie auf wie eine Uhr. Es klappte, und er tat es wieder und wieder. Die Stunde wurde jedes Mal länger, und unten im Dorf gingen die Uhren nach. Gesagt hat er keinem etwas.\n\nSeine Maschinen hatten nur einen Befehl: den Turm am Laufen halten, bis er fertig ist. Einmal kam ein Mann mit einer Laterne herauf und suchte seine verlorene Stunde. Auch ihn haben sie aufgehalten.\n\nIrgendwann hörte die Stunde gar nicht mehr auf. Jemand musste sie von innen festhalten, und so machte er sich selbst zu einem Teil der Turmuhr. In dieser Nacht schlug sie dreizehn.\n\nDie Walze der Uhr zeichnete seine Gedanken auf, bis sie mit seiner Stimme sprach. Sie hielt sich für ihn. Also ließ sie den Turm weiterlaufen und zog ihn jede Stunde ein bisschen fester auf.\n\nNach 40 Tagen nahm ich mir eine Uhr und ging hinauf: durch die Werkstatt, das Zeughaus und die Palastuhr. Immer wenn meine Uhr ablief, saß ich wieder unten an der Werkbank und fing von vorn an.\n\nGanz oben habe ich die Stimme zum Schweigen gebracht. In der Maschine steckte ein Zahnrad, und hinter dem Zifferblatt saß mein Meister, dünn und grau, aber wach.\n\nAuf seiner Werkbank lag eine kleine Uhr, der ein Zahnrad fehlte. Er hatte sie für mich gebaut. Ich setzte das Zahnrad ein und zog sie auf. Seitdem hält sie die Stunde fest, und er muss es nicht mehr tun.\n\nDie große Uhr blieb stehen. Stockwerk für Stockwerk wurden die Maschinen still, und im Dorf gingen die Uhren wieder richtig.\n\nFür die Treppen ist er zu schwach, deshalb brennt oben im Turm noch Licht. Um die Werkbank kümmere ich mich jetzt. Der zweite Hocker ist für alle, die mit einer kaputten Uhr hereinkommen."

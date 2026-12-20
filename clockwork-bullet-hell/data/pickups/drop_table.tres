@@ -8,4 +8,5 @@
 [resource]
 script = ExtResource("1_script")
 scenes = Array[PackedScene]([ExtResource("2_tick"), ExtResource("3_power"), ExtResource("4_shield")])
-weights = Array[float]([3.0, 1.0, 1.0])
+weights = Array[float]([1.0, 1.0, 1.0])
+nothing = 2.0

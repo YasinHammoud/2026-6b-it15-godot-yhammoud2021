@@ -65,7 +65,7 @@ func _on_fight() -> void:
 	setup.gun = guns[_gun.selected] as GunData if _gun.selected < guns.size() else null
 	setup.fitting_choice = _fitting.selected
 	if _fitting.selected > fittings.size() + 1:
-		setup.fittings = Array(fittings.map(func(f: FittingData) -> FittingData: return f.tuned), TYPE_OBJECT, &"Resource", FittingData)
+		setup.fittings = Array(fittings.map(func(f: FittingData) -> FittingData: return f.tuned if f.tuned else f), TYPE_OBJECT, &"Resource", FittingData)
 	elif _fitting.selected > fittings.size():
 		setup.fittings = fittings.duplicate()
 	elif _fitting.selected > 0:

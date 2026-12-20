@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StoryEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/story_entry.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/codex/story_book.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+title = "The whole story"
+icon = ExtResource("2_icon")
+text = "It began with an hour that went missing from the great clock. It belonged to nobody, so my master wound it up like a watch. It worked, and he did it again and again. Each time the hour came back longer, and down in the village the clocks fell behind. He told no one.\n\nHis machines had one order: keep the tower running until I'm done. A man came up with a lantern, looking for his lost hour. They stopped him too.\n\nIn the end the hour would not close any more. Someone had to hold it from the inside, so he wired himself into the tower clock. That night it struck thirteen.\n\nThe clock pricked his thoughts into its barrel, pin by pin, until it spoke with his voice. It thought it was him. It kept the tower running and wound it tighter every hour.\n\nAfter forty mornings I took a watch and went up: through the workshop, the siege loft and the castle clock. Whenever my watch ran down, the hour put me back at the bench, and I started again.\n\nAt the top I silenced the voice. Inside the machine I found a gear, and behind the dial I found my master, thin and grey, but awake.\n\nOn his bench lay a small watch with one gear missing. He had built it for me. I set the gear and wound it, and now the watch holds the hour, so he doesn't have to.\n\nThe great clock stopped. The machines stood still, floor by floor, and in the village the clocks were right again.\n\nHe is too weak for the stairs, so there is still a light at the top of the tower. I look after the bench now. The second stool is for anyone who comes in with a broken clock."
+long_read = true
+hint = "Reach the end"
+story_part = &"ending"

@@ -1,6 +1,7 @@
 class_name TimeLender
 extends StaticBody2D
-## Surprise room: a clockwork clerk with two fittings on offer (`Offers`). Take one and he
+## Surprise room: a clockwork clerk with two of his own fittings on offer (`Offers`; no other
+## room has them, and they can't be tuned). Take one and he
 ## keeps `ticks` of your maximum until the floor's boss is dead (the Stage then calls
 ## `close()` and gives them back, empty). One deal, and none once the boss is dead.
 

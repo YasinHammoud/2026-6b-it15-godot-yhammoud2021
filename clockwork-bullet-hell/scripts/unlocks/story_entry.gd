@@ -8,6 +8,8 @@ extends Resource
 @export var icon: Texture2D
 @export var icon_frames: Vector2i = Vector2i.ONE
 @export_multiline var text: String = ""
+## A long read: the codex leaves out the picture and gives the text the whole page.
+@export var long_read: bool = false
 ## Shown while unknown.
 @export var hint: String = "Not found yet"
 @export_group("Known when")

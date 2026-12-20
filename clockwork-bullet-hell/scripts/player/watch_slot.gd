@@ -35,6 +35,7 @@ func _ready() -> void:
 	GameState.damage_dealt.connect(_on_damage_dealt)
 	if user is Player:
 		(user as Player).dodged_bullet.connect(_on_dodged_bullet)
+		(user as Player).hit.connect(_wind_for.bind(&"hit_wind"))
 		(user as Player).get_node(^"Gun").connect(&"reloaded", _on_reloaded)
 	if fittings:
 		fittings.changed.connect(_on_fittings_changed)
@@ -130,6 +131,10 @@ func _use_fittings() -> void:
 		player.leap(fittings.best(&"leap"), fittings.best(&"leap_clear"))
 	if fittings.best(&"use_reloads") > 0.0:
 		player.gun.add_ammo()
+	if fittings.best(&"use_safe") > 0.0:
+		player.health.start_invulnerable(fittings.best(&"use_safe"))
+	if fittings.best(&"use_boost") > 0.0:
+		player.gun.boost(2.0, maxf(fittings.best(&"use_boost"), player.gun.boost_time_left()))
 
 
 func _fire(power: float) -> void:
@@ -168,6 +173,18 @@ func _on_dodged_bullet() -> void:
 func _on_reloaded(share: float) -> void:
 	if fittings:
 		_wind_by(fittings.best(&"reload_wind") * share)
+
+
+## The player walked into a room that is not cleared yet (Stage).
+func enter_room() -> void:
+	_wind_for(&"room_wind")
+
+
+## Winds by the worn fittings' `effect`, a share of the spring. It fills the spring itself,
+## never a stored use.
+func _wind_for(effect: StringName) -> void:
+	if fittings:
+		_wind_by(minf(fittings.best(effect), 1.0 - wind))
 
 
 func _wind_by(amount: float) -> void:

@@ -5,16 +5,12 @@
 [ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="11_offer"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="12_fitting"]
 [ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="f_script"]
-[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="f_grasshopper_lever"]
-[ext_resource type="Resource" path="res://data/fittings/strike_hammer.tres" id="f_strike_hammer"]
-[ext_resource type="Resource" path="res://data/fittings/thirteenth_bell.tres" id="f_thirteenth_bell"]
-[ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="f_fusee"]
-[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="f_windlass_ratchet"]
-[ext_resource type="Resource" path="res://data/fittings/grace_note.tres" id="f_grace_note"]
-[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="f_crown_wheel"]
-[ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="f_cannon_differential"]
-[ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="f_feather_vane"]
-[ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="f_tiller_latch"]
+[ext_resource type="Resource" path="res://data/fittings/grace_period.tres" id="f_grace_period"]
+[ext_resource type="Resource" path="res://data/fittings/compound_interest.tres" id="f_compound_interest"]
+[ext_resource type="Resource" path="res://data/fittings/penalty_clause.tres" id="f_penalty_clause"]
+[ext_resource type="Resource" path="res://data/fittings/advance.tres" id="f_advance"]
+[ext_resource type="Resource" path="res://data/fittings/double_entry.tres" id="f_double_entry"]
+[ext_resource type="Resource" path="res://data/fittings/final_demand.tres" id="f_final_demand"]
 
 [sub_resource type="RectangleShape2D" id="Rect_counter"]
 size = Vector2(60, 22)
@@ -48,14 +44,14 @@ vertical_alignment = 2
 [node name="Offers" type="Node2D" parent="."]
 position = Vector2(0, 80)
 script = ExtResource("11_offer")
-pool = Array[ExtResource("f_script")]([ExtResource("f_grasshopper_lever"), ExtResource("f_strike_hammer"), ExtResource("f_thirteenth_bell"), ExtResource("f_fusee"), ExtResource("f_windlass_ratchet"), ExtResource("f_grace_note"), ExtResource("f_crown_wheel"), ExtResource("f_cannon_differential"), ExtResource("f_feather_vane"), ExtResource("f_tiller_latch")])
+pool = Array[ExtResource("f_script")]([ExtResource("f_grace_period"), ExtResource("f_compound_interest"), ExtResource("f_penalty_clause"), ExtResource("f_advance"), ExtResource("f_double_entry"), ExtResource("f_final_demand")])
 hidden_until_open = true
 skip_worn = true
 
 [node name="OfferA" parent="Offers" instance=ExtResource("12_fitting")]
 position = Vector2(-56, 0)
-fitting = ExtResource("f_feather_vane")
+fitting = ExtResource("f_grace_period")
 
 [node name="OfferB" parent="Offers" instance=ExtResource("12_fitting")]
 position = Vector2(56, 0)
-fitting = ExtResource("f_grace_note")
+fitting = ExtResource("f_final_demand")

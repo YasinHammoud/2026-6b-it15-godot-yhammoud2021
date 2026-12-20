@@ -32,6 +32,10 @@ var bounce_homing: float = 0.0
 var burst_count: int = 0
 var turn_after: float = 0.0
 var heavy_sweeps: float = 0.0
+## Every shot also fires one the other way (Double Entry).
+var back_shots: bool = false
+## Damage of the last shot in the magazine, which also pierces (Final Demand; 0 = off).
+var last_multiplier: float = 0.0
 var _shots: int = 0
 ## Where the player aims (the encore flies there).
 var _target: Vector2 = Vector2.ZERO
@@ -153,6 +157,7 @@ func _encore() -> void:
 func try_fire() -> void:
 	if data == null or _cooldown > 0.0 or is_reloading():
 		return
+	var last: bool = last_multiplier > 0.0 and data.magazine_size > 0 and ammo == 1
 	if data.magazine_size > 0:
 		if ammo <= 0:
 			reload()
@@ -166,7 +171,10 @@ func try_fire() -> void:
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
 	var heavy: bool = heavy_every > 0 and (_shots + 1) % heavy_every == 0
 	var splits: bool = split_every > 0 and (_shots + 1) % split_every == 0
-	_teach(_spawn(direction, charged_shots > 0, heavy), splits, heavy)
+	var bolt: float = maxf(heavy_multiplier if heavy else 0.0, last_multiplier if last else 0.0)
+	_teach(_spawn(direction, charged_shots > 0, bolt), splits, heavy)
+	if back_shots:
+		_teach(_spawn(-direction, false, 0.0, global_position), false, false)
 	if charged_shots > 0:
 		charged_shots -= 1
 		charged_shots_changed.emit(charged_shots)
@@ -186,7 +194,7 @@ func try_fire() -> void:
 ## `return_after` they pierce and fly back to the player after that many seconds.
 func fire_ring(count: int, return_after: float = 0.0) -> void:
 	for i in count:
-		var bullet := _spawn(Vector2.from_angle(TAU * i / count), false, false, global_position)
+		var bullet := _spawn(Vector2.from_angle(TAU * i / count), false, 0.0, global_position)
 		bullet.winds_watch = false
 		if return_after > 0.0:
 			bullet.pierce = true
@@ -209,7 +217,8 @@ func _teach(bullet: Bullet, splits: bool, heavy: bool) -> void:
 		bullet.tricks = tricks
 
 
-func _spawn(direction: Vector2, charged: bool, heavy: bool = false, from: Vector2 = _muzzle.global_position) -> Bullet:
+## `bolt` > 0 makes it a heavy bolt: pierces, that many times the damage, big sprite.
+func _spawn(direction: Vector2, charged: bool, bolt: float = 0.0, from: Vector2 = _muzzle.global_position) -> Bullet:
 	var bullet: Bullet = data.bullet_scene.instantiate()
 	bullet.setup(from, direction * data.bullet_speed, roundi(data.damage * _boost))
 	bullet.bounces = bounces
@@ -219,8 +228,8 @@ func _spawn(direction: Vector2, charged: bool, heavy: bool = false, from: Vector
 		(bullet as PlayerNote).hang_distance = data.hang_distance * randf_range(0.7, 1.3)
 	if charged:
 		bullet.charge(_charge_multiplier)
-	if heavy:
-		bullet.charge(heavy_multiplier)  # Tiller Latch: heavy bolt (pierces, big sprite)
+	if bolt > 0.0:
+		bullet.charge(bolt)  # Tiller Latch, Final Demand
 		bullet.scale *= 1.4
 	get_tree().current_scene.add_child(bullet)
 	return bullet

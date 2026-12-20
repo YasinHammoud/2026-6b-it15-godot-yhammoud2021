@@ -254,6 +254,8 @@ func _enter_room(at: Vector2i, side: int) -> void:
 	_player.global_position = room.entry
 	_camera.set_room(room.get_rect())
 	_room_time = 0.0
+	if not room.is_cleared:
+		_player.watch_slot.enter_room()
 	_update_room_label()
 	room_entered.emit(at)
 	if room.title != "" and first_visit:

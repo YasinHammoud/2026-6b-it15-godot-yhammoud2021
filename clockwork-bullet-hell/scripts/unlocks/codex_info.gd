@@ -70,6 +70,8 @@ static func hint(subject: Resource) -> String:
 		return "Not met yet"
 	if subject is PartData:
 		return "Dropped by a boss"
+	if subject is FittingData and (subject as FittingData).hint != "":
+		return (subject as FittingData).hint
 	return "Not fitted yet"
 
 

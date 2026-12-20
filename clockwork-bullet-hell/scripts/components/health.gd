@@ -50,9 +50,9 @@ func is_invulnerable() -> bool:
 	return invincible or god_mode or _invuln_left > 0.0
 
 
-## The short safe time after a hit (also when something else took it).
-func start_invulnerable() -> void:
-	_invuln_left = hit_invuln_time
+## The short safe time after a hit (also when something else took it), or `seconds` of it.
+func start_invulnerable(seconds: float = hit_invuln_time) -> void:
+	_invuln_left = maxf(_invuln_left, seconds)
 
 
 ## Returns true if the damage landed.

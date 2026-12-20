@@ -78,6 +78,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
   - [x] Step 2: bell room and time lender (Dec 20, placeholder art and bell sound, tested by script)
   - [x] Yasin plays step 2: are the three waves hard enough for their prizes, are 3 ticks a fair price (Dec 20: works)
   - [x] Step 3: secret rooms behind a ticking wall (Dec 20, placeholder art and sound, tested by script)
+  - [x] The time lender has his own six fittings, tick refills drop a third as often, codex page with the whole story after the ending (Dec 20, tested by script)
+  - [ ] Yasin plays it: is the lender's deal worth 3 ticks, is the game hard enough with fewer refills
   - [ ] Yasin plays step 3: is the crack easy enough to notice, do the three rooms hint enough
 - [x] Brass cog currency dropped by enemies, shop room before the boss
 - [x] Playtest cog income vs shop prices and tune them

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/double_entry_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"double_entry"
+display_name = "Double Entry"
+lore = "Everything gets written down twice."
+hint = "Only the time lender has it"
+slot = 2
+icon = ExtResource("2_icon")
+description = "Every shot also fires one behind you."
+back_shots = 1

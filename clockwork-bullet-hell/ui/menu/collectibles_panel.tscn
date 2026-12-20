@@ -54,6 +54,13 @@
 [ext_resource type="Resource" path="res://data/codex/intro.tres" id="codex_intro"]
 [ext_resource type="Resource" path="res://data/codex/note.tres" id="codex_note"]
 [ext_resource type="Resource" path="res://data/codex/ending.tres" id="codex_ending"]
+[ext_resource type="Resource" path="res://data/codex/summary.tres" id="codex_summary"]
+[ext_resource type="Resource" path="res://data/fittings/grace_period.tres" id="fittings_grace_period"]
+[ext_resource type="Resource" path="res://data/fittings/compound_interest.tres" id="fittings_compound_interest"]
+[ext_resource type="Resource" path="res://data/fittings/penalty_clause.tres" id="fittings_penalty_clause"]
+[ext_resource type="Resource" path="res://data/fittings/advance.tres" id="fittings_advance"]
+[ext_resource type="Resource" path="res://data/fittings/double_entry.tres" id="fittings_double_entry"]
+[ext_resource type="Resource" path="res://data/fittings/final_demand.tres" id="fittings_final_demand"]
 [ext_resource type="Resource" path="res://data/codex/floor_1.tres" id="codex_floor_1"]
 [ext_resource type="Resource" path="res://data/codex/floor_2.tres" id="codex_floor_2"]
 [ext_resource type="Resource" path="res://data/codex/floor_3.tres" id="codex_floor_3"]
@@ -334,6 +341,30 @@ subject = ExtResource("fittings_thirteenth_bell")
 layout_mode = 2
 subject = ExtResource("fittings_grace_note")
 
+[node name="GracePeriod" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_grace_period")
+
+[node name="CompoundInterest" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_compound_interest")
+
+[node name="PenaltyClause" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_penalty_clause")
+
+[node name="Advance" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_advance")
+
+[node name="DoubleEntry" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_double_entry")
+
+[node name="FinalDemand" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_final_demand")
+
 [node name="Parts" type="ScrollContainer" parent="Tabs"]
 visible = false
 layout_mode = 2
@@ -488,6 +519,10 @@ subject = ExtResource("codex_page_13")
 layout_mode = 2
 subject = ExtResource("codex_ending")
 
+[node name="Summary" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_summary")
+
 [node name="PageBack" type="Panel" parent="."]
 layout_mode = 0
 offset_left = 390.0
@@ -554,6 +589,9 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.66, 0.28, 1)
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="End" type="Control" parent="Page/Scroll/Text"]
+layout_mode = 2
 
 [node name="Replay" type="Button" parent="Page"]
 layout_mode = 0

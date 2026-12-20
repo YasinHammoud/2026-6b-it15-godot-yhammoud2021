@@ -18,6 +18,12 @@
 [ext_resource type="Resource" path="res://data/watches/castle_chime.tres" id="w_castle_chime"]
 [ext_resource type="Resource" path="res://data/watches/masters_watch.tres" id="w_masters_watch"]
 [ext_resource type="Resource" path="res://data/fittings/feather_vane.tres" id="f_vane"]
+[ext_resource type="Resource" path="res://data/fittings/grace_period.tres" id="f_grace_period"]
+[ext_resource type="Resource" path="res://data/fittings/compound_interest.tres" id="f_compound_interest"]
+[ext_resource type="Resource" path="res://data/fittings/penalty_clause.tres" id="f_penalty_clause"]
+[ext_resource type="Resource" path="res://data/fittings/advance.tres" id="f_advance"]
+[ext_resource type="Resource" path="res://data/fittings/double_entry.tres" id="f_double_entry"]
+[ext_resource type="Resource" path="res://data/fittings/final_demand.tres" id="f_final_demand"]
 [ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="f_latch"]
 [ext_resource type="Resource" path="res://data/fittings/thirteenth_bell.tres" id="f_bell"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/elephant_clock.tscn" id="b_elephant_clock"]
@@ -55,7 +61,7 @@ offset_bottom = 360.0
 script = ExtResource("1_panel")
 watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro"), ExtResource("w_castle_chime"), ExtResource("w_masters_watch")])
 guns = Array[Resource]([null, ExtResource("g_brass"), ExtResource("g_crossbow"), ExtResource("g_encore")])
-fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell"), ExtResource("f_grace")])
+fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell"), ExtResource("f_grace"), ExtResource("f_grace_period"), ExtResource("f_compound_interest"), ExtResource("f_penalty_clause"), ExtResource("f_advance"), ExtResource("f_double_entry"), ExtResource("f_final_demand")])
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0
@@ -291,7 +297,7 @@ offset_top = 224.0
 offset_right = 520.0
 offset_bottom = 248.0
 selected = 0
-item_count = 13
+item_count = 19
 popup/item_0/text = "No fittings"
 popup/item_0/id = 0
 popup/item_1/text = "Grasshopper Lever"
@@ -314,10 +320,22 @@ popup/item_9/text = "Thirteenth Bell"
 popup/item_9/id = 9
 popup/item_10/text = "Grace Note"
 popup/item_10/id = 10
-popup/item_11/text = "All (as many as the watch holds)"
+popup/item_11/text = "Grace Period"
 popup/item_11/id = 11
-popup/item_12/text = "All, tuned"
+popup/item_12/text = "Compound Interest"
 popup/item_12/id = 12
+popup/item_13/text = "Penalty Clause"
+popup/item_13/id = 13
+popup/item_14/text = "Advance"
+popup/item_14/id = 14
+popup/item_15/text = "Double Entry (Silver+)"
+popup/item_15/id = 15
+popup/item_16/text = "Final Demand (Silver+)"
+popup/item_16/id = 16
+popup/item_17/text = "All (as many as the watch holds)"
+popup/item_17/id = 17
+popup/item_18/text = "All, tuned"
+popup/item_18/id = 18
 
 [node name="GodMode" type="CheckBox" parent="."]
 layout_mode = 0

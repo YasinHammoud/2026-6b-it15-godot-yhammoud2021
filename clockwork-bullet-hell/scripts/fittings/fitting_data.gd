@@ -20,6 +20,8 @@ enum Slot {
 @export_multiline var description: String = ""
 ## One line shown in the codex (Collectibles) once this was found.
 @export_multiline var lore: String = ""
+## Shown in the codex until it was found; empty = the usual line.
+@export var hint: String = ""
 
 @export_group("Tuning")
 ## The tuned version (data/fittings/tuned/, same `id`): this fitting's effect plus one more.
@@ -44,6 +46,10 @@ enum Slot {
 @export var bell_shots: int = 0
 ## Tuned: seconds until those shots fly back to the player (0 = they don't).
 @export var bell_return: float = 0.0
+## Lender: seconds nothing can hit you after using the watch.
+@export var use_safe: float = 0.0
+## Lender: seconds your shots deal double damage after using the watch.
+@export var use_boost: float = 0.0
 
 @export_group("Barrel effects")
 ## Uses the spring can store on top of the normal one.
@@ -58,6 +64,10 @@ enum Slot {
 @export var dodge_wind: float = 0.0
 ## Tuned: bullets loaded for each of them.
 @export var dodge_ammo: int = 0
+## Lender: wind (0..1 of the spring) for getting hit.
+@export var hit_wind: float = 0.0
+## Lender: wind (0..1 of the spring) for entering a room that is not cleared yet.
+@export var room_wind: float = 0.0
 
 @export_group("Gear Train effects")
 ## Wall bounces per gun shot.
@@ -78,6 +88,10 @@ enum Slot {
 @export var heavy_multiplier: float = 3.0
 ## Tuned: the heavy bolt sweeps away enemy bullets this close to its path.
 @export var heavy_sweeps: float = 0.0
+## Lender: 1 = every shot also fires one the other way.
+@export var back_shots: int = 0
+## Lender: the last shot in the magazine pierces and deals this many times the damage (0 = off).
+@export var last_multiplier: float = 0.0
 
 
 ## What it does, in the player's language. A tuned one has a second line.

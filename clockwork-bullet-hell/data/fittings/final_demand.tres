@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/final_demand_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"final_demand"
+display_name = "Final Demand"
+lore = "There is no friendly letter after this one."
+hint = "Only the time lender has it"
+slot = 2
+icon = ExtResource("2_icon")
+description = "The last shot in the magazine pierces and deals 4 times the damage."
+last_multiplier = 4.0

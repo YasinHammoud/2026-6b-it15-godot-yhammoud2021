@@ -143,6 +143,8 @@ func _update_gun() -> void:
 	gun.burst_count = int(best(&"burst_count"))
 	gun.turn_after = best(&"turn_after")
 	gun.heavy_sweeps = best(&"heavy_sweeps")
+	gun.back_shots = best(&"back_shots") > 0.0
+	gun.last_multiplier = best(&"last_multiplier")
 	for f: FittingData in all():
 		if f.split_every > 0:
 			gun.split_every = f.split_every

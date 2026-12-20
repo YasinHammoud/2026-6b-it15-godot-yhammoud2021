@@ -195,6 +195,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `props/left_lantern.png`, `left_satchel.png`, `left_boot.png` | 14x15, 21x15, 15x13 | centre | `top_start_room.tscn` (Props) | Claude, Dec 19: things of earlier visitors. |
 | `props/missing_gear.png` | 11x11 | centre | `data/codex/ending.tres` (icon) | Claude, Dec 19: the missing gear on its own. |
 | `tiles/tiles_sheet_top.png` | 128x80 | - | `scenes/rooms/room_tileset_top.tres` (the top) | Claude, Dec 19: the original clockwork look seen from inside the clock, same slot layout: dark walnut parquet, iron wall windows on a gear, a pendulum or wood slats, a toothed brass rack along the foot (valve slot: a pinion running on it), iron caps with a minute track like the dial's rim. |
+| `assets/ui/codex/story_book.png` | 24x32 | - | `data/codex/summary.tres` | Claude, Dec 20: closed book with a dial on it, the codex page with the whole story. |
 | `assets/ui/codex/floor_top.png` | 16x32 | - | `data/codex/floor_top.tres` | Codex picture for the top: a slice of the dial with the numeral I. |
 | `rooms/floor_tile.png` | 64x64 | top-left | (not used any more) | The old floor, before the tile sheet. |
 | `rooms/wall_tile.png` | 16x16 | top-left | (not used any more) | The old wall, before the tile sheet. |
@@ -299,6 +300,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `feather_vane_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/feather_vane.tres` `icon` | Claude, Dec 17: brass weather vane with a feather tail (shots curve toward enemies). No Yasin original. |
 | `tiller_latch_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/tiller_latch.tres` `icon` | Claude, Dec 17: brass crossbow trigger latch (nut and lever) under a bolt (every 6th shot is a heavy bolt). No Yasin original. |
 | `thirteenth_bell_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/thirteenth_bell.tres` `icon` | Claude, Dec 19: brass bell (using the watch fires 13 shots all round). |
+| `grace_period_icon.png`, `compound_interest_icon.png`, `penalty_clause_icon.png`, `advance_icon.png`, `double_entry_icon.png`, `final_demand_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<id>.tres` `icon` | Claude, Dec 20: the time lender's own: hourglass, stacks of coins, contract with a seal, tied purse, open ledger, sealed letter. Purple is his colour. |
 | `grace_note_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/grace_note.tres` `icon` | Claude, Dec 19: small brass note with a slash (dashing through bullets winds the watch). |
 | `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
 | `tuned_mark.png` | 7x7 | centre | HUD, pause screen, `fitting_pickup.tscn` | Small brass bead on the corner of a tuned fitting's icon. |

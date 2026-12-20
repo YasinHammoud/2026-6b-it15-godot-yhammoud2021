@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/grace_period_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"grace_period"
+display_name = "Grace Period"
+lore = "Time to pay. Just not yet."
+hint = "Only the time lender has it"
+slot = 0
+icon = ExtResource("2_icon")
+description = "After using your watch nothing can hit you for 1.5 s."
+use_safe = 1.5
