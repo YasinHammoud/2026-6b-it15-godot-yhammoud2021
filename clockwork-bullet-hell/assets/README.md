@@ -196,7 +196,9 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/river_water.png` | 96x32 | top-left, repeats | `scenes/bosses/river_band.tscn` (Water) | Claude, Dec 20: shallow water, shown at 60% so the floor shines through. |
 | `bosses/river_foam.png` | 128x48 | top-left, repeats | `scenes/bosses/river_band.tscn` (Foam) | Claude, Dec 20: foam lines that run with the current. |
 | `bosses/river_shore.png` | 64x8 | top-left, repeats sideways | `scenes/bosses/river_band.tscn` (ShoreTop, ShoreBottom) | Claude, Dec 20: edge of a band, the dry side up. |
-| `bosses/river_arrows.png` | 96x24 | top-left, repeats sideways | `scenes/bosses/river_band.tscn` (Arrows) | Claude, Dec 20: pointing **right**: the way the water flows next. |
+| `bosses/river_arrows.png` | 96x24 | top-left, repeats sideways | `scenes/bosses/river_band.tscn` (Arrows) | Claude, Dec 20 (redrawn for the fix): 4 arrows pointing **right and down** (1 down for 2 across), the way the water flows next; flipped both ways for up and left. |
+| `effects/splash_warning.png` | 64x28 | centre | `scenes/bosses/water_wheel.tscn` (River/Splash/Warning) | Claude, Dec 20: half-transparent dark, wet patch under the player before the dry-floor splash lands. |
+| `effects/water_splash.png` | 288x48 (4 frames of 72x48) | centre, feet at y 36 (shown 12 px up) | `scenes/bosses/water_wheel.tscn` (River/Splash/Splash) | Claude, Dec 20: the dry-floor splash: gush, impact, ring spreading, ring fading. |
 | `bosses/knight_cart_wreck.png` | 84x64 | centre | `scenes/bosses/mechanical_knight.tscn` (Cart/Wreck) | Claude, Dec 20: what is left of the cart in phase 4, lies flat on the floor. |
 | `bosses/knight_cart_wheel.png` | 24x24 | centre | `scenes/bosses/mechanical_knight.tscn` (Cart/WheelA, WheelB) | Claude, Dec 20: wheel that rolls off when the cart breaks. |
 | `bosses/knight_cart.png` | 252x64 (3 frames of 84x64) | centre | `scenes/bosses/mechanical_knight.tscn` (Cart/Sprite) | Claude, Dec 20: self-propelled cart from above, driving **right**, 3 wheel steps. |

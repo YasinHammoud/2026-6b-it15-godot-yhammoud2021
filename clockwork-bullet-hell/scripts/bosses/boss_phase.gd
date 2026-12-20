@@ -147,8 +147,9 @@ extends Resource
 ## The cart breaks when this phase starts: back on foot, and furious.
 @export var breaks_cart: bool = false
 @export_group("Water wheel")
-## Water Wheel: how fast the water carries the player, px/s (they walk 120).
-@export var current_speed: float = 40.0
+## Water Wheel: how fast the water carries the player along its slant, px/s (they walk 120,
+## 80 when soaked).
+@export var current_speed: float = 60.0
 ## The middle band flows against the other two.
 @export var split_river: bool = false
 ## Bullets in the water are carried at this share of that speed (0 = not at all).

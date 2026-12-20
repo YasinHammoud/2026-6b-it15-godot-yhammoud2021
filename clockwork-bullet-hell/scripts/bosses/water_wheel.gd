@@ -67,6 +67,7 @@ func _physics_process(delta: float) -> void:
 	var scaled: float = delta * TimeWarp.enemy_scale()
 	_river.bullet_share = phase.bullet_drift
 	_river.split = phase.split_river
+	_river.splashes = _pause_left <= 0.0
 	_river.tick(delta, phase.current_speed, player)
 	_turn_wheel(scaled, phase)
 	if player == null or not player.visible or _pause_left > 0.0:
@@ -128,7 +129,7 @@ func _make_waves(delta: float, phase: BossPhase, player: Player) -> void:
 	if _waves == 0:
 		_waves = phase.wave_count
 		_wave_warning = phase.wave_warning
-		_reach = (player.stats.move_speed - phase.current_speed) * GAP_REACH
+		_reach = maxf((player.stats.move_speed - phase.current_speed * River.SLANT.x) * GAP_REACH, GAP_NEAREST * 1.5)
 		_gap_x = player.global_position.x
 		AudioManager.play(&"bow_creak", -3.0)
 	if _wave_warning > 0.0:

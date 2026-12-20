@@ -18,7 +18,7 @@ start_fraction = 1.0
 move_speed = 30.0
 spin_speed = 0.0
 attack = SubResource("Attack_1")
-current_speed = 40.0
+current_speed = 60.0
 
 [sub_resource type="Resource" id="Attack_2"]
 script = ExtResource("3_attack")
@@ -31,7 +31,7 @@ start_fraction = 0.65
 move_speed = 38.0
 spin_speed = 0.0
 attack = SubResource("Attack_2")
-current_speed = 50.0
+current_speed = 75.0
 split_river = true
 turn_interval = 7.0
 bucket_interval = 1.4
@@ -50,7 +50,7 @@ start_fraction = 0.3
 move_speed = 48.0
 spin_speed = 0.0
 attack = SubResource("Attack_3")
-current_speed = 65.0
+current_speed = 90.0
 split_river = true
 bullet_drift = 0.75
 turn_interval = 6.0

@@ -239,7 +239,8 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Playtest the 4 stage 3 enemies (Dec 19: bullets and new Hour Figure good; look redone a 3rd time after it)
 - [ ] Yasin's art for the 4 stage 3 enemies (Water Bearer + jar, Hour Figure + hammer, Lantern Keeper + lamp, Clock Scribe + pen)
 - [ ] Yasin plays the Water Wheel (current, waves, art, song); its sounds are picked (Dec 20)
-- [ ] Water Wheel fix, approved Dec 20 after Yasin's play (spec: "Fix after Yasin's first play"): stronger slanted currents, a splash you can't dodge that soaks you when you stay on dry floor
+- [x] Water Wheel fix, approved Dec 20 after Yasin's play (spec: "Fix after Yasin's first play"): stronger slanted currents, a splash you can't dodge that soaks you when you stay on dry floor (built and tested by script Dec 20)
+- [ ] Yasin plays the fixed Water Wheel and picks a sound for the dry-floor splash (it uses the bucket pour for now)
 - [x] Stage 3 boss, Dec 20, tested by script: The Water Wheel (picked Dec 20): buckets throw streams of drops, currents push you and turn round after a warning, later they carry the bullets too
 - [x] The Elephant Clock, Falcon Ball (part) and Thirteenth Bell (boss-only fitting) (Dec 19, placeholder art and chime sound)
 - [x] Playtest the Elephant Clock: too easy (Dec 19), so it got its own mechanic: thrown balls that roll on and ring with every chime until you break them, from phase 2, plus more HP (300) and shorter pauses

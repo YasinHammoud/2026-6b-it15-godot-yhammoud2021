@@ -13,6 +13,9 @@
 [ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="11_emitter"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/water_channel.tscn" id="12_channel"]
 [ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="91_rot"]
+[ext_resource type="Script" path="res://scripts/bosses/river_splash.gd" id="13_splash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/splash_warning.png" id="14_warning"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/water_splash.png" id="15_water_splash"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wheel"]
 size = Vector2(90, 72)
@@ -38,6 +41,19 @@ z_index = -7
 [node name="BandB" parent="River/Bands" instance=ExtResource("9_band")]
 
 [node name="BandC" parent="River/Bands" instance=ExtResource("9_band")]
+
+[node name="Splash" type="Node2D" parent="River"]
+script = ExtResource("13_splash")
+
+[node name="Warning" type="Sprite2D" parent="River/Splash"]
+z_index = -6
+texture = ExtResource("14_warning")
+
+[node name="Splash" type="Sprite2D" parent="River/Splash"]
+z_index = 5
+texture = ExtResource("15_water_splash")
+offset = Vector2(0, -12)
+hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 22)

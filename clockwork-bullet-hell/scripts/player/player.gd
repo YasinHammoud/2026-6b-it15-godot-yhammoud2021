@@ -22,6 +22,10 @@ signal dashed
 
 ## What carries the player along, px/s (the Water Wheel's river). A dash ignores it.
 var drift: Vector2 = Vector2.ZERO
+## Seconds left soaked by the river's splash: walking at `SOAKED` of the normal speed.
+var soaked_left: float = 0.0
+const SOAKED: float = 2.0 / 3.0
+const SOAKED_TINT: Color = Color(0.78, 0.9, 0.95)
 var _walking: bool = false
 var _dash_left: float = 0.0
 var _dash_iframes_left: float = 0.0
@@ -61,6 +65,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_dash_cooldown = maxf(_dash_cooldown - delta, 0.0)
+	if soaked_left > 0.0:
+		soaked_left -= delta
+		if soaked_left <= 0.0:
+			_body.self_modulate = Color.WHITE
 	if _dash_iframes_left > 0.0:
 		_dash_iframes_left -= delta
 		if _dash_iframes_left <= 0.0:
@@ -74,7 +82,7 @@ func _physics_process(delta: float) -> void:
 			_push_bullets(_land_clear)
 			_land_clear = 0.0
 	else:
-		velocity = input * stats.move_speed + drift
+		velocity = input * stats.move_speed * (SOAKED if soaked_left > 0.0 else 1.0) + drift
 		if can_dash and Input.is_action_just_pressed("dash") and _dash_cooldown <= 0.0:
 			_start_dash(input)
 	move_and_slide()
@@ -99,6 +107,12 @@ func _process(delta: float) -> void:
 ## The time lender keeps `count` ticks of your maximum (0 = they are back, but empty).
 func lend_ticks(count: int) -> void:
 	health.set_max(stats.max_hp - count)
+
+
+## Soaked by a splash: slower on foot for `time` s, so the current takes over.
+func soak(time: float) -> void:
+	soaked_left = maxf(soaked_left, time)
+	_body.self_modulate = SOAKED_TINT
 
 
 ## On their own feet: being carried doesn't count.

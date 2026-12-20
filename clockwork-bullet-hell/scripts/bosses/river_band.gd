@@ -1,7 +1,7 @@
 class_name RiverBand
 extends Node2D
-## One shallow band of the Water Wheel's river. Its sprites repeat sideways: the water stays,
-## the foam on it runs with the current, arrows blink before the current turns.
+## One shallow band of the Water Wheel's river. Its sprites repeat: the water stays, the foam
+## on it runs with the slanted current, arrows blink before the current turns.
 
 const BLINK: float = 0.15
 
@@ -32,13 +32,15 @@ func holds(point: Vector2) -> bool:
 	return Rect2(global_position, size).has_point(point)
 
 
-func roll(distance: float) -> void:
-	_foam.region_rect.position.x -= distance
-	_water.region_rect.position.x -= distance * 0.5
+func roll(distance: Vector2) -> void:
+	_foam.region_rect.position -= distance
+	_water.region_rect.position -= distance * 0.5
 
 
+## The arrows point down and right; the other way they are turned round (up and left).
 func show_way(side: float) -> void:
 	_arrows.flip_h = side < 0.0
+	_arrows.flip_v = side < 0.0
 	_arrows.show()
 	_way_time = 0.0
 
