@@ -258,6 +258,7 @@ func _enter_room(at: Vector2i, side: int) -> void:
 		_player.watch_slot.enter_room()
 	_update_room_label()
 	room_entered.emit(at)
+	_hud.enter_room(room)
 	if room.title != "" and first_visit:
 		_hud.flash_message(room.title, 1.8)
 	if room.get_parent() == $Rooms/BossRooms and room.get_enemies().is_empty():

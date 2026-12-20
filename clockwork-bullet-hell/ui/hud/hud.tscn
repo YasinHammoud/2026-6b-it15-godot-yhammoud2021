@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/boss_bar/fill.png" id="10_bar_fill"]
 
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="20_settings"]
+[ext_resource type="PackedScene" path="res://ui/hud/hint_bar.tscn" id="33_hint"]
 [ext_resource type="PackedScene" path="res://ui/hud/unlock_toast.tscn" id="21_toast"]
 [ext_resource type="PackedScene" path="res://ui/hud/run_end_panel.tscn" id="22_end"]
 [ext_resource type="PackedScene" path="res://ui/hud/minimap.tscn" id="23_minimap"]
@@ -427,6 +428,9 @@ offset_top = 97.0
 offset_right = 285.0
 offset_bottom = 152.0
 scale = Vector2(3, 3)
+
+[node name="HintBar" parent="." instance=ExtResource("33_hint")]
+visible = false
 
 [node name="RunEndPanel" parent="." instance=ExtResource("22_end")]
 visible = false

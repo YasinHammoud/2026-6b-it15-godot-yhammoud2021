@@ -190,7 +190,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Playtest the flashback: lesson amounts, test shot speed, text readability
 - [x] Tutorial redone: rolling through shots counts, the watch is your health and early use costs ticks, a real fight at the end; reload and E lessons dropped (Dec 20, tested by script)
 - [ ] Yasin plays the new tutorial: is the fight fair for a beginner, are the texts clear
-- [ ] Contextual prompts the first time something comes up in a run (first fitting, first chest, wound spring); remembered in the save file
+- [x] Hints the first time something comes up in a run (full watch, map, cogs, fitting, shop, stopped clock, bell, lender); remembered in the save file (Dec 20, tested by script)
+- [ ] Yasin reads the hints: too many, too long on screen?
 - [x] Master inventor NPC sprite for the flashback (placeholder by Claude, Dec 18)
 - [x] Story text written in the GDD (Dec 18): opening card, floor title cards, watch lore, item lines, ending
 - [x] Story intro in game: 3 still pictures, then the master's note at the Bench; first launch, skippable, "Replay intro" in Collectibles (Dec 18)

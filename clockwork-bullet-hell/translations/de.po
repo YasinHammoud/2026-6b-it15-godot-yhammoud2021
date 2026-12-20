@@ -1929,3 +1929,35 @@ msgstr "Gut. Sie läuft noch."
 #. Flashback (tutorial): tasks, then the master's lines to his apprentice. His last line echoes the final boss
 msgid "Careful. When your ticks run out, so do you."
 msgstr "Vorsicht. Ohne Ticks ist es auch mit dir vorbei."
+
+#. First-time hints in a run
+msgid "Your watch is fully wound: {watch_ability} uses it for free."
+msgstr "Deine Uhr ist voll aufgezogen: Mit {watch_ability} setzt du sie kostenlos ein."
+
+#. First-time hints in a run
+msgid "Hold {map} to see the whole map."
+msgstr "Halte {map} gedrückt, um die ganze Karte zu sehen."
+
+#. First-time hints in a run
+msgid "Cogs buy things in the shop. Whatever is left after the run goes to your workshop."
+msgstr "Mit Zahnrädern kaufst du im Laden ein. Was am Ende übrig bleibt, kommt in deine Werkstatt."
+
+#. First-time hints in a run
+msgid "Fittings change your watch for this run. If the slot is full, the new one replaces the old one."
+msgstr "Bauteile verändern deine Uhr für diesen Lauf. Ist der Platz schon belegt, tauschst du das alte Teil aus."
+
+#. First-time hints in a run
+msgid "Stand in front of something to see what it does. You pay with cogs."
+msgstr "Stell dich vor eine Ware, um zu sehen, was sie kann. Bezahlt wird mit Zahnrädern."
+
+#. First-time hints in a run
+msgid "This clock stands still. Win every fight on the floor, and it improves one of your fittings."
+msgstr "Diese Uhr steht still. Gewinnst du alle Kämpfe im Stockwerk, verbessert sie eins deiner Bauteile."
+
+#. First-time hints in a run
+msgid "Ring the bell, and the doors stay shut until you beat the wave. Each wave pays better than the last."
+msgstr "Läutest du die Glocke, bleiben die Türen zu, bis die Welle besiegt ist. Jede Welle bringt mehr als die letzte."
+
+#. First-time hints in a run
+msgid "He keeps some of your ticks until this floor's boss is dead. Nobody else has his fittings."
+msgstr "Er behält ein paar deiner Ticks, bis der Boss im Stockwerk besiegt ist. Seine Bauteile hat sonst niemand."

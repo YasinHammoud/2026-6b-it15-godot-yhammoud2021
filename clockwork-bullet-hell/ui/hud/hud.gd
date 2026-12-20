@@ -56,6 +56,7 @@ func bind(player: Player) -> void:
 	player.picked_up.connect(func(p: PickupData) -> void: flash_message(tr(p.display_name).to_upper(), 0.8))
 	$FittingIcons.bind(player.fittings)
 	_pause.bind(player.fittings)
+	($HintBar as HintBar).bind(player)
 	player.fittings.fitted.connect(func(f: FittingData) -> void: flash_message(tr(f.display_name).to_upper(), 1.2))
 	player.fittings.refused.connect(func(_f: FittingData) -> void: flash_message("NEEDS A SILVER OR GOLD WATCH", 1.2))
 	_update_buffs()
@@ -105,6 +106,11 @@ func set_floor(rooms: Dictionary) -> void:
 func add_room(cell: Vector2i, room: Room) -> void:
 	_minimap.add_room(cell, room)
 	_big_map.add_room(cell, room)
+
+
+## The first visit to a kind of room explains it.
+func enter_room(room: Room) -> void:
+	($HintBar as HintBar).enter_room(room)
 
 
 func visit_room(cell: Vector2i) -> void:

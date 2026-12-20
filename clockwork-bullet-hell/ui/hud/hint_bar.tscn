@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/hint_bar.gd" id="1_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/panel.png" id="2_frame"]
+[ext_resource type="Script" path="res://scripts/unlocks/hint_data.gd" id="3_hint"]
+[ext_resource type="Resource" path="res://data/hints/wound.tres" id="h_wound"]
+[ext_resource type="Resource" path="res://data/hints/map.tres" id="h_map"]
+[ext_resource type="Resource" path="res://data/hints/cogs.tres" id="h_cogs"]
+[ext_resource type="Resource" path="res://data/hints/fitting.tres" id="h_fitting"]
+[ext_resource type="Resource" path="res://data/hints/shop.tres" id="h_shop"]
+[ext_resource type="Resource" path="res://data/hints/clock.tres" id="h_clock"]
+[ext_resource type="Resource" path="res://data/hints/bell.tres" id="h_bell"]
+[ext_resource type="Resource" path="res://data/hints/lender.tres" id="h_lender"]
+
+[sub_resource type="StyleBoxTexture" id="Style_frame"]
+texture = ExtResource("2_frame")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[node name="HintBar" type="CenterContainer"]
+process_mode = 1
+offset_left = 100.0
+offset_top = 308.0
+offset_right = 540.0
+offset_bottom = 356.0
+mouse_filter = 2
+script = ExtResource("1_bar")
+hints = Array[ExtResource("3_hint")]([ExtResource("h_wound"), ExtResource("h_map"), ExtResource("h_cogs"), ExtResource("h_fitting"), ExtResource("h_shop"), ExtResource("h_clock"), ExtResource("h_bell"), ExtResource("h_lender")])
+
+[node name="Frame" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_frame")
+
+[node name="Text" type="Label" parent="Frame"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
+text = "Hold {map} to see the whole map."
+horizontal_alignment = 1
+autowrap_mode = 2
