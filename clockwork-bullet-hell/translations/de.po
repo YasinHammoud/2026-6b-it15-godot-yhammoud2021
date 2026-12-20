@@ -775,6 +775,10 @@ msgid "CROSSBOW GALLERY"
 msgstr "ARMBRUSTGALERIE"
 
 #. Room titles
+msgid "TANK FOUNDRY"
+msgstr "PANZERGIEßEREI"
+
+#. Room titles
 msgid "ORNITHOPTER HANGAR"
 msgstr "ORNITHOPTER-HANGAR"
 
@@ -905,6 +909,14 @@ msgstr "Der Werkzeugmacher"
 #. Bosses: name, then the codex line
 msgid "It still finishes what he started. Nobody checks the plans."
 msgstr "Es baut noch immer fertig, was er angefangen hat. Die Pläne prüft keiner mehr."
+
+#. Bosses: name, then the codex line
+msgid "The Loose Gears"
+msgstr "Die losen Zahnräder"
+
+#. Bosses: name, then the codex line
+msgid "Three gears from a clock that is gone. They still look for their place."
+msgstr "Drei Zahnräder aus einer Uhr, die es nicht mehr gibt. Sie suchen noch immer ihren Platz."
 
 #. Bosses: name, then the codex line
 msgid "The Da Vinci Tank"
@@ -1345,6 +1357,18 @@ msgstr "Misst aufs Haar genau. Und streitet dann über das Haar."
 #. Boss parts: name, codex line, description
 msgid "Still set to the width of something he never finished."
 msgstr "Noch auf ein Maß eingestellt. Das Stück dazu ist nie fertig geworden."
+
+#. Boss parts: name, codex line, description
+msgid "Loose Tooth"
+msgstr "Wackelzahn"
+
+#. Boss parts: name, codex line, description
+msgid "One of the three is missing it. None of them will say which."
+msgstr "Einem der drei fehlt er. Welchem, verrät keins."
+
+#. Boss parts: name, codex line, description
+msgid "Fits a gap that no longer exists."
+msgstr "Passt genau in eine Lücke, die es nicht mehr gibt."
 
 #. Boss parts: name, codex line, description
 msgid "Turret Ring"

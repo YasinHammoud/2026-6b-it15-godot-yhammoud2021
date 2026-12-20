@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="BossData" format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/boss_data.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/bosses/boss_phase.gd" id="2_phase"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="3_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="4_bullet"]
+[ext_resource type="Resource" path="res://data/parts/loose_tooth.tres" id="5_part"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/loose_gears.png" id="6_portrait"]
+
+[sub_resource type="Resource" id="Attack_1"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 90.0
+
+[sub_resource type="Resource" id="Phase_1"]
+script = ExtResource("2_phase")
+start_fraction = 1.0
+move_speed = 70.0
+spin_speed = 0.0
+attack = SubResource("Attack_1")
+
+
+[sub_resource type="Resource" id="Attack_2"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 100.0
+
+[sub_resource type="Resource" id="Phase_2"]
+script = ExtResource("2_phase")
+start_fraction = 0.6
+move_speed = 85.0
+spin_speed = 0.0
+attack = SubResource("Attack_2")
+mesh_interval = 2.2
+mesh_ring = 18
+charge_interval = 4.5
+
+[sub_resource type="Resource" id="Attack_3"]
+script = ExtResource("3_attack")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 110.0
+
+[sub_resource type="Resource" id="Phase_3"]
+script = ExtResource("2_phase")
+start_fraction = 0.25
+move_speed = 100.0
+spin_speed = 0.0
+attack = SubResource("Attack_3")
+mesh_interval = 1.8
+mesh_time = 0.45
+mesh_ring = 16
+mesh_rings = 2
+charge_interval = 4.0
+charge_count = 2
+charge_warning = 0.45
+charge_speed = 310.0
+
+[resource]
+script = ExtResource("1_boss")
+display_name = "The Loose Gears"
+lore = "Three gears from a clock that is gone. They still look for their place."
+portrait = ExtResource("6_portrait")
+music = &"boss_loose_gears"
+max_hp = 140
+score = 1300
+part = ExtResource("5_part")
+phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

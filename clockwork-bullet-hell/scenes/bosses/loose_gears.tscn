@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/loose_gears.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/bosses/loose_gears.tres" id="2_data"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="4_health"]
+[ext_resource type="Script" path="res://scripts/enemies/bullet_emitter.gd" id="5_emitter"]
+[ext_resource type="Script" path="res://scripts/bosses/loose_gear.gd" id="7_gear"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/shadow_small.png" id="8_shadow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/loose_gear_sparks.png" id="9_sparks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/loose_gear_big.png" id="10_wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/loose_gear_eye_big.png" id="10_eye"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/loose_gear_mid.png" id="11_wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/loose_gear_eye_mid.png" id="11_eye"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/loose_gear_small.png" id="12_wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bosses/loose_gear_eye_small.png" id="12_eye"]
+
+[sub_resource type="CircleShape2D" id="Circle_Big"]
+radius = 34.0
+
+[sub_resource type="CircleShape2D" id="Circle_Mid"]
+radius = 26.0
+
+[sub_resource type="CircleShape2D" id="Circle_Small"]
+radius = 18.0
+
+[sub_resource type="AtlasTexture" id="Spark_0"]
+atlas = ExtResource("9_sparks")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Spark_1"]
+atlas = ExtResource("9_sparks")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Spark_2"]
+atlas = ExtResource("9_sparks")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Spark_3"]
+atlas = ExtResource("9_sparks")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sparks"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Spark_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Spark_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Spark_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Spark_3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="LooseGears" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_script")
+data = ExtResource("2_data")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_Mid")
+disabled = true
+
+[node name="Body" type="Node2D" parent="."]
+
+[node name="Big" type="CharacterBody2D" parent="Body" groups=["enemies"]]
+position = Vector2(-105, 0)
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("7_gear")
+radius = 34.0
+pace = 0.75
+eye_room = 6.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Big"]
+shape = SubResource("Circle_Big")
+
+[node name="Shadow" type="Sprite2D" parent="Body/Big"]
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(0, 26)
+scale = Vector2(5, 2)
+texture = ExtResource("8_shadow")
+
+[node name="Wheel" type="Sprite2D" parent="Body/Big"]
+texture = ExtResource("10_wheel")
+hframes = 12
+
+[node name="Eye" type="Sprite2D" parent="Body/Big"]
+texture = ExtResource("10_eye")
+
+[node name="Mid" type="CharacterBody2D" parent="Body" groups=["enemies"]]
+position = Vector2(0, 24)
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("7_gear")
+radius = 26.0
+pace = 1.0
+eye_room = 4.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Mid"]
+shape = SubResource("Circle_Mid")
+
+[node name="Shadow" type="Sprite2D" parent="Body/Mid"]
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(0, 20)
+scale = Vector2(4, 1.6)
+texture = ExtResource("8_shadow")
+
+[node name="Wheel" type="Sprite2D" parent="Body/Mid"]
+texture = ExtResource("11_wheel")
+hframes = 12
+
+[node name="Eye" type="Sprite2D" parent="Body/Mid"]
+texture = ExtResource("11_eye")
+
+[node name="Small" type="CharacterBody2D" parent="Body" groups=["enemies"]]
+position = Vector2(100, -4)
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("7_gear")
+radius = 18.0
+pace = 1.35
+eye_room = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Small"]
+shape = SubResource("Circle_Small")
+
+[node name="Shadow" type="Sprite2D" parent="Body/Small"]
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(0, 14)
+scale = Vector2(2.8, 1.2)
+texture = ExtResource("8_shadow")
+
+[node name="Wheel" type="Sprite2D" parent="Body/Small"]
+texture = ExtResource("12_wheel")
+hframes = 12
+
+[node name="Eye" type="Sprite2D" parent="Body/Small"]
+texture = ExtResource("12_eye")
+
+[node name="Sparks" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 2
+sprite_frames = SubResource("SpriteFrames_sparks")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="BulletEmitter" type="Node2D" parent="."]
+script = ExtResource("5_emitter")

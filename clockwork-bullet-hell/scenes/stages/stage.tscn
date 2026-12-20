@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_01.tscn" id="3_r1"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_02.tscn" id="4_r2"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_03.tscn" id="5_r3"]
-[ext_resource type="PackedScene" path="res://scenes/rooms/davinci_room.tscn" id="6b_davinci"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/loose_gears_room.tscn" id="6b_loose"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/toolmaker_room.tscn" id="6c_toolmaker"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/boss_room.tscn" id="6_boss"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
@@ -100,7 +100,7 @@ position = Vector2(0, -1600)
 
 [node name="MainspringRoom" parent="Rooms/BossRooms" unique_id=292317567 instance=ExtResource("6_boss")]
 
-[node name="DaVinciRoom" parent="Rooms/BossRooms" unique_id=437511160 instance=ExtResource("6b_davinci")]
+[node name="LooseGearsRoom" parent="Rooms/BossRooms" instance=ExtResource("6b_loose")]
 position = Vector2(1200, 0)
 
 [node name="ToolmakerRoom" parent="Rooms/BossRooms" instance=ExtResource("6c_toolmaker")]

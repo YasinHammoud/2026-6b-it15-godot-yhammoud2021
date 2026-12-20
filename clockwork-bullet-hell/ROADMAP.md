@@ -88,10 +88,11 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Playtest the boss reward: spot under the lift, the treasure pool plus the boss-only Cannon Differential
 - [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Stage 1 boss: The Toolmaker (Dec 20, tested by script): a workbench with two arms; hammer rings, gears that stick in the wall and fly back, builds helpers you can break before they are done
-- [ ] Yasin plays the Toolmaker (difficulty, helpers, art, song) and picks its sounds and the Mirror Sentry's beam sound by ear
-- [ ] A watch for the Master Calipers (the Toolmaker's part), once there is a good idea
-- [ ] Stage 1 boss: The Loose Gears (picked Dec 20): three giant gears bounce round the room on one health bar and fire when two touch
-- [ ] Then move The Da Vinci Tank to stage 2 and make it harder (Yasin: Da Vinci bosses only on floor 2)
+- [ ] Yasin plays the Toolmaker (difficulty, helpers, art, song); its sounds and the Mirror Sentry's beam are picked (Dec 20)
+- [ ] Watches for the Master Calipers (Toolmaker) and the Loose Tooth (Loose Gears), once there are good ideas
+- [x] Stage 1 boss: The Loose Gears (Dec 20, tested by script): three giant gears bounce round the room on one health bar and fire when two touch
+- [ ] Yasin plays the Loose Gears and the harder Tank on floor 2
+- [x] Then move The Da Vinci Tank to stage 2 and make it harder (Yasin: Da Vinci bosses only on floor 2)
 - [ ] All new bosses: keep the warnings short (Yasin)
 - [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
 - [x] More fittings on better watches: Brass 2, Silver 3, Gold 4 (2nd Gear Train), counts in `data/fittings/slot_table.tres`; a fitting is held once at most

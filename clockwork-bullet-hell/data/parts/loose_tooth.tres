@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PartData" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/part_data.gd" id="1_part"]
+[ext_resource type="Texture2D" path="res://assets/ui/parts/loose_tooth.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_part")
+id = &"loose_tooth"
+display_name = "Loose Tooth"
+lore = "One of the three is missing it. None of them will say which."
+description = "Fits a gap that no longer exists."
+icon = ExtResource("2_icon")

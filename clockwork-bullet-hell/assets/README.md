@@ -171,6 +171,12 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/toolmaker_gear.png` | 112x28 (4 frames of 28x28) | centre | `scenes/bosses/bench_gear.tscn`, `toolmaker.tscn` (Held) | Thrown steel gear with a brass hub, 4 steps of one tooth. |
 | `bosses/toolmaker_plate.png` | 104x34 (2 frames of 52x34) | centre | `toolmaker.tscn` (Yard plates) | Iron floor plate it builds on: dark, and with its corners lit while building. |
 | `bosses/toolmaker_builds.png` | 84x56 (3x2 frames of 28x28) | centre | `scenes/bosses/half_built.tscn` | Half-built helpers in 3 steps, brass wire filled in from below. Row 0 Tin Beetle, row 1 Spring Hopper. Redo it when those two change. |
+| `bosses/loose_gear_big.png` | 912x76 (12 frames of 76x76) | centre | `scenes/bosses/loose_gears.tscn` (Big/Wheel) | Claude, Dec 20: steel gear, 16 teeth, brass band, ivory hub (the eye). The 12 frames are a quarter turn, light stays top left, so teeth and spokes must repeat every quarter. Teeth reach 34 px. |
+| `bosses/loose_gear_mid.png` | 696x58 (12 frames of 58x58) | centre | (Mid/Wheel) | Claude, Dec 20: brass, 12 teeth, 26 px. |
+| `bosses/loose_gear_small.png` | 504x42 (12 frames of 42x42) | centre | (Small/Wheel) | Claude, Dec 20: copper, 8 teeth, 18 px. |
+| `bosses/loose_gear_eye_big.png`, `_mid`, `_small` | 12x12, 10x10, 8x8 | centre | (Eye) | Claude, Dec 20: pupil, moves in the hub towards the player. |
+| `bosses/loose_gear_sparks.png` | 128x32 (4 frames) | centre | (Sparks) | Claude, Dec 20: where two gears grind. |
+| `bosses/loose_gears.png` | 112x92 | centre | `data/bosses/loose_gears.tres` | Claude, Dec 20: codex picture. |
 | `bosses/ornithopter.png` | 192x80 (2 frames of 96x80, hframes 2) | centre | `scenes/bosses/ornithopter.tscn` (Body) | Claude, Dec 17: Da Vinci's flapping machine from above, nose **up**: oak hull with iron ribs, brass crank gears in the middle, ribbed canvas batwings on wooden spars, canvas tail fan. Frame 0 wings spread, frame 1 wings raised (flap). |
 | `bosses/ornithopter_gust.png` | 768x32 (8 frames of 96x32, hframes 8) | centre | `scenes/bosses/ornithopter.tscn` (Gust/Streak1..3) | Claude, Dec 18: animated wind blowing **right**, loops: one long ribbon that ends in a curl and two short ones, ivory with plaster tails. |
 | `bosses/ornithopter_bomb.png` | 12x12 | centre | `scenes/bosses/ornithopter_bomb.tscn` | Claude, Dec 17: round iron bomb with a brass cap and a lit fuse spark (spark uses the reserved orange on purpose; `art_check` flags it). |
@@ -305,6 +311,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `wind_gauge_full.png` | 18x5 | top-left | `ui/hud/hud.tscn` (WindFull) | Glowing bar over the gauge (1 px bigger on every side) while the spring is fully wound. |
 | `parts/turret_ring.png` | 16x16 | top-left | `data/parts/turret_ring.tres` | Boss part from The Da Vinci Tank, shown in the unlock banner (placeholder: copy of the Crown Wheel icon). |
 | `parts/master_calipers.png` | 16x16 | top-left | `data/parts/master_calipers.tres` | Boss part from The Toolmaker: brass calipers (Claude, Dec 20). |
+| `parts/loose_tooth.png` | 16x16 | top-left | `data/parts/loose_tooth.tres` | Boss part from The Loose Gears: a broken brass tooth (Claude, Dec 20). |
 | `parts/coiled_mainspring.png` | 16x16 | top-left | `data/parts/coiled_mainspring.tres` | Boss part from The Mainspring, shown in the unlock banner (placeholder: copy of the Tempo Regulator icon). One PNG per boss part. |
 | `parts/ornithopter_wing.png` | 16x16 | top-left | `data/parts/ornithopter_wing.tres` | Claude, Dec 17: boss part from The Ornithopter: folded pleated canvas batwing on a wooden spar. |
 | `parts/bowstring.png` | 16x16 | top-left | `data/parts/bowstring.tres` | Claude, Dec 17: boss part from The Giant Crossbow: coiled thick bowstring with a brass loop. |
@@ -498,7 +505,7 @@ Played by the `AudioManager` autoload by file name. To replace a sound, drop in 
 | `sfx/game_over` | The run is lost |
 | `music/theme` | Menu and everything without a track of its own (Claude, Dec 20, 77 s loop): the final boss's waltz, far away, on music box and strings |
 | `music/floor_1`, `floor_2`, `floor_3` + `_hot` | The floors (Claude, Dec 20, 74 to 80 s loops): lute, recorder and harpsichord / horn, harp and field drum / oud, flute and dulcimer. `_hot` is a second layer of the same length that joins in a fight |
-| `music/boss_<name>` + `_hot` | The seven floor bosses (Claude, Dec 20, 62 to 96 s loops); `_hot` joins in the last phase. Mainspring: the bass winds up step by step. Toolmaker: a work song, anvil on two and four. Tank: heavy 3+3+2. Ornithopter: fast six-eight. Crossbow: draws for eight bars, then lets go. Elephant Clock: 13/8. Musical Boat: no beat, because its players are the rhythm |
+| `music/boss_<name>` + `_hot` | The eight floor bosses (Claude, Dec 20, 62 to 96 s loops); `_hot` joins in the last phase. Mainspring: the bass winds up step by step. Toolmaker: a work song, anvil on two and four. Loose Gears: limping five-four. Tank: heavy 3+3+2. Ornithopter: fast six-eight. Crossbow: draws for eight bars, then lets go. Elephant Clock: 13/8. Musical Boat: no beat, because its players are the rhythm |
 | (all of these) | Scores and how to render them: `docs/music/`. Instruments: MuseScore_General.sf2 (MIT; Frank Wen, Michael Cowgill, S. Christian Collins), played by FluidSynth |
 | `music/master_mechanism` | The final boss, phases 1 and 2 (Claude, Dec 19, synthesised, 50 s loop): a grim waltz in D minor with music box, low strings and a ticking clock |
 | `music/duel_low` | The duel's last quarter: same length and chords as `duel`, only heartbeat, clock and music box (Claude, Dec 19) |

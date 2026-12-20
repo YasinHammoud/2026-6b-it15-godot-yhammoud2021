@@ -3,7 +3,8 @@ extends Boss
 ## The Da Vinci Tank: a slow round war machine. It rolls towards the player,
 ## its turret of cannons turns and fires (see the phases' AttackData), and
 ## every `ram_interval` seconds it stops, shows where it will charge
-## (RamWarning), and rams in a straight line. Hitting a wall stuns it.
+## (RamWarning), and rams in a straight line. Hitting a wall stuns it, and from phase 2
+## a ring of `ram_ring` bullets bursts from the crash.
 
 enum Mode { ROLL, TELEGRAPH, RAM, STUNNED }
 
@@ -53,7 +54,15 @@ func _physics_process(delta: float) -> void:
 	if mode == Mode.RAM and get_slide_collision_count() > 0:
 		_set_mode(Mode.STUNNED, stun_time)
 		Fx.shake(self, &"ram_stun")
+		_crash(phase.ram_ring)
 	emitter.active = alive and mode == Mode.ROLL
+
+
+## The wall it rammed throws a ring of bullets back.
+func _crash(count: int) -> void:
+	var offset: float = randf() * TAU
+	for i in count:
+		emitter.fire(offset + TAU * i / count)
 
 
 func _process(delta: float) -> void:

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://assets/ui/minimap/icon_boss_v2.png" id="mm_icon"]
+[ext_resource type="TileSet" path="res://scenes/rooms/room_tileset_siege.tres" id="2_tiles"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/davinci_tank.tscn" id="2_boss"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/escapement_stair.tscn" id="3_lift"]
 [ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="4_offer"]
@@ -15,11 +16,13 @@
 [ext_resource type="Resource" path="res://data/fittings/cannon_differential.tres" id="12_diff"]
 
 [node name="DaVinciRoom" instance=ExtResource("1_base")]
+title = "TANK FOUNDRY"
 map_icon = ExtResource("mm_icon")
 
 [node name="Walls" parent="."]
 size = Vector2(1024, 672)
 doors = 15
+tileset = ExtResource("2_tiles")
 
 [node name="PlayerSpawn" parent="."]
 position = Vector2(512, 632)

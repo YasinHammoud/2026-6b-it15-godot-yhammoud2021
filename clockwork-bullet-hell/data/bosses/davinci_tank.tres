@@ -12,26 +12,28 @@
 script = ExtResource("3_attack")
 bullet_scene = ExtResource("4_bullet")
 patterns = Array[int]([3, 4])
-fire_interval = 1.5
-bullet_speed = 110.0
+fire_interval = 1.3
+bullet_speed = 118.0
 cannon_radius = 40.0
+volley_shots = 2
 
 [sub_resource type="Resource" id="Phase_1"]
 script = ExtResource("2_phase")
 spin_speed = 0.5
 attack = SubResource("Attack_1")
-ram_telegraph = 0.8
-ram_speed = 280.0
+ram_interval = 6.0
+ram_telegraph = 0.65
+ram_speed = 300.0
 
 [sub_resource type="Resource" id="Attack_2"]
 script = ExtResource("3_attack")
 bullet_scene = ExtResource("4_bullet")
 patterns = Array[int]([3, 4, 3, 0])
-fire_interval = 1.3
-bullet_speed = 108.9
+fire_interval = 1.1
+bullet_speed = 124.0
 cannon_radius = 40.0
 volley_shots = 2
-salvo_shots = 7
+salvo_shots = 9
 salvo_interval = 0.11
 
 [sub_resource type="Resource" id="Phase_2"]
@@ -39,30 +41,34 @@ script = ExtResource("2_phase")
 start_fraction = 0.6
 spin_speed = 0.7
 attack = SubResource("Attack_2")
-ram_interval = 5.5
-ram_telegraph = 0.8
-ram_speed = 300.0
+ram_interval = 4.5
+ram_telegraph = 0.55
+ram_speed = 330.0
+ram_ring = 12
 
 [sub_resource type="Resource" id="Attack_3"]
 script = ExtResource("3_attack")
 bullet_scene = ExtResource("4_bullet")
 patterns = Array[int]([3, 2, 2, 2, 3, 4, 0])
-bullet_speed = 135.0
+fire_interval = 0.9
+bullet_speed = 142.0
 ring_count = 16
 fan_count = 8
 fan_spread_degrees = 55.0
 cannon_radius = 40.0
 volley_shots = 3
-salvo_shots = 9
-salvo_interval = 0.09
+salvo_shots = 11
+salvo_interval = 0.08
 
 [sub_resource type="Resource" id="Phase_3"]
 script = ExtResource("2_phase")
 start_fraction = 0.25
 spin_speed = -1.4
 attack = SubResource("Attack_3")
-ram_telegraph = 0.5
-ram_speed = 320.0
+ram_interval = 3.6
+ram_telegraph = 0.45
+ram_speed = 360.0
+ram_ring = 18
 
 [resource]
 script = ExtResource("1_boss")
@@ -70,7 +76,7 @@ display_name = "The Da Vinci Tank"
 music = &"boss_davinci_tank"
 lore = "A turtle of oak and iron, and the master's pride. It turns on anyone."
 portrait = ExtResource("cx_portrait")
-max_hp = 150
-score = 1500
+max_hp = 220
+score = 2000
 part = ExtResource("5_part")
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

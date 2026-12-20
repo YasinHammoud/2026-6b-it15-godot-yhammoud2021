@@ -34,6 +34,8 @@
 [ext_resource type="Resource" path="res://data/bosses/mainspring.tres" id="bosses_mainspring"]
 [ext_resource type="Resource" path="res://data/bosses/davinci_tank.tres" id="bosses_davinci_tank"]
 [ext_resource type="Resource" path="res://data/bosses/toolmaker.tres" id="bosses_toolmaker"]
+[ext_resource type="Resource" path="res://data/bosses/loose_gears.tres" id="bosses_loose_gears"]
+[ext_resource type="Resource" path="res://data/parts/loose_tooth.tres" id="parts_loose_tooth"]
 [ext_resource type="Resource" path="res://data/parts/master_calipers.tres" id="parts_master_calipers"]
 [ext_resource type="Resource" path="res://data/bosses/ornithopter.tres" id="bosses_ornithopter"]
 [ext_resource type="Resource" path="res://data/bosses/giant_crossbow.tres" id="bosses_giant_crossbow"]
@@ -290,6 +292,10 @@ subject = ExtResource("bosses_mainspring")
 layout_mode = 2
 subject = ExtResource("bosses_toolmaker")
 
+[node name="LooseGears" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_loose_gears")
+
 [node name="DavinciTank" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("bosses_davinci_tank")
@@ -411,6 +417,10 @@ subject = ExtResource("parts_coiled_mainspring")
 [node name="MasterCalipers" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("parts_master_calipers")
+
+[node name="LooseTooth" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("parts_loose_tooth")
 
 [node name="TurretRing" parent="Tabs/Parts/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2

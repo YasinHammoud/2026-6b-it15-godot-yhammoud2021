@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/mainspring.tscn" id="b_mainspring"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/davinci_tank.tscn" id="b_davinci_tank"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/toolmaker.tscn" id="b_toolmaker"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/loose_gears.tscn" id="b_loose_gears"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/ornithopter.tscn" id="b_ornithopter"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/giant_crossbow.tscn" id="b_giant_crossbow"]
 [ext_resource type="Resource" path="res://data/watches/vitruvian_gyro.tres" id="w_vitruvian_gyro"]
@@ -232,56 +233,67 @@ layout_mode = 2
 scene = ExtResource("e_peacock_fountain")
 label_text = "Peacock Fountain"
 
-[node name="Bosses" type="VBoxContainer" parent="."]
+[node name="BossList" type="ScrollContainer" parent="."]
 layout_mode = 0
 offset_left = 330.0
 offset_top = 50.0
-offset_right = 560.0
-offset_bottom = 120.0
+offset_right = 566.0
+offset_bottom = 178.0
+horizontal_scroll_mode = 0
+
+[node name="Bosses" type="VBoxContainer" parent="BossList"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 2
 
-[node name="Header" type="Label" parent="Bosses"]
+[node name="Header" type="Label" parent="BossList/Bosses"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
 text = "Bosses"
 
-[node name="TheMainspring" parent="Bosses" instance=ExtResource("3_row")]
+[node name="TheMainspring" parent="BossList/Bosses" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("b_mainspring")
 label_text = "The Mainspring"
 boss = true
 
-[node name="TheToolmaker" parent="Bosses" instance=ExtResource("3_row")]
+[node name="TheToolmaker" parent="BossList/Bosses" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("b_toolmaker")
 label_text = "The Toolmaker"
 boss = true
 
-[node name="TheDaVinciTank" parent="Bosses" instance=ExtResource("3_row")]
+[node name="TheLooseGears" parent="BossList/Bosses" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("b_loose_gears")
+label_text = "The Loose Gears"
+boss = true
+
+[node name="TheDaVinciTank" parent="BossList/Bosses" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("b_davinci_tank")
 label_text = "The Da Vinci Tank"
 boss = true
 
-[node name="TheOrnithopter" parent="Bosses" instance=ExtResource("3_row")]
+[node name="TheOrnithopter" parent="BossList/Bosses" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("b_ornithopter")
 label_text = "The Ornithopter"
 boss = true
 
-[node name="TheGiantCrossbow" parent="Bosses" instance=ExtResource("3_row")]
+[node name="TheGiantCrossbow" parent="BossList/Bosses" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("b_giant_crossbow")
 label_text = "The Giant Crossbow"
 boss = true
 
-[node name="TheElephantClock" parent="Bosses" instance=ExtResource("3_row")]
+[node name="TheElephantClock" parent="BossList/Bosses" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("b_elephant_clock")
 label_text = "The Elephant Clock"
 boss = true
 
-[node name="TheMusicalBoat" parent="Bosses" instance=ExtResource("3_row")]
+[node name="TheMusicalBoat" parent="BossList/Bosses" instance=ExtResource("3_row")]
 layout_mode = 2
 scene = ExtResource("b_musical_boat")
 label_text = "The Musical Boat"

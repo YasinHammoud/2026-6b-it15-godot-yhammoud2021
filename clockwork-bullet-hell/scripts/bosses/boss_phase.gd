@@ -16,6 +16,8 @@ extends Resource
 @export var ram_telegraph: float = 0.9
 @export var ram_speed: float = 260.0
 @export var ram_time: float = 1.0
+## Bullets in the ring that bursts from the wall it rams into (0 = none).
+@export var ram_ring: int = 0
 ## Damage when the boss runs into the player while ramming (or lands on them).
 @export var contact_damage: int = 1
 @export_group("Second attack")
@@ -111,3 +113,16 @@ extends Resource
 ## Plates used at once, and most helpers (finished or not) at the same time.
 @export var build_plates: int = 1
 @export var helper_limit: int = 2
+@export_group("Loose gears")
+## Loose Gears: seconds until two gears look for each other again.
+@export var mesh_interval: float = 2.5
+## How long two gears grind before they burst apart (the warning).
+@export var mesh_time: float = 0.5
+## Bullets per ring where they met, and rings at once.
+@export var mesh_ring: int = 14
+@export var mesh_rings: int = 1
+## Seconds between charges (0 = none), gears per charge, the warning and the speed.
+@export var charge_interval: float = 0.0
+@export var charge_count: int = 1
+@export var charge_warning: float = 0.5
+@export var charge_speed: float = 280.0
