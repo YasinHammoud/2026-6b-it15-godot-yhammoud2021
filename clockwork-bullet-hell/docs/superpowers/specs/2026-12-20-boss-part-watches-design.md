@@ -70,7 +70,8 @@ The Orrery's watch, ability scene and recipe exist, but nothing in the game show
 1. The Orrery first: small, and it checks that the bench, rack and codex take a new Gold watch cleanly.
 2. Gauntlet Watch, 3. Runaway Gear, 4. Drafting Watch, 5. Floodgate. One at a time, each with its art, sounds picked by Yasin, German, a scripted test and a commit.
 
-## Open questions for Yasin
-- Should the Drafting Watch's wall also block enemies walking, or only bullets?
-- Gauntlet Watch: should the lunge count as a dash for the fittings after all? (Proposed: no, so those fittings don't get doubled.)
-- Names: keep the working titles, or rename?
+## Answers (Yasin, Dec 20)
+- The Drafting wall blocks enemies walking too (bosses still walk through). The lunge is not a dash. The working names stay.
+
+## As built (Dec 20)
+All five built in that order, each with its own silhouette face, icon, German, a scripted test and a commit. German names: Planetarium, Panzerhand, Ausreißer, Reißbrett, Schleuse. The Mirror Sentry's beam stops at a Drafting wall. Runaway Gear: catching it gives back 40% of the spring through `WatchSlot.refund`. In the clone duel (`scripts/bosses/clone/clone_tricks.gd`, numbers in `clone_stats.tres`) the clone lunges at the player, throws a gear at them, walls off their shots, orbits planets that eat their shots and sends a wave that carries them 60 px; all five can also be its borrowed watch. Sounds are stand-ins until Yasin picks them.

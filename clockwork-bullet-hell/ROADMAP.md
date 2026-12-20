@@ -63,7 +63,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Gearheart text matches the code: 12 piercing double-damage shots (Yasin kept 12)
 - [ ] Art: workshop props and room, wind gauge, Mainspring Heart icon and burst, Coiled Mainspring icon
 - [x] Boss part for the Da Vinci Tank: Turret Ring, dropped on the kill
-- [ ] Orrery watch (tier 3, orbiting shields), crafted with the Turret Ring: data, ability and recipe exist, but bench, rack and codex don't show it; finish it with the four new watches
+- [x] Orrery watch (tier 3, orbiting shields), crafted with the Turret Ring: bench, rack, codex, folio, German and a new face, Dec 20
 - [ ] More watches from the design (Stopwatch, Pendulum, Orrery), one at a time
 - [x] Fix the missing `scenes/rooms/hallway.tscn` referenced by `stage.tscn`
 - [x] Mainspring Heart bullets home in slightly
@@ -89,7 +89,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Stage 1 boss: The Toolmaker (Dec 20, tested by script): a workbench with two arms; hammer rings, gears that stick in the wall and fly back, builds helpers you can break before they are done
 - [ ] Yasin plays the Toolmaker (difficulty, helpers, art, song); its sounds and the Mirror Sentry's beam are picked (Dec 20)
-- [ ] Watches for the Master Calipers (Toolmaker), the Loose Tooth (Loose Gears), the Knight's Gauntlet and the Lifting Bucket (Water Wheel): ideas approved Dec 20 (Drafting Watch, Runaway Gear, Gauntlet Watch, Floodgate; `docs/superpowers/specs/2026-12-20-boss-part-watches-ideas.md`); full design drafted Dec 20 (`2026-12-20-boss-part-watches-design.md`), waiting for Yasin's approval
+- [x] Watches for the Master Calipers, Loose Tooth, Knight's Gauntlet and Lifting Bucket, built Dec 20 (Drafting Watch, Runaway Gear, Gauntlet Watch, Floodgate; design `docs/superpowers/specs/2026-12-20-boss-part-watches-design.md`), each tested by script; the clone duel uses all five boss-part watches too. Yasin still plays them and picks their sounds (stand-ins: sword_thrust, bench_hammer, watch_wind, bench_build, bench_wall, wall_break, wheel_wave)
 - [x] Stage 1 boss: The Loose Gears (Dec 20, tested by script): three giant gears bounce round the room on one health bar and fire when two touch
 - [ ] Yasin plays the Loose Gears and the harder Tank on floor 2
 - [x] Then move The Da Vinci Tank to stage 2 and make it harder (Yasin: Da Vinci bosses only on floor 2)
