@@ -250,22 +250,6 @@ msgstr "Steuerkreuz links"
 msgid "D-Pad right"
 msgstr "Steuerkreuz rechts"
 
-#. Names of keys and buttons
-msgid "Cross"
-msgstr "Kreuz"
-
-#. Names of keys and buttons
-msgid "Circle"
-msgstr "Kreis"
-
-#. Names of keys and buttons
-msgid "Square"
-msgstr "Quadrat"
-
-#. Names of keys and buttons
-msgid "Triangle"
-msgstr "Dreieck"
-
 #. Put into "aim with {aim}"
 msgid "the mouse"
 msgstr "der Maus"

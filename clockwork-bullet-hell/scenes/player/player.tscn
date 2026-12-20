@@ -101,6 +101,13 @@ _data = {
 &"walk": SubResource("Animation_walk")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 3.0
+content_margin_top = 1.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.07, 0.05, 0.8)
+
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 collision_mask = 37
@@ -174,6 +181,7 @@ theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_prompt")
 text = "[E] Use"
 horizontal_alignment = 1
 

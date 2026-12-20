@@ -411,7 +411,7 @@ Every menu and panel is styled by one Theme, `ui/theme/clockwork_theme.tres`, se
 | `arrow_down.png` | 7x5 | - | OptionButton arrow. |
 | `bar_under.png`, `bar_fill.png` | 12x8 | 3 | Generic ProgressBar. |
 
-Font: `assets/fonts/clockwork_font.png`, a hand-drawn bitmap font (Dec 17). 16 x 7 grid of 6x10 cells, ASCII 32-126 in order (space top-left), the last cell of row 6 empty, row 7 (Dec 20) Ä Ö Ü ä ö ü ß „ “ ” – — ’ … é ×, white 5x7 glyphs with a 1 px gap and 2 px descenders. Imported as `font_data_image` with integer scaling, so use font sizes 10, 20, 30... for crisp text. Redraw it in Pixil keeping the grid, or swap `default_font` in the theme.
+Font: `assets/fonts/clockwork_font.png`, a hand-drawn bitmap font (Dec 17). 16 x 8 grid of 6x10 cells, ASCII 32-126 in order (space top-left), the last cell of row 6 empty, row 7 (Dec 20) Ä Ö Ü ä ö ü ß „ “ ” – — ’ … é ×, row 8 the PlayStation buttons cross, circle, square, triangle (characters U+E000 to U+E007: 2 cells each, 9x9 button in greys with a dark symbol, the text colour turns it brass; drawn after Yasin's sketch), the last 8 cells free, white 5x7 glyphs with a 1 px gap and 2 px descenders. Imported as `font_data_image` with integer scaling, so use font sizes 10, 20, 30... for crisp text. Redraw it in Pixil keeping the grid, or swap `default_font` in the theme.
 
 ## Effects (`assets/sprites/effects/`)
 | File | Size | Pivot | Used by | Notes |

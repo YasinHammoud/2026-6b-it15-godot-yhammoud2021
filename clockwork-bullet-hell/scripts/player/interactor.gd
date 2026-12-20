@@ -12,7 +12,7 @@ extends Node2D
 const GROUP := &"interactables"
 
 ## Where the prompt sits above the target.
-@export var prompt_offset: Vector2 = Vector2(0, -26)
+@export var prompt_offset: Vector2 = Vector2(0, -35)
 
 var target: Area2D = null
 
@@ -31,7 +31,8 @@ func _physics_process(_delta: float) -> void:
 		_prompt.hide()
 		return
 	var key: String = Settings.action_label(&"interact")
-	_prompt.text = "[%s] %s" % [key, tr(target.call(&"interact_prompt"))]
+	_prompt.text = "%s %s" % [PadNames.framed(key), tr(target.call(&"interact_prompt"))]
+	_prompt.reset_size()  # the dark plate is as wide as the text
 	var offset: Vector2 = prompt_offset
 	if target.has_method(&"interact_offset"):
 		offset = target.call(&"interact_offset")

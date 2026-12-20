@@ -129,7 +129,7 @@ func fill_keys(text: String) -> String:
 	for action in InputMap.get_actions():
 		var token := "{%s}" % action
 		if text.contains(token):
-			text = text.replace(token, "[%s]" % action_label(action))
+			text = text.replace(token, PadNames.framed(action_label(action)))
 	return text
 
 

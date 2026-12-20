@@ -1,15 +1,17 @@
 class_name PadNames
 extends Object
 ## What the buttons of the connected controller are called (Xbox, PlayStation or Nintendo).
-## Godot numbers them by place, so the same button is "A" here and "Cross" there.
+## Godot numbers them by place, so the same button is "A" here and a cross there.
+## The four PlayStation symbols are brass buttons drawn in the font (row 8 of
+## clockwork_font.png): two characters each, because a button is wider than a letter.
 
 enum Style { XBOX, PLAYSTATION, NINTENDO }
 
 const BUTTONS: Dictionary[int, Array] = {
-	JOY_BUTTON_A: ["A", "Cross", "B"],
-	JOY_BUTTON_B: ["B", "Circle", "A"],
-	JOY_BUTTON_X: ["X", "Square", "Y"],
-	JOY_BUTTON_Y: ["Y", "Triangle", "X"],
+	JOY_BUTTON_A: ["A", "\uE000\uE001", "B"],
+	JOY_BUTTON_B: ["B", "\uE002\uE003", "A"],
+	JOY_BUTTON_X: ["X", "\uE004\uE005", "Y"],
+	JOY_BUTTON_Y: ["Y", "\uE006\uE007", "X"],
 	JOY_BUTTON_BACK: ["View", "Share", "-"],
 	JOY_BUTTON_START: ["Menu", "Options", "+"],
 	JOY_BUTTON_LEFT_STICK: ["LS", "L3", "LS"],
@@ -42,6 +44,11 @@ static func label(event: InputEvent) -> String:
 	return "-"
 
 
+## A name as it stands in a prompt: "[E]", but a drawn button needs no brackets.
+static func framed(name: String) -> String:
+	return name if name.unicode_at(0) in range(0xE000, 0xE008) else "[%s]" % name
+
+
 static func style(joy_name: String) -> Style:
 	var low := joy_name.to_lower()
 	for word: String in ["nintendo", "switch", "joy-con", "pro controller"]:
@@ -50,7 +57,7 @@ static func style(joy_name: String) -> Style:
 	for word: String in ["playstation", "dualsense", "dualshock", "sony", "ps3", "ps4", "ps5"]:
 		if low.contains(word):
 			return Style.PLAYSTATION
-	return Style.XBOX
+	return Style.PLAYSTATION if low == "wireless controller" else Style.XBOX  # a PS4 pad's plain name
 
 
 static func _connected_style() -> Style:

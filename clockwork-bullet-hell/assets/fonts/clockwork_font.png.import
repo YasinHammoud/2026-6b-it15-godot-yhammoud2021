@@ -12,10 +12,10 @@ dest_files=["res://.godot/imported/clockwork_font.png-bc36ae95e530b0a0ece70242a6
 
 [params]
 
-character_ranges=PackedStringArray("32-127", "196-196", "214-214", "220-220", "228-228", "246-246", "252-252", "223-223", "8222-8222", "8220-8220", "8221-8221", "8211-8211", "8212-8212", "8217-8217", "8230-8230", "233-233", "215-215")
+character_ranges=PackedStringArray("32-127", "196-196", "214-214", "220-220", "228-228", "246-246", "252-252", "223-223", "8222-8222", "8220-8220", "8221-8221", "8211-8211", "8212-8212", "8217-8217", "8230-8230", "233-233", "215-215", "57344-57351")
 kerning_pairs=PackedStringArray()
 columns=16
-rows=7
+rows=8
 image_margin=Rect2i(0, 0, 0, 0)
 character_margin=Rect2i(0, 0, 0, 0)
 ascent=8
