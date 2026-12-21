@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/shrapnel_wheel_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/shrapnel_wheel.tres" id="3_tuned"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"shrapnel_wheel"
+grade = 1
+min_stage = 1
+display_name = "Shrapnel Wheel"
+lore = "A wall only makes more of it."
+slot = 2
+icon = ExtResource("2_icon")
+description = "Shots that hit a wall break into 3 small shards."
+wall_shards = 3
+tuned = ExtResource("3_tuned")

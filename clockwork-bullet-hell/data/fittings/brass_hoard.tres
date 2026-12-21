@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/brass_hoard_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/brass_hoard.tres" id="3_tuned"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"brass_hoard"
+grade = 1
+min_stage = 1
+display_name = "Brass Hoard"
+lore = "Heavy pockets, quick spring."
+slot = 1
+icon = ExtResource("2_icon")
+description = "The more cogs you carry, the faster your watch winds (up to +50%)."
+cog_wind_bonus = 0.01
+cog_wind_cap = 0.5
+tuned = ExtResource("3_tuned")

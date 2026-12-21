@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/coin_escapement_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/coin_escapement.tres" id="3_tuned"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"coin_escapement"
+grade = 0
+min_stage = 1
+display_name = "Coin Escapement"
+lore = "Lets every bullet through as small change."
+slot = 0
+icon = ExtResource("2_icon")
+description = "Using the watch turns nearby enemy bullets into cogs (at most 5 a use)."
+coin_radius = 80.0
+coin_max = 5
+tuned = ExtResource("3_tuned")

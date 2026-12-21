@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/ticking_lure_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"ticking_lure"
+grade = 4
+min_stage = 1
+display_name = "Ticking Lure"
+lore = "Louder than your heart, and easier to hit."
+slot = 0
+icon = ExtResource("2_icon")
+description = "Using the watch drops a loud ticking clock; enemies shoot at it for 2 s instead of you."
+is_tuned = true
+tuned_text = "Lasts 3 s."
+lure_time = 3.0

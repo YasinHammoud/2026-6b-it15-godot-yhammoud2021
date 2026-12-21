@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/remontoire_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/remontoire.tres" id="3_tuned"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"remontoire"
+grade = 1
+min_stage = 1
+display_name = "Remontoire"
+lore = "Winds itself a little, always."
+slot = 1
+icon = ExtResource("2_icon")
+description = "The watch winds by itself whenever you go 2 s without shooting."
+idle_wind = 0.08
+idle_delay = 2.0
+idle_still_mult = 1.0
+tuned = ExtResource("3_tuned")

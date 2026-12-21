@@ -16,6 +16,18 @@
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="19_ratchet"]
 [ext_resource type="Resource" path="res://data/codex/pages/pages_floor_1.tres" id="lp_pages"]
 [ext_resource type="Texture2D" uid="uid://b0p7aeqr254nm" path="res://assets/ui/minimap/icon_treasure_v2.png" id="mm_icon"]
+[ext_resource type="Resource" path="res://data/fittings/petard.tres" id="nf_petard"]
+[ext_resource type="Resource" path="res://data/fittings/rewind_spring.tres" id="nf_rewind_spring"]
+[ext_resource type="Resource" path="res://data/fittings/ticking_lure.tres" id="nf_ticking_lure"]
+[ext_resource type="Resource" path="res://data/fittings/coin_escapement.tres" id="nf_coin_escapement"]
+[ext_resource type="Resource" path="res://data/fittings/remontoire.tres" id="nf_remontoire"]
+[ext_resource type="Resource" path="res://data/fittings/mantlet.tres" id="nf_mantlet"]
+[ext_resource type="Resource" path="res://data/fittings/brass_hoard.tres" id="nf_brass_hoard"]
+[ext_resource type="Resource" path="res://data/fittings/close_gear.tres" id="nf_close_gear"]
+[ext_resource type="Resource" path="res://data/fittings/fletched_rounds.tres" id="nf_fletched_rounds"]
+[ext_resource type="Resource" path="res://data/fittings/chain_drive.tres" id="nf_chain_drive"]
+[ext_resource type="Resource" path="res://data/fittings/shrapnel_wheel.tres" id="nf_shrapnel_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/orbit_cam.tres" id="nf_orbit_cam"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8dg4l"]
 resource_local_to_scene = true
@@ -167,7 +179,7 @@ position = Vector2(456, 80)
 [node name="FittingOffer" type="Node2D" parent="Props" index="1" unique_id=843281477]
 position = Vector2(352, 136)
 script = ExtResource("12_offer")
-pool = Array[ExtResource("18_fdata")]([ExtResource("14_lever"), ExtResource("15_hammer"), ExtResource("16_fusee"), ExtResource("17_crown"), ExtResource("19_ratchet")])
+pool = Array[ExtResource("18_fdata")]([ExtResource("14_lever"), ExtResource("15_hammer"), ExtResource("16_fusee"), ExtResource("17_crown"), ExtResource("19_ratchet"), ExtResource("nf_petard"), ExtResource("nf_rewind_spring"), ExtResource("nf_ticking_lure"), ExtResource("nf_coin_escapement"), ExtResource("nf_remontoire"), ExtResource("nf_mantlet"), ExtResource("nf_brass_hoard"), ExtResource("nf_close_gear"), ExtResource("nf_fletched_rounds"), ExtResource("nf_chain_drive"), ExtResource("nf_shrapnel_wheel"), ExtResource("nf_orbit_cam")])
 
 [node name="ChoiceA" parent="Props/FittingOffer" index="0" unique_id=141372084 instance=ExtResource("13_fitting")]
 position = Vector2(-56, 0)

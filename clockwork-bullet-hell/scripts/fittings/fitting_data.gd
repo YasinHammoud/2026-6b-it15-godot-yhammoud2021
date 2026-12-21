@@ -20,6 +20,8 @@ enum Grade { D, C, B, A, S }
 ## Hidden strength (never shown to the player): sets floor odds, shop price and boss rewards
 ## (data/fittings/grade_table.tres).
 @export var grade: Grade = Grade.C
+## First floor this fitting is dealt on (siege fittings: 2).
+@export var min_stage: int = 1
 ## 16x16, assets/ui/fittings/.
 @export var icon: Texture2D
 @export_multiline var description: String = ""
@@ -55,6 +57,21 @@ enum Grade { D, C, B, A, S }
 @export var use_safe: float = 0.0
 ## Lender: seconds your shots deal double damage after using the watch.
 @export var use_boost: float = 0.0
+## Petard: using the watch drops a bomb (damage, fuse s, blast radius px).
+@export var petard_damage: int = 0
+@export var petard_fuse: float = 1.0
+@export var petard_radius: float = 56.0
+## Tuned: 1 = the blast also clears enemy bullets.
+@export var petard_clears: int = 0
+## Rewind Spring: > 0 = using the watch fills the magazine, which fires this many times as fast.
+@export var rewind_rate: float = 0.0
+## Tuned: 1 = those shots pierce.
+@export var rewind_pierce: int = 0
+## Ticking Lure: seconds enemies (not bosses) shoot at the dropped clock (0 = off).
+@export var lure_time: float = 0.0
+## Coin Escapement: enemy bullets this close turn into cogs, at most `coin_max` a use (0 = off).
+@export var coin_radius: float = 0.0
+@export var coin_max: int = 5
 
 @export_group("Barrel effects")
 ## Uses the spring can store on top of the normal one.
@@ -78,6 +95,26 @@ enum Grade { D, C, B, A, S }
 @export var walk_wind: float = 0.0
 ## Tuned: wind for every dash in a fight.
 @export var dash_wind: float = 0.0
+## Remontoire: wind per second once you went `idle_delay` s without shooting (0 = off).
+@export var idle_wind: float = 0.0
+@export var idle_delay: float = 2.0
+## Tuned: idle winding times this while standing still.
+@export var idle_still_mult: float = 1.0
+## Mantlet: wind for each enemy bullet hitting a wall or cover this close to you (0 = off).
+@export var cover_wind: float = 0.0
+@export var cover_radius: float = 48.0
+## Tuned: bullets loaded for each of them.
+@export var cover_ammo: int = 0
+## Brass Hoard: extra winding speed per cog carried, up to `cog_wind_cap` (0 = off).
+@export var cog_wind_bonus: float = 0.0
+@export var cog_wind_cap: float = 0.5
+## Tuned: wind for each cog picked up.
+@export var cog_pickup_wind: float = 0.0
+## Close Gear: wind for a kill within `close_range` px (0 = off).
+@export var close_kill_wind: float = 0.0
+@export var close_range: float = 64.0
+## Tuned: bullets loaded for each close kill.
+@export var close_kill_ammo: int = 0
 
 @export_group("Gear Train effects")
 ## Wall bounces per gun shot.
@@ -106,6 +143,17 @@ enum Grade { D, C, B, A, S }
 @export var dash_multiplier: float = 0.0
 ## Tuned: 1 = that shot also pierces.
 @export var dash_pierces: int = 0
+## Fletched Rounds: times a killing shot flies on to the closest next enemy.
+@export var kill_hops: int = 0
+## Chain Drive: damage of the chain between two shots fired within `chain_window` s (0 = off).
+@export var chain_damage: int = 0
+@export var chain_window: float = 0.3
+## Tuned: 1 = the chain also stops enemy bullets.
+@export var chain_blocks: int = 0
+## Shrapnel Wheel: shards a shot breaks into on a wall.
+@export var wall_shards: int = 0
+## Orbit Cam: laps a missed shot circles you, blocking an enemy bullet.
+@export var orbit_laps: int = 0
 
 
 ## What it does, in the player's language. A tuned one has a second line.

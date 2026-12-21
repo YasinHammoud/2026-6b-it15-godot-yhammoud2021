@@ -16,6 +16,18 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/water_channel.tscn" id="c_water"]
 [ext_resource type="Resource" path="res://data/fittings/grace_note.tres" id="13_grace"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/musical_boat.tscn" id="14_boss"]
+[ext_resource type="Resource" path="res://data/fittings/petard.tres" id="nf_petard"]
+[ext_resource type="Resource" path="res://data/fittings/rewind_spring.tres" id="nf_rewind_spring"]
+[ext_resource type="Resource" path="res://data/fittings/ticking_lure.tres" id="nf_ticking_lure"]
+[ext_resource type="Resource" path="res://data/fittings/coin_escapement.tres" id="nf_coin_escapement"]
+[ext_resource type="Resource" path="res://data/fittings/remontoire.tres" id="nf_remontoire"]
+[ext_resource type="Resource" path="res://data/fittings/mantlet.tres" id="nf_mantlet"]
+[ext_resource type="Resource" path="res://data/fittings/brass_hoard.tres" id="nf_brass_hoard"]
+[ext_resource type="Resource" path="res://data/fittings/close_gear.tres" id="nf_close_gear"]
+[ext_resource type="Resource" path="res://data/fittings/fletched_rounds.tres" id="nf_fletched_rounds"]
+[ext_resource type="Resource" path="res://data/fittings/chain_drive.tres" id="nf_chain_drive"]
+[ext_resource type="Resource" path="res://data/fittings/shrapnel_wheel.tres" id="nf_shrapnel_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/orbit_cam.tres" id="nf_orbit_cam"]
 
 [node name="BoatRoom" instance=ExtResource("1_base")]
 title = "THE MUSICIANS' LAKE"
@@ -44,7 +56,7 @@ position = Vector2(768, 72)
 [node name="BossReward" type="Node2D" parent="Props"]
 position = Vector2(576, 592)
 script = ExtResource("4_offer")
-pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff")])
+pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff"), ExtResource("nf_petard"), ExtResource("nf_rewind_spring"), ExtResource("nf_ticking_lure"), ExtResource("nf_coin_escapement"), ExtResource("nf_remontoire"), ExtResource("nf_mantlet"), ExtResource("nf_brass_hoard"), ExtResource("nf_close_gear"), ExtResource("nf_fletched_rounds"), ExtResource("nf_chain_drive"), ExtResource("nf_shrapnel_wheel"), ExtResource("nf_orbit_cam")])
 boss_fitting = ExtResource("13_grace")
 boss_reward = true
 hidden_until_open = true

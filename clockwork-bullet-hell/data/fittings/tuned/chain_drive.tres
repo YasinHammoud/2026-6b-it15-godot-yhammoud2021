@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/chain_drive_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"chain_drive"
+grade = 3
+min_stage = 1
+display_name = "Chain Drive"
+lore = "Two shots, one chain, no slack."
+slot = 2
+icon = ExtResource("2_icon")
+description = "A brass chain joins two shots fired in a row and hurts anything it touches."
+is_tuned = true
+tuned_text = "The chain also stops enemy bullets."
+chain_damage = 1
+chain_window = 0.3
+chain_blocks = 1

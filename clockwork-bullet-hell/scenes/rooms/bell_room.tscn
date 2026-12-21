@@ -28,6 +28,18 @@
 [ext_resource type="Resource" path="res://data/fittings/tiller_latch.tres" id="f_tiller_latch"]
 [ext_resource type="Resource" path="res://data/fittings/pommel_weight.tres" id="f_pommel_weight"]
 [ext_resource type="Resource" path="res://data/fittings/paddle_wheel.tres" id="f_paddle_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/petard.tres" id="nf_petard"]
+[ext_resource type="Resource" path="res://data/fittings/rewind_spring.tres" id="nf_rewind_spring"]
+[ext_resource type="Resource" path="res://data/fittings/ticking_lure.tres" id="nf_ticking_lure"]
+[ext_resource type="Resource" path="res://data/fittings/coin_escapement.tres" id="nf_coin_escapement"]
+[ext_resource type="Resource" path="res://data/fittings/remontoire.tres" id="nf_remontoire"]
+[ext_resource type="Resource" path="res://data/fittings/mantlet.tres" id="nf_mantlet"]
+[ext_resource type="Resource" path="res://data/fittings/brass_hoard.tres" id="nf_brass_hoard"]
+[ext_resource type="Resource" path="res://data/fittings/close_gear.tres" id="nf_close_gear"]
+[ext_resource type="Resource" path="res://data/fittings/fletched_rounds.tres" id="nf_fletched_rounds"]
+[ext_resource type="Resource" path="res://data/fittings/chain_drive.tres" id="nf_chain_drive"]
+[ext_resource type="Resource" path="res://data/fittings/shrapnel_wheel.tres" id="nf_shrapnel_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/orbit_cam.tres" id="nf_orbit_cam"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(544, 288)
@@ -85,7 +97,7 @@ position = Vector2(352, 232)
 [node name="BellReward" type="Node2D" parent="Props"]
 position = Vector2(352, 304)
 script = ExtResource("11_offer")
-pool = Array[ExtResource("f_script")]([ExtResource("f_grasshopper_lever"), ExtResource("f_strike_hammer"), ExtResource("f_thirteenth_bell"), ExtResource("f_fusee"), ExtResource("f_windlass_ratchet"), ExtResource("f_grace_note"), ExtResource("f_crown_wheel"), ExtResource("f_cannon_differential"), ExtResource("f_feather_vane"), ExtResource("f_tiller_latch"), ExtResource("f_pommel_weight"), ExtResource("f_paddle_wheel")])
+pool = Array[ExtResource("f_script")]([ExtResource("f_grasshopper_lever"), ExtResource("f_strike_hammer"), ExtResource("f_thirteenth_bell"), ExtResource("f_fusee"), ExtResource("f_windlass_ratchet"), ExtResource("f_grace_note"), ExtResource("f_crown_wheel"), ExtResource("f_cannon_differential"), ExtResource("f_feather_vane"), ExtResource("f_tiller_latch"), ExtResource("f_pommel_weight"), ExtResource("f_paddle_wheel"), ExtResource("nf_petard"), ExtResource("nf_rewind_spring"), ExtResource("nf_ticking_lure"), ExtResource("nf_coin_escapement"), ExtResource("nf_remontoire"), ExtResource("nf_mantlet"), ExtResource("nf_brass_hoard"), ExtResource("nf_close_gear"), ExtResource("nf_fletched_rounds"), ExtResource("nf_chain_drive"), ExtResource("nf_shrapnel_wheel"), ExtResource("nf_orbit_cam")])
 hidden_until_open = true
 skip_worn = true
 

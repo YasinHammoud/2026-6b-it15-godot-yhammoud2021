@@ -53,11 +53,11 @@ func price(grade: int) -> int:
 
 ## Picks up to `count` fittings of `pool`. Nothing below `min_grade` unless nothing
 ## else is left; a second pick stays within one grade of the first (nearest if none).
-## `first` (if given) is the first pick.
+## `first` (if given) is the first pick. Fittings whose `min_stage` is above `stage` are never dealt.
 func deal(pool: Array[FittingData], count: int, stage: int, min_grade: int, rng: RandomNumberGenerator, first: FittingData = null) -> Array[FittingData]:
 	var candidates: Array[FittingData] = []
 	for f in pool:
-		if f != null and f != first:
+		if f != null and f != first and f.min_stage <= stage:
 			candidates.append(f)
 	if candidates.any(func(f: FittingData) -> bool: return f.grade >= min_grade):
 		candidates = candidates.filter(func(f: FittingData) -> bool: return f.grade >= min_grade)

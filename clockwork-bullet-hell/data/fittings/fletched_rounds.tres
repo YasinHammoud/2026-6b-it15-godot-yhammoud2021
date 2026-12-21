@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/fletched_rounds_icon.png" id="2_icon"]
+[ext_resource type="Resource" path="res://data/fittings/tuned/fletched_rounds.tres" id="3_tuned"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"fletched_rounds"
+grade = 3
+min_stage = 2
+display_name = "Fletched Rounds"
+lore = "Feathered to fly through."
+slot = 2
+icon = ExtResource("2_icon")
+description = "A shot that kills an enemy flies on to the closest next one."
+kill_hops = 1
+tuned = ExtResource("3_tuned")

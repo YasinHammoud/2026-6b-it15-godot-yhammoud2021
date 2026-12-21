@@ -18,6 +18,18 @@
 [ext_resource type="Resource" path="res://data/fittings/fusee.tres" id="15_fusee"]
 [ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="16_crown"]
 [ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="17_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/petard.tres" id="nf_petard"]
+[ext_resource type="Resource" path="res://data/fittings/rewind_spring.tres" id="nf_rewind_spring"]
+[ext_resource type="Resource" path="res://data/fittings/ticking_lure.tres" id="nf_ticking_lure"]
+[ext_resource type="Resource" path="res://data/fittings/coin_escapement.tres" id="nf_coin_escapement"]
+[ext_resource type="Resource" path="res://data/fittings/remontoire.tres" id="nf_remontoire"]
+[ext_resource type="Resource" path="res://data/fittings/mantlet.tres" id="nf_mantlet"]
+[ext_resource type="Resource" path="res://data/fittings/brass_hoard.tres" id="nf_brass_hoard"]
+[ext_resource type="Resource" path="res://data/fittings/close_gear.tres" id="nf_close_gear"]
+[ext_resource type="Resource" path="res://data/fittings/fletched_rounds.tres" id="nf_fletched_rounds"]
+[ext_resource type="Resource" path="res://data/fittings/chain_drive.tres" id="nf_chain_drive"]
+[ext_resource type="Resource" path="res://data/fittings/shrapnel_wheel.tres" id="nf_shrapnel_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/orbit_cam.tres" id="nf_orbit_cam"]
 
 [node name="ShopRoom" instance=ExtResource("1_base")]
 map_icon = ExtResource("mm_icon")
@@ -62,5 +74,5 @@ icon = ExtResource("9_kit_tex")
 [node name="Fitting" parent="Props" instance=ExtResource("3_pedestal")]
 position = Vector2(192, 232)
 price = 12
-fittings = Array[ExtResource("11_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown"), ExtResource("17_ratchet")])
+fittings = Array[ExtResource("11_fdata")]([ExtResource("13_lever"), ExtResource("14_hammer"), ExtResource("15_fusee"), ExtResource("16_crown"), ExtResource("17_ratchet"), ExtResource("nf_petard"), ExtResource("nf_rewind_spring"), ExtResource("nf_ticking_lure"), ExtResource("nf_coin_escapement"), ExtResource("nf_remontoire"), ExtResource("nf_mantlet"), ExtResource("nf_brass_hoard"), ExtResource("nf_close_gear"), ExtResource("nf_fletched_rounds"), ExtResource("nf_chain_drive"), ExtResource("nf_shrapnel_wheel"), ExtResource("nf_orbit_cam")])
 fitting_drop_scene = ExtResource("12_fitting")

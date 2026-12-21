@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/orbit_cam_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"orbit_cam"
+grade = 2
+min_stage = 1
+display_name = "Orbit Cam"
+lore = "What misses comes back round."
+slot = 2
+icon = ExtResource("2_icon")
+description = "Shots that miss circle you once and block an enemy bullet."
+is_tuned = true
+tuned_text = "They circle twice."
+orbit_laps = 2

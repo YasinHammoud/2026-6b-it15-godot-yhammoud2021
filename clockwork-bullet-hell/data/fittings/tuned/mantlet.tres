@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FittingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/mantlet_icon.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_fitting")
+id = &"mantlet"
+grade = 2
+min_stage = 2
+display_name = "Mantlet"
+lore = "A siege shield. Every knock on it turns the key."
+slot = 1
+icon = ExtResource("2_icon")
+description = "Enemy bullets hitting walls or cover close to you wind your watch."
+is_tuned = true
+tuned_text = "Each also loads a bullet."
+cover_wind = 0.05
+cover_radius = 48.0
+cover_ammo = 1

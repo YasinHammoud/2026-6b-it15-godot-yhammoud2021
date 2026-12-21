@@ -1302,6 +1302,150 @@ msgstr "Lässt nie so ganz locker."
 msgid "Reloading winds your watch a little."
 msgstr "Nachladen zieht deine Uhr ein Stück auf."
 
+#. Fittings: name, codex line, effect
+msgid "Petard"
+msgstr "Petarde"
+
+#. Fittings: name, codex line, effect
+msgid "A siege charge, wound to the second."
+msgstr "Eine Sprengladung aus der Belagerung, auf die Sekunde gestellt."
+
+#. Fittings: name, codex line, effect
+msgid "Using the watch drops a bomb where you stand; it blows up 1 s later."
+msgstr "Setzt du deine Uhr ein, bleibt eine Bombe liegen. 1 s später fliegt sie in die Luft."
+
+#. Fittings: name, codex line, effect
+msgid "Rewind Spring"
+msgstr "Rückholfeder"
+
+#. Fittings: name, codex line, effect
+msgid "Winds the magazine back to the top."
+msgstr "Dreht das Magazin zurück auf voll."
+
+#. Fittings: name, codex line, effect
+msgid "Using the watch fills your magazine, and that magazine fires twice as fast."
+msgstr "Setzt du deine Uhr ein, ist das Magazin voll und feuert doppelt so schnell."
+
+#. Fittings: name, codex line, effect
+msgid "Ticking Lure"
+msgstr "Tickender Köder"
+
+#. Fittings: name, codex line, effect
+msgid "Louder than your heart, and easier to hit."
+msgstr "Tickt lauter als dein Herz und ist leichter zu treffen."
+
+#. Fittings: name, codex line, effect
+msgid "Using the watch drops a loud ticking clock; enemies shoot at it for 2 s instead of you."
+msgstr "Setzt du deine Uhr ein, bleibt ein laut tickender Wecker liegen. 2 s lang schießen Gegner auf ihn statt auf dich."
+
+#. Fittings: name, codex line, effect
+msgid "Coin Escapement"
+msgstr "Münzhemmung"
+
+#. Fittings: name, codex line, effect
+msgid "Lets every bullet through as small change."
+msgstr "Lässt jede Kugel als Kleingeld durch."
+
+#. Fittings: name, codex line, effect
+msgid "Using the watch turns nearby enemy bullets into cogs (at most 5 a use)."
+msgstr "Setzt du deine Uhr ein, werden feindliche Kugeln in der Nähe zu Zahnrädern (höchstens 5 pro Einsatz)."
+
+#. Fittings: name, codex line, effect
+msgid "Remontoire"
+msgstr "Remontoir"
+
+#. Fittings: name, codex line, effect
+msgid "Winds itself a little, always."
+msgstr "Zieht sich immer ein kleines bisschen selbst auf."
+
+#. Fittings: name, codex line, effect
+msgid "The watch winds by itself whenever you go 2 s without shooting."
+msgstr "Schießt du 2 s lang nicht, zieht sich deine Uhr von allein auf."
+
+#. Fittings: name, codex line, effect
+msgid "Mantlet"
+msgstr "Sturmwand"
+
+#. Fittings: name, codex line, effect
+msgid "A siege shield. Every knock on it turns the key."
+msgstr "Ein Schild aus der Belagerung. Jeder Treffer dreht den Schlüssel weiter."
+
+#. Fittings: name, codex line, effect
+msgid "Enemy bullets hitting walls or cover close to you wind your watch."
+msgstr "Schlagen feindliche Kugeln nah bei dir in Wände oder Deckung ein, zieht das deine Uhr auf."
+
+#. Fittings: name, codex line, effect
+msgid "Brass Hoard"
+msgstr "Messingschatz"
+
+#. Fittings: name, codex line, effect
+msgid "Heavy pockets, quick spring."
+msgstr "Schwere Taschen, flinke Feder."
+
+#. Fittings: name, codex line, effect
+msgid "The more cogs you carry, the faster your watch winds (up to +50%)."
+msgstr "Je mehr Zahnräder du dabeihast, desto schneller zieht sich deine Uhr auf (bis zu +50 %)."
+
+#. Fittings: name, codex line, effect
+msgid "Close Gear"
+msgstr "Nahgetriebe"
+
+#. Fittings: name, codex line, effect
+msgid "The closer the work, the finer the wind."
+msgstr "Feinarbeit gelingt nur aus der Nähe."
+
+#. Fittings: name, codex line, effect
+msgid "Killing an enemy up close winds your watch a lot."
+msgstr "Erledigst du einen Gegner aus nächster Nähe, zieht das deine Uhr kräftig auf."
+
+#. Fittings: name, codex line, effect
+msgid "Fletched Rounds"
+msgstr "Gefiederte Kugeln"
+
+#. Fittings: name, codex line, effect
+msgid "Feathered to fly through."
+msgstr "Befiedert, um weiterzufliegen."
+
+#. Fittings: name, codex line, effect
+msgid "A shot that kills an enemy flies on to the closest next one."
+msgstr "Erledigt ein Schuss einen Gegner, fliegt er weiter zum nächsten."
+
+#. Fittings: name, codex line, effect
+msgid "Chain Drive"
+msgstr "Kettentrieb"
+
+#. Fittings: name, codex line, effect
+msgid "Two shots, one chain, no slack."
+msgstr "Zwei Schüsse, eine Kette, kein Spiel."
+
+#. Fittings: name, codex line, effect
+msgid "A brass chain joins two shots fired in a row and hurts anything it touches."
+msgstr "Eine Messingkette verbindet zwei Schüsse kurz nacheinander und verletzt alles, was sie berührt."
+
+#. Fittings: name, codex line, effect
+msgid "Shrapnel Wheel"
+msgstr "Splitterrad"
+
+#. Fittings: name, codex line, effect
+msgid "A wall only makes more of it."
+msgstr "Eine Wand macht nur mehr daraus."
+
+#. Fittings: name, codex line, effect
+msgid "Shots that hit a wall break into 3 small shards."
+msgstr "Schüsse, die eine Wand treffen, zerspringen in 3 kleine Splitter."
+
+#. Fittings: name, codex line, effect
+msgid "Orbit Cam"
+msgstr "Kreisnocke"
+
+#. Fittings: name, codex line, effect
+msgid "What misses comes back round."
+msgstr "Was danebengeht, kommt wieder vorbei."
+
+#. Fittings: name, codex line, effect
+msgid "Shots that miss circle you once and block an enemy bullet."
+msgstr "Schüsse, die danebengehen, kreisen einmal um dich und fangen eine feindliche Kugel ab."
+
 #. Guns and pickups
 msgid "Brass Wheellock"
 msgstr "Radschlosspistole"
@@ -1993,6 +2137,54 @@ msgstr "Jedes Ausweichen auch."
 #. Fittings: what tuning adds (stopped clock)
 msgid "The bolt sweeps enemy bullets out of its way."
 msgstr "Der Bolzen räumt gegnerische Kugeln aus dem Weg."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "The blast also clears enemy bullets."
+msgstr "Die Explosion fegt auch feindliche Kugeln weg."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Those shots pierce."
+msgstr "Diese Schüsse durchschlagen Gegner."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Lasts 3 s."
+msgstr "Hält 3 s lang."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Wider reach."
+msgstr "Wirkt weiter."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Twice as fast while standing still."
+msgstr "Im Stehen doppelt so schnell."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Each also loads a bullet."
+msgstr "Jede gibt dazu einen Schuss zurück ins Magazin."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Picking up a cog winds a little."
+msgstr "Jedes aufgesammelte Zahnrad zieht ein Stück auf."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "Close kills also load 2 bullets."
+msgstr "Dazu kommen 2 Schuss zurück ins Magazin."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "It flies on twice."
+msgstr "Er fliegt zweimal weiter."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "The chain also stops enemy bullets."
+msgstr "Die Kette hält auch feindliche Kugeln auf."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "5 shards."
+msgstr "5 Splitter."
+
+#. Fittings: what tuning adds (stopped clock)
+msgid "They circle twice."
+msgstr "Sie kreisen zweimal."
 
 #. Codex: a fitting that was tuned once
 msgid "Tuned: %s"
