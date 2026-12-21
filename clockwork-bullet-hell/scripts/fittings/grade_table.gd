@@ -12,6 +12,9 @@ static var _shared: GradeTable
 @export var floor_odds: Array[PackedFloat32Array] = []
 ## Shop price in cogs per grade (D..S).
 @export var prices: PackedInt32Array = PackedInt32Array()
+## An S fitting's shop price is rolled between these (inclusive) instead.
+@export var s_price_min: int = 80
+@export var s_price_max: int = 110
 ## Chance that a boss room offers the boss's own fitting.
 @export var boss_chance: float = 0.2
 ## Lowest grade a boss room deals (2 = B).
@@ -49,6 +52,13 @@ func roll_grade(stage: int, lo: int, hi: int, rng: RandomNumberGenerator) -> int
 
 func price(grade: int) -> int:
 	return prices[clampi(grade, 0, prices.size() - 1)]
+
+
+## The shop price for a fitting of `grade`: S rolls s_price_min..s_price_max with `rng`.
+func price_for(grade: int, rng: RandomNumberGenerator) -> int:
+	if grade >= TOP:
+		return rng.randi_range(s_price_min, s_price_max)
+	return price(grade)
 
 
 ## Picks up to `count` fittings of `pool`. Nothing below `min_grade` unless nothing

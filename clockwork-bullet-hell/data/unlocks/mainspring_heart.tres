@@ -13,5 +13,5 @@ condition = 5
 amount = 3.0
 needs_folio = true
 part = ExtResource("3_part")
-cog_cost = 80
+cog_cost = 550
 hint = "Three chambers, not one scratch on the glass."

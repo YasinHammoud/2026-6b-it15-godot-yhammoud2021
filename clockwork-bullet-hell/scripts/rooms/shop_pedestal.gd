@@ -49,7 +49,7 @@ func _ready() -> void:
 		var dealt: Array[FittingData] = table.deal(FittingSlots.usable(fittings), 1, clampi(GameState.stage_number, 1, 3), FittingData.Grade.D, rng)
 		if not dealt.is_empty():
 			_fitting = dealt[0]
-			price = table.price(_fitting.grade)
+			price = table.price_for(_fitting.grade, rng)
 	_refresh()
 	if Engine.is_editor_hint():
 		return

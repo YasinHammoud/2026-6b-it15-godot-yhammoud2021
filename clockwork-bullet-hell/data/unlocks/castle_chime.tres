@@ -13,5 +13,5 @@ condition = 5
 amount = 4.0
 needs_folio = true
 part = ExtResource("3_part")
-cog_cost = 100
+cog_cost = 650
 hint = "Four chambers in a row, and not one mark on you."

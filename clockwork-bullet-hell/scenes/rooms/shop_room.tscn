@@ -56,19 +56,19 @@ position = Vector2(384, 144)
 [node name="TickRefill" parent="Props" instance=ExtResource("3_pedestal")]
 position = Vector2(288, 232)
 item = ExtResource("4_tick")
-price = 5
+price = 10
 icon = ExtResource("7_tick_tex")
 
 [node name="BrassShield" parent="Props" instance=ExtResource("3_pedestal")]
 position = Vector2(384, 232)
 item = ExtResource("5_shield")
-price = 10
+price = 20
 icon = ExtResource("8_shield_tex")
 
 [node name="RepairKit" parent="Props" instance=ExtResource("3_pedestal")]
 position = Vector2(480, 232)
 item = ExtResource("6_kit")
-price = 14
+price = 28
 icon = ExtResource("9_kit_tex")
 
 [node name="Fitting" parent="Props" instance=ExtResource("3_pedestal")]

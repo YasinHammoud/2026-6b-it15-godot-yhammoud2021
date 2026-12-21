@@ -12,5 +12,5 @@ tier = 3
 condition = 1
 needs_folio = true
 part = ExtResource("3_part")
-cog_cost = 80
+cog_cost = 550
 hint = "Measure twice. Let nothing of his touch you."

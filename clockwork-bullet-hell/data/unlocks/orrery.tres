@@ -13,5 +13,5 @@ condition = 2
 amount = 15.0
 needs_folio = true
 part = ExtResource("3_part")
-cog_cost = 90
+cog_cost = 600
 hint = "Empty a chamber in a quarter of a minute. The ring will turn for you."

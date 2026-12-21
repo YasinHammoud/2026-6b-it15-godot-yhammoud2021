@@ -13,5 +13,5 @@ condition = 3
 amount = 6.0
 needs_folio = true
 part = ExtResource("3_part")
-cog_cost = 80
+cog_cost = 550
 hint = "Let it slip six times in one climb."

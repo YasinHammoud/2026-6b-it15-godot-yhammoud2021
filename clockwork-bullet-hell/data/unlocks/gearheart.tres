@@ -10,5 +10,5 @@ watch = ExtResource("2_watch")
 tier = 2
 condition = 1
 needs_folio = true
-cog_cost = 40
+cog_cost = 250
 hint = "Every bolt in place."
