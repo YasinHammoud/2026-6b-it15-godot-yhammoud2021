@@ -81,4 +81,5 @@ func _on_died() -> void:
 	Fx.spawn(self, Fx.DEATH_PUFF, global_position)
 	Fx.shake(self, &"enemy_death")
 	died.emit(self)
+	get_tree().call_group(WindFittings.GROUP, &"enemy_died", global_position)
 	queue_free()

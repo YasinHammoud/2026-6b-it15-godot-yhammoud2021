@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/player/watch_slot.gd" id="6_slot"]
 [ext_resource type="Resource" path="res://data/watches/pocket_bellows.tres" id="7_watch"]
 [ext_resource type="Script" path="res://scripts/player/fitting_slots.gd" id="8_fittings"]
+[ext_resource type="Script" path="res://scripts/fittings/wind_fittings.gd" id="9_wind"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/player/shield.png" id="10_shield"]
 [ext_resource type="Texture2D" path="res://assets/sprites/player/reload_bar_under.png" id="11_under"]
@@ -163,6 +164,12 @@ fallback = ExtResource("7_watch")
 health = NodePath("../Health")
 user = NodePath("..")
 fittings = NodePath("../Fittings")
+
+[node name="WindFittings" type="Node" parent="WatchSlot" node_paths=PackedStringArray("slot", "player", "gun")]
+script = ExtResource("9_wind")
+slot = NodePath("..")
+player = NodePath("../..")
+gun = NodePath("../../Gun")
 
 [node name="Fittings" type="Node" parent="." node_paths=PackedStringArray("watch_slot", "gun")]
 script = ExtResource("8_fittings")

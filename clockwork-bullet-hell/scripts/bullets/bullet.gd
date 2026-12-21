@@ -60,6 +60,8 @@ func _physics_process(delta: float) -> void:
 	if not hit.is_empty():
 		if is_in_group(&"player_bullets"):
 			get_tree().call_group(SecretCrack.GROUP, &"bullet_hit", hit.position)
+		elif is_in_group(&"enemy_bullets"):
+			get_tree().call_group(WindFittings.GROUP, &"enemy_bullet_hit_wall", hit.position)
 		_bounce_or_free(hit)
 		return
 	position += motion

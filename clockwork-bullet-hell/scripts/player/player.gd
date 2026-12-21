@@ -10,6 +10,8 @@ signal hit
 ## Emitted once for every enemy bullet the player dashes through (see Bullet; Grace Note).
 signal dodged_bullet
 signal dashed
+## Cogs were picked up from the floor (Brass Hoard).
+signal picked_cogs(amount: int)
 
 @export var stats: PlayerStats
 ## Afterimage left behind while dashing, one every `ghost_every` seconds.
@@ -189,6 +191,7 @@ func apply_pickup(pickup: PickupData) -> bool:
 			health.add_shield(pickup.amount)
 		PickupData.Kind.COGS:
 			GameState.add_cogs(pickup.amount)
+			picked_cogs.emit(pickup.amount)
 			AudioManager.play(&"pickup", -8.0)
 			return true  # no flash or message: cogs come in handfuls
 	AudioManager.play(&"pickup")

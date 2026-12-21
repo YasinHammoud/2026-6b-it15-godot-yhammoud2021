@@ -180,17 +180,17 @@ func _on_reloaded(share: float) -> void:
 ## Paddle Wheel: your own steps wind the spring, but only in a fight.
 func _wind_by_walking(delta: float) -> void:
 	var share: float = fittings.best(&"walk_wind") if fittings else 0.0
-	if share > 0.0 and user is Player and (user as Player).is_walking() and _in_fight():
+	if share > 0.0 and user is Player and (user as Player).is_walking() and in_fight():
 		_wind_by(minf(share * delta, 1.0 - wind))
 
 
 func _on_dashed() -> void:
-	if fittings and fittings.best(&"dash_wind") > 0.0 and _in_fight():
+	if fittings and fittings.best(&"dash_wind") > 0.0 and in_fight():
 		_wind_for(&"dash_wind")
 
 
 ## Enemies in the other rooms are paused.
-func _in_fight() -> bool:
+func in_fight() -> bool:
 	return get_tree().get_nodes_in_group(&"enemies").any(func(enemy: Node) -> bool: return enemy.can_process())
 
 
@@ -208,14 +208,26 @@ func _wind_for(effect: StringName) -> void:
 
 ## Runaway Gear: catching it gives back a `share` of the spring (never a stored use).
 func refund(share: float) -> void:
+	wind_share(share)
+
+
+## Winds by a `share` of the spring (WindFittings); fills the spring itself, never a stored use.
+func wind_share(share: float) -> void:
 	_wind_by(minf(share, 1.0 - wind))
 
 
 func _wind_by(amount: float) -> void:
 	if watch == null or is_lent() or amount <= 0.0 or wind >= max_wind():
 		return
-	wind = minf(wind + amount, max_wind())
+	wind = minf(wind + amount * _hoard(), max_wind())
 	wind_changed.emit(wind)
+
+
+## Brass Hoard: every cog carried winds a little faster, up to the cap.
+func _hoard() -> float:
+	if fittings == null:
+		return 1.0
+	return 1.0 + minf(GameState.cogs * fittings.best(&"cog_wind_bonus"), fittings.best(&"cog_wind_cap"))
 
 
 ## Without the Fusee the stored use is gone; the gauge also has to follow.

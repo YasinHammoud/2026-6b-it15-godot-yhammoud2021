@@ -11,6 +11,8 @@ signal boost_changed(multiplier: float)
 signal ammo_changed(ammo: int, magazine_size: int, reloading: bool)
 ## A reload is done; share (0..1) of the magazine was empty.
 signal reloaded(share: float)
+## The player pulled the trigger and a shot left the barrel (Remontoire).
+signal fired
 
 @export var data: GunData
 
@@ -171,6 +173,7 @@ func try_fire() -> void:
 		if ammo <= 0:
 			reload()  # auto-reload on the last shot
 	_cooldown = data.fire_interval
+	fired.emit()
 	var spread: float = deg_to_rad(randf_range(-data.spread_degrees, data.spread_degrees))
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
 	var heavy: bool = heavy_every > 0 and (_shots + 1) % heavy_every == 0
