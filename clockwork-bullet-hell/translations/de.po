@@ -1207,6 +1207,10 @@ msgid "A full spring winds on and stores a second use."
 msgstr "Ist die Feder voll, kannst du einen zweiten Einsatz aufsparen."
 
 #. Fittings: name, codex line, effect
+msgid "A full spring keeps winding and stores up to two more uses."
+msgstr "Ist die Feder voll, zieht sie weiter auf und spart bis zu zwei Einsätze extra."
+
+#. Fittings: name, codex line, effect
 msgid "Grace Note"
 msgstr "Vorschlagsnote"
 
@@ -1241,6 +1245,10 @@ msgstr "Doppelt schlägt besser."
 #. Fittings: name, codex line, effect
 msgid "Ability strikes again 1.5 s later at half strength."
 msgstr "Die Fähigkeit löst nach 1,5 s noch einmal aus, mit halber Stärke."
+
+#. Fittings: name, codex line, effect
+msgid "Your ability strikes again 1.5 s later at half strength, and may keep striking."
+msgstr "Deine Fähigkeit schlägt nach 1,5 s mit halber Kraft noch mal zu, vielleicht sogar immer wieder."
 
 #. Fittings: name, codex line, effect
 msgid "Thirteenth Bell"
@@ -1433,6 +1441,10 @@ msgstr "Eine Wand macht nur mehr daraus."
 #. Fittings: name, codex line, effect
 msgid "Shots that hit a wall break into 3 small shards."
 msgstr "Schüsse, die eine Wand treffen, zerspringen in 3 kleine Splitter."
+
+#. Fittings: name, codex line, effect
+msgid "Every hit breaks your shot into 3 shards. Shards can shatter again."
+msgstr "Jeder Treffer sprengt deinen Schuss in 3 Splitter. Auch Splitter können weiter zerspringen."
 
 #. Fittings: name, codex line, effect
 msgid "Orbit Cam"

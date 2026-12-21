@@ -2,17 +2,19 @@
 
 [ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="1_fitting"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/shrapnel_wheel_icon.png" id="2_icon"]
-[ext_resource type="Resource" path="res://data/fittings/tuned/shrapnel_wheel.tres" id="3_tuned"]
 
 [resource]
 script = ExtResource("1_fitting")
 id = &"shrapnel_wheel"
-grade = 1
+grade = 4
 min_stage = 1
 display_name = "Shrapnel Wheel"
 lore = "A wall only makes more of it."
 slot = 2
 icon = ExtResource("2_icon")
-description = "Shots that hit a wall break into 3 small shards."
+description = "Every hit breaks your shot into 3 shards. Shards can shatter again."
 wall_shards = 3
-tuned = ExtResource("3_tuned")
+shard_on_hit = 1
+shard_split_chance = 0.6
+shard_generations = 3
+shard_cap = 60

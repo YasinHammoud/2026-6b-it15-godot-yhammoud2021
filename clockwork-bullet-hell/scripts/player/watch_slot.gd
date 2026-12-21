@@ -11,6 +11,8 @@ signal used(watch: WatchData)
 signal failed
 ## Emitted when the spring winds or empties (0..max_wind()).
 signal wind_changed(wind: float)
+## Strike Hammer struck again; `strikes` counts the echoes of this use.
+signal echoed(strikes: int)
 
 @export var health: Health
 ## Where the ability effect spawns, and who it acts on.
@@ -64,9 +66,16 @@ func gauge() -> float:
 	return _lent if is_lent() else minf(wind, 1.0)
 
 
-## How full the stored use is, 0..1 (Fusee).
+## How full the stored use being wound is, 0..1; 1 once every stored use is full (Fusee).
 func stored() -> float:
-	return clampf(wind - 1.0, 0.0, 1.0)
+	if wind >= max_wind():
+		return 1.0
+	return clampf(wind - 1.0 - stored_count(), 0.0, 1.0)
+
+
+## Full uses stored on top of the spring (Fusee).
+func stored_count() -> int:
+	return clampi(floori(wind - 1.0 + 0.0001), 0, int(max_wind()) - 1)
 
 
 ## Tuned Fusee: a full stored use takes a hit. False if there is none.
@@ -148,16 +157,21 @@ func _fire(power: float) -> void:
 	effect.activate(watch, user)
 
 
-## Strike Hammer: the ability again, weaker, unless the run ended or the watch changed.
-func _echo(fired_watch: WatchData, hammer: FittingData) -> void:
-	if GameState.state != GameState.State.PLAYING or watch != fired_watch:
+## Strike Hammer: the ability again, weaker, unless the run ended, the watch changed,
+## is lent or the hammer came off. Each echo may strike once more (`echo_chance`), up to
+## `echo_max` echoes per use; every link checks all of that again.
+func _echo(fired_watch: WatchData, hammer: FittingData, strikes: int = 1) -> void:
+	if GameState.state != GameState.State.PLAYING or watch != fired_watch or is_lent():
 		return
-	if not is_instance_valid(user) or not user.visible:
+	if not is_instance_valid(user) or not user.visible or (fittings and not fittings.has(hammer)):
 		return
 	_fire(hammer.echo_strength)
 	if hammer.echo_freeze > 0.0:
 		TimeWarp.freeze_bullets(hammer.echo_freeze)
 	AudioManager.play(&"watch_ability", -6.0)
+	echoed.emit(strikes)
+	if strikes < hammer.echo_max and randf() < hammer.echo_chance:
+		get_tree().create_timer(hammer.echo_delay, false).timeout.connect(_echo.bind(fired_watch, hammer, strikes + 1))
 
 
 func _on_damage_dealt(amount: int) -> void:

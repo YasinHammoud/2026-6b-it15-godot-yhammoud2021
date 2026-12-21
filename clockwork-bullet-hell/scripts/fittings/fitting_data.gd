@@ -47,6 +47,9 @@ enum Grade { D, C, B, A, S }
 @export var echo_delay: float = 0.0
 ## Strength of that echo, as a share of the first use.
 @export var echo_strength: float = 0.5
+## Chance each echo strikes once more, up to `echo_max` echoes per use.
+@export var echo_chance: float = 0.0
+@export var echo_max: int = 1
 ## Tuned: seconds enemy bullets stand still when the echo strikes.
 @export var echo_freeze: float = 0.0
 ## Using the ability also fires this many gun shots in a ring round the player.
@@ -152,6 +155,13 @@ enum Grade { D, C, B, A, S }
 @export var chain_blocks: int = 0
 ## Shrapnel Wheel: shards a shot breaks into on a wall.
 @export var wall_shards: int = 0
+## 1 = an enemy hit breaks it into shards too.
+@export var shard_on_hit: int = 0
+## Chance a shard shatters again, for at most `shard_generations` generations of shards.
+@export var shard_split_chance: float = 0.0
+@export var shard_generations: int = 1
+## Shards alive at once, at most (0 = no cap).
+@export var shard_cap: int = 0
 ## Orbit Cam: laps a missed shot circles you, blocking an enemy bullet.
 @export var orbit_laps: int = 0
 

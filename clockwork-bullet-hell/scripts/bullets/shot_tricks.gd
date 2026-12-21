@@ -1,14 +1,12 @@
 class_name ShotTricks
 extends BulletTricks
 ## The Gear Train fittings that change a shot's flight: Fletched Rounds (a kill hops on),
-## Shrapnel Wheel (a wall breaks it into shards) and Orbit Cam (a miss circles the
-## player and blocks one enemy bullet). Shards and orbiting shots never wind the watch,
-## and nothing here repeats itself: shards have no tricks, an orbit happens once.
+## Shrapnel Wheel (a wall or an enemy breaks it into shards, which may shatter again)
+## and Orbit Cam (a miss circles the player and blocks one enemy bullet). Shards and
+## orbiting shots never wind the watch; shards only carry the Shrapnel numbers, a
+## generation count and a cap (Shrapnel), and an orbit happens once.
 
-const SHARD_SCENE: String = "res://scenes/bullets/shard.tscn"
 const HOP_RANGE: float = 160.0
-const SHARD_FAN: float = 1.2  # radians either side of the wall's normal
-const SHARD_SPEED: float = 0.8  # share of the shot's speed
 const ORBIT_RADIUS: float = 30.0
 const ORBIT_SPIN: float = 7.0  # radians per second round the player
 const ORBIT_CATCH: float = 520.0  # px per second while it flies in to the circle
@@ -17,8 +15,14 @@ const BLOCK_RADIUS: float = 7.0
 
 ## Fletched Rounds: kills it may still fly on from.
 var kill_hops: int = 0
-## Shrapnel Wheel: shards when it breaks on a wall.
+## Shrapnel Wheel: shards when it breaks on a wall (and on an enemy with `shard_on_hit`).
 var wall_shards: int = 0
+var shard_on_hit: int = 0
+var shard_split_chance: float = 0.0
+var shard_generations: int = 1
+var shard_cap: int = 0
+## 0 = a gun shot, 1 and up = a shard of that generation.
+var generation: int = 0
 ## Orbit Cam: laps round `pivot` when it misses.
 var orbit_laps: int = 0
 var pivot: Node2D
@@ -30,6 +34,38 @@ var _turned: float = 0.0
 
 func is_idle() -> bool:
 	return super() and kill_hops <= 0 and wall_shards <= 0 and orbit_laps <= 0
+
+
+## The Shrapnel Wheel's numbers (null: none worn).
+func take_shrapnel(fitting: FittingData) -> void:
+	if fitting == null:
+		return
+	wall_shards = fitting.wall_shards
+	shard_on_hit = fitting.shard_on_hit
+	shard_split_chance = fitting.shard_split_chance
+	shard_generations = fitting.shard_generations
+	shard_cap = fitting.shard_cap
+
+
+## A shard this shot breaks into: it shatters again by chance, and no shard is ever
+## of a later generation than `shard_generations`.
+func shard_tricks(hit: Node2D) -> ShotTricks:
+	var child := ShotTricks.new()
+	child.generation = generation + 1
+	child.shard_on_hit = shard_on_hit
+	child.shard_split_chance = shard_split_chance
+	child.shard_generations = shard_generations
+	child.shard_cap = shard_cap
+	child.ignored = hit
+	if child.generation < shard_generations and randf() < shard_split_chance:
+		child.wall_shards = wall_shards
+	return child
+
+
+func on_hit(bullet: Bullet, body: Node2D) -> void:
+	super(bullet, body)
+	if shard_on_hit > 0 and not _orbiting:
+		shatter(bullet, bullet.velocity.normalized(), body)
 
 
 func tick(bullet: Bullet, delta: float) -> void:
@@ -44,7 +80,7 @@ func turns_at_wall(bullet: Bullet, normal: Vector2) -> bool:
 		return true
 	if _orbiting or normal == Vector2.ZERO or bullet.bounces > 0:
 		return false
-	_shatter(bullet, normal)
+	shatter(bullet, normal, null)
 	return _start_orbit(bullet)
 
 
@@ -93,18 +129,12 @@ func _next_enemy(bullet: Bullet, dead: Node2D) -> Node2D:
 	return found
 
 
-## Shrapnel Wheel: small shots fanned out from the wall, half the damage.
-func _shatter(bullet: Bullet, normal: Vector2) -> void:
+## Shrapnel Wheel: breaks once, into shards fanned round `way` (the wall's normal, or
+## on through the enemy `hit`).
+func shatter(bullet: Bullet, way: Vector2, hit: Node2D) -> void:
 	if wall_shards <= 0:
 		return
-	var scene: PackedScene = load(SHARD_SCENE)
-	var speed: float = bullet.velocity.length() * SHARD_SPEED
-	for i in wall_shards:
-		var side: float = 0.0 if wall_shards == 1 else lerpf(-SHARD_FAN, SHARD_FAN, float(i) / (wall_shards - 1))
-		var shard: Bullet = scene.instantiate()
-		shard.setup(bullet.global_position, normal.rotated(side) * speed, maxi(1, bullet.damage / 2))
-		shard.winds_watch = false
-		bullet.get_tree().current_scene.add_child.call_deferred(shard)
+	Shrapnel.spawn(bullet, way, self, hit)
 	wall_shards = 0
 
 

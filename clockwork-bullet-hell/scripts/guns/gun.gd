@@ -36,7 +36,7 @@ var turn_after: float = 0.0
 var heavy_sweeps: float = 0.0
 # Gear Train flight fittings (ShotTricks, ChainLink; 0 = off).
 var kill_hops: int = 0
-var wall_shards: int = 0
+var shrapnel: FittingData
 var orbit_laps: int = 0
 var chain_damage: int = 0
 var chain_window: float = 0.3
@@ -266,7 +266,7 @@ func _teach(bullet: Bullet, splits: bool, heavy: bool) -> void:
 	tricks.burst_count = burst_count if splits else 0
 	tricks.sweeps = heavy_sweeps if heavy else 0.0
 	tricks.kill_hops = kill_hops
-	tricks.wall_shards = wall_shards
+	tricks.take_shrapnel(shrapnel)
 	tricks.orbit_laps = orbit_laps
 	tricks.pivot = get_parent() as Node2D
 	if not tricks.is_idle():

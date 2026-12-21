@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"ticking_lure"
-grade = 4
+grade = 3
 min_stage = 1
 display_name = "Ticking Lure"
 lore = "Louder than your heart, and easier to hit."

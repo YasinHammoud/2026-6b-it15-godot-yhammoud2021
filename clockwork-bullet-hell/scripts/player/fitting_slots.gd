@@ -158,7 +158,7 @@ func _update_gun() -> void:
 	gun.dash_multiplier = best(&"dash_multiplier")
 	gun.dash_pierces = best(&"dash_pierces") > 0.0
 	gun.kill_hops = int(best(&"kill_hops"))
-	gun.wall_shards = int(best(&"wall_shards"))
+	gun.shrapnel = owner_of(&"wall_shards")
 	gun.orbit_laps = int(best(&"orbit_laps"))
 	gun.chain_damage = int(best(&"chain_damage"))
 	var chain: FittingData = owner_of(&"chain_damage")

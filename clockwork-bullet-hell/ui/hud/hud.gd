@@ -21,6 +21,8 @@ extends CanvasLayer
 @onready var _wind_gauge: TextureProgressBar = $WindGauge
 ## A second use the spring can store (Fusee).
 @onready var _wind_stored: TextureProgressBar = $WindStored
+## How many uses are stored, as a number (Fusee).
+@onready var _stored_count: Label = $StoredCount
 ## Glowing bar shown over the gauge while the spring is fully wound.
 @onready var _wind_full: TextureRect = $WindFull
 ## HP ticks the ability costs right now, hidden while it is free.
@@ -76,6 +78,8 @@ func _update_wind(slot: WatchSlot) -> void:
 	_wind_gauge.value = slot.gauge()
 	_wind_stored.visible = slot.max_wind() > 1.0
 	_wind_stored.value = slot.stored()
+	_stored_count.visible = _wind_stored.visible and slot.stored_count() > 0
+	_stored_count.text = str(slot.stored_count())
 	_wind_full.visible = slot.watch != null and price == 0 and not slot.is_lent()
 	_watch_cost.visible = price > 0
 	_watch_cost.text = "-%d" % price
