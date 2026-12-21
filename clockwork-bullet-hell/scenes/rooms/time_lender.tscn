@@ -47,6 +47,7 @@ script = ExtResource("11_offer")
 pool = Array[ExtResource("f_script")]([ExtResource("f_grace_period"), ExtResource("f_compound_interest"), ExtResource("f_penalty_clause"), ExtResource("f_advance"), ExtResource("f_double_entry"), ExtResource("f_final_demand")])
 hidden_until_open = true
 skip_worn = true
+graded = false
 
 [node name="OfferA" parent="Offers" instance=ExtResource("12_fitting")]
 position = Vector2(-56, 0)

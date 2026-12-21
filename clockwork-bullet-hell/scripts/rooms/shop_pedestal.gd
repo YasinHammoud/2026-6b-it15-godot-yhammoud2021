@@ -43,7 +43,13 @@ var _time: float = 0.0
 
 func _ready() -> void:
 	if not Engine.is_editor_hint() and not fittings.is_empty():
-		_fitting = FittingSlots.usable(fittings).pick_random()
+		var table: GradeTable = GradeTable.shared()
+		var rng := RandomNumberGenerator.new()
+		rng.seed = randi()  # follows the run's global seed
+		var dealt: Array[FittingData] = table.deal(FittingSlots.usable(fittings), 1, clampi(GameState.stage_number, 1, 3), FittingData.Grade.D, rng)
+		if not dealt.is_empty():
+			_fitting = dealt[0]
+			price = table.price(_fitting.grade)
 	_refresh()
 	if Engine.is_editor_hint():
 		return

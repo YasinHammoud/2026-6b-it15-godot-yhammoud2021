@@ -16,6 +16,13 @@ signal chosen
 @export var hidden_until_open: bool = false
 ## Never offers a fitting you wear when it opens. Needs `hidden_until_open`.
 @export var skip_worn: bool = false
+## Nothing below this grade is dealt (unless nothing else is left).
+@export var min_grade: FittingData.Grade = FittingData.Grade.D
+## A boss's own fitting: `GradeTable.boss_chance` of the time it is one of the two.
+## It is not in `pool`.
+@export var boss_fitting: FittingData
+## False for the time lender: his six are dealt at random, not by grade.
+@export var graded: bool = true
 
 
 func _ready() -> void:
@@ -26,7 +33,16 @@ func _ready() -> void:
 
 
 func _deal(picks: Array[FittingData]) -> void:
-	picks.shuffle()
+	if graded:
+		var table: GradeTable = GradeTable.shared()
+		var rng := RandomNumberGenerator.new()
+		rng.seed = randi()  # follows the run's global seed
+		var first: FittingData = null
+		if boss_fitting != null and not FittingSlots.usable([boss_fitting]).is_empty() and rng.randf() < table.boss_chance:
+			first = boss_fitting
+		picks = table.deal(picks, _pickups().size(), clampi(GameState.stage_number, 1, 3), min_grade, rng, first)
+	else:
+		picks.shuffle()
 	var i := 0
 	for pickup in _pickups():
 		if i >= picks.size():

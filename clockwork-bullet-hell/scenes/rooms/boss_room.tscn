@@ -36,6 +36,7 @@ position = Vector2(608, 72)
 position = Vector2(416, 408)
 script = ExtResource("4_offer")
 pool = Array[ExtResource("6_fdata")]([ExtResource("7_lever"), ExtResource("8_hammer"), ExtResource("9_fusee"), ExtResource("10_crown"), ExtResource("11_ratchet"), ExtResource("12_diff")])
+min_grade = 2
 hidden_until_open = true
 
 [node name="ChoiceA" parent="Props/BossReward" instance=ExtResource("5_fitting")]
