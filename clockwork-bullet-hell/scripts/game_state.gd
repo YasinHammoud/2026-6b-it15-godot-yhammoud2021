@@ -122,6 +122,7 @@ func next_stage(next: RunCarry, scene_path: String) -> void:
 ## Called by the workshop's tower door.
 func play() -> void:
 	practice = null
+	stage_number = 1  # offers read it in _ready, before start_game()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(GAME_SCENE)  # main.gd then calls start_game()
 
@@ -132,6 +133,7 @@ func go_to_arena(setup: PracticeSetup) -> void:
 		return
 	practice = setup
 	last_practice = setup
+	stage_number = 1
 	get_tree().paused = false
 	get_tree().change_scene_to_file(ARENA_SCENE if setup.arena == "" else setup.arena)  # test_arena.gd then calls start_game()
 
@@ -288,6 +290,7 @@ func restart() -> void:
 	get_tree().paused = false
 	carry = null
 	if practice == null and stage_number > 1:
+		stage_number = 1  # offers read it in _ready, before start_game()
 		get_tree().change_scene_to_file(GAME_SCENE)
 	else:
 		get_tree().reload_current_scene()

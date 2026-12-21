@@ -45,7 +45,7 @@ func _ready() -> void:
 	if not Engine.is_editor_hint() and not fittings.is_empty():
 		var table: GradeTable = GradeTable.shared()
 		var rng := RandomNumberGenerator.new()
-		rng.seed = randi()  # follows the run's global seed
+		rng.seed = randi()  # offers are not part of run_seed replays
 		var dealt: Array[FittingData] = table.deal(FittingSlots.usable(fittings), 1, clampi(GameState.stage_number, 1, 3), FittingData.Grade.D, rng)
 		if not dealt.is_empty():
 			_fitting = dealt[0]

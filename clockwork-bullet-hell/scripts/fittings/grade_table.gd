@@ -14,6 +14,8 @@ static var _shared: GradeTable
 @export var prices: PackedInt32Array = PackedInt32Array()
 ## Chance that a boss room offers the boss's own fitting.
 @export var boss_chance: float = 0.2
+## Lowest grade a boss room deals (2 = B).
+@export var boss_min_grade: int = 2
 
 
 static func shared() -> GradeTable:
