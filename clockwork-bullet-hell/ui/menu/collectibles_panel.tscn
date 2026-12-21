@@ -76,6 +76,18 @@
 [ext_resource type="Resource" path="res://data/fittings/advance.tres" id="fittings_advance"]
 [ext_resource type="Resource" path="res://data/fittings/double_entry.tres" id="fittings_double_entry"]
 [ext_resource type="Resource" path="res://data/fittings/final_demand.tres" id="fittings_final_demand"]
+[ext_resource type="Resource" path="res://data/fittings/petard.tres" id="fittings_petard"]
+[ext_resource type="Resource" path="res://data/fittings/rewind_spring.tres" id="fittings_rewind_spring"]
+[ext_resource type="Resource" path="res://data/fittings/ticking_lure.tres" id="fittings_ticking_lure"]
+[ext_resource type="Resource" path="res://data/fittings/coin_escapement.tres" id="fittings_coin_escapement"]
+[ext_resource type="Resource" path="res://data/fittings/remontoire.tres" id="fittings_remontoire"]
+[ext_resource type="Resource" path="res://data/fittings/mantlet.tres" id="fittings_mantlet"]
+[ext_resource type="Resource" path="res://data/fittings/brass_hoard.tres" id="fittings_brass_hoard"]
+[ext_resource type="Resource" path="res://data/fittings/close_gear.tres" id="fittings_close_gear"]
+[ext_resource type="Resource" path="res://data/fittings/fletched_rounds.tres" id="fittings_fletched_rounds"]
+[ext_resource type="Resource" path="res://data/fittings/chain_drive.tres" id="fittings_chain_drive"]
+[ext_resource type="Resource" path="res://data/fittings/shrapnel_wheel.tres" id="fittings_shrapnel_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/orbit_cam.tres" id="fittings_orbit_cam"]
 [ext_resource type="Resource" path="res://data/codex/floor_1.tres" id="codex_floor_1"]
 [ext_resource type="Resource" path="res://data/codex/floor_2.tres" id="codex_floor_2"]
 [ext_resource type="Resource" path="res://data/codex/floor_3.tres" id="codex_floor_3"]
@@ -448,6 +460,54 @@ subject = ExtResource("fittings_double_entry")
 [node name="FinalDemand" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("fittings_final_demand")
+
+[node name="Petard" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_petard")
+
+[node name="RewindSpring" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_rewind_spring")
+
+[node name="TickingLure" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_ticking_lure")
+
+[node name="CoinEscapement" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_coin_escapement")
+
+[node name="Remontoire" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_remontoire")
+
+[node name="Mantlet" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_mantlet")
+
+[node name="BrassHoard" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_brass_hoard")
+
+[node name="CloseGear" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_close_gear")
+
+[node name="FletchedRounds" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_fletched_rounds")
+
+[node name="ChainDrive" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_chain_drive")
+
+[node name="ShrapnelWheel" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_shrapnel_wheel")
+
+[node name="OrbitCam" parent="Tabs/Fittings/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("fittings_orbit_cam")
 
 [node name="Parts" type="ScrollContainer" parent="Tabs"]
 visible = false

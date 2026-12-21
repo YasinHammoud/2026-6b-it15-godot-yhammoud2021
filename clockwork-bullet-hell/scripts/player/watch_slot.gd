@@ -226,9 +226,10 @@ func _wind_by(amount: float) -> void:
 
 ## Brass Hoard: every cog carried winds a little faster, up to the cap.
 func _hoard() -> float:
-	if fittings == null:
+	var hoard: FittingData = fittings.owner_of(&"cog_wind_bonus") if fittings else null
+	if hoard == null:
 		return 1.0
-	return 1.0 + minf(GameState.cogs * fittings.best(&"cog_wind_bonus"), fittings.best(&"cog_wind_cap"))
+	return 1.0 + minf(GameState.cogs * hoard.cog_wind_bonus, hoard.cog_wind_cap)
 
 
 ## Without the Fusee the stored use is gone; the gauge also has to follow.

@@ -67,6 +67,18 @@
 [ext_resource type="Resource" path="res://data/watches/runaway_gear.tres" id="w_runaway_gear"]
 [ext_resource type="Resource" path="res://data/watches/drafting_watch.tres" id="w_drafting_watch"]
 [ext_resource type="Resource" path="res://data/watches/floodgate.tres" id="w_floodgate"]
+[ext_resource type="Resource" path="res://data/fittings/petard.tres" id="f_petard"]
+[ext_resource type="Resource" path="res://data/fittings/rewind_spring.tres" id="f_rewind_spring"]
+[ext_resource type="Resource" path="res://data/fittings/ticking_lure.tres" id="f_ticking_lure"]
+[ext_resource type="Resource" path="res://data/fittings/coin_escapement.tres" id="f_coin_escapement"]
+[ext_resource type="Resource" path="res://data/fittings/remontoire.tres" id="f_remontoire"]
+[ext_resource type="Resource" path="res://data/fittings/mantlet.tres" id="f_mantlet"]
+[ext_resource type="Resource" path="res://data/fittings/brass_hoard.tres" id="f_brass_hoard"]
+[ext_resource type="Resource" path="res://data/fittings/close_gear.tres" id="f_close_gear"]
+[ext_resource type="Resource" path="res://data/fittings/fletched_rounds.tres" id="f_fletched_rounds"]
+[ext_resource type="Resource" path="res://data/fittings/chain_drive.tres" id="f_chain_drive"]
+[ext_resource type="Resource" path="res://data/fittings/shrapnel_wheel.tres" id="f_shrapnel_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/orbit_cam.tres" id="f_orbit_cam"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -76,7 +88,7 @@ offset_bottom = 360.0
 script = ExtResource("1_panel")
 watches = Array[Resource]([null, ExtResource("w_pocket_bellows"), ExtResource("w_tempo_regulator"), ExtResource("w_gearheart"), ExtResource("w_mainspring_heart"), ExtResource("w_vitruvian_gyro"), ExtResource("w_castle_chime"), ExtResource("w_masters_watch"), ExtResource("w_orrery"), ExtResource("w_gauntlet_watch"), ExtResource("w_runaway_gear"), ExtResource("w_drafting_watch"), ExtResource("w_floodgate")])
 guns = Array[Resource]([null, ExtResource("g_brass"), ExtResource("g_crossbow"), ExtResource("g_encore")])
-fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell"), ExtResource("f_grace"), ExtResource("f_grace_period"), ExtResource("f_compound_interest"), ExtResource("f_penalty_clause"), ExtResource("f_advance"), ExtResource("f_double_entry"), ExtResource("f_final_demand"), ExtResource("f_pommel"), ExtResource("f_paddle")])
+fittings = Array[ExtResource("f_script")]([ExtResource("f_lever"), ExtResource("f_hammer"), ExtResource("f_fusee"), ExtResource("f_crown"), ExtResource("f_ratchet"), ExtResource("f_diff"), ExtResource("f_vane"), ExtResource("f_latch"), ExtResource("f_bell"), ExtResource("f_grace"), ExtResource("f_grace_period"), ExtResource("f_compound_interest"), ExtResource("f_penalty_clause"), ExtResource("f_advance"), ExtResource("f_double_entry"), ExtResource("f_final_demand"), ExtResource("f_pommel"), ExtResource("f_paddle"), ExtResource("f_petard"), ExtResource("f_rewind_spring"), ExtResource("f_ticking_lure"), ExtResource("f_coin_escapement"), ExtResource("f_remontoire"), ExtResource("f_mantlet"), ExtResource("f_brass_hoard"), ExtResource("f_close_gear"), ExtResource("f_fletched_rounds"), ExtResource("f_chain_drive"), ExtResource("f_shrapnel_wheel"), ExtResource("f_orbit_cam")])
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 0

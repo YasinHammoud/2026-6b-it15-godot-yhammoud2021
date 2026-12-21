@@ -10,12 +10,12 @@ const COG: PackedScene = preload("res://scenes/pickups/brass_cog.tscn")
 
 
 static func apply(fittings: FittingSlots, player: Player) -> void:
-	var damage: int = int(fittings.best(&"petard_damage"))
-	if damage > 0:
+	var petard: FittingData = fittings.owner_of(&"petard_damage")
+	if petard:  # fuse and radius come from the Petard itself, not a max over all
 		var bomb: Petard = PETARD.instantiate()
-		bomb.damage = damage
-		bomb.fuse = fittings.best(&"petard_fuse")
-		bomb.radius = fittings.best(&"petard_radius")
+		bomb.damage = petard.petard_damage
+		bomb.fuse = petard.petard_fuse
+		bomb.radius = petard.petard_radius
 		bomb.clears = fittings.best(&"petard_clears") > 0.0
 		_drop(player, bomb)
 	var rate: float = fittings.best(&"rewind_rate")
@@ -26,9 +26,9 @@ static func apply(fittings: FittingSlots, player: Player) -> void:
 		var lure: TickingLure = LURE.instantiate()
 		lure.time = lure_time
 		_drop(player, lure)
-	var reach: float = fittings.best(&"coin_radius")
-	if reach > 0.0:
-		_coin(player, reach, int(fittings.best(&"coin_max")))
+	var coin: FittingData = fittings.owner_of(&"coin_radius")
+	if coin:
+		_coin(player, coin.coin_radius, coin.coin_max)
 
 
 static func _drop(player: Player, thing: Node2D) -> void:
@@ -39,6 +39,7 @@ static func _drop(player: Player, thing: Node2D) -> void:
 ## Coin Escapement: up to `most` enemy bullets within `reach` become brass cogs.
 static func _coin(player: Player, reach: float, most: int) -> void:
 	var turned: int = 0
+	var room: Room = _room_of(player)
 	for bullet: Node2D in player.get_tree().get_nodes_in_group(&"enemy_bullets"):
 		if turned >= most:
 			return
@@ -46,6 +47,18 @@ static func _coin(player: Player, reach: float, most: int) -> void:
 			continue
 		turned += 1
 		var cog: Node2D = COG.instantiate()
-		cog.global_position = bullet.global_position
-		player.get_tree().current_scene.add_child.call_deferred(cog)
+		if room:  # a free floor spot, never inside cover (like Stage._drop_cogs)
+			cog.position = room.free_drop_point(bullet.global_position) - room.global_position
+			room.add_child.call_deferred(cog)
+		else:
+			cog.global_position = bullet.global_position
+			player.get_tree().current_scene.add_child.call_deferred(cog)
 		bullet.queue_free()
+
+
+## The active room the player stands in, null outside one (test scenes).
+static func _room_of(player: Player) -> Room:
+	for r: Room in player.get_tree().get_nodes_in_group(&"rooms"):
+		if r.process_mode != Node.PROCESS_MODE_DISABLED and r.get_rect().has_point(player.global_position):
+			return r
+	return null

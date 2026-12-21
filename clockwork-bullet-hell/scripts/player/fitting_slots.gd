@@ -132,6 +132,16 @@ func best(effect: StringName) -> float:
 	return most
 
 
+## The worn fitting with the highest `effect` (null when none has it), so its own
+## secondary numbers (delays, radii, caps) are used instead of a max over all.
+func owner_of(effect: StringName) -> FittingData:
+	var top: FittingData = null
+	for f: FittingData in all():
+		if float(f.get(effect)) > 0.0 and (top == null or float(f.get(effect)) > float(top.get(effect))):
+			top = f
+	return top
+
+
 func _update_gun() -> void:
 	if gun == null:
 		return
@@ -151,7 +161,8 @@ func _update_gun() -> void:
 	gun.wall_shards = int(best(&"wall_shards"))
 	gun.orbit_laps = int(best(&"orbit_laps"))
 	gun.chain_damage = int(best(&"chain_damage"))
-	gun.chain_window = best(&"chain_window")
+	var chain: FittingData = owner_of(&"chain_damage")
+	gun.chain_window = chain.chain_window if chain else 0.0
 	gun.chain_blocks = best(&"chain_blocks") > 0.0
 	for f: FittingData in all():
 		if f.split_every > 0:

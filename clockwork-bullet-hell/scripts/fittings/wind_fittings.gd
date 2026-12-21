@@ -25,12 +25,13 @@ func _ready() -> void:
 
 ## Remontoire: winds after `idle_delay` s without a shot; tuned, faster standing still.
 func _process(delta: float) -> void:
-	var rate: float = _best(&"idle_wind")
-	if rate <= 0.0 or not slot.in_fight():
+	var own: FittingData = _owner(&"idle_wind")
+	if own == null or not slot.in_fight():
 		_quiet = 0.0
 		return
+	var rate: float = own.idle_wind
 	_quiet += delta
-	var wound: float = minf(delta, _quiet - _best(&"idle_delay"))  # only the time past the delay
+	var wound: float = minf(delta, _quiet - own.idle_delay)  # only the time past the delay
 	if wound <= 0.0:
 		return
 	if not player.is_walking():
@@ -40,7 +41,8 @@ func _process(delta: float) -> void:
 
 ## Mantlet: an enemy bullet hit a wall or cover at `at`.
 func enemy_bullet_hit_wall(at: Vector2) -> void:
-	if _best(&"cover_wind") <= 0.0 or not _close(at, _best(&"cover_radius")):
+	var own: FittingData = _owner(&"cover_wind")
+	if own == null or not _close(at, own.cover_radius):
 		return
 	slot.wind_share(_best(&"cover_wind"))
 	_load(_best(&"cover_ammo"))
@@ -48,7 +50,8 @@ func enemy_bullet_hit_wall(at: Vector2) -> void:
 
 ## Close Gear: an enemy died at `at`.
 func enemy_died(at: Vector2) -> void:
-	if _best(&"close_kill_wind") <= 0.0 or not _close(at, _best(&"close_range")):
+	var own: FittingData = _owner(&"close_kill_wind")
+	if own == null or not _close(at, own.close_range):
 		return
 	slot.wind_share(_best(&"close_kill_wind"))
 	_load(_best(&"close_kill_ammo"))
@@ -74,3 +77,8 @@ func _load(bullets: float) -> void:
 
 func _best(effect: StringName) -> float:
 	return slot.fittings.best(effect) if slot.fittings else 0.0
+
+
+## The worn fitting that owns `effect`; its own delay or radius is used.
+func _owner(effect: StringName) -> FittingData:
+	return slot.fittings.owner_of(effect) if slot.fittings else null

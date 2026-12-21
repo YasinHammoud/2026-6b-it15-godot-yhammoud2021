@@ -273,7 +273,8 @@ func _teach(bullet: Bullet, splits: bool, heavy: bool) -> void:
 		bullet.tricks = tricks
 
 
-## Chain Drive: two shots in a row, `chain_window` seconds apart at most, are joined.
+## Chain Drive: two shots in a row, `chain_window` seconds apart at most, are joined;
+## slow guns get 1.5 times their fire interval, so every gun can chain.
 func _chain(shot: Bullet) -> void:
 	if chain_damage <= 0:
 		_chain_from = null
@@ -283,7 +284,7 @@ func _chain(shot: Bullet) -> void:
 		_chain_from = null
 		return
 	_chain_from = shot
-	_chain_left = chain_window
+	_chain_left = maxf(chain_window, data.fire_interval * 1.5)
 
 
 ## `bolt` > 0 makes it a heavy bolt: pierces, that many times the damage, big sprite.
