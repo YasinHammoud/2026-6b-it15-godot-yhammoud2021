@@ -184,7 +184,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Crossbow gun, unlocked by the Bowstring (Giant Crossbow's part), picked at the workshop gun rack (Dec 17)
 - [x] Boss-only fittings Feather Vane (Ornithopter) and Tiller Latch (Crossbow) in their boss rewards (Dec 17)
 - [ ] Stage 2 fittings: Remontoire, Fletched Rounds (treasure/shop pool)
-- [ ] Hidden fitting grades D-S: floor odds, fair picks, shop price, 20% boss fitting (spec 2026-12-21-fitting-grades-design.md)
+- [x] Hidden fitting grades D-S: floor odds, fair picks, shop price, 20% boss fitting (spec 2026-12-21-fitting-grades-design.md)
+- [ ] Yasin plays the grades: floor odds, prices, 20% boss fitting, the builder's grades for the boss fittings
 - [ ] 12 new fittings, 4 per slot, 3 siege ones from floor 2 on (Remontoire, Fletched Rounds reworked), after the grades playtest
 - [ ] Economy: cogs come in far too fast (Yasin, Dec 21): raise prices or lower cog income
 - [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
