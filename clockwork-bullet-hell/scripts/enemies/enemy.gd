@@ -34,10 +34,14 @@ func _physics_process(delta: float) -> void:
 	_move_smooth(_steer(player) if active else Vector2.ZERO, delta)
 
 
-## Who it fights: the player, or the Master's Watch copy while that one is after it.
+## Who it fights: the Master's Watch copy while that one is after it, else the nearest
+## Ticking Lure, else the player.
 func foe() -> Node2D:
 	var copy := CopyFighter.foe_of(self)
-	return copy if copy else get_tree().get_first_node_in_group(&"player") as Node2D
+	if copy:
+		return copy
+	var lure := TickingLure.nearest(self)
+	return lure if lure else get_tree().get_first_node_in_group(&"player") as Node2D
 
 
 ## True when it may shoot: it sees the player, or its data says it doesn't need to.

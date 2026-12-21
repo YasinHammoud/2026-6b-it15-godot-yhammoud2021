@@ -137,6 +137,7 @@ func _use_fittings() -> void:
 		player.health.start_invulnerable(fittings.best(&"use_safe"))
 	if fittings.best(&"use_boost") > 0.0:
 		player.gun.boost(2.0, maxf(fittings.best(&"use_boost"), player.gun.boost_time_left()))
+	UseFittings.apply(fittings, player)
 
 
 func _fire(power: float) -> void:

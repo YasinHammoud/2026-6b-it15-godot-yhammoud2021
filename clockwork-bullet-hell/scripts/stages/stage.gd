@@ -442,7 +442,7 @@ func _call_cogs() -> void:
 
 
 func _clear_bullets(and_pickups: bool = false) -> void:
-	var groups: Array[StringName] = [&"enemy_bullets", &"player_bullets"]
+	var groups: Array[StringName] = [&"enemy_bullets", &"player_bullets", &"room_effects"]  # room_effects: Petard, Ticking Lure
 	if and_pickups:
 		groups.append(&"pickups")
 	for group: StringName in groups:

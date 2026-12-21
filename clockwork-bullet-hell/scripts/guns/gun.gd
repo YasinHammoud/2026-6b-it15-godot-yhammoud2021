@@ -59,6 +59,9 @@ var _charge_multiplier: float = 2.0
 var _cooldown: float = 0.0
 var _boost: float = 1.0
 var _boost_left: float = 0.0
+## Rewind Spring: fire-rate multiplier until this magazine is empty (1 = off), tuned it pierces.
+var _rewind: float = 1.0
+var _rewind_pierce: bool = false
 
 @onready var _muzzle: Marker2D = $Muzzle
 
@@ -75,8 +78,18 @@ func equip(gun: GunData) -> void:
 	if data.sprite:
 		$Sprite2D.texture = data.sprite
 	_reload_left = 0.0
+	_rewind = 1.0
 	ammo = data.magazine_size
 	ammo_changed.emit(ammo, data.magazine_size, false)
+
+
+## Rewind Spring: a full magazine that fires `rate` times as fast until it is empty.
+func rewind(rate: float, pierce: bool) -> void:
+	if data == null or data.magazine_size <= 0:
+		return
+	add_ammo()
+	_rewind = maxf(rate, 1.0)
+	_rewind_pierce = pierce
 
 
 func _process(delta: float) -> void:
@@ -147,6 +160,7 @@ func reload() -> void:
 	if data == null or data.magazine_size <= 0 or is_reloading() or ammo >= data.magazine_size:
 		return
 	_reload_left = data.reload_time
+	_rewind = 1.0  # a Rewind Spring magazine ends with it
 	AudioManager.play(&"reload")
 	ammo_changed.emit(ammo, data.magazine_size, true)
 	if data.hang_distance > 0.0:
@@ -174,6 +188,8 @@ func try_fire() -> void:
 	if data == null or _cooldown > 0.0 or is_reloading():
 		return
 	var last: bool = last_multiplier > 0.0 and data.magazine_size > 0 and ammo == 1
+	var rewound_rate: float = _rewind  # read first: the reload on the last shot ends it
+	var rewound: bool = rewound_rate > 1.0
 	if data.magazine_size > 0:
 		if ammo <= 0:
 			reload()
@@ -182,7 +198,7 @@ func try_fire() -> void:
 		ammo_changed.emit(ammo, data.magazine_size, false)
 		if ammo <= 0:
 			reload()  # auto-reload on the last shot
-	_cooldown = data.fire_interval
+	_cooldown = data.fire_interval / rewound_rate
 	fired.emit()
 	var spread: float = deg_to_rad(randf_range(-data.spread_degrees, data.spread_degrees))
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
@@ -190,6 +206,7 @@ func try_fire() -> void:
 	var splits: bool = split_every > 0 and (_shots + 1) % split_every == 0
 	var bolt: float = maxf(heavy_multiplier if heavy else 0.0, last_multiplier if last else 0.0)
 	var shot := _spawn(direction, charged_shots > 0, bolt)
+	shot.pierce = shot.pierce or (rewound and _rewind_pierce)
 	if _primed:
 		_strike(shot)
 	_teach(shot, splits, heavy)

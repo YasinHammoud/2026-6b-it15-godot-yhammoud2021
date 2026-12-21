@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/ticking_lure.gd" id="1_lure"]
+[ext_resource type="Texture2D" path="res://assets/sprites/effects/ticking_lure.png" id="2_tex"]
+
+[node name="TickingLure" type="Sprite2D"]
+texture = ExtResource("2_tex")
+hframes = 2
+script = ExtResource("1_lure")
+
+[node name="Tick" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
