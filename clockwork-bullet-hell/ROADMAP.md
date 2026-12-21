@@ -189,7 +189,10 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] 12 new fittings, 4 per slot, 3 siege ones from floor 2 on (Remontoire, Fletched Rounds reworked) (Dec 21, tested by script)
 - [ ] Yasin plays the 12 new fittings: tuned effects, grades, numbers (chain pairs, hop range, Brass Hoard cap at 50 cogs)
 - [ ] Petard blast sound: borrows boss_slam for now; listening page for Yasin to pick
-- [ ] Economy: cogs come in far too fast (Yasin, Dec 21): raise prices or lower cog income
+- [x] Economy: cogs come in far too fast (Yasin, Dec 21): shop prices ~2x, S fittings 80-110, watches Silver 250 / Gold 550-650 (Dec 21)
+- [x] S fittings: Shrapnel Wheel (shards re-split), Strike Hammer (echoes chain), Fusee (3 uses); can't be tuned; Ticking Lure to A (Dec 21)
+- [ ] Yasin plays the new prices and the 3 S fittings (where the Fusee stored number sits on the HUD)
+- [ ] Fitting combos: 5-6 cheap pairs, no S, after Yasin's playtest of the 12 new fittings
 - [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
 - [x] Replace the boss lift: jammed escapement-wheel gear stair in every boss room, unjams when you walk up after the kill (Yasin picked A, Dec 17)
 - [x] Playtest stage 2: transition, +4 ticks, siege rooms and tiles (is the terracotta grid too busy?), gear stair spot
