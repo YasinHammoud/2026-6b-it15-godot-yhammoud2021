@@ -319,7 +319,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [x] Music: menu, three floors, six bosses, each floor and boss with a second layer for fights or the last phase (Dec 20, tested by script)
 - [ ] Yasin listens to the ten songs: which ones fit, what is too loud or gets annoying
 - [ ] Maybe: the final boss, duel and ending again with the same real instruments (they are still synthesised)
-- [ ] Stop the `Music` player on quit (Godot reports the theme still in use at exit; harmless)
+- [x] Stop the `Music` player on quit: quitting goes through `AudioManager.quit_game()`, which waits for the audio thread (Dec 21, 10 of 10 clean quits)
 - [ ] Balance pass: enemy HP, damage, spawn counts, watch costs
 - [ ] Difficulty curve over the run
 - [x] Controller support (gamepad): sticks, menus, own column in the Controls tab, button names per brand (Dec 19)

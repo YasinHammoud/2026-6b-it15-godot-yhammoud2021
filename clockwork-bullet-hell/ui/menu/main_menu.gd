@@ -27,7 +27,7 @@ func _ready() -> void:
 		$Buttons.remove_child(test_button)  # out of the loop below too
 		test_button.queue_free()
 		$DevPanel.queue_free()
-	$Buttons/Quit.pressed.connect(get_tree().quit)
+	$Buttons/Quit.pressed.connect(AudioManager.quit_game)
 	for button: Button in $Buttons.get_children():
 		button.pressed.connect(AudioManager.play.bind(&"menu_click"))
 	_play.grab_focus()
