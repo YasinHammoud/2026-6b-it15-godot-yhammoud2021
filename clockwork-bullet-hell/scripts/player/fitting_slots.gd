@@ -147,6 +147,12 @@ func _update_gun() -> void:
 	gun.last_multiplier = best(&"last_multiplier")
 	gun.dash_multiplier = best(&"dash_multiplier")
 	gun.dash_pierces = best(&"dash_pierces") > 0.0
+	gun.kill_hops = int(best(&"kill_hops"))
+	gun.wall_shards = int(best(&"wall_shards"))
+	gun.orbit_laps = int(best(&"orbit_laps"))
+	gun.chain_damage = int(best(&"chain_damage"))
+	gun.chain_window = best(&"chain_window")
+	gun.chain_blocks = best(&"chain_blocks") > 0.0
 	for f: FittingData in all():
 		if f.split_every > 0:
 			gun.split_every = f.split_every

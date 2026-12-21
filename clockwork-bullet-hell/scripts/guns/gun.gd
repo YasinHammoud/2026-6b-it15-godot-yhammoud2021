@@ -34,6 +34,15 @@ var bounce_homing: float = 0.0
 var burst_count: int = 0
 var turn_after: float = 0.0
 var heavy_sweeps: float = 0.0
+# Gear Train flight fittings (ShotTricks, ChainLink; 0 = off).
+var kill_hops: int = 0
+var wall_shards: int = 0
+var orbit_laps: int = 0
+var chain_damage: int = 0
+var chain_window: float = 0.3
+var chain_blocks: bool = false
+var _chain_from: Bullet
+var _chain_left: float = 0.0
 ## Every shot also fires one the other way (Double Entry).
 var back_shots: bool = false
 ## Damage of the last shot in the magazine, which also pierces (Final Demand; 0 = off).
@@ -73,6 +82,7 @@ func equip(gun: GunData) -> void:
 func _process(delta: float) -> void:
 	PlayerNote.last_call = is_last_note()
 	_cooldown = maxf(_cooldown - delta, 0.0)
+	_chain_left -= delta
 	if _reload_left > 0.0:
 		_reload_left -= delta
 		if _reload_left <= 0.0:
@@ -183,6 +193,7 @@ func try_fire() -> void:
 	if _primed:
 		_strike(shot)
 	_teach(shot, splits, heavy)
+	_chain(shot)
 	if back_shots:
 		_teach(_spawn(-direction, false, 0.0, global_position), false, false)
 	if charged_shots > 0:
@@ -232,13 +243,30 @@ func fire_ring(count: int, return_after: float = 0.0) -> void:
 
 ## Gives a shot what the tuned fittings add to it.
 func _teach(bullet: Bullet, splits: bool, heavy: bool) -> void:
-	var tricks := BulletTricks.new()
+	var tricks := ShotTricks.new()
 	tricks.bounce_homing = deg_to_rad(bounce_homing)
 	tricks.turn_after = turn_after
 	tricks.burst_count = burst_count if splits else 0
 	tricks.sweeps = heavy_sweeps if heavy else 0.0
+	tricks.kill_hops = kill_hops
+	tricks.wall_shards = wall_shards
+	tricks.orbit_laps = orbit_laps
+	tricks.pivot = get_parent() as Node2D
 	if not tricks.is_idle():
 		bullet.tricks = tricks
+
+
+## Chain Drive: two shots in a row, `chain_window` seconds apart at most, are joined.
+func _chain(shot: Bullet) -> void:
+	if chain_damage <= 0:
+		_chain_from = null
+		return
+	if is_instance_valid(_chain_from) and _chain_left > 0.0:
+		ChainLink.join(_chain_from, shot, chain_damage, chain_blocks)
+		_chain_from = null
+		return
+	_chain_from = shot
+	_chain_left = chain_window
 
 
 ## `bolt` > 0 makes it a heavy bolt: pierces, that many times the damage, big sprite.

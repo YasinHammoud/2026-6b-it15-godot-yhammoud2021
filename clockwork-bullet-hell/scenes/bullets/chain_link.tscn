@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bullets/chain_link.gd" id="1_chain"]
+[ext_resource type="Texture2D" uid="uid://ijwamtumr0ly" path="res://assets/sprites/effects/chain_link.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chain"]
+size = Vector2(8, 5)
+
+[node name="ChainLink" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_chain")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_chain")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 5)

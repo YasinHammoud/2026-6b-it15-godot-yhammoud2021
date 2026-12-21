@@ -74,6 +74,16 @@ func _turn_back(bullet: Bullet) -> void:
 	bullet.rotation = bullet.velocity.angle()
 
 
+## True when a shot whose time ran out keeps going (Orbit Cam, in ShotTricks).
+func outlives(_bullet: Bullet) -> bool:
+	return false
+
+
+## True when a shot that hit `body` flies on instead of stopping (Fletched Rounds).
+func flies_on(_bullet: Bullet, _body: Node2D) -> bool:
+	return false
+
+
 func on_hit(bullet: Bullet, body: Node2D) -> void:
 	turn_after = 0.0
 	burst(bullet, bullet.velocity.normalized(), body)

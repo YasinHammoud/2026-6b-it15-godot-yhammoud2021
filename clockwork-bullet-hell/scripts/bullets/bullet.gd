@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 		return
 	position += motion
 	lifetime -= delta
-	if lifetime <= 0.0:
+	if lifetime <= 0.0 and not (tricks and tricks.outlives(self)):
 		queue_free()
 
 
@@ -130,6 +130,6 @@ func _on_body_entered(body: Node2D) -> void:
 			GameState.report_damage(damage)
 		if tricks:
 			tricks.on_hit(self, body)
-		if pierce:
+		if (tricks and tricks.flies_on(self, body)) or pierce:
 			return
 	queue_free()
