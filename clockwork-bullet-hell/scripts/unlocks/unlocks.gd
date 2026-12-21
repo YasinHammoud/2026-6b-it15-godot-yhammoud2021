@@ -11,6 +11,8 @@ signal feat_done(unlock: WatchUnlock)
 signal folio_found(unlock: WatchUnlock)
 signal part_found(part: PartData)
 signal page_found(page: StoryEntry)
+## An enemy, boss or fitting gets its codex page for the first time (UnlockToast).
+signal codex_entry_found(subject: Resource)
 ## Every piece of a bench recipe is owned (only the cogs may still be missing).
 signal ready_to_craft(unlock: WatchUnlock)
 signal banked_changed(cogs: int)
@@ -218,6 +220,7 @@ func add_page(page: StoryEntry) -> void:
 func note_seen(subject: Resource) -> void:
 	if codex.note_seen(subject):
 		save()
+		codex_entry_found.emit(subject)
 
 
 # --- Run events ---

@@ -22,6 +22,8 @@ const TONAL: Array[StringName] = [&"chime", &"clock_strike", &"end_bell", &"wave
 	&"boss_slam", &"boss_phase", &"watch_ability"]
 ## `play_note` has a file every this many half steps.
 const NOTE_STEP: int = 5
+## Seconds the audio thread gets to let go of stopped streams before the game quits.
+const QUIT_DELAY: float = 0.15
 
 ## Small random pitch change so repeated sounds don't feel robotic.
 @export var pitch_jitter: float = 0.06
@@ -56,16 +58,35 @@ func _ready() -> void:
 	_music = _new_music_player()
 	_old_music = _new_music_player()
 	GameState.state_changed.connect(_on_state_changed)
+	get_tree().auto_accept_quit = false  # closing the window goes through quit_game()
 
 
-## Stop everything on quit so no playback is left running.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit_game()
+
+
+## Quits the game. Stopped streams are only dropped by the audio thread on its next mix,
+## so the music stops first and the game waits a moment (else theme.ogg is still in use at exit).
+func quit_game() -> void:
+	_release_audio()
+	await get_tree().create_timer(QUIT_DELAY, true, false, true).timeout
+	get_tree().quit()
+
+
 func _exit_tree() -> void:
-	for player: AudioStreamPlayer in [_music, _old_music]:
+	_release_audio()
+
+
+## Stops and drops every stream, so no track is still in use at exit.
+func _release_audio() -> void:
+	for tween: Tween in [_fade, _heat_fade]:
+		if tween:
+			tween.kill()
+	for player: AudioStreamPlayer in [_music, _old_music] + _voices:
 		player.stop()
 		player.stream = null
-	for voice in _voices:
-		voice.stop()
-		voice.stream = null
+	_layers = null
 	_streams.clear()
 
 
