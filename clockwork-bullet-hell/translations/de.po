@@ -422,6 +422,9 @@ msgstr "Nachzulesen im Kodex"
 msgid "BOSS PART"
 msgstr "BOSSTEIL"
 
+msgid "NEW CODEX PAGE"
+msgstr "NEUE KODEXSEITE"
+
 #. Small notice when you find something
 msgid "FEAT DONE"
 msgstr "PRÜFUNG BESTANDEN"

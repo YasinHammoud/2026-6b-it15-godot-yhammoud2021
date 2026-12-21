@@ -2,7 +2,7 @@ class_name UnlockToast
 extends CenterContainer
 ## Banner at the top of the screen for watch collection news from the Unlocks
 ## autoload: a watch unlocked, a folio, boss part or feat gained, a recipe
-## complete. Several in a row queue up. Placed in the HUD and in the workshop.
+## complete, a new codex page (an enemy, boss or fitting met for the first time). Several in a row queue up. Placed in the HUD and in the workshop.
 ## The frame is a PanelContainer, so it grows to fit the text and stays centred.
 
 @export var show_time: float = 2.5
@@ -26,6 +26,8 @@ func _ready() -> void:
 		_push(null, "CODEX FOLIO FOUND", tr("\"%s\"") % tr(u.hint)))
 	Unlocks.page_found.connect(func(p: StoryEntry) -> void:
 		_push(p.icon, tr(p.title).to_upper(), "Read it in the codex"))
+	Unlocks.codex_entry_found.connect(func(subject: Resource) -> void:
+		_push(CodexInfo.picture(subject), "NEW CODEX PAGE", tr(CodexInfo.title(subject))))
 	Unlocks.part_found.connect(func(p: PartData) -> void:
 		_push(p.icon, "BOSS PART", p.display_name))
 	Unlocks.feat_done.connect(func(u: WatchUnlock) -> void:

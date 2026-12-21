@@ -205,7 +205,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Story text in game: watch, enemy, boss, fitting and part lore in the codex (Dec 18)
 - [x] Collectibles is a codex: 6 tabs, unfound things are ???, filled in during runs and saved (Dec 18)
 - [ ] Enemy Tools: also place the new enemy's codex slot in `collectibles_panel.tscn`
-- [ ] Short "new codex page" toast when something is found for the first time
+- [x] Short "new codex page" toast when something is found for the first time (enemies, bosses, fittings; Dec 21)
 - [x] Intro pictures, note, Bench and master figure redrawn at 640x360 with motion (`assets/ui/story/`, Dec 18)
 - [ ] Clock strike sound on the intro's clock page
 - [x] Collectibles: the 5th watch card overlaps the stats line and the Back button (Dec 18, tabs that scroll)
