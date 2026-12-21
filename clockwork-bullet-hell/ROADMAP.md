@@ -183,10 +183,12 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Yasin's art for the 4 stage 2 enemies (Aerial Screw, Organ Gun + barrels, Pavise Automaton + shield, Scythed Chariot + arrow)
 - [x] Crossbow gun, unlocked by the Bowstring (Giant Crossbow's part), picked at the workshop gun rack (Dec 17)
 - [x] Boss-only fittings Feather Vane (Ornithopter) and Tiller Latch (Crossbow) in their boss rewards (Dec 17)
-- [ ] Stage 2 fittings: Remontoire, Fletched Rounds (treasure/shop pool)
+- [x] Stage 2 fittings: Remontoire, Fletched Rounds (treasure/shop pool) (reworked into the 12 new fittings, Dec 21)
 - [x] Hidden fitting grades D-S: floor odds, fair picks, shop price, 20% boss fitting (spec 2026-12-21-fitting-grades-design.md)
 - [ ] Yasin plays the grades: floor odds, prices, 20% boss fitting, the builder's grades for the boss fittings
-- [ ] 12 new fittings, 4 per slot, 3 siege ones from floor 2 on (Remontoire, Fletched Rounds reworked), after the grades playtest
+- [x] 12 new fittings, 4 per slot, 3 siege ones from floor 2 on (Remontoire, Fletched Rounds reworked) (Dec 21, tested by script)
+- [ ] Yasin plays the 12 new fittings: tuned effects, grades, numbers (chain pairs, hop range, Brass Hoard cap at 50 cogs)
+- [ ] Petard blast sound: borrows boss_slam for now; listening page for Yasin to pick
 - [ ] Economy: cogs come in far too fast (Yasin, Dec 21): raise prices or lower cog income
 - [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
 - [x] Replace the boss lift: jammed escapement-wheel gear stair in every boss room, unjams when you walk up after the kill (Yasin picked A, Dec 17)
