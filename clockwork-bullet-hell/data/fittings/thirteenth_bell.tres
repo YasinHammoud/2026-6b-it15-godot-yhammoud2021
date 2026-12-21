@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"thirteenth_bell"
+grade = 3
 display_name = "Thirteenth Bell"
 lore = "One more than the hour allows."
 slot = 0

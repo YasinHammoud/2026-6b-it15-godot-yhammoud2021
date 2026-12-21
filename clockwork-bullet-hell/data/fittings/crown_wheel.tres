@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"crown_wheel"
+grade = 2
 display_name = "Crown Wheel"
 lore = "Turns your shots on their side."
 slot = 2

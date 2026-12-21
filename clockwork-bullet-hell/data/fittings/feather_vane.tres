@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"feather_vane"
+grade = 2
 display_name = "Feather Vane"
 lore = "Your shots feel for the wind."
 slot = 2

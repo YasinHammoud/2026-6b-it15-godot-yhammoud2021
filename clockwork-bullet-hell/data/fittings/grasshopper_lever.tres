@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"grasshopper_lever"
+grade = 1
 display_name = "Grasshopper Lever"
 lore = "Jumps a tooth, gains a beat."
 slot = 0

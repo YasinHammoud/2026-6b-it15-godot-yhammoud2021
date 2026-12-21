@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GradeTable" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/grade_table.gd" id="1_table"]
+
+[resource]
+script = ExtResource("1_table")
+floor_odds = Array[PackedFloat32Array]([PackedFloat32Array(30, 30, 22, 13, 5), PackedFloat32Array(20, 25, 25, 20, 10), PackedFloat32Array(10, 20, 30, 25, 15)])
+prices = PackedInt32Array(8, 10, 12, 16, 22)
+boss_chance = 0.2

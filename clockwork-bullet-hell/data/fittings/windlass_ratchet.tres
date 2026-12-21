@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"windlass_ratchet"
+grade = 1
 display_name = "Windlass Ratchet"
 lore = "It never quite lets go."
 slot = 1

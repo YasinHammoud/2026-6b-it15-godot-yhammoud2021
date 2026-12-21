@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"grace_note"
+grade = 2
 display_name = "Grace Note"
 lore = "Slipped in between two others."
 slot = 1

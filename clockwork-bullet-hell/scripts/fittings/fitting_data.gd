@@ -12,9 +12,14 @@ enum Slot {
 	GEAR_TRAIN,  ## Changes your shots. Only Silver and Gold watches open it.
 }
 
+enum Grade { D, C, B, A, S }
+
 @export var id: StringName = &""
 @export var display_name: String = "Fitting"
 @export var slot: Slot = Slot.BALANCE
+## Hidden strength (never shown to the player): sets floor odds, shop price and boss rewards
+## (data/fittings/grade_table.tres).
+@export var grade: Grade = Grade.C
 ## 16x16, assets/ui/fittings/.
 @export var icon: Texture2D
 @export_multiline var description: String = ""

@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"tiller_latch"
+grade = 3
 display_name = "Tiller Latch"
 lore = "Hold, hold, release."
 slot = 2

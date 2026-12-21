@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"pommel_weight"
+grade = 2
 display_name = "Pommel Weight"
 lore = "The heavy end. Nobody expects the heavy end."
 slot = 2

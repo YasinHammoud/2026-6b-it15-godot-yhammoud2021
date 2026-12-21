@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_fitting")
 id = &"fusee"
+grade = 3
 display_name = "Fusee"
 lore = "A cone of chain that winds even."
 slot = 1
