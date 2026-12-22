@@ -1,6 +1,6 @@
 # The Tower Remembers, part 1: save file and habit tracking
 
-Design talk with Yasin, Dec 22, 2026. Status: waiting for Yasin's approval.
+Design talk with Yasin, Dec 22, 2026. Status: approved by Yasin on Dec 22, being built.
 
 Part 1 (this document) builds the new save file and a tower that learns how you play. Part 2, the enemies' reactions, gets its own design after Yasin has checked that part 1 recognises them.
 
