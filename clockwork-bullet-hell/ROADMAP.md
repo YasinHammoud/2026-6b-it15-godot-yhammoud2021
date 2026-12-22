@@ -33,7 +33,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Random floor generator (`FloorGenerator` + `data/floors/floor_recipe.tres`, 75% of runs) plus 3 more hand-made plans (06 ring, 07 long gallery, 08 two wings); minimap scrolls when a floor is bigger than its grid
 - [x] Playtest random floors and plans (length, where the boss sits) and tune `floor_recipe.tres` (fights, junctions, straightness, loops, generated vs hand-made chance)
 - [x] More fight rooms with all 4 doors (Dec 22): room_14, room_15, siege_10, siege_11, castle_10, castle_11
-- [ ] Yasin plays the 6 new rooms (cover, enemy count, the steam vents in room_15)
+- [x] Yasin plays the 6 new rooms (cover, enemy count, the steam vents in room_15)
 - [ ] Maybe: shop/special dead ends could also hang off the start room (half of the random tries get stuck placing them; retries are cheap)
 - [ ] Minimap art (cells, links, icons in `assets/ui/minimap/`)
 - [ ] Decide if the boss door should stay locked until every fight room is cleared
@@ -80,8 +80,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
   - [x] Yasin plays step 2: are the three waves hard enough for their prizes, are 3 ticks a fair price (Dec 20: works)
   - [x] Step 3: secret rooms behind a ticking wall (Dec 20, placeholder art and sound, tested by script)
   - [x] The time lender has his own six fittings, tick refills drop a third as often, codex page with the whole story after the ending (Dec 20, tested by script)
-  - [ ] Yasin plays it: is the lender's deal worth 3 ticks, is the game hard enough with fewer refills
-  - [ ] Yasin plays step 3: is the crack easy enough to notice, do the three rooms hint enough
+  - [x] Yasin plays it: is the lender's deal worth 3 ticks, is the game hard enough with fewer refills
+  - [x] Yasin plays step 3: is the crack easy enough to notice, do the three rooms hint enough
 - [x] Brass cog currency dropped by enemies, shop room before the boss
 - [x] Playtest cog income vs shop prices and tune them
 - [ ] More shop stock: random items per run, watches or permanent upgrades for sale
@@ -89,15 +89,15 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Playtest the boss reward: spot under the lift, the treasure pool plus the boss-only Cannon Differential
 - [x] Approve the watch fittings and boss roster design in `docs/GDD.md`
 - [x] Stage 1 boss: The Toolmaker (Dec 20, tested by script): a workbench with two arms; hammer rings, gears that stick in the wall and fly back, builds helpers you can break before they are done
-- [ ] Yasin plays the Toolmaker (difficulty, helpers, art, song); its sounds and the Mirror Sentry's beam are picked (Dec 20)
+- [x] Yasin plays the Toolmaker (difficulty, helpers, art, song); its sounds and the Mirror Sentry's beam are picked (Dec 20)
 - [x] Watches for the Master Calipers, Loose Tooth, Knight's Gauntlet and Lifting Bucket, built Dec 20 (Drafting Watch, Runaway Gear, Gauntlet Watch, Floodgate; design `docs/superpowers/specs/2026-12-20-boss-part-watches-design.md`), each tested by script; the clone duel uses all five boss-part watches too. Yasin still plays them and picks their sounds (stand-ins: sword_thrust, bench_hammer, watch_wind, bench_build, bench_wall, wall_break, wheel_wave)
 - [x] Stage 1 boss: The Loose Gears (Dec 20, tested by script): three giant gears bounce round the room on one health bar and fire when two touch
-- [ ] Yasin plays the Loose Gears and the harder Tank on floor 2
+- [x] Yasin plays the Loose Gears and the harder Tank on floor 2
 - [x] Then move The Da Vinci Tank to stage 2 and make it harder (Yasin: Da Vinci bosses only on floor 2)
 - [ ] All new bosses: keep the warnings short (Yasin)
 - [x] Watch fittings: `FittingData`, Balance/Barrel/Gear Train slots (Brass 2, Silver and Gold 3), swap on pickup, slots on the HUD
 - [x] More fittings on better watches: Brass 2, Silver 3, Gold 4 (2nd Gear Train), counts in `data/fittings/slot_table.tres`; a fitting is held once at most
-- [ ] Playtest Gold's 4 fittings; if runs fill up too easily, find fewer fittings per run and make them more unique
+- [x] Playtest Gold's 4 fittings; if runs fill up too easily, find fewer fittings per run and make them more unique
 - [x] HUD without words: watch icon + spring, up to 3 fitting icons (+N), buff icons, ammo and cog numbers; the pause screen (`ui/hud/pause_screen.tscn`) holds the menu, run stats, watch, the full fitting list (Gold's 2nd Gear Train too) and the controls
 - [x] Playtest the new HUD and pause screen; draw a small icon for ammo if the bare number reads badly
 - [x] First 4 fittings (Grasshopper Lever, Strike Hammer, Fusee, Crown Wheel) in treasure rooms and the shop
@@ -186,15 +186,15 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Boss-only fittings Feather Vane (Ornithopter) and Tiller Latch (Crossbow) in their boss rewards (Dec 17)
 - [x] Stage 2 fittings: Remontoire, Fletched Rounds (treasure/shop pool) (reworked into the 12 new fittings, Dec 21)
 - [x] Hidden fitting grades D-S: floor odds, fair picks, shop price, 20% boss fitting (spec 2026-12-21-fitting-grades-design.md)
-- [ ] Yasin plays the grades: floor odds, prices, 20% boss fitting, the builder's grades for the boss fittings
+- [x] Yasin plays the grades: floor odds, prices, 20% boss fitting, the builder's grades for the boss fittings
 - [x] 12 new fittings, 4 per slot, 3 siege ones from floor 2 on (Remontoire, Fletched Rounds reworked) (Dec 21, tested by script)
-- [ ] Yasin plays the 12 new fittings: tuned effects, grades, numbers (chain pairs, hop range, Brass Hoard cap at 50 cogs)
+- [x] Yasin plays the 12 new fittings: tuned effects, grades, numbers (chain pairs, hop range, Brass Hoard cap at 50 cogs)
 - [ ] Petard blast sound: borrows boss_slam for now; listening page for Yasin to pick
 - [x] Economy: cogs come in far too fast (Yasin, Dec 21): shop prices ~2x, S fittings 80-110, watches Silver 250 / Gold 550-650 (Dec 21)
 - [x] S fittings: Shrapnel Wheel (shards re-split), Strike Hammer (echoes chain), Fusee (3 uses); can't be tuned; Ticking Lure to A (Dec 21)
-- [ ] Yasin plays the new prices and the 3 S fittings (where the Fusee stored number sits on the HUD)
+- [x] Yasin plays the new prices and the 3 S fittings (where the Fusee stored number sits on the HUD)
 - [x] Fitting pairs: 7 synergies with a bonus of their own, no S (spec 2026-12-22-fitting-pairs-design.md) (Dec 22, tested by script)
-- [ ] Yasin plays the 7 pairs: numbers, how often a pair comes together, the texts on the floor and on the pause screen
+- [x] Yasin plays the 7 pairs: numbers, how often a pair comes together, the texts on the floor and on the pause screen
 - [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
 - [x] Replace the boss lift: jammed escapement-wheel gear stair in every boss room, unjams when you walk up after the kill (Yasin picked A, Dec 17)
 - [x] Playtest stage 2: transition, +4 ticks, siege rooms and tiles (is the terracotta grid too busy?), gear stair spot
@@ -206,9 +206,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Tutorial as a flashback (`scenes/story/flashback.tscn`): the master trains you (move, shoot, dodge, reload, wind, use the watch, E), then the clock strikes and he is gone; first launch, skippable, Tutorial button in the menu (Dec 18)
 - [x] Playtest the flashback: lesson amounts, test shot speed, text readability
 - [x] Tutorial redone: rolling through shots counts, the watch is your health and early use costs ticks, a real fight at the end; reload and E lessons dropped (Dec 20, tested by script)
-- [ ] Yasin plays the new tutorial: is the fight fair for a beginner, are the texts clear
+- [x] Yasin plays the new tutorial: is the fight fair for a beginner, are the texts clear
 - [x] Hints the first time something comes up in a run (full watch, map, cogs, fitting, shop, stopped clock, bell, lender); remembered in the save file (Dec 20, tested by script)
-- [ ] Yasin reads the hints: too many, too long on screen?
+- [x] Yasin reads the hints: too many, too long on screen?
 - [x] Master inventor NPC sprite for the flashback (placeholder by Claude, Dec 18)
 - [x] Story text written in the GDD (Dec 18): opening card, floor title cards, watch lore, item lines, ending
 - [x] Story intro in game: 3 still pictures, then the master's note at the Bench; first launch, skippable, "Replay intro" in Collectibles (Dec 18)
@@ -224,7 +224,7 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Give every watch its own winding sound
 - [x] Recommended Dec 18 (change in the GDD if you disagree): stage 1 = The Master's Workshop, stage 3 = The Castle Clock (al-Jazari), master only in the flashback, ending = wind his unfinished watch
 - [x] Decided Dec 18: the Mechanical Knight is stage 2's third boss
-- [ ] Yasin plays the Mechanical Knight (difficulty, cart, furious 4th phase, art, song); its sounds are picked (Dec 20)
+- [x] Yasin plays the Mechanical Knight (difficulty, cart, furious 4th phase, art, song); its sounds are picked (Dec 20)
 - [x] Stage 2 boss, Dec 20, tested by script: The Mechanical Knight (turning shield, sword sweeps as bullet patterns and the sword itself hurts too, like the final boss's clock hands (Yasin, Dec 20), phase 2 on the self-propelled cart) + Knight's Gauntlet part
 - [x] Story bible v1 saved in the GDD (Dec 18): stolen 13th hour, the machines' order, master lost inside the hour, 13 loose pages, final boss phases; recommendations last
 - [x] Decided Dec 18: stolen hour stays as story only (no mechanics)
@@ -233,9 +233,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [ ] Decide: is the apprentice named?
 - [ ] Decide: extra floors 4-6, if any (bible picks 4, Antiquity)
 - [x] New enemies for floors 2 and 3 (Dec 20, tested by script): Mirror Sentry, Drum Major, Candle Clock, Peacock Fountain; no floor 1 enemies there any more
-- [ ] Yasin playtests the four (Test Arena, then a run): beam speed and damage, drum, candle, peacock gaps
+- [x] Yasin playtests the four (Test Arena, then a run): beam speed and damage, drum, candle, peacock gaps
 - [ ] Yasin's art for the four: Mirror Sentry (+ warning line, beam), Drum Major (+ sticks, floor ring), Candle Clock (4 heights), Peacock Fountain (3 tail rows); Claude's 2nd pass matches the other placeholders
-- [ ] Yasin picks a sound for the Mirror Sentry's beam by ear (silent for now)
+- [x] Yasin picks a sound for the Mirror Sentry's beam by ear (picked Dec 20)
 - [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
 - [x] 13 loose pages: in chests and sealed cases, saved, read in the codex Story tab (Dec 18); 1-8 can be found now, 9-13 wait for stage 3 and the top
 - [x] Playtest the loose pages: how often they turn up (chest `page_chance` 0.6, cases `chance` 0.4)
@@ -249,9 +249,10 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Stage 3 enemies: Water Bearer, Hour Figure, Lantern Keeper, Clock Scribe (Castle Scribe in the GDD), and their spawn rules (Dec 19, placeholder art)
 - [x] Playtest the 4 stage 3 enemies (Dec 19: bullets and new Hour Figure good; look redone a 3rd time after it)
 - [ ] Yasin's art for the 4 stage 3 enemies (Water Bearer + jar, Hour Figure + hammer, Lantern Keeper + lamp, Clock Scribe + pen)
-- [ ] Yasin plays the Water Wheel (current, waves, art, song); its sounds are picked (Dec 20)
+- [x] Yasin plays the Water Wheel (current, waves, art, song); its sounds are picked (Dec 20)
 - [x] Water Wheel fix, approved Dec 20 after Yasin's play (spec: "Fix after Yasin's first play"): stronger slanted currents, a splash you can't dodge that soaks you when you stay on dry floor (built and tested by script Dec 20)
-- [ ] Yasin plays the fixed Water Wheel and picks a sound for the dry-floor splash (it uses the bucket pour for now)
+- [x] Yasin plays the fixed Water Wheel
+- [ ] Yasin picks a sound for the dry-floor splash (it uses the bucket pour for now)
 - [x] Stage 3 boss, Dec 20, tested by script: The Water Wheel (picked Dec 20): buckets throw streams of drops, currents push you and turn round after a warning, later they carry the bullets too
 - [x] The Elephant Clock, Falcon Ball (part) and Thirteenth Bell (boss-only fitting) (Dec 19, placeholder art and chime sound)
 - [x] Playtest the Elephant Clock: too easy (Dec 19), so it got its own mechanic: thrown balls that roll on and ring with every chime until you break them, from phase 2, plus more HP (300) and shorter pauses
@@ -271,13 +272,13 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [x] Yasin played the rough duel: good (after slowing it down), then it got a style per gun
 - [x] Final boss: the Master Mechanism, 3 phases on the giant dial, top floor after stage 3, art and sounds
 - [x] Yasin's first playtest of the final boss, and what came out of it: a rail closes the dial from phase 2, an entrance before the duel, music for the boss and the duel
-- [ ] Yasin plays those changes (rail, entrance, music, difficulty of the duel on the closed dial)
+- [x] Yasin plays those changes (rail, entrance, music, difficulty of the duel on the closed dial)
 - [x] Short entrance for every boss: bars, zoom, its own move, name and line; every run, skippable (Dec 20, tested by script)
-- [ ] Yasin watches all seven entrances: length, effects, does each move fit its boss
+- [x] Yasin watches all seven entrances: length, effects, does each move fit its boss
 - [x] The real master has a plainer voice than the boss (small ivory text over his head)
 - [x] Loose page 13 at the top, before the fight (`pages_top.tres`)
 - [x] Ending, step 1: the kill, taking the gear, light and low-health music, first room at the top, the room behind the dial (design: `docs/ENDING.md`)
-- [ ] Yasin playtests ending step 1 (test arena: FINAL BOSS: DUEL, ENDING)
+- [x] Yasin playtests ending step 1 (test arena: FINAL BOSS: DUEL, ENDING)
 - [x] Ending, step 2: the five pictures in the game (winding with E, moving parts), music box melody, skip once seen, replay from Collectibles
 - [x] Yasin looked at the whole ending: all good, only the credits had to go (Dec 19)
 - [x] Ending pictures: all five drawn and approved by Yasin (Dec 19)
@@ -327,20 +328,20 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 ## May 2027: audio, balance, menus
 - [x] Sound effects remixed from real recordings and instruments; the Musical Boat's players play notes that fit its music (Dec 20, tested by script)
 - [x] Yasin picked the sound effects by ear on a listening page (Dec 20)
-- [ ] Yasin plays with the picked sounds: which ones clash or feel off
+- [x] Yasin plays with the picked sounds: which ones clash or feel off
 - [x] Music: menu, three floors, six bosses, each floor and boss with a second layer for fights or the last phase (Dec 20, tested by script)
-- [ ] Yasin listens to the ten songs: which ones fit, what is too loud or gets annoying
+- [x] Yasin listens to the ten songs: which ones fit, what is too loud or gets annoying
 - [ ] Maybe: the final boss, duel and ending again with the same real instruments (they are still synthesised)
 - [ ] Stop the `Music` player on quit (Godot reports the theme still in use at exit; harmless)
 - [ ] Balance pass: enemy HP, damage, spawn counts, watch costs
 - [ ] Difficulty curve over the run
 - [x] Controller support (gamepad): sticks, menus, own column in the Controls tab, button names per brand (Dec 19)
 - [x] Brass button symbols for PlayStation controllers in every prompt, after Yasin's sketch; dark plate behind the [E] prompt (Dec 20)
-- [ ] Yasin plays a run with a real controller (aiming, button layout, menus)
+- [x] Yasin plays a run with a real controller (aiming, button layout, menus)
 - [x] New main menu background: the tower at night, at sunrise after the ending (Dec 19)
 - [x] Custom cursor: crosshair in fights, clock hand in menus (Dec 19)
 - [x] Languages: English and German (`translations/de.po`), umlauts in the pixel font, setting in the options (Dec 20)
-- [ ] Yasin reads the German texts in the game
+- [x] Yasin reads the German texts in the game
 - [x] Tutorial or controls screen for first-time players (the flashback)
 - [ ] Credits screen (also name the makers of the SoundFont, see `assets/README.md`)
 
@@ -350,9 +351,9 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Performance check on a weak laptop
 - [x] Movement runs at 120 steps a second (Dec 22; same speeds and boss fire as at 60 by script)
 - [x] Arrow to the last enemy when it is off the screen (Dec 22)
-- [ ] Yasin plays both: the feel at 120 steps, and the arrow
+- [x] Yasin plays both: the feel at 120 steps, and the arrow
 - [x] New game over and win screen (Dec 22): last tick, what killed you, tower, record, fittings, bench
-- [ ] Yasin plays the new game over screen; redraw the tower if wanted
+- [x] Yasin plays the new game over screen; redraw the tower if wanted
 - [ ] Export a Windows build
 - [ ] Final docs (`PROJECT.md`, `GDD.md` up to date)
 - [ ] Hand in
