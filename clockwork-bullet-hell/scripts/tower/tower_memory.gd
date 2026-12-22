@@ -13,6 +13,8 @@ const RULES: ProofRules = preload("res://data/tower/proof_rules.tres")
 var climbs: Array[Dictionary] = []
 ## What the tower knows, strongest first.
 var findings: Array = []
+## Climbs whose last save failed, by number.
+var _unsaved: Dictionary[int, Dictionary] = {}
 var _store := ClimbStore.new()
 
 
@@ -33,6 +35,7 @@ func begin_climb() -> void:
 	if not is_recording():
 		return
 	end_climb()
+	_save_unsaved()
 	var number := _store.last_number()
 	if not climbs.is_empty():
 		number = maxi(number, climbs[-1]["number"])
@@ -50,7 +53,7 @@ func end_climb() -> void:
 		return
 	_count_fight(climb)
 	climb["closed"] = true
-	_store.save_climb(climb)
+	_save(climb)
 	_forget_old()
 	_think()
 
@@ -63,7 +66,7 @@ func add_note(note: MomentNote) -> void:
 
 func finish_fight() -> void:
 	if is_recording() and _is_open() and _count_fight(climbs[-1]):
-		_store.save_climb(climbs[-1])
+		_save(climbs[-1])
 
 
 ## The number of newer climbs that count. A short climb doesn't make older ones age, and
@@ -93,6 +96,19 @@ func _count_fight(climb: Dictionary) -> bool:
 	return true
 
 
+func _save(climb: Dictionary) -> void:
+	_unsaved[climb["number"]] = climb
+	_save_unsaved()
+
+
+## What can't be written now (e.g. another program holds the file) is tried again at the next
+## save, the next climb and on the way to the menu.
+func _save_unsaved() -> void:
+	for number: int in _unsaved.keys():
+		if _store.save_climb(_unsaved[number]) == OK:
+			_unsaved.erase(number)
+
+
 ## Drops the climbs that are too old. With too many files the oldest short climbs go first:
 ## many tiny climbs must not push out the real ones.
 func _forget_old() -> void:
@@ -106,16 +122,21 @@ func _forget_old() -> void:
 
 func _drop(climb: Dictionary) -> void:
 	climbs.erase(climb)
+	_unsaved.erase(climb["number"])
 	_store.drop(climb["number"])
 
 
 func _reload() -> void:
+	if not Unlocks.is_tower_save():  # else it may be a new tower save, which knows nothing yet
+		_save_unsaved()
+	_unsaved.clear()
 	climbs.clear()
 	findings.clear()
 	if Unlocks.is_tower_save() and not Unlocks.save_unreadable:
 		climbs = _store.load_all()
 	for climb in climbs.slice(0, -1):
 		climb["closed"] = true  # a newer one began
+	_forget_old()  # a file that couldn't be deleted is there again
 
 
 func _think() -> void:

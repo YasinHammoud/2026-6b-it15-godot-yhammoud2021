@@ -5,8 +5,10 @@ extends RefCounted
 ## A climb is {"number": int, "closed": bool, "fights": int, "notes": Array[MomentNote]};
 ## other keys in it are saved and loaded as they are.
 
-const PREFIX: String = "climb_"
-const SUFFIX: String = ".json"
+const FILE: String = "climb_%d.json"
+## The finished copy may be all there is, if the game was stopped while saving. Nine digits at
+## most, so that a file made by hand can't make the next number overflow.
+const PATTERN: String = "^climb_([1-9][0-9]{0,8})\\.json(\\.new)?$"
 
 ## The notes saved last, how many of them, and their text. A saved note never changes, so only
 ## the new ones are turned into text; else saving a long climb takes longer than a frame.
@@ -27,8 +29,8 @@ func load_all() -> Array[Dictionary]:
 	return climbs
 
 
-## The old file stays when this fails; the next save has everything again.
-func save_climb(climb: Dictionary) -> void:
+## The old file stays when this fails. Then it has to be called again: TowerMemory does.
+func save_climb(climb: Dictionary) -> Error:
 	_write_notes(climb["notes"])
 	var data := climb.duplicate()
 	data.erase("notes")
@@ -38,6 +40,7 @@ func save_climb(climb: Dictionary) -> void:
 	var error := SaveFile.write_text(path, text)
 	if error != OK:
 		push_warning("%s can't be written (%s)" % [path, error_string(error)])
+	return error
 
 
 ## Brings _text up to date with `notes`, one line each.
@@ -68,7 +71,8 @@ func last_number() -> int:
 ## Empty if the file is broken or has no note that can be read.
 func _load_climb(number: int) -> Dictionary:
 	var json := JSON.new()
-	if json.parse(FileAccess.get_file_as_string(_path(number))) != OK or not json.data is Dictionary:
+	var text := FileAccess.get_file_as_string(SaveFile.source(_path(number)))
+	if json.parse(text) != OK or not json.data is Dictionary:
 		return {}
 	var climb: Dictionary = json.data
 	var notes: Array[MomentNote] = []
@@ -93,14 +97,14 @@ func _numbers() -> Array[int]:
 	var numbers: Array[int] = []
 	if not DirAccess.dir_exists_absolute(TowerSave.NOTES_DIR):
 		return numbers
+	var pattern := RegEx.create_from_string(PATTERN)
 	for file: String in DirAccess.get_files_at(TowerSave.NOTES_DIR):
-		# The game was stopped while saving: only the finished copy may be there.
-		var number := file.trim_suffix(SaveFile.FINISHED).trim_prefix(PREFIX).trim_suffix(SUFFIX)
-		if number.is_valid_int() and not number.to_int() in numbers and SaveFile.exists(_path(number.to_int())):
-			numbers.append(number.to_int())
+		var found := pattern.search(file)
+		if found and not found.get_string(1).to_int() in numbers:
+			numbers.append(found.get_string(1).to_int())
 	numbers.sort()
 	return numbers
 
 
 func _path(number: int) -> String:
-	return TowerSave.NOTES_DIR.path_join("%s%d%s" % [PREFIX, number, SUFFIX])
+	return TowerSave.NOTES_DIR.path_join(FILE % number)

@@ -1,46 +1,23 @@
-extends SceneTree
+extends "res://scripts/dev/tower/notes_test_base.gd"
 ## Dev test (not part of the game): the tower's notes, climbs and memory.
 ##   godot --headless --path . -s res://scripts/dev/tower/memory_test.gd
-## Writes its own saves and notes: point the APPDATA environment variable at a scratch folder
-## first. It damages files on purpose, so warnings are normal. Exit code 1 when a check fails.
+## Broken note files are in notes_file_test.gd. Exit code 1 when a check fails.
 
-const NOTES := "user://tower_notes"
-const NOTE_SCRIPT := "res://scripts/tower/moment_note.gd"
+const MAIN := "res://scenes/main.tscn"
 const MAX_FINISH_MS := 10.0
 
-var _failed: bool = false
-var _unlocks: Node
-var _game: Node
-var _memory: Node
 
-
-func _process(_delta: float) -> bool:
-	if OS.get_environment("APPDATA").to_lower().ends_with("appdata\\roaming"):
-		print("FAIL this is the real user folder: set APPDATA to a scratch folder")
-		quit(1)
-		return true
-	_unlocks = root.get_node(^"Unlocks")
-	_game = root.get_node(^"GameState")
-	_memory = root.get_node_or_null(^"TowerMemory")
-	_unlocks.save()
-	if _memory == null or not ResourceLoader.exists(NOTE_SCRIPT):
-		_check("there is a TowerMemory and a MomentNote", false)
-	else:
-		_check_note()
-		_check_choice()
-		_check_not_recording()
-		_check_reload()
-		_check_unfinished_fight()
-		_check_ages()
-		_check_tiny_climbs()
-		_check_damage()
-		_check_unknown()
-		_check_failed_save()
-		_check_game()
-		_check_time()
-	print("FAILED" if _failed else "ALL PASSED")
-	quit(1 if _failed else 0)
-	return true
+func _run() -> void:
+	_check_note()
+	_check_choice()
+	_check_not_recording()
+	_check_reload()
+	_check_unfinished_fight()
+	_check_ages()
+	_check_tiny_climbs()
+	_check_game()
+	await _check_scenes()
+	_check_time()
 
 
 func _check_note() -> void:
@@ -172,65 +149,6 @@ func _check_tiny_climbs() -> void:
 	_check("the same after loading", _numbers() == [1] + range(19, 42))
 
 
-func _check_damage() -> void:
-	var zeros := PackedByteArray()
-	zeros.resize(300)
-	var damages := {"cut in half": null, "empty": PackedByteArray(), "full of zeros": zeros,
-		"a list": "[1, 2]".to_utf8_buffer(), "without notes": "{\"number\": 2}".to_utf8_buffer(),
-		"notes are a number": "{\"notes\": 5}".to_utf8_buffer(),
-		"notes are rubbish": "{\"closed\": 3, \"notes\": [1, null, [], {}, {\"question\": 4}]}".to_utf8_buffer()}
-	for what: String in damages:
-		_fresh()
-		for i in 3:
-			_play([2, 2, 2])
-		var path := NOTES + "/climb_2.json"
-		var bytes := FileAccess.get_file_as_bytes(path)
-		_write(path, bytes.slice(0, bytes.size() / 2) if damages[what] == null else damages[what])
-		_reload()
-		_check("climb 2 %s: only that one is gone" % what, _numbers() == [1, 3] and _memory.climbs[0].notes.size() == 6
-			and _unlocks.is_tower_save() and not _unlocks.save_unreadable and _memory.is_recording())
-	_write(NOTES + "/climb_3.json", "{".to_utf8_buffer())
-	_write(NOTES + "/climb_x.json", "{}".to_utf8_buffer())
-	_write(NOTES + "/knowledge.json", "{}".to_utf8_buffer())
-	_reload()
-	_play([1])
-	_check("a new climb doesn't write over a broken one", _numbers() == [1, 4])
-	DirAccess.rename_absolute(NOTES + "/climb_4.json", NOTES + "/climb_4.json.new")
-	_write(NOTES + "/climb_4.json.tmp", "{\"notes\": [".to_utf8_buffer())
-	_reload()
-	_check("stopped while saving: the finished file is read", _numbers() == [1, 4])
-
-
-func _check_unknown() -> void:
-	_fresh()
-	_play([1])
-	var data := {"number": 1, "closed": true, "fights": 1, "mood": "calm", "notes": [
-		{"question": "danger", "answer": "swim", "possible": ["swim", "walk", 3], "fight": 0, "weather": "rain",
-			"situation": {"health": "low", "moon": "full", "odd": [1]}},
-		{"question": "danger"}, {"answer": "walk"}, {"question": "", "answer": "walk"}, {"question": "song", "answer": "la"}]}
-	_write(NOTES + "/climb_1.json", JSON.stringify(data).to_utf8_buffer())
-	_reload()
-	_check("notes without question or answer are skipped", _memory.climbs.size() == 1 and _memory.climbs[0].notes.size() == 2)
-	var note: RefCounted = _memory.climbs[0].notes[0]
-	_check("unknown answer and piece are kept", note.answer == &"swim" and note.possible == [&"swim", &"walk"]
-		and note.situation == {&"health": &"low", &"moon": &"full"})
-	_check("an unknown key is kept as text", note.to_data().get("weather") == "rain" and _memory.climbs[0].get("mood") == "calm")
-
-
-func _check_failed_save() -> void:
-	_fresh()
-	_memory.begin_climb()
-	_fight(1)
-	DirAccess.make_dir_absolute(NOTES + "/climb_1.json.tmp")
-	var before := FileAccess.get_file_as_bytes(NOTES + "/climb_1.json")
-	_fight(1)
-	_check("a save that fails leaves the old file", FileAccess.get_file_as_bytes(NOTES + "/climb_1.json") == before)
-	DirAccess.remove_absolute(NOTES + "/climb_1.json.tmp")
-	_fight(1)
-	_reload()
-	_check("the next one has everything", _memory.climbs[0].fights == 3 and _memory.climbs[0].notes.size() == 3)
-
-
 ## GameState opens and closes climbs.
 func _check_game() -> void:
 	_fresh()
@@ -256,6 +174,46 @@ func _check_game() -> void:
 	_game.enter_menu()
 
 
+## The same through the real scenes: restart, and a normal game in between.
+func _check_scenes() -> void:
+	_fresh()
+	_game.practice = null
+	await _open(MAIN)
+	_fight(2)
+	_game.restart()
+	await _wait(5)
+	_check("restart closes the climb and begins the next", _ages().size() == 2 and _memory.climbs[0].closed
+		and _memory.climbs[0].notes.size() == 2 and not _memory.climbs[1].closed)
+	_fight(1)
+	var before := _disk()
+	_game.go_to_menu()
+	await _wait(5)
+	_check("the menu: the normal save, no climbs", not _unlocks.is_tower_save() and _memory.climbs.is_empty())
+	await _open(MAIN)
+	_fight(3)
+	_game.set_health(0)
+	_check("a normal game leaves the notes alone", _memory.climbs.is_empty() and _disk() == before)
+	_game.go_to_menu()
+	await _wait(5)
+	_unlocks.use_tower_save()
+	_check("back in the tower: the quit climb is still open", _numbers() == [1, 2] and not _memory.climbs[1].closed)
+	await _open(MAIN)
+	_check("the next climb closes it", _numbers() == [1, 2, 3] and _memory.climbs[1].closed
+		and _memory.climbs[1].notes.size() == 1 and _disk() != before)
+	_game.go_to_menu()
+	await _wait(5)
+
+
+func _open(scene: String) -> void:
+	change_scene_to_file(scene)
+	await _wait(5)
+
+
+func _wait(frames: int) -> void:
+	for i in frames:
+		await process_frame
+
+
 func _check_time() -> void:
 	_fresh()
 	_memory.begin_climb()
@@ -279,86 +237,3 @@ func _check_time() -> void:
 	var notes: Array = _memory.climbs[0].notes
 	_check("and all of it is there, in order", notes.size() == 1519 and range(1500).all(
 		func(i: int) -> bool: return notes[i].answer == _full_note(i).answer and notes[i].fight == i / 15))
-
-
-# --- Helpers ---
-
-## A new tower save without any notes.
-func _fresh() -> void:
-	if not _unlocks.start_tower_save():
-		_check("a new tower save", false)
-
-
-## As when the game is started again and the mode is opened.
-func _reload() -> void:
-	_unlocks.use_normal_save()
-	_unlocks.use_tower_save()
-
-
-## A whole climb: one entry per fight, with its number of notes.
-func _play(fights: Array) -> void:
-	_memory.begin_climb()
-	for notes: int in fights:
-		_fight(notes)
-	_memory.end_climb()
-
-
-func _fight(notes: int) -> void:
-	for i in notes:
-		_memory.add_note(_note())
-	_memory.finish_fight()
-
-
-func _note(answer: StringName = &"walk", possible: Array = [&"through", &"walk"], situation: Dictionary = {&"health": &"fine"}) -> RefCounted:
-	var note: RefCounted = load(NOTE_SCRIPT).new()
-	note.question = &"danger"
-	note.answer = answer
-	note.possible.assign(possible)
-	note.situation.assign(situation)
-	return note
-
-
-func _full_note(i: int) -> RefCounted:
-	return _note([&"through", &"away", &"walk", &"watch"][i % 4], [&"through", &"away", &"walk", &"watch"], {
-		&"health": &"fine", &"enemies": &"many", &"fight": &"running", &"against": &"room", &"bullets": &"many",
-		&"wound": &"yes", &"gun": &"brass_pistol", &"worn": &"tempo_regulator"})
-
-
-func _is_choice(possible: Array, answers: Array[StringName]) -> bool:
-	return _note(&"walk", possible).is_choice_for(answers)
-
-
-func _fields(note: RefCounted) -> String:
-	return var_to_str([note.question, note.answer, note.possible, note.situation, note.fight])
-
-
-func _through_json(data: Dictionary) -> Variant:
-	return JSON.parse_string(JSON.stringify(data))
-
-
-func _numbers() -> Array:
-	return _memory.climbs.map(func(c: Dictionary) -> int: return c.number)
-
-
-func _ages() -> Array:
-	return _memory.climbs.map(func(c: Dictionary) -> int: return _memory.age_of(c))
-
-
-func _files() -> PackedStringArray:
-	return DirAccess.get_files_at(NOTES) if DirAccess.dir_exists_absolute(NOTES) else PackedStringArray()
-
-
-func _disk() -> Dictionary:
-	var found := {}
-	for file: String in _files():
-		found[file] = FileAccess.get_file_as_string(NOTES.path_join(file))
-	return found
-
-
-func _write(path: String, bytes: PackedByteArray) -> void:
-	FileAccess.open(path, FileAccess.WRITE).store_buffer(bytes)
-
-
-func _check(what: String, ok: bool) -> void:
-	print("%s %s" % ["ok  " if ok else "FAIL", what])
-	_failed = _failed or not ok
