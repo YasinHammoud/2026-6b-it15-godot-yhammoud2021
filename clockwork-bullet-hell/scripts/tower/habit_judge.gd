@@ -8,7 +8,9 @@ extends RefCounted
 
 ## Raise this when the same notes and numbers are judged in another way: then the tower thinks
 ## again about what it knew (KnowledgeFile). Changed numbers in a .tres are noticed anyway.
-const VERSION: int = 2
+const VERSION: int = 3
+## Sums of weights are off by about this much at most: that is no difference.
+const ROUNDING: float = 1e-9
 
 
 ## All habits of `list`, proven or not, strongest first. `ages` belongs to `climbs`
@@ -59,13 +61,25 @@ static func share_of(fights: Array[Dictionary], count: String = "matching") -> f
 	for fight in fights:
 		sum += fight["weight"] * fight[count] / fight["notes"].size()
 		weights += fight["weight"]
-	return sum / weights if weights > 0.0 else 0.0
+	return minf(sum / weights, 1.0) if weights > 0.0 else 0.0
+
+
+## How many fights with the same weight would prove as much as these: one strong fight among
+## very weak ones is hardly more than one.
+static func effective_fights(fights: Array[Dictionary]) -> float:
+	var weights: float = 0.0
+	var squares: float = 0.0
+	for fight in fights:
+		weights += fight["weight"]
+		squares += pow(fight["weight"], 2.0)
+	return weights * weights / squares if squares > 0.0 else 0.0
 
 
 ## The standard error of `share`: how far it may be off, judging by how different the fights
-## are. 1 with a single fight, which says nothing about that.
+## are. 1 with hardly more than one fight, which says nothing about that.
 static func error_of(fights: Array[Dictionary], share: float) -> float:
-	if fights.size() < 2:
+	var effective := effective_fights(fights)
+	if effective <= 1.0 + ROUNDING:
 		return 1.0
 	var sum: float = 0.0
 	var weights: float = 0.0
@@ -73,7 +87,7 @@ static func error_of(fights: Array[Dictionary], share: float) -> float:
 		var off: float = float(fight["matching"]) / fight["notes"].size() - share
 		sum += pow(fight["weight"] * off, 2.0)
 		weights += fight["weight"]
-	return sqrt(sum * fights.size() / (fights.size() - 1.0)) / weights
+	return minf(sqrt(sum * effective / (effective - 1.0)) / weights, 1.0)
 
 
 ## Only real choices count, and not reacting is none.
@@ -104,7 +118,8 @@ static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: Hab
 	if habit.over_chance > 0.0:
 		begin = maxf(begin, chance + habit.over_chance)
 	var full := minf(habit.full + begin - habit.begin, 1.0)
-	finding.strength = clampf((finding.share - begin) / (full - begin), 0.0, 1.0) if full > begin else 0.0
+	if finding.share > begin + ROUNDING and full > begin:
+		finding.strength = clampf((finding.share - begin) / (full - begin), 0.0, 1.0)
 	finding.fights = fights.size()
 	var numbers: Dictionary[int, bool] = {}
 	for fight in fights:
@@ -117,6 +132,9 @@ static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: Hab
 		missing.append("only %d of %d notes" % [finding.notes, rules.min_notes])
 	if finding.fights < rules.min_fights:
 		missing.append("only %d of %d fights" % [finding.fights, rules.min_fights])
+	var effective := effective_fights(fights)
+	if effective < rules.min_effective_fights:
+		missing.append("too little recent proof: worth %.1f of %.1f fights" % [effective, rules.min_effective_fights])
 	var error := rules.sure_errors * error_of(fights, finding.share)
 	if finding.strength <= 0.0:
 		missing.append("share %.2f is not above %.2f (chance %.2f)" % [finding.share, begin, chance])

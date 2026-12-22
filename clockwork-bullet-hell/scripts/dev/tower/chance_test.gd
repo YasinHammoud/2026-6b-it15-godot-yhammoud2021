@@ -17,6 +17,8 @@ func _run() -> void:
 	_rng.seed = 21
 	_check_chance()
 	_check_sure()
+	_check_recent_fight()
+	_check_rounding()
 	for ready: float in [1.0, 0.5]:
 		_check_random_players(ready)
 		for habit: Resource in load(LIST).habits:
@@ -50,6 +52,35 @@ func _check_sure() -> void:
 	_check("6 of 10 in every fight: sure", habit.proven)
 	habit = _judge([_repeat(_answers(&"far", 6, &"distance"), 60) + _repeat(_answers(&"middle", 6, &"distance"), 40)])["keeps_far"]
 	_check("60 of 100 fights: sure too", habit.proven)
+
+
+## One new fight must not outvote all the old ones, however weak they have become.
+func _check_recent_fight() -> void:
+	for old: Array in [[5, 1, 3], [8, 1, 4], [8, 2, 6], [5, 4, 7]]:  # fights, notes in each, climbs between
+		var climbs := [_repeat(_answers(&"walk", old[1]), old[0])] + _repeat([], old[2]) + [[_answers(&"watch", 8)]]
+		var habit: RefCounted = _judge(climbs)["saved_by_watch"]
+		_check("%d old fights of %d notes, %d climbs between, 1 new fight of 8: %s" % (old + [habit.reason]),
+			not habit.proven and "recent" in habit.reason)
+	var climbs := [_repeat(_answers(&"walk", 6), 6)] + _repeat([], 6) + [_repeat(_answers(&"watch", 6), 6)]
+	_check("6 new fights are enough", _judge(climbs)["saved_by_watch"].proven)
+
+
+## Sums of weights are never quite exact.
+func _check_rounding() -> void:
+	var over: int = 0
+	var begun: int = 0
+	for new in range(1, 13):
+		for old in range(0, 13):
+			var edge := _answers(&"once", 9, &"watch") + _answers(&"between", 11, &"watch")
+			var climbs := [_repeat(edge, old), _repeat(edge, 6), _repeat(edge, new)]
+			for climb: Array in climbs:
+				for f in climb.size():
+					climb[f] = climb[f] + _answers(&"far", _rng.randi_range(1, 12), &"distance")
+			var found := _judge(climbs)
+			over += int(found["keeps_far"].share > 1.0)
+			begun += int(found["watch_once"].proven or found["watch_once"].strength > 0.0)
+	_check("a share is never above 1 (%d of 156 were)" % over, over == 0)
+	_check("a share where the habit begins never proves it (%d of 156 did)" % begun, begun == 0)
 
 
 func _check_random_players(ready: float) -> void:

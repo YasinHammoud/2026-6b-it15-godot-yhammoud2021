@@ -17,6 +17,9 @@ extends Resource
 @export var min_notes: int = 12
 ## ... from this many fights, however old.
 @export var min_fights: int = 6
+## Weak votes (old climbs, few notes) prove less: together they must be worth this many full
+## ones, or a single recent fight could outvote all the others.
+@export var min_effective_fights: float = 3.0
 ## A fight with fewer notes about a habit has a weaker vote on it.
 @export var full_fight_notes: int = 4
 ## The share must still be high enough after taking off this many standard errors: the more

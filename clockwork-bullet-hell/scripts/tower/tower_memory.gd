@@ -119,9 +119,11 @@ func _forget_old() -> void:
 	for climb in climbs.duplicate():
 		if age_of(climb) >= RULES.climbs_kept:
 			_drop(climb)
-	while climbs.size() > RULES.files_kept:
-		var short := climbs.filter(_is_short)
-		_drop(climbs[0] if short.is_empty() else short[0])
+	var closed := _closed_climbs()  # the one being played comes on top
+	while closed.size() > RULES.files_kept:
+		var short := closed.filter(_is_short)
+		_drop(closed[0] if short.is_empty() else short[0])
+		closed = _closed_climbs()
 
 
 func _drop(climb: Dictionary) -> void:

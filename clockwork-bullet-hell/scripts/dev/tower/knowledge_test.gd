@@ -21,6 +21,8 @@ func _run() -> void:
 	_check_damage()
 	_check_stale()
 	_check_other_rules()
+	_check_recent_fight()
+	_check_full_folder()
 	_check_failed_save()
 	_check_start_over()
 	_check_time()
@@ -148,6 +150,31 @@ func _check_other_rules() -> void:
 	_check("the same rules: doesn't", _thoughts == 4 and _state() == before)
 
 
+## The watch was never used, then no attack watch could help, and then it was: one good fight.
+func _check_recent_fight() -> void:
+	_fresh()
+	_answer_climb(5, 2, &"walk", [&"through", &"walk", &"watch"])
+	for i in 6:
+		_answer_climb(3, 4, &"walk", [&"through", &"walk"])
+	_answer_climb(1, 8, &"watch", [&"through", &"walk", &"watch"])
+	_check("one recent fight with the watch is no habit", _memory.climbs.size() == 8 and not "saved_by_watch" in _known())
+
+
+## As many climbs as may be kept, and one being played.
+func _check_full_folder() -> void:
+	_fresh()
+	for i in 24:
+		_dash_climb(1)
+	var before := _state()
+	_memory.begin_climb()
+	_dash_fight(&"through")
+	_thoughts = 0
+	_reload()
+	_check("24 climbs and an open one: all stay, no new thoughts", _files().size() == 25 and _thoughts == 0 and _state() == before)
+	_memory.begin_climb()
+	_check("24 are left once it closes", _files().size() == 24)
+
+
 func _check_failed_save() -> void:
 	_fresh()
 	_dash_climb(6)
@@ -196,6 +223,15 @@ func _dash_fight(answer: StringName, count: int = 9) -> void:
 	for i in count + 1:
 		_memory.add_note(_note(answer if i < count else &"away", [&"through", &"away", &"walk"], {&"gun": &"crossbow"}))
 	_memory.finish_fight()
+
+
+func _answer_climb(fights: int, count: int, answer: StringName, possible: Array) -> void:
+	_memory.begin_climb()
+	for f in fights:
+		for i in count:
+			_memory.add_note(_note(answer, possible))
+		_memory.finish_fight()
+	_memory.end_climb()
 
 
 func _known() -> Array:

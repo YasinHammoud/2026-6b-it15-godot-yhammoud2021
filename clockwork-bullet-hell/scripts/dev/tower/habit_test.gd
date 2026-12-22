@@ -141,6 +141,7 @@ func _check_german() -> void:
 			print("     %s\n     %s" % [english, german])
 			_check("%s: German after a switch, English again after the next" % id, german != english and _words.sentence(found) == english
 				and not "%" in german + english and not "you " in german and german.ends_with(".") and not ".." in german + english)
+			_check("%s: the present after \"Trägst du\"" % id, not (german.begins_with("Trägst du") and " bist du " in german))
 			_check("%s: the same number in both" % id, ("10 of 10" in english) == ("10 von 10" in german))
 			_check("%s: German gear" % id, ("Crossbow" in english) == ("Armbrust" in german) and ("Orrery" in english) == ("Planetarium" in german))
 	TranslationServer.set_locale("de")

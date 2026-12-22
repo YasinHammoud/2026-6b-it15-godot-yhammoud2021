@@ -2538,11 +2538,11 @@ msgstr "Etwa %d von 10 Mal, in %d Kämpfen beobachtet."
 
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "You dashed through about %d of 10 shots you could have walked away from."
-msgstr "Durch etwa %d von 10 Schüssen bist du durchgerollt, obwohl du auch hättest weglaufen können."
+msgstr "Durch etwa %d von 10 Schüssen bist du durchgerollt, obwohl du auch aus dem Weg hättest laufen können."
 
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "you dashed through about %d of 10 shots you could have walked away from"
-msgstr "bist du durch etwa %d von 10 Schüssen durchgerollt, obwohl du auch hättest weglaufen können"
+msgstr "rollst du durch etwa %d von 10 Schüssen durch, obwohl du auch aus dem Weg laufen könntest"
 
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "You walked out of about %d of 10 shots."
@@ -2550,15 +2550,15 @@ msgstr "Etwa %d von 10 Schüssen bist du einfach aus dem Weg gelaufen."
 
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "you walked out of about %d of 10 shots"
-msgstr "bist du etwa %d von 10 Schüssen einfach aus dem Weg gelaufen"
+msgstr "läufst du etwa %d von 10 Schüssen einfach aus dem Weg"
 
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "In danger you reach for your watch."
-msgstr "In Gefahr greifst du zur Uhr."
+msgstr "Bei Gefahr greifst du zur Uhr."
 
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "you reach for your watch in danger"
-msgstr "greifst du in Gefahr zur Uhr"
+msgstr "greifst du bei Gefahr zur Uhr"
 
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "You use your watch as soon as it is wound."
