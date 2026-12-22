@@ -425,7 +425,7 @@ Drawn at 1x on the minimap and 3x on the big map (Tab), so keep them crisp pixel
 | `pointer.png` | 18x18 | (1, 1) | `Cursor` | A clock's hour hand, tip up left (Claude, Dec 19). |
 
 ## Story (`assets/ui/story/`)
-Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x360 PNG works too (same shape). The text bar covers the bottom fifth (from y 145 of 180).
+Pictures are 640x360, shown at 1x. The text bar covers the bottom fifth (from y 290 of 360). Claude redrew every picture without people on Dec 22, 2026 (flat colour shapes, no dithering), kept by Yasin: `tower*`, `clock_*`, `machine*`, `bench_*`, `noon_*`, `rest_*`, `dawn_*`, `master_note_v2.png`. **The pictures with people (`wind_*`, `last_*`, and the room behind the dial below) are still the Dec 19 versions: Yasin redraws those, Claude leaves them alone.**
 
 | File | Size | Pivot | Used by | Notes |
 |---|---|---|---|---|
@@ -442,7 +442,7 @@ Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x
 | `clock_gear_small.png` | 360x40 (9 frames of 40x40) | centre | Clock/World | Its partner, played backwards. |
 | `clock_flare.png` | 96x96 | centre | Clock/World/FlareHolder | Velvet flare at the XIII when the clock strikes. |
 | `machines_hall.png` | 640x360 | top-left | `ui/story/intro.tscn` (Machines) | The hall behind the dial, moon through the glass. |
-| `machine_soldier.png` | 420x232 (3 frames of 140x232) | centre | Machines | All machines: frame 0 asleep, 1 eyes lit, 2 twitch. Dark, with light only on the edges towards the dial. |
+| `machine_soldier.png` | 420x232 (3 frames of 140x232) | centre | Machines | All machines: frame 0 asleep, 1 eyes lit, 2 twitch. Dark and cool, eyes glow in frames 1 and 2. |
 | `machine_cuckoo.png` | 384x212 (3 of 128x212) | centre | Machines | Cuckoo. |
 | `machine_beetle.png` | 420x100 (3 of 140x100) | centre | Machines | Tin Beetle. |
 | `machine_mainspring.png` | 372x124 (3 of 124x124) | centre | Machines | The Mainspring, far back. |
@@ -451,12 +451,12 @@ Placeholders by Claude, Dec 18. The pictures are 320x180 and shown at 2x; a 640x
 | `bench_flicker.png` | 640x360 | top-left | Note | Only the pixels that change when the candle flickers. |
 | `bench_flame.png` | 64x24 (4 frames of 16x24) | centre | Note | Candle flame. |
 | `bench_dawn.png` | 640x360 | top-left | `ui/story/note_panel.tscn` (Apprentice) | Same bench at dawn: candle burned down, forty marks on the wall. |
-| `wind_back_*`, `wind_master_*`, `wind_wires_*`, `wind_watch_*` (`cold`, `warm`) | 640x360 | top-left | `ui/story/ending.tscn` (Winding) | Claude, Dec 19, like all rows down to `last_*`; approved by Yasin. The winding, in night and in morning light. |
+| `wind_back_*`, `wind_master_*`, `wind_wires_*`, `wind_watch_*` (`cold`, `warm`) | 640x360 | top-left | `ui/story/ending.tscn` (Winding) | Claude, Dec 19, approved by Yasin. The winding, in night and in morning light. |
 | `wind_gear_1-4_*`, `wind_hand_*`, `wind_new_gear.png` | 4x3, 3x1 (160x130), 8x1 (20x20) frames | centre, hand top-left | `ending.tscn` (Winding) | The turning parts. |
 | `noon_face.png`, `noon_thirteen.png`, `noon_gear_1-8.png` | 640x360, gears 4x2 frames | top-left, gears centre | `ending.tscn` (Clock) | `clock_face.png` in morning light; the XIII on its own, so it can fade. |
 | `rest_hall.png`, `rest_soldier.png`, `rest_gun.png`, `rest_cuckoo.png`, `rest_beetle.png`, `rest_tank.png`, `rest_mainspring.png` | as the intro's `machine*` files, gun 16x220 | as the intro's | `ending.tscn` (Machines) | Relit from the intro. Soldier: awake, eyes out, head down; the gun is separate. |
 | `dawn_sky.png`, `dawn_clouds.png`, `dawn_tower.png`, `dawn_gear_*.png`, `dawn_bird.png`, `dawn_smoke.png` | as the intro's `tower*`, bird 4 frames of 13x9, smoke 6 frames of 24x48 | as the intro's | `ending.tscn` (Morning) | The intro's tower at sunrise, with the town awake. |
-| `last_room.png`, `last_table.png`, `last_kid.png`, `last_stool.png`, `last_you.png` | 640x360, 640x360, 72x144, 48x66, 5 frames of 220x190 | top-left | `ending.tscn` (Bench) | The Bench in full morning; `last_you` pulls the stool out. |
+| `last_room.png`, `last_table.png`, `last_kid.png`, `last_stool.png`, `last_you.png` | 640x360, 640x360, 72x144, 48x66, 5 frames of 220x190 | top-left | `ending.tscn` (Bench) | Claude, Dec 19. The Bench in full morning; `last_you` pulls the stool out. |
 | `master_note_v2.png` | 300x150 | top-left | `ui/story/note_panel.tscn` (Paper) | Pinned parchment; the text is a label on top. |
 | `note_icon.png` | 16x16 | centre | `data/codex/note.tres` (picture) | Small parchment, the note's icon in the codex. |
 | `pages/page_01.png` .. `page_13.png` | 24x32 | centre | `data/codex/pages/page_XX.tres` (picture), also in the toast | The 13 loose pages: torn parchment, one ink sketch each (dial, unowned hour, spring, village, gear, automaton, lantern, man in the clock, pin barrel, unfinished watch, winding key, stairs, XIII), lines of mirror-writing. |
