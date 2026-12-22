@@ -26,6 +26,7 @@ var bounces: int = 0
 const HOMING_CONE: float = 0.5  # cos of ~60 degrees
 ## What tuned fittings add to a gun shot, or null.
 var tricks: BulletTricks
+static var _wall_query: PhysicsRayQueryParameters2D
 
 
 func setup(start: Vector2, start_velocity: Vector2, hit_damage: int) -> void:
@@ -49,8 +50,11 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if affected_by_time_warp:
-		delta *= TimeWarp.bullet_scale()
-		modulate = SLOW_TINT if TimeWarp.bullet_scale() < 1.0 else Color.WHITE
+		var warp: float = TimeWarp.bullet_scale()
+		delta *= warp
+		var tint: Color = SLOW_TINT if warp < 1.0 else Color.WHITE
+		if modulate != tint:  # setting it redraws the bullet, so only on a change
+			modulate = tint
 	if homing > 0.0:
 		_steer(delta)
 	if tricks:
@@ -90,10 +94,15 @@ func _steer(delta: float) -> void:
 
 ## Walls and pillars (layer 1 "world") are checked with a ray along this frame's
 ## motion: the Area2D does not report static bodies, and a ray can't tunnel.
+## All bullets share one query, so hundreds of them don't make a new one every frame.
 func _world_hit(motion: Vector2) -> Dictionary:
-	var query := PhysicsRayQueryParameters2D.create(global_position, global_position + motion, WORLD_LAYER)
-	query.hit_from_inside = true
-	return get_world_2d().direct_space_state.intersect_ray(query)
+	if _wall_query == null:
+		_wall_query = PhysicsRayQueryParameters2D.create(Vector2.ZERO, Vector2.ZERO, WORLD_LAYER)
+		_wall_query.hit_from_inside = true
+	var from: Vector2 = global_position
+	_wall_query.from = from
+	_wall_query.to = from + motion
+	return get_world_2d().direct_space_state.intersect_ray(_wall_query)
 
 
 ## Bounces off the wall if any `bounces` are left (Crown Wheel), else stops.
