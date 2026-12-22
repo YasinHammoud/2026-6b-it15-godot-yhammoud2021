@@ -356,6 +356,8 @@ func _open_lift() -> void:
 	if lift == null:
 		return
 	lift.open()
+	if next_stage != "" and GameState.practice == null:
+		GameState.load_ahead(next_stage)
 	if lift.map_icon:
 		room.map_icon = lift.map_icon
 	_hud.visit_room(cell)  # redraws both maps with the new icon

@@ -116,7 +116,7 @@ func next_stage(next: RunCarry, scene_path: String) -> void:
 	carry = next
 	stage_number += 1
 	get_tree().paused = false
-	get_tree().change_scene_to_file(scene_path)
+	_change_to(scene_path)
 
 
 ## Called by the workshop's tower door.
@@ -124,7 +124,25 @@ func play() -> void:
 	practice = null
 	stage_number = 1  # offers read it in _ready, before start_game()
 	get_tree().paused = false
-	get_tree().change_scene_to_file(GAME_SCENE)  # main.gd then calls start_game()
+	_change_to(GAME_SCENE)  # main.gd then calls start_game()
+
+
+## Reads a big scene from disk in the background, so changing to it later doesn't freeze
+## the game (the workshop does it for the first floor, a beaten boss for the next one).
+func load_ahead(scene_path: String) -> void:
+	if ResourceLoader.load_threaded_get_status(scene_path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		ResourceLoader.load_threaded_request(scene_path)
+
+
+## Changes to a scene that was perhaps loaded ahead (waits for the rest if it isn't done).
+func _change_to(scene_path: String) -> void:
+	var ready_scene: PackedScene = null
+	if ResourceLoader.load_threaded_get_status(scene_path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		ready_scene = ResourceLoader.load_threaded_get(scene_path) as PackedScene
+	if ready_scene:
+		get_tree().change_scene_to_packed(ready_scene)
+	else:
+		get_tree().change_scene_to_file(scene_path)
 
 
 ## Dev builds only: a test fight in the arena with what `setup` picks.

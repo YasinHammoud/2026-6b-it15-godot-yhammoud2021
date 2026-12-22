@@ -18,6 +18,7 @@ extends Room
 func _ready() -> void:
 	super()
 	GameState.enter_menu()
+	GameState.load_ahead(GameState.GAME_SCENE)
 	use_doors(RoomWalls.bit(RoomWalls.WallSide.TOP))
 	set_active(true)
 	exited.connect(func(_side: int) -> void: GameState.play())

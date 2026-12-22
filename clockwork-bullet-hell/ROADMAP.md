@@ -344,7 +344,8 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 
 ## June 2027: polish and hand-in
 - [ ] Full playtests, fix bugs (notes in `docs/PLAYTEST.md`)
-- [ ] Performance check (many bullets on screen)
+- [x] Performance check (Dec 22, by script on Yasin's PC): every boss and a crowd of 24 enemies stay under 4 ms a frame, 1000 bullets take 4 ms (16.7 ms is the limit for 60 FPS); floors load ahead in the background
+- [ ] Performance check on a weak laptop
 - [ ] Export a Windows build
 - [ ] Final docs (`PROJECT.md`, `GDD.md` up to date)
 - [ ] Hand in
