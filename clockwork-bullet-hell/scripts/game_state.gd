@@ -99,6 +99,7 @@ func start_game() -> void:
 	health_changed.emit(health)
 	if practice == null:
 		Unlocks.begin_run()
+		TowerMemory.begin_climb()
 	_set_state(State.PLAYING)
 
 
@@ -254,6 +255,7 @@ func game_over() -> void:
 	if state == State.PLAYING:
 		if practice == null:
 			Unlocks.end_run(false, score, cogs)
+			TowerMemory.end_climb()
 		_set_state(State.GAME_OVER)
 
 
@@ -261,6 +263,7 @@ func win() -> void:
 	if state == State.PLAYING:
 		if practice == null and not ending:  # the ending's run was counted at its start
 			Unlocks.end_run(true, score, cogs)
+			TowerMemory.end_climb()
 		_set_state(State.WON)
 
 
@@ -270,6 +273,7 @@ func go_to_ending() -> void:
 	if state != State.PLAYING or ending:
 		return
 	Unlocks.end_run(true, score, cogs)
+	TowerMemory.end_climb()
 	ending = true
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player:

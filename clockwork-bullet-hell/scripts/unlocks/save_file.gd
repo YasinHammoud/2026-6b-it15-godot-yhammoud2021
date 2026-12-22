@@ -32,8 +32,14 @@ static func read(path: String, into: ConfigFile) -> Error:
 
 ## The old file stays when something goes wrong.
 static func write(path: String, from: ConfigFile) -> Error:
-	var error := from.save(path + TEMPORARY)
-	if error == OK and FileAccess.get_file_as_string(path + TEMPORARY) != from.encode_to_text():
+	return write_text(path, from.encode_to_text())
+
+
+## The same for any other text file (the tower's notes).
+static func write_text(path: String, text: String) -> Error:
+	var bytes := text.to_utf8_buffer()
+	var error := _store(path + TEMPORARY, bytes)
+	if error == OK and FileAccess.get_file_as_bytes(path + TEMPORARY) != bytes:
 		error = ERR_FILE_CANT_WRITE  # e.g. the disk is full
 	if error == OK:
 		error = _move(path + TEMPORARY, path + FINISHED)
@@ -55,6 +61,13 @@ static func remove(path: String) -> void:
 static func _recover(path: String) -> void:
 	if not FileAccess.file_exists(path) and FileAccess.file_exists(path + FINISHED):
 		_move(path + FINISHED, path)
+
+
+static func _store(path: String, bytes: PackedByteArray) -> Error:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	return OK if file.store_buffer(bytes) else ERR_FILE_CANT_WRITE
 
 
 static func _move(from: String, to: String) -> Error:

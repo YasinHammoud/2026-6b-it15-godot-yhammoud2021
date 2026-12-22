@@ -1,0 +1,122 @@
+extends Node
+## Autoload "TowerMemory": what the tower of The Tower Remembers knows about the player.
+## GameState begins and ends climbs, the HabitTracker adds notes and finishes fights, and the
+## running climb is saved after every fight. The tower only thinks when a climb closes, so
+## what it knows never changes because of the climb being played.
+
+## The tower is done thinking about the climb that just closed.
+signal thought
+
+const RULES: ProofRules = preload("res://data/tower/proof_rules.tres")
+
+## Oldest first; the last one may still be open. See ClimbStore for what a climb is.
+var climbs: Array[Dictionary] = []
+## What the tower knows, strongest first.
+var findings: Array = []
+var _store := ClimbStore.new()
+
+
+func _ready() -> void:
+	Unlocks.save_switched.connect(_reload)
+	_reload()
+
+
+## Only in real climbs of the tower save, and only while that can be saved. Everything below
+## does nothing otherwise.
+func is_recording() -> bool:
+	return (Unlocks.is_tower_save() and not Unlocks.save_unreadable
+		and GameState.practice == null and not Unlocks.dev_unlocked)
+
+
+## Also closes a climb that was quit or restarted: quitting is no way to hide from the tower.
+func begin_climb() -> void:
+	if not is_recording():
+		return
+	end_climb()
+	var number := _store.last_number()
+	if not climbs.is_empty():
+		number = maxi(number, climbs[-1]["number"])
+	var notes: Array[MomentNote] = []
+	climbs.append({"number": number + 1, "closed": false, "fights": 0, "notes": notes})
+
+
+## A climb without notes is not kept, and its number is used again.
+func end_climb() -> void:
+	if not is_recording() or not _is_open():
+		return
+	var climb: Dictionary = climbs[-1]
+	if climb["notes"].is_empty():
+		climbs.pop_back()
+		return
+	_count_fight(climb)
+	climb["closed"] = true
+	_store.save_climb(climb)
+	_forget_old()
+	_think()
+
+
+func add_note(note: MomentNote) -> void:
+	if is_recording() and _is_open():
+		note.fight = climbs[-1]["fights"]
+		climbs[-1]["notes"].append(note)
+
+
+func finish_fight() -> void:
+	if is_recording() and _is_open() and _count_fight(climbs[-1]):
+		_store.save_climb(climbs[-1])
+
+
+## The number of newer climbs that count. A short climb doesn't make older ones age, and
+## neither does the one being played.
+func age_of(climb: Dictionary) -> int:
+	var age: int = 0
+	for other in climbs:
+		if other["number"] > climb["number"] and other["closed"] and not _is_short(other):
+			age += 1
+	return age
+
+
+func _is_open() -> bool:
+	return not climbs.is_empty() and not climbs[-1]["closed"]
+
+
+func _is_short(climb: Dictionary) -> bool:
+	return climb["fights"] < RULES.short_climb_fights
+
+
+## False if the running fight has no notes: then it is no fight, and there is nothing to save.
+func _count_fight(climb: Dictionary) -> bool:
+	var notes: Array[MomentNote] = climb["notes"]
+	if notes.is_empty() or notes[-1].fight < climb["fights"]:
+		return false
+	climb["fights"] += 1
+	return true
+
+
+## Drops the climbs that are too old. With too many files the oldest short climbs go first:
+## many tiny climbs must not push out the real ones.
+func _forget_old() -> void:
+	for climb in climbs.duplicate():
+		if age_of(climb) >= RULES.climbs_kept:
+			_drop(climb)
+	while climbs.size() > RULES.files_kept:
+		var short := climbs.filter(_is_short)
+		_drop(climbs[0] if short.is_empty() else short[0])
+
+
+func _drop(climb: Dictionary) -> void:
+	climbs.erase(climb)
+	_store.drop(climb["number"])
+
+
+func _reload() -> void:
+	climbs.clear()
+	findings.clear()
+	if Unlocks.is_tower_save() and not Unlocks.save_unreadable:
+		climbs = _store.load_all()
+	for climb in climbs.slice(0, -1):
+		climb["closed"] = true  # a newer one began
+
+
+func _think() -> void:
+	thought.emit()

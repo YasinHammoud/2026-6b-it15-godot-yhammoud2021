@@ -1,0 +1,14 @@
+class_name ProofRules
+extends Resource
+## How long the tower remembers and how much proof it needs (data/tower/proof_rules.tres).
+
+@export_group("Climbs")
+## A climb is forgotten once this many newer ones count (see short_climb_fights).
+@export var climbs_kept: int = 8
+## Most climb files at once, short climbs included.
+@export var files_kept: int = 24
+## Each climb counts this much compared with the next newer one.
+@export_range(0.0, 1.0) var age_weight: float = 0.7
+## Climbs with fewer fights are proof too, but don't make older ones age: starting and
+## quitting often must not make the tower forget.
+@export var short_climb_fights: int = 3

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ProofRules" format=3]
+
+[ext_resource type="Script" path="res://scripts/tower/proof_rules.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+climbs_kept = 8
+files_kept = 24
+age_weight = 0.7
+short_climb_fights = 3
