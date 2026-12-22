@@ -100,13 +100,18 @@ func _ages() -> Array:
 	return _memory.climbs.map(func(c: Dictionary) -> int: return _memory.age_of(c))
 
 
+## The climb files, with leftovers of saving. What the tower knows is not one of them.
 func _files() -> PackedStringArray:
+	return PackedStringArray(Array(_all_files()).filter(func(file: String) -> bool: return file != "knowledge.json"))
+
+
+func _all_files() -> PackedStringArray:
 	return DirAccess.get_files_at(NOTES) if DirAccess.dir_exists_absolute(NOTES) else PackedStringArray()
 
 
 func _disk() -> Dictionary:
 	var found := {}
-	for file: String in _files():
+	for file: String in _all_files():
 		found[file] = FileAccess.get_file_as_string(NOTES.path_join(file))
 	return found
 

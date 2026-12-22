@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HabitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/tower/habit_data.gd" id="1_habit"]
+
+[resource]
+script = ExtResource("1_habit")
+id = &"keeps_close"
+question = &"distance"
+answers = Array[StringName]([&"close"])
+opposite = &"keeps_far"
+begin = 0.5
+full = 0.75
+sentence = "You fight up close."
+clause = "you fight up close"
+gear = &"gun"

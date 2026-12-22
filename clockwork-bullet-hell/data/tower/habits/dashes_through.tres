@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HabitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/tower/habit_data.gd" id="1_habit"]
+
+[resource]
+script = ExtResource("1_habit")
+id = &"dashes_through"
+question = &"danger"
+answers = Array[StringName]([&"through"])
+needs = Array[StringName]([&"walk"])
+opposite = &"walks_out"
+begin = 0.45
+full = 0.8
+sentence = "You dashed through about %d of 10 shots you could have walked away from."
+clause = "you dashed through about %d of 10 shots you could have walked away from"
+gear = &"gun"

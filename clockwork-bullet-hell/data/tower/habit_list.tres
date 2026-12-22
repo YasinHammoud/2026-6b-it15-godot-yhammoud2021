@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HabitList" format=3]
+
+[ext_resource type="Script" path="res://scripts/tower/habit_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://scripts/tower/habit_data.gd" id="1_habit"]
+[ext_resource type="Resource" path="res://data/tower/habits/dashes_through.tres" id="2_dashes_through"]
+[ext_resource type="Resource" path="res://data/tower/habits/walks_out.tres" id="3_walks_out"]
+[ext_resource type="Resource" path="res://data/tower/habits/saved_by_watch.tres" id="4_saved_by_watch"]
+[ext_resource type="Resource" path="res://data/tower/habits/watch_once.tres" id="5_watch_once"]
+[ext_resource type="Resource" path="res://data/tower/habits/saves_watch.tres" id="6_saves_watch"]
+[ext_resource type="Resource" path="res://data/tower/habits/keeps_far.tres" id="7_keeps_far"]
+[ext_resource type="Resource" path="res://data/tower/habits/keeps_close.tres" id="8_keeps_close"]
+[ext_resource type="Resource" path="res://data/tower/habits/behind_cover.tres" id="9_behind_cover"]
+[ext_resource type="Resource" path="res://data/tower/habits/along_walls.tres" id="10_along_walls"]
+
+[resource]
+script = ExtResource("1_list")
+habits = Array[ExtResource("1_habit")]([ExtResource("2_dashes_through"), ExtResource("3_walks_out"), ExtResource("4_saved_by_watch"), ExtResource("5_watch_once"), ExtResource("6_saves_watch"), ExtResource("7_keeps_far"), ExtResource("8_keeps_close"), ExtResource("9_behind_cover"), ExtResource("10_along_walls")])

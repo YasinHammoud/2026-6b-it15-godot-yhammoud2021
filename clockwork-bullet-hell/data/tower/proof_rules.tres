@@ -8,3 +8,6 @@ climbs_kept = 8
 files_kept = 24
 age_weight = 0.7
 short_climb_fights = 3
+min_notes = 12
+min_fights = 6
+full_fight_notes = 4

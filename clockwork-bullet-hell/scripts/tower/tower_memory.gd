@@ -1,18 +1,22 @@
 extends Node
 ## Autoload "TowerMemory": what the tower of The Tower Remembers knows about the player.
 ## GameState begins and ends climbs, the HabitTracker adds notes and finishes fights, and the
-## running climb is saved after every fight. The tower only thinks when a climb closes, so
-## what it knows never changes because of the climb being played.
+## running climb is saved after every fight. The tower only thinks when a climb closes (or
+## when knowledge.json is no use after loading), and only about closed climbs, so what it
+## knows never changes because of the climb being played.
 
 ## The tower is done thinking about the climb that just closed.
 signal thought
 
 const RULES: ProofRules = preload("res://data/tower/proof_rules.tres")
+const HABITS: HabitList = preload("res://data/tower/habit_list.tres")
 
 ## Oldest first; the last one may still be open. See ClimbStore for what a climb is.
 var climbs: Array[Dictionary] = []
 ## What the tower knows, strongest first.
-var findings: Array = []
+var findings: Array[TowerFinding] = []
+## For the debug view: everything it judged, also what isn't proven. Strongest first.
+var last_judged: Array[TowerFinding] = []
 ## Climbs whose last save failed, by number.
 var _unsaved: Dictionary[int, Dictionary] = {}
 var _store := ClimbStore.new()
@@ -131,13 +135,42 @@ func _reload() -> void:
 		_save_unsaved()
 	_unsaved.clear()
 	climbs.clear()
-	findings.clear()
+	_know([])
 	if Unlocks.is_tower_save() and not Unlocks.save_unreadable:
 		climbs = _store.load_all()
 	for climb in climbs.slice(0, -1):
 		climb["closed"] = true  # a newer one began
 	_forget_old()  # a file that couldn't be deleted is there again
+	_remember()
+
+
+## Reads what the tower knew. If that is broken, or about other climbs, it thinks again.
+func _remember() -> void:
+	var closed := _closed_climbs()
+	if closed.is_empty():
+		return
+	var known := KnowledgeFile.load_for(closed, HABITS)
+	if known.is_empty():
+		_think()
+	else:
+		_know(known)
 
 
 func _think() -> void:
+	var closed := _closed_climbs()
+	var ages: Array[int] = []
+	for climb in closed:
+		ages.append(age_of(climb))
+	_know(HabitJudge.judge(closed, ages, HABITS, RULES))
+	KnowledgeFile.save(closed, last_judged)
 	thought.emit()
+
+
+func _know(judged: Array[TowerFinding]) -> void:
+	last_judged = judged
+	findings = judged.filter(func(finding: TowerFinding) -> bool: return finding.proven)
+
+
+## Never the one being played: what the tower knows must not change because of it.
+func _closed_climbs() -> Array[Dictionary]:
+	return climbs.filter(func(climb: Dictionary) -> bool: return climb["closed"])

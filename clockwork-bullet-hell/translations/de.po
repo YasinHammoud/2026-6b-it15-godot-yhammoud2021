@@ -2521,3 +2521,89 @@ msgstr "Der Wecker schluckt Kugeln, zieht deine Uhr auf und explodiert am Ende."
 #. Fitting pairs: what wearing both adds
 msgid "Empty the fast magazine without a pause, and the next reload is instant."
 msgstr "Schießt du das schnelle Magazin ohne Pause leer, lädst du danach sofort nach."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgctxt "gun"
+msgid "With the %s"
+msgstr "Mit der Waffe „%s“"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgctxt "worn"
+msgid "With the %s"
+msgstr "Trägst du „%s“,"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "About %d of 10, from %d fights."
+msgstr "Etwa %d von 10 Mal, in %d Kämpfen beobachtet."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "You dashed through about %d of 10 shots you could have walked away from."
+msgstr "Durch etwa %d von 10 Schüssen bist du durchgerollt, obwohl du auch hättest weglaufen können."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "you dashed through about %d of 10 shots you could have walked away from"
+msgstr "bist du durch etwa %d von 10 Schüssen durchgerollt, obwohl du auch hättest weglaufen können"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "You walked out of about %d of 10 shots."
+msgstr "Etwa %d von 10 Schüssen bist du einfach aus dem Weg gelaufen."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "you walked out of about %d of 10 shots"
+msgstr "bist du etwa %d von 10 Schüssen einfach aus dem Weg gelaufen"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "In danger you reach for your watch."
+msgstr "In Gefahr greifst du zur Uhr."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "you reach for your watch in danger"
+msgstr "greifst du in Gefahr zur Uhr"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "You use your watch as soon as it is wound."
+msgstr "Kaum ist deine Uhr aufgezogen, setzt du sie ein."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "you use your watch as soon as it is wound"
+msgstr "setzt du deine Uhr ein, sobald sie aufgezogen ist"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "You keep your watch wound and wait."
+msgstr "Ist deine Uhr aufgezogen, hebst du sie dir erst mal auf."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "you keep your watch wound and wait"
+msgstr "hebst du dir deine aufgezogene Uhr erst mal auf"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "You fight from far away."
+msgstr "Du kämpfst aus der Ferne."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "you fight from far away"
+msgstr "kämpfst du aus der Ferne"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "You fight up close."
+msgstr "Du kämpfst aus nächster Nähe."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "you fight up close"
+msgstr "kämpfst du aus nächster Nähe"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "You stay behind cover."
+msgstr "Du bleibst in Deckung."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "you stay behind cover"
+msgstr "bleibst du in Deckung"
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "You fight with your back to the wall."
+msgstr "Beim Kämpfen bleibst du dicht an der Wand."
+
+#. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
+msgid "you fight with your back to the wall"
+msgstr "bleibst du beim Kämpfen dicht an der Wand"

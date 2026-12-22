@@ -12,3 +12,10 @@ extends Resource
 ## Climbs with fewer fights are proof too, but don't make older ones age: starting and
 ## quitting often must not make the tower forget.
 @export var short_climb_fights: int = 3
+@export_group("Known habits")
+## A habit needs this many notes ...
+@export var min_notes: int = 12
+## ... from this many fights, however old.
+@export var min_fights: int = 6
+## A fight with fewer notes about a habit has a weaker vote on it.
+@export var full_fight_notes: int = 4

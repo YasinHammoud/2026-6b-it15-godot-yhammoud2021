@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="HabitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/tower/habit_data.gd" id="1_habit"]
+
+[resource]
+script = ExtResource("1_habit")
+id = &"saved_by_watch"
+question = &"danger"
+answers = Array[StringName]([&"watch"])
+begin = 0.25
+full = 0.6
+sentence = "In danger you reach for your watch."
+clause = "you reach for your watch in danger"
+gear = &"worn"
