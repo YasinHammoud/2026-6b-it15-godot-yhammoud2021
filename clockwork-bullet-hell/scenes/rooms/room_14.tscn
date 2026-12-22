@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/rooms/room_14_spawns.tres" id="2_spawns"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="c_inner_wall"]
+
+[sub_resource type="RectangleShape2D" id="Rect_area1"]
+size = Vector2(704, 400)
+
+[node name="Room14" instance=ExtResource("1_base")]
+spawns = ExtResource("2_spawns")
+
+[node name="Walls" parent="."]
+size = Vector2(896, 608)
+doors = 15
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(448, 552)
+
+[node name="InnerWall1" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(400, 208)
+size = Vector2(160, 32)
+
+[node name="InnerWall2" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(608, 288)
+size = Vector2(32, 160)
+
+[node name="InnerWall3" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(496, 448)
+size = Vector2(160, 32)
+
+[node name="InnerWall4" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(288, 368)
+size = Vector2(32, 160)
+
+[node name="Area1" type="Area2D" parent="SpawnAreas"]
+position = Vector2(448, 320)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
+shape = SubResource("Rect_area1")

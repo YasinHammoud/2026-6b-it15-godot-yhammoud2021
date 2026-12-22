@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_base.tscn" id="1_base"]
+[ext_resource type="Resource" path="res://data/rooms/room_15_spawns.tres" id="2_spawns"]
+[ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="c_inner_wall"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="c_pillar"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/steam_vent.tscn" id="5_vent"]
+
+[sub_resource type="RectangleShape2D" id="Rect_area1"]
+size = Vector2(192, 480)
+
+[sub_resource type="RectangleShape2D" id="Rect_area2"]
+size = Vector2(288, 400)
+
+[sub_resource type="RectangleShape2D" id="Rect_area3"]
+size = Vector2(192, 480)
+
+[node name="Room15" instance=ExtResource("1_base")]
+spawns = ExtResource("2_spawns")
+
+[node name="Walls" parent="."]
+size = Vector2(1088, 704)
+doors = 15
+
+[node name="PlayerSpawn" parent="."]
+position = Vector2(544, 648)
+
+[node name="InnerWall1" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(352, 112)
+size = Vector2(32, 128)
+
+[node name="InnerWall2" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(352, 280)
+size = Vector2(32, 112)
+
+[node name="InnerWall3" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(352, 488)
+size = Vector2(32, 112)
+
+[node name="InnerWall4" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(352, 640)
+size = Vector2(32, 96)
+
+[node name="InnerWall5" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(736, 112)
+size = Vector2(32, 128)
+
+[node name="InnerWall6" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(736, 280)
+size = Vector2(32, 112)
+
+[node name="InnerWall7" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(736, 488)
+size = Vector2(32, 112)
+
+[node name="InnerWall8" parent="Obstacles" instance=ExtResource("c_inner_wall")]
+position = Vector2(736, 640)
+size = Vector2(32, 96)
+
+[node name="Pillar1" parent="Obstacles" instance=ExtResource("c_pillar")]
+position = Vector2(480, 304)
+
+[node name="Pillar2" parent="Obstacles" instance=ExtResource("c_pillar")]
+position = Vector2(608, 464)
+
+[node name="Vent1" parent="Hazards" instance=ExtResource("5_vent")]
+position = Vector2(352, 200)
+every_n_beats = 4
+beat_offset = 0
+
+[node name="Vent2" parent="Hazards" instance=ExtResource("5_vent")]
+position = Vector2(352, 568)
+every_n_beats = 4
+beat_offset = 2
+
+[node name="Vent3" parent="Hazards" instance=ExtResource("5_vent")]
+position = Vector2(736, 200)
+every_n_beats = 4
+beat_offset = 2
+
+[node name="Vent4" parent="Hazards" instance=ExtResource("5_vent")]
+position = Vector2(736, 568)
+every_n_beats = 4
+beat_offset = 0
+
+[node name="Area1" type="Area2D" parent="SpawnAreas"]
+position = Vector2(208, 368)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
+shape = SubResource("Rect_area1")
+
+[node name="Area2" type="Area2D" parent="SpawnAreas"]
+position = Vector2(544, 368)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area2"]
+shape = SubResource("Rect_area2")
+
+[node name="Area3" type="Area2D" parent="SpawnAreas"]
+position = Vector2(880, 368)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area3"]
+shape = SubResource("Rect_area3")

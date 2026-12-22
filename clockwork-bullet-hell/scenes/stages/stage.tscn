@@ -40,6 +40,8 @@
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_06.tscn" id="fl_fp6"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_07.tscn" id="fl_fp7"]
 [ext_resource type="PackedScene" path="res://scenes/floors/floor_plan_08.tscn" id="fl_fp8"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_14.tscn" id="rt_room_14"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/room_15.tscn" id="rt_room_15"]
 
 [node name="Stage" type="Node2D" unique_id=806686931]
 script = ExtResource("1_stage")
@@ -94,6 +96,12 @@ position = Vector2(13200, 0)
 
 [node name="Room13" parent="Rooms/Pool" unique_id=444510526 instance=ExtResource("rt_room_13")]
 position = Vector2(14400, 0)
+
+[node name="Room14" parent="Rooms/Pool" instance=ExtResource("rt_room_14")]
+position = Vector2(15600, 0)
+
+[node name="Room15" parent="Rooms/Pool" instance=ExtResource("rt_room_15")]
+position = Vector2(16800, 0)
 
 [node name="BossRooms" type="Node2D" parent="Rooms" unique_id=543850547]
 position = Vector2(0, -1600)

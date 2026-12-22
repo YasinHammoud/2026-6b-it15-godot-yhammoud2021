@@ -32,7 +32,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Minimap uncovered as you explore, icons for start, shop, treasure, rest and boss, big map on Tab
 - [x] Random floor generator (`FloorGenerator` + `data/floors/floor_recipe.tres`, 75% of runs) plus 3 more hand-made plans (06 ring, 07 long gallery, 08 two wings); minimap scrolls when a floor is bigger than its grid
 - [x] Playtest random floors and plans (length, where the boss sits) and tune `floor_recipe.tres` (fights, junctions, straightness, loops, generated vs hand-made chance)
-- [ ] Fight rooms with all 4 doors (only 01, 06, 09) and three-door rooms are what random floors run short of first: add a few before raising `max_junctions`
+- [x] More fight rooms with all 4 doors (Dec 22): room_14, room_15, siege_10, siege_11, castle_10, castle_11
+- [ ] Yasin plays the 6 new rooms (cover, enemy count, the steam vents in room_15)
 - [ ] Maybe: shop/special dead ends could also hang off the start room (half of the random tries get stuck placing them; retries are cheap)
 - [ ] Minimap art (cells, links, icons in `assets/ui/minimap/`)
 - [ ] Decide if the boss door should stay locked until every fight room is cleared
@@ -139,8 +140,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 
 ## February 2027: guns
 - [ ] Gun pickups during a run (GDD: 3-4 guns)
-- [ ] 2nd gun
-- [ ] 3rd gun
+- [x] 2nd gun (Crossbow, from the Giant Crossbow)
+- [x] 3rd gun (Encore, from the Musical Boat)
 - [ ] (stretch) 4th gun
 - [ ] Weapon sprites for every gun (art)
 
@@ -300,7 +301,8 @@ Comes before the final boss (Yasin, Dec 18: there is enough time).
 - [ ] Rare floor tiles (F5-F8) are off (`RARE_CHANCE` 0, Yasin: the gear and grate read like pickups); redesign them as flat, floor-coloured marks before turning them back on
 - [x] Pickups, bullets (new files, Yasin's kept), effects and watch bursts redrawn (Dec 17)
 - [ ] Fitting icons, shield ring around the player, reload bar
-- [ ] Juice: muzzle flash, hit sparks, screen-space warm lighting
+- [x] Juice: muzzle flash and hit sparks (Dec 22)
+- [ ] Juice: screen-space warm lighting
 - [ ] Juice: hit-flash shader, particles (sparks, steam, cog debris), muzzle flash, warm lighting (CanvasModulate + PointLight2D)
 - [ ] Effects, bullets, pickups, props and bosses redrawn in the same style; then tiles
 - [x] Player redrawn with a light sage coat, smoother idle and walk (`player_sheet_v2.png`, Dec 18)
