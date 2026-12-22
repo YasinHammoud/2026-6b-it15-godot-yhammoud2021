@@ -47,4 +47,6 @@ func _on_start() -> void:
 	if Unlocks.start_tower_save():
 		GameState.go_to_workshop()
 	else:
+		var unread: bool = Unlocks.start_error == ERR_FILE_CANT_READ
+		_failed.text = "Started, but the save can't be read yet. Try again." if unread else "That didn't work. Everything is as it was before."
 		_failed.show()

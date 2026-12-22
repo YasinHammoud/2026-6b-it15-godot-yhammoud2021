@@ -25,7 +25,7 @@ static func copy_from(normal_path: String) -> Error:
 	var normal := ConfigFile.new()
 	var error := SaveFile.read(normal_path, normal)
 	if error != OK:
-		return error
+		return ERR_CANT_OPEN  # not ERR_FILE_CANT_READ, see Unlocks.start_error
 	var copy := ConfigFile.new()
 	for section: String in ["unlocks", CodexLog.SECTION, "stats"]:
 		if not normal.has_section(section):

@@ -42,6 +42,10 @@ msgstr "Der Spielstand vom Turm lässt sich gerade nicht lesen. Versuch es noch 
 msgid "That didn't work. Everything is as it was before."
 msgstr "Das hat nicht geklappt. Es ist alles noch wie vorher."
 
+#. Main menu: a save file can't be read or written
+msgid "Started, but the save can't be read yet. Try again."
+msgstr "Angelegt, aber noch nicht lesbar. Versuch es noch mal."
+
 #. Main menu and settings
 msgid "Tutorial"
 msgstr "Tutorial"

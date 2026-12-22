@@ -119,6 +119,14 @@ func _check_progress_kept() -> void:
 	_check("Start over is offered", _button("StartOver").visible)
 	_unlocks.use_tower_save()
 	_check("the tower save kept its progress", _unlocks.stats.runs == 1 and _unlocks.codex.kills(boss) == 3)
+	_unlocks.stats.runs = 9
+	var held := Thread.new()
+	held.start(_hold_file.bind(TOWER, 150))
+	OS.delay_msec(20)
+	await _quit_to_menu()
+	held.wait_to_finish()
+	_unlocks.use_tower_save()
+	_check("save file in use for a moment on the way to the menu: nothing lost", _unlocks.stats.runs == 9)
 	_unlocks.use_normal_save()
 	var before := FileAccess.get_file_as_bytes(SAVE)
 	root.get_node(^"GameState").practice = load("res://scripts/dev/practice_setup.gd").new()
@@ -187,6 +195,12 @@ func _check_failed_start() -> void:
 	await _press([&"ui_left", &"ui_accept"])
 	await _wait(10)
 	_check("the next try works", current_scene.scene_file_path == WORKSHOP and _unlocks.is_tower_save())
+
+
+func _hold_file(path: String, msec: int) -> void:
+	var file := FileAccess.open(path, FileAccess.READ)
+	OS.delay_msec(msec)
+	file.close()
 
 
 func _quit_to_menu() -> void:

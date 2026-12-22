@@ -31,6 +31,9 @@ const GUNS: Array[GunData] = [
 var save_path: String = SAVE_PATH
 ## That file is there but can't be read (locked, damaged): nothing is saved until it can.
 var save_unreadable: bool = false
+## Why start_tower_save() failed. ERR_FILE_CANT_READ: the new save took the old one's place, but
+## can't be read yet. After any other error everything is as it was before.
+var start_error: Error = OK
 ## A normal save was read or written since the game started, so a missing one is no new game.
 var _had_normal_save: bool = false
 var stats: Dictionary = {
@@ -327,15 +330,17 @@ func use_tower_save() -> void:
 
 
 ## Copies the normal save into a new tower save (an older one is deleted, with its notes)
-## and switches to it. Returns false if it can't: a tower save is never in use unread.
+## and switches to it. Returns false if it can't (see start_error): a tower save is never in
+## use unread.
 func start_tower_save() -> bool:
-	if TowerSave.copy_from(SAVE_PATH) != OK:
+	start_error = TowerSave.copy_from(SAVE_PATH)
+	if start_error != OK:
 		return false
 	_switch_to(TowerSave.PATH)
 	if save_unreadable:  # e.g. another program holds the new file
 		use_normal_save()
-		return false
-	return true
+		start_error = ERR_FILE_CANT_READ
+	return start_error == OK
 
 
 func _should_retry() -> bool:
@@ -392,9 +397,12 @@ func _forget() -> void:
 		stats[key] = 0.0 if stats[key] is float else 0
 
 
-func save() -> void:
-	if dev_unlocked or save_unreadable:
-		return
+## OK also when there is nothing to do because everything is unlocked for testing.
+func save() -> Error:
+	if dev_unlocked:
+		return OK
+	if save_unreadable:
+		return ERR_FILE_CANT_READ
 	var cfg := ConfigFile.new()
 	cfg.set_value("unlocks", "watches", _ids(_unlocked))
 	cfg.set_value("unlocks", "feats", _ids(_feats))
@@ -412,6 +420,7 @@ func save() -> void:
 		push_warning("%s can't be written (%s): the old one stays" % [save_path, error_string(error)])
 	elif save_path == SAVE_PATH:
 		_had_normal_save = true
+	return error
 
 
 ## Only a normal save that was never there is a new game. Any other file that can't be read

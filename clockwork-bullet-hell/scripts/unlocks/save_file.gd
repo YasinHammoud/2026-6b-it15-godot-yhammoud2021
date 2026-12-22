@@ -16,39 +16,49 @@ const RETRY_MSEC: int = 10
 
 
 static func exists(path: String) -> bool:
+	return FileAccess.file_exists(source(path))
+
+
+## The file to read for `path`: the finished copy while that can't be put in its place yet.
+static func source(path: String) -> String:
 	_recover(path)
-	return FileAccess.file_exists(path)
+	return path + FINISHED if _is_only_finished(path) else path
 
 
 ## ERR_FILE_NOT_FOUND: there is nothing to read (no file, or an empty one). Any other error:
 ## there is something, but it can't be read (locked, damaged).
 static func read(path: String, into: ConfigFile) -> Error:
-	_recover(path)
-	var error := into.load(path)
+	var file := source(path)
+	var error := into.load(file)
 	if error == OK and not into.has_section(SECTION):
-		return ERR_FILE_NOT_FOUND if FileAccess.get_file_as_bytes(path).is_empty() else ERR_FILE_CORRUPT
+		return ERR_FILE_NOT_FOUND if FileAccess.get_file_as_bytes(file).is_empty() else ERR_FILE_CORRUPT
 	return error
 
 
-## The old file stays when something goes wrong.
+## The old file stays when this fails. OK means that every later read gets the new one.
 static func write(path: String, from: ConfigFile) -> Error:
 	return write_text(path, from.encode_to_text())
 
 
 ## The same for any other text file (the tower's notes).
 static func write_text(path: String, text: String) -> Error:
+	_recover(path)
+	if _is_only_finished(path):
+		return ERR_FILE_CANT_WRITE  # that copy is all there is, and the next one would replace it
 	var bytes := text.to_utf8_buffer()
 	var error := _store(path + TEMPORARY, bytes)
 	if error == OK and FileAccess.get_file_as_bytes(path + TEMPORARY) != bytes:
 		error = ERR_FILE_CANT_WRITE  # e.g. the disk is full
 	if error == OK:
 		error = _move(path + TEMPORARY, path + FINISHED)
-	if error == OK:
-		error = _move(path + FINISHED, path)
 	if error != OK:
 		_delete(path + TEMPORARY)
-		if FileAccess.file_exists(path):  # else the finished one is all there is
-			_delete(path + FINISHED)
+		return error
+	error = _move(path + FINISHED, path)
+	if _is_only_finished(path):
+		return OK  # the old file is gone already, and source() knows where the new one is
+	if error != OK:
+		_delete(path + FINISHED)
 	return error
 
 
@@ -59,8 +69,12 @@ static func remove(path: String) -> void:
 
 ## Windows can't swap two files in one step: Godot deletes the old one, then renames.
 static func _recover(path: String) -> void:
-	if not FileAccess.file_exists(path) and FileAccess.file_exists(path + FINISHED):
+	if _is_only_finished(path):
 		_move(path + FINISHED, path)
+
+
+static func _is_only_finished(path: String) -> bool:
+	return not FileAccess.file_exists(path) and FileAccess.file_exists(path + FINISHED)
 
 
 static func _store(path: String, bytes: PackedByteArray) -> Error:

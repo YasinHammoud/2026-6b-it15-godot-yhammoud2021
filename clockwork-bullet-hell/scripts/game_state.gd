@@ -25,6 +25,8 @@ const ENDING_SCENE: String = "res://scenes/story/dial_back_room.tscn"
 const PICTURES_SCENE: String = "res://ui/story/ending.tscn"
 ## Ticks given back when the player rides the lift to the next stage (GDD: +4).
 const STAGE_BONUS_TICKS: int = 4
+## If saving on the way to the menu fails, it is tried once more after this long.
+const SAVE_AGAIN_MSEC: int = 200
 ## Dev builds only: the test arena (see scripts/dev/).
 const ARENA_SCENE: String = "res://scenes/dev/test_arena.tscn"
 
@@ -198,7 +200,8 @@ func go_to_workshop() -> void:
 ## Back to the main menu (from pause, game over or win). Saves first: the menu may switch to
 ## the other save file, and what an abandoned run changed is only in memory.
 func go_to_menu() -> void:
-	if practice == null:
+	if practice == null and Unlocks.save() != OK and not Unlocks.save_unreadable:
+		OS.delay_msec(SAVE_AGAIN_MSEC)  # perhaps a virus scanner is still busy with the file
 		Unlocks.save()
 	practice = null
 	get_tree().paused = false
