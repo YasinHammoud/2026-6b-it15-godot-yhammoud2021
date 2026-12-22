@@ -70,6 +70,7 @@ var _streak: bool = false
 var _paused_for: float = 0.0
 
 @onready var _muzzle: Marker2D = $Muzzle
+@onready var _flash: MuzzleFlash = $Muzzle/MuzzleFlash
 
 
 func _ready() -> void:
@@ -237,6 +238,7 @@ func try_fire() -> void:
 		for i in range(1, split_count):
 			var side: float = SPLIT_ANGLE * ceili(i / 2.0) * (1 if i % 2 == 1 else -1)
 			_teach(_spawn(direction.rotated(side), false), true, false)
+	_flash.flash()
 	AudioManager.play(&"shoot", -4.0)
 	if is_last_note():
 		AudioManager.play(&"note_tambourine", -6.0)

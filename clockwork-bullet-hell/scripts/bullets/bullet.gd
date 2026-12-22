@@ -66,6 +66,7 @@ func _physics_process(delta: float) -> void:
 	if not hit.is_empty():
 		if is_in_group(&"player_bullets"):
 			get_tree().call_group(SecretCrack.GROUP, &"bullet_hit", hit.position)
+			_spark(hit.position, hit.normal)
 		elif is_in_group(&"enemy_bullets"):
 			get_tree().call_group(WindFittings.GROUP, &"enemy_bullet_hit_wall", hit.position)
 		_bounce_or_free(hit)
@@ -125,10 +126,16 @@ func _bounce_or_free(hit: Dictionary) -> void:
 	global_position = hit.position + normal * 2.0
 
 
+## Sparks fly off a hit: away from the wall, or back where the shot came from.
+func _spark(at: Vector2, normal: Vector2 = Vector2.ZERO) -> void:
+	Fx.spawn(self, Fx.HIT_SPARK, at, (normal if normal != Vector2.ZERO else -velocity).angle())
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if tricks and body == tricks.ignored:
 		return
 	if body.has_method("blocks_bullet") and body.blocks_bullet(self):
+		_spark(global_position)
 		queue_free()  # a shield took it (Pavise Automaton): no damage, no winding
 		return
 	if body.has_method("take_hit"):
@@ -138,6 +145,8 @@ func _on_body_entered(body: Node2D) -> void:
 			if body is Player and (body as Player).is_dodging():
 				(body as Player).dodge(self)
 			return
+		if is_in_group(&"player_bullets"):
+			_spark(global_position)
 		if winds_watch and is_in_group(&"player_bullets"):
 			GameState.report_damage(damage)
 		if tricks:

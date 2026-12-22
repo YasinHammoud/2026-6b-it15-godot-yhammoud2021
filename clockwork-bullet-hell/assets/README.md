@@ -505,6 +505,8 @@ Font: `assets/fonts/clockwork_font.png`, a hand-drawn bitmap font (Dec 17). 16 x
 | `ticking_lure.png` | 32x16 (2 frames of 16x16) | centre | the Ticking Lure fitting's decoy | Claude, Dec 21: brass alarm clock on little feet; the striker rocks between the bells with tick marks on that side (swap frames ~0.25 s). |
 | `chain_link.png` | 8x5 | centre (left-centre when tiled) | the Chain Drive fitting's chain between two shots | Claude, Dec 21: one ring link plus an edge-on link that crosses the seam, so it tiles seamlessly left to right (`region` + texture repeat, stretch along x only). |
 | `dash_dust.png` | 24x12 | centre | `scenes/effects/dash_dust.tscn` | Dust puff at the feet when a dash starts; grows and fades. |
+| `muzzle_flash.png` | 42x13, 3 frames of 14x13 | left centre | `scenes/guns/gun.tscn` (MuzzleFlash) | Flash at the gun's muzzle, points right (Claude, Dec 22). |
+| `hit_spark.png` | 64x15, 4 frames of 16x15 | left centre | `scenes/effects/hit_spark.tscn` | Sparks where a player bullet hits, flying right; the game turns it (Claude, Dec 22). |
 
 Light and bits of the final boss (Claude, Dec 19), in the same folder: `dial_shade.png` and `dial_dawn.png` (832x704, centre, half transparent; `master_mechanism.tscn` Shade, Dawn), `brass_pin.png` (6x5, `brass_pin.tscn`), `dust_mote.png` (2x2, `dial_back_room.tscn` Dust).
 

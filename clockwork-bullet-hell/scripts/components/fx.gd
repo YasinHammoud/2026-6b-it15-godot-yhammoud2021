@@ -5,6 +5,8 @@ class_name Fx
 const DEATH_PUFF: String = "res://scenes/effects/death_puff.tscn"
 const PICKUP_FLASH: String = "res://scenes/effects/pickup_flash.tscn"
 const DASH_DUST: String = "res://scenes/effects/dash_dust.tscn"
+## Sparks flying to the right; turn them with `angle`.
+const HIT_SPARK: String = "res://scenes/effects/hit_spark.tscn"
 
 ## Set by Settings (accessibility): softer hit flashes, no pickup flash.
 static var reduce_flashes: bool = false
@@ -20,9 +22,10 @@ static func shake(from: Node, event_name: StringName) -> void:
 	from.get_tree().call_group(&"shake_camera", &"shake_event", event_name)
 
 
-static func spawn(from: Node, scene_path: String, at: Vector2) -> void:
+static func spawn(from: Node, scene_path: String, at: Vector2, angle: float = 0.0) -> void:
 	if reduce_flashes and scene_path == PICKUP_FLASH:
 		return
 	var effect: Node2D = (load(scene_path) as PackedScene).instantiate()
 	effect.global_position = at
+	effect.rotation = angle
 	from.get_tree().current_scene.add_child.call_deferred(effect)
