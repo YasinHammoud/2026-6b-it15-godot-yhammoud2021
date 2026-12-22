@@ -17,6 +17,7 @@ lore = "His heavens in brass, set to orbit you."
 description = "3 brass planets orbit you for 8 s and swallow enemy bullets (4 each)"
 wind_needed = 70.0
 tick_cost = 3
+protects = true
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
 face = ExtResource("10_face")

@@ -106,6 +106,18 @@ func take_back() -> void:
 	wind_changed.emit(wind)
 
 
+## A use would work now: worn, not lent, off cooldown, and its ticks can be paid.
+func can_use() -> bool:
+	return (watch != null and watch.ability_scene != null and not is_lent() and _cooldown <= 0.0
+		and (cost() == 0 or health.hp > cost()))
+
+
+## Using it saves you from bullets, through the watch or a worn fitting.
+func protects() -> bool:
+	return watch != null and (watch.protects or (fittings != null
+		and fittings.all().any(func(f: FittingData) -> bool: return f.protects_on_use())))
+
+
 func use() -> void:
 	if GameState.state != GameState.State.PLAYING:
 		return

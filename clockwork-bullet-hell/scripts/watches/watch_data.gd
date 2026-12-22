@@ -14,6 +14,9 @@ extends Resource
 ## HP ticks to overwind from an empty spring (less the more it is wound).
 @export var tick_cost: int = 1
 @export var cooldown: float = 1.0
+## Using it can save you from a bullet. Attack watches don't, so using one is no answer to
+## danger (DangerWatcher), unless a worn fitting saves you (FittingData.protects_on_use).
+@export var protects: bool = false
 ## Scene whose root extends WatchAbility; spawned at the player on use.
 @export var ability_scene: PackedScene
 ## Small icon for the HUD (see assets/README.md).

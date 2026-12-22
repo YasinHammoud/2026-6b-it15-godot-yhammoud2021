@@ -166,6 +166,12 @@ enum Grade { D, C, B, A, S }
 @export var orbit_laps: int = 0
 
 
+## With this on, using any watch saves you from bullets at once. Bombs, lures and echoes come
+## too late for that.
+func protects_on_use() -> bool:
+	return leap > 0.0 or use_safe > 0.0 or coin_radius > 0.0
+
+
 ## What it does, in the player's language. A tuned one has a second line.
 func effect_text() -> String:
 	var text: String = TranslationServer.translate(description)

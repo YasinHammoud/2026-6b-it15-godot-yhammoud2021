@@ -18,6 +18,7 @@ lore = "Tuned to his own heartbeat, so the world has to keep his pace."
 wind_needed = 75.0
 tick_cost = 2
 cooldown = 5.0
+protects = true
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
 face = ExtResource("10_face")

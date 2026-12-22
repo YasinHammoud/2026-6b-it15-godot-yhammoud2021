@@ -16,6 +16,8 @@ var _setup: PracticeSetup
 @onready var _camera: FollowCamera = $Camera2D
 @onready var _hud: Hud = $Hud
 @onready var _status: Label = $DevBar/Status
+## Watches you as in The Tower Remembers (`live`), but saves nothing.
+@onready var _tracker: HabitTracker = $HabitTracker
 
 
 func _ready() -> void:
@@ -45,6 +47,7 @@ func _ready() -> void:
 	_room.entry = _player.global_position
 	_place_bosses()
 	_room.set_active(true)
+	_tracker.enter_room(_room)
 	_hud.track_room(_room)
 	if _setup.bosses.is_empty():  # an arena with its boss already placed in the room
 		for enemy in _room.get_enemies():

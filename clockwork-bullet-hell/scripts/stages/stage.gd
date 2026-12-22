@@ -67,6 +67,7 @@ var _room_time: float = 0.0
 @onready var _hud: Hud = $Hud
 @onready var _intro: BossIntro = $BossIntro
 @onready var _fade: ColorRect = $Fade/ColorRect
+@onready var _tracker: HabitTracker = $HabitTracker
 
 
 func _ready() -> void:
@@ -258,6 +259,7 @@ func _enter_room(at: Vector2i, side: int) -> void:
 	_player.global_position = room.entry
 	_camera.set_room(room.get_rect())
 	_room_time = 0.0
+	_tracker.enter_room(room)
 	if not room.is_cleared:
 		_player.watch_slot.enter_room()
 	_update_room_label()

@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/castle_09.tscn" id="rt_castle_09"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/castle_10.tscn" id="rt_castle_10"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/castle_11.tscn" id="rt_castle_11"]
+[ext_resource type="PackedScene" path="res://scenes/tower/habit_tracker.tscn" id="tw_tracker"]
 
 [node name="Stage" type="Node2D"]
 script = ExtResource("1_stage")
@@ -136,6 +137,9 @@ position = Vector2(320, 316)
 position = Vector2(320, 180)
 script = ExtResource("91_follow")
 target = NodePath("../Player")
+
+[node name="HabitTracker" parent="." node_paths=PackedStringArray("player") instance=ExtResource("tw_tracker")]
+player = NodePath("../Player")
 
 [node name="Hud" parent="." instance=ExtResource("8_hud")]
 

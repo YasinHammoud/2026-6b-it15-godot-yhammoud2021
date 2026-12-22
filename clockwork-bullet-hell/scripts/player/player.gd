@@ -10,6 +10,8 @@ signal hit
 ## Emitted once for every enemy bullet the player dashes through (see Bullet; Grace Note).
 signal dodged_bullet
 signal dashed
+## Only for a dash the player pressed, not for a leap (Grasshopper Lever) or a lunge.
+signal own_dash(direction: Vector2)
 ## Cogs were picked up from the floor (Brass Hoard).
 signal picked_cogs(amount: int)
 
@@ -26,6 +28,8 @@ signal picked_cogs(amount: int)
 var drift: Vector2 = Vector2.ZERO
 ## Seconds left soaked by the river's splash: walking at `SOAKED` of the normal speed.
 var soaked_left: float = 0.0
+## Where the player steers, 0 to 1 long, also while a wall or a dash decides where they go.
+var steer: Vector2 = Vector2.ZERO
 const SOAKED: float = 2.0 / 3.0
 const SOAKED_TINT: Color = Color(0.78, 0.9, 0.95)
 var _lunge_left: float = 0.0
@@ -86,6 +90,7 @@ func _physics_process(delta: float) -> void:
 		_lunge_safe_left -= delta
 		health.invincible = _lunge_safe_left > 0.0 or _dash_iframes_left > 0.0
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	steer = input
 	_walking = input != Vector2.ZERO and not is_dashing() and not is_lunging()
 	if is_lunging():
 		_lunge_left -= delta
@@ -97,9 +102,10 @@ func _physics_process(delta: float) -> void:
 			_push_bullets(_land_clear)
 			_land_clear = 0.0
 	else:
-		velocity = input * stats.move_speed * (SOAKED if soaked_left > 0.0 else 1.0) + drift
+		velocity = input * walk_speed() + drift
 		if can_dash and Input.is_action_just_pressed("dash") and _dash_cooldown <= 0.0:
 			_start_dash(input)
+			own_dash.emit(_dash_dir)
 	move_and_slide()
 
 
@@ -135,8 +141,18 @@ func is_walking() -> bool:
 	return _walking
 
 
+## px/s on foot, slower while soaked.
+func walk_speed() -> float:
+	return stats.move_speed * (SOAKED if soaked_left > 0.0 else 1.0)
+
+
 func is_dashing() -> bool:
 	return _dash_left > 0.0
+
+
+## Pressing dash now would dash.
+func is_dash_ready() -> bool:
+	return can_dash and _dash_cooldown <= 0.0 and not is_dashing() and not is_lunging()
 
 
 ## Gauntlet Watch: carried at `lunge_velocity` for `time` s, untouchable for `safe_after` s

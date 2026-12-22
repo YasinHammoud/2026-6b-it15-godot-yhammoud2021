@@ -90,7 +90,9 @@ func tick(delta: float, speed: float, player: Player) -> void:
 		return
 	for bullet: Node2D in get_tree().get_nodes_in_group(&"enemy_bullets"):
 		if not bullet.is_in_group(STRAIGHT):
-			bullet.global_position += flow_at(bullet.global_position) * bullet_share * delta
+			var flow: Vector2 = flow_at(bullet.global_position) * bullet_share
+			bullet.global_position += flow * delta
+			(bullet as Bullet).carried = flow
 
 
 ## How fast and where the water there carries things, px/s (zero on dry floor).

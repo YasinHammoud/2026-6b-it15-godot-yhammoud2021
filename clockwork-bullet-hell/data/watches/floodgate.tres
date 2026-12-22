@@ -17,6 +17,7 @@ description = "A wave rolls out where you aim. It washes away bullets and carrie
 lore = "Always half full. Pour it the right way."
 wind_needed = 75.0
 tick_cost = 3
+protects = true
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
 face = ExtResource("10_face")

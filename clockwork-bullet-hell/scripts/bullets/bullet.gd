@@ -26,6 +26,10 @@ var homing_range: float = 140.0
 ## Wall bounces left (Crown Wheel fitting); 0 = a wall stops it.
 var bounces: int = 0
 const HOMING_CONE: float = 0.5  # cos of ~60 degrees
+## Physics frame it was made in: since when it can be seen (DangerForecast).
+var born: int = Engine.get_physics_frames()
+## What carries it on top of its flight, px/s (set by the Water Wheel's River).
+var carried: Vector2 = Vector2.ZERO
 ## What tuned fittings add to a gun shot, or null.
 var tricks: BulletTricks
 static var _wall_query: PhysicsRayQueryParameters2D
@@ -75,6 +79,11 @@ func _physics_process(delta: float) -> void:
 	lifetime -= delta
 	if lifetime <= 0.0 and not (tricks and tricks.outlives(self)):
 		queue_free()
+
+
+## Radius of what can hit, px.
+func hit_radius() -> float:
+	return (($CollisionShape2D as CollisionShape2D).shape as CircleShape2D).radius * absf(global_scale.x)
 
 
 ## Gentle homing: turn at most `homing` rad/s toward the closest enemy in front.

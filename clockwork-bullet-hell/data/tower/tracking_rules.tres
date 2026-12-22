@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="TrackingRules" format=3]
+
+[ext_resource type="Script" path="res://scripts/tower/tracking_rules.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+look_ahead = 0.6
+seen_time = 0.2
+check_every = 0.05
+join_time = 0.25
+rest_time = 0.3
+longest = 1.5
+walk_directions = 16
+walk_margin = 2.0
+steady_time = 0.05
+same_degrees = 12.0
+same_pace = 0.15
+turn_degrees = 35.0
+turn_pace = 0.5
+clear_distance = 24.0
+against_degrees = 60.0
+low_health = 3
+few_enemies = 3
+start_seconds = 5.0
+many_bullets = 12
+bullet_radius = 120.0

@@ -17,6 +17,7 @@ description = "Lunge where you aim, untouchable: cuts bullets and hits every ene
 lore = "The fingers still know the grip."
 wind_needed = 60.0
 tick_cost = 2
+protects = true
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
 face = ExtResource("10_face")

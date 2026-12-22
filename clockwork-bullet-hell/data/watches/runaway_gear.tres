@@ -17,6 +17,7 @@ description = "Throws a gear that bounces round the room, grinds up bullets and 
 lore = "It still remembers how to roll."
 wind_needed = 70.0
 tick_cost = 3
+protects = true
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
 face = ExtResource("10_face")

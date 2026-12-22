@@ -17,6 +17,7 @@ description = "Builds a brass wall across your aim for 6 s. Enemies and their bu
 lore = "He measured the gap twice. Then he closed it."
 wind_needed = 70.0
 tick_cost = 3
+protects = true
 ability_scene = ExtResource("2_scene")
 icon = ExtResource("3_icon")
 face = ExtResource("10_face")

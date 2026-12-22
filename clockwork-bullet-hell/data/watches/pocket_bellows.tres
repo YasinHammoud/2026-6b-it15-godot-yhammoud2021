@@ -17,6 +17,7 @@ description = "Steam blast clears nearby bullets"
 lore = "The master's first watch. Breathe on it and it breathes back."
 wind_needed = 30.0
 cooldown = 0.6
+protects = true
 ability_scene = ExtResource("2_blast")
 icon = ExtResource("3_icon")
 face = ExtResource("10_face")
