@@ -7,6 +7,7 @@ extends MechanismAttack
 const APPEAR_TIME: float = 0.9
 const ALPHA: float = 0.5
 const CLICK_EVERY: float = 1.0
+const WALK_FPS: float = 12.0
 
 var recording: bool = false
 
@@ -69,7 +70,7 @@ func tick(delta: float, player: Player) -> void:
 	var walks: bool = next.distance_squared_to(_ghost.global_position) > 0.2
 	_ghost.global_position = next
 	_ghost.flip_h = player.global_position.x > next.x
-	_ghost.frame = (6 if walks else 0) + int(_step / 5.0) % 6
+	_ghost.frame = (6 if walks else 0) + int(_step / Engine.physics_ticks_per_second * WALK_FPS) % 6
 	_shot -= delta
 	if _shot <= 0.0:
 		_shot = phase.ghost_shot_every

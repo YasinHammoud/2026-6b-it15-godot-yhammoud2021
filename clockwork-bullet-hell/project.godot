@@ -179,6 +179,10 @@ locale/translations=PackedStringArray("res://translations/de.po")
 2d_physics/layer_5="enemy_bullets"
 2d_physics/layer_6="water"
 
+[physics]
+
+common/physics_ticks_per_second=120
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
