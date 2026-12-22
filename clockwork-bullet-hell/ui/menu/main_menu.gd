@@ -4,12 +4,17 @@ extends Control
 ## Tutorial replays the flashback, Settings opens the SettingsPanel, Collectibles opens the
 ## CollectiblesPanel, Quit closes the game. Behind it stands the tower: at night, or in the
 ## morning once the ending was seen (menu_night.tscn, menu_dawn.tscn).
+## The Tower Remembers (after the final boss) plays in a second save file (TowerSave). The
+## menu itself always shows the normal one, so coming here switches back.
 
 @onready var _play: Button = $Buttons/Play
+@onready var _tower: Button = $Buttons/Tower
+@onready var _start_over: Button = $StartOver
 
 
 func _ready() -> void:
 	GameState.enter_menu()
+	Unlocks.use_normal_save()
 	var won: bool = Unlocks.has_seen(&"ending")
 	$Night.visible = not won
 	$Dawn.visible = won
@@ -17,6 +22,7 @@ func _ready() -> void:
 	$Buttons/Tutorial.pressed.connect(GameState.go_to_flashback)
 	_link($Buttons/Settings, $SettingsPanel)
 	_link($Buttons/Collectibles, $CollectiblesPanel)
+	_set_up_tower()
 	# The test arena (DevPanel) only exists in debug builds and the editor.
 	if OS.is_debug_build():
 		_link($Buttons/TestArena, $DevPanel)
@@ -28,14 +34,34 @@ func _ready() -> void:
 		test_button.queue_free()
 		$DevPanel.queue_free()
 	$Buttons/Quit.pressed.connect(get_tree().quit)
-	for button: Button in $Buttons.get_children():
+	for button: Button in $Buttons.get_children() + [_start_over]:
 		button.pressed.connect(AudioManager.play.bind(&"menu_click"))
 	_play.grab_focus()
 
 
-## A run played now would not be saved: the button says so.
+## Debug builds only until the enemies react to what the tower knows.
+func _set_up_tower() -> void:
+	_tower.visible = OS.is_debug_build() and TowerSave.is_unlocked()
+	_start_over.visible = _tower.visible and TowerSave.exists()
+	_tower.pressed.connect(_on_tower)
+	_start_over.pressed.connect($TowerPanel.open.bind(true))
+	# With a save only Start over opens the panel, without one only the tower's button.
+	$TowerPanel.closed.connect((_start_over if _start_over.visible else _tower).grab_focus)
+
+
+func _on_tower() -> void:
+	if TowerSave.exists():
+		Unlocks.use_tower_save()
+		GameState.go_to_workshop()
+	else:
+		$TowerPanel.open(false)
+
+
+## A run played now would not be saved: the button says so, and the tower's save stays shut.
 func _show_dev_state() -> void:
 	$Buttons/TestArena.text = "Dev: all unlocked" if Unlocks.dev_unlocked else "Test Arena (dev)"
+	_tower.disabled = Unlocks.dev_unlocked
+	_start_over.disabled = Unlocks.dev_unlocked
 
 
 ## The button opens the panel; closing the panel gives focus back to the button.

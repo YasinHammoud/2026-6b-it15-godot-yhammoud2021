@@ -10,6 +10,26 @@ msgstr ""
 msgid "Play"
 msgstr "Spielen"
 
+#. Main menu: The Tower Remembers (second save file)
+msgid "The Tower Remembers"
+msgstr "Der Turm erinnert sich"
+
+#. Main menu: The Tower Remembers (second save file)
+msgid "Start over"
+msgstr "Neu anfangen"
+
+#. Main menu: The Tower Remembers (second save file)
+msgid "Start"
+msgstr "Starten"
+
+#. Main menu: The Tower Remembers (second save file)
+msgid "Climb again with everything you own: your watches, guns and codex come along, your cogs start at 0. The tower watches how you fight and remembers it. Your normal save stays as it is."
+msgstr "Steig noch einmal hinauf, mit allem, was du hast: Deine Uhren, deine Waffen und dein Kodex kommen mit, nur Zahnräder hast du am Anfang keine. Der Turm schaut dir beim Kämpfen zu und merkt sich alles. Dein normaler Spielstand bleibt, wie er ist."
+
+#. Main menu: The Tower Remembers (second save file)
+msgid "Start over? This deletes your Tower Remembers save and what the tower knows about you. Your normal save stays as it is."
+msgstr "Wirklich neu anfangen? Damit löschst du deinen Spielstand von „Der Turm erinnert sich“ und alles, was der Turm über dich weiß. Dein normaler Spielstand bleibt, wie er ist."
+
 #. Main menu and settings
 msgid "Tutorial"
 msgstr "Tutorial"

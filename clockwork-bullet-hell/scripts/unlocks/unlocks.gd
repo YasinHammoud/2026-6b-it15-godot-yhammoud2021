@@ -3,6 +3,7 @@ extends Node
 ## Unlocked watches, done challenges (feats), codex folios, boss parts, banked
 ## cogs, the watch picked for the next run and lifetime stats, saved to
 ## user://save.cfg. Every watch has a WatchUnlock (its recipe) in LIST.
+## The Tower Remembers has a second save (TowerSave); everything here works on the one in use.
 ## The Stage and GameState report run events here (note_*). Tier 1 watches
 ## unlock as soon as their recipe is met; tier 2 and 3 are crafted at the bench.
 
@@ -14,6 +15,8 @@ signal page_found(page: StoryEntry)
 ## Every piece of a bench recipe is owned (only the cogs may still be missing).
 signal ready_to_craft(unlock: WatchUnlock)
 signal banked_changed(cogs: int)
+## The other save file is in use now: everything here may have changed.
+signal save_switched
 
 const SAVE_PATH: String = "user://save.cfg"
 const LIST: UnlockList = preload("res://data/unlocks/unlock_list.tres")
@@ -24,6 +27,8 @@ const GUNS: Array[GunData] = [
 	preload("res://data/guns/brass_pistol.tres"), preload("res://data/guns/crossbow.tres"),
 	preload("res://data/guns/encore.tres")]
 
+## The save file in use: SAVE_PATH, or TowerSave.PATH in The Tower Remembers.
+var save_path: String = SAVE_PATH
 var stats: Dictionary = {
 	"runs": 0, "wins": 0, "best_score": 0, "bosses_beaten": 0,
 	"abilities_used": 0, "fastest_room": 0.0,
@@ -301,6 +306,37 @@ func _progress(u: WatchUnlock) -> void:
 
 # --- Save file ---
 
+func is_tower_save() -> bool:
+	return save_path == TowerSave.PATH
+
+
+## Switching only reads: what wasn't saved yet stays behind, as when the game is closed.
+func use_normal_save() -> void:
+	if save_path != SAVE_PATH:
+		_switch_to(SAVE_PATH)
+
+
+func use_tower_save() -> void:
+	if not is_tower_save():
+		_switch_to(TowerSave.PATH)
+
+
+## Copies the normal save into a new tower save (an older one is deleted, with its notes)
+## and switches to it. Returns false, and stays in the save in use, if it can't.
+func start_tower_save() -> bool:
+	if TowerSave.copy_from(SAVE_PATH) != OK:
+		return false
+	_switch_to(TowerSave.PATH)
+	return true
+
+
+func _switch_to(path: String) -> void:
+	_forget()
+	save_path = path
+	_load()
+	save_switched.emit()
+
+
 ## Dev builds only (DevPanel): everything is unlocked in memory, to read the codex or try
 ## things. The save file is left alone meanwhile; switching it off loads it again.
 func dev_unlock_all(on: bool) -> void:
@@ -359,12 +395,12 @@ func save() -> void:
 	codex.save_to(cfg)
 	for key: String in stats:
 		cfg.set_value("stats", key, stats[key])
-	cfg.save(SAVE_PATH)
+	cfg.save(save_path)
 
 
 func _load() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(SAVE_PATH) != OK:
+	if cfg.load(save_path) != OK:
 		return
 	_read_ids(cfg, "watches", _unlocked)
 	_read_ids(cfg, "feats", _feats)

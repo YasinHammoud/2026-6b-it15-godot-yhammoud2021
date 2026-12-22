@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/menu/tower_panel.gd" id="1_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/panel.png" id="2_frame"]
+
+[node name="TowerPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("1_panel")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 90.0
+offset_right = 502.0
+offset_bottom = 270.0
+texture = ExtResource("2_frame")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 98.0
+offset_right = 474.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_font_sizes/font_size = 18
+text = "The Tower Remembers"
+horizontal_alignment = 1
+
+[node name="Explain" type="Label" parent="."]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 128.0
+offset_right = 486.0
+offset_bottom = 232.0
+text = "Climb again with everything you own: your watches, guns and codex come along, your cogs start at 0. The tower watches how you fight and remembers it. Your normal save stays as it is."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Confirm" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 154.0
+offset_top = 128.0
+offset_right = 486.0
+offset_bottom = 232.0
+text = "Start over? This deletes your Tower Remembers save and what the tower knows about you. Your normal save stays as it is."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 236.0
+offset_right = 470.0
+offset_bottom = 260.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Start" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../Back")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../Back")
+focus_previous = NodePath("../Back")
+text = "Start"
+
+[node name="Back" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath("../Start")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../Start")
+focus_previous = NodePath("../Start")
+text = "Back"

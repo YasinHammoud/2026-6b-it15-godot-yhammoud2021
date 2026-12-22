@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="3_settings"]
 [ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="5_collect"]
 [ext_resource type="PackedScene" path="res://ui/menu/dev_panel.tscn" id="6_dev"]
+[ext_resource type="PackedScene" path="res://ui/menu/tower_panel.tscn" id="8_tower"]
 
 [node name="MainMenu" type="Control" unique_id=1842672040]
 layout_mode = 3
@@ -34,14 +35,19 @@ stretch_mode = 2
 [node name="Buttons" type="VBoxContainer" parent="." unique_id=1570327294]
 layout_mode = 0
 offset_left = 40.0
-offset_top = 165.0
+offset_top = 145.0
 offset_right = 200.0
-offset_bottom = 325.0
+offset_bottom = 333.0
 theme_override_constants/separation = 8
 
 [node name="Play" type="Button" parent="Buttons" unique_id=751412568]
 layout_mode = 2
 text = "Play"
+
+[node name="Tower" type="Button" parent="Buttons"]
+layout_mode = 2
+focus_neighbor_right = NodePath("../../StartOver")
+text = "The Tower Remembers"
 
 [node name="Tutorial" type="Button" parent="Buttons"]
 layout_mode = 2
@@ -63,6 +69,17 @@ text = "Test Arena (dev)"
 layout_mode = 2
 text = "Quit"
 
+[node name="StartOver" type="Button" parent="."]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 170.0
+offset_right = 294.0
+offset_bottom = 187.0
+focus_neighbor_left = NodePath("../Buttons/Tower")
+focus_neighbor_top = NodePath("../Buttons/Play")
+focus_neighbor_bottom = NodePath("../Buttons/Tutorial")
+text = "Start over"
+
 [node name="SettingsPanel" parent="." unique_id=866813108 instance=ExtResource("3_settings")]
 visible = false
 layout_mode = 1
@@ -72,5 +89,9 @@ visible = false
 layout_mode = 1
 
 [node name="DevPanel" parent="." instance=ExtResource("6_dev")]
+visible = false
+layout_mode = 1
+
+[node name="TowerPanel" parent="." instance=ExtResource("8_tower")]
 visible = false
 layout_mode = 1
