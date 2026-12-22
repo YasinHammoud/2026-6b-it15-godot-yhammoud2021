@@ -74,11 +74,11 @@ Expected: fails (GradeTable missing).
 candidates = pool without nulls; if any has grade >= min_grade, drop those below it
 picked = [first] if first else []
 while picked.size() < count and candidates (minus picked) not empty:
-    lo, hi = min_grade, S
-    if picked: lo = max(lo, picked[0].grade - 1); hi = picked[0].grade + 1
-    g = roll_grade(stage, lo, hi, rng)
-    group = remaining candidates whose grade is nearest to g (ties: either, rng picks)
-    picked.append(group[rng.randi() % group.size()])
+	lo, hi = min_grade, S
+	if picked: lo = max(lo, picked[0].grade - 1); hi = picked[0].grade + 1
+	g = roll_grade(stage, lo, hi, rng)
+	group = remaining candidates whose grade is nearest to g (ties: either, rng picks)
+	picked.append(group[rng.randi() % group.size()])
 return picked
 ```
 
