@@ -11,3 +11,4 @@ short_climb_fights = 3
 min_notes = 12
 min_fights = 6
 full_fight_notes = 4
+sure_errors = 1.0

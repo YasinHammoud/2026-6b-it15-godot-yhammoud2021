@@ -15,6 +15,9 @@ extends Resource
 @export_range(0.0, 1.0) var begin: float = 0.5
 ## ... and is at full strength from this one on.
 @export_range(0.0, 1.0) var full: float = 0.8
+## The share must also be this much above that of a player who picks at random among the
+## possible answers; both shares above move up if needed. 0: chance is not looked at.
+@export_range(0.0, 1.0) var over_chance: float = 0.0
 @export_group("Words")
 ## A %d becomes the share in tenths.
 @export var sentence: String = ""

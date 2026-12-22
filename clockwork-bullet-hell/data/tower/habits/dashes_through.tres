@@ -11,6 +11,7 @@ needs = Array[StringName]([&"walk"])
 opposite = &"walks_out"
 begin = 0.45
 full = 0.8
+over_chance = 0.15
 sentence = "You dashed through about %d of 10 shots you could have walked away from."
 clause = "you dashed through about %d of 10 shots you could have walked away from"
 gear = &"gun"

@@ -149,7 +149,7 @@ func _remember() -> void:
 	var closed := _closed_climbs()
 	if closed.is_empty():
 		return
-	var known := KnowledgeFile.load_for(closed, HABITS)
+	var known := KnowledgeFile.load_for(closed, HABITS, RULES)
 	if known.is_empty():
 		_think()
 	else:
@@ -162,7 +162,7 @@ func _think() -> void:
 	for climb in closed:
 		ages.append(age_of(climb))
 	_know(HabitJudge.judge(closed, ages, HABITS, RULES))
-	KnowledgeFile.save(closed, last_judged)
+	KnowledgeFile.save(closed, last_judged, HABITS, RULES)
 	thought.emit()
 
 

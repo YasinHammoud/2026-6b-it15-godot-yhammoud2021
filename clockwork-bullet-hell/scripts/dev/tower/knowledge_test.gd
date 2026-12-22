@@ -20,6 +20,7 @@ func _run() -> void:
 	_check_reload()
 	_check_damage()
 	_check_stale()
+	_check_other_rules()
 	_check_failed_save()
 	_check_start_over()
 	_check_time()
@@ -41,7 +42,7 @@ func _check_open_climb() -> void:
 	_dash_climb(6)
 	var before := _state()
 	_memory.begin_climb()
-	for i in 9:
+	for i in 20:
 		_dash_fight(&"walk")
 	_check("fights of an open climb change nothing", _state() == before)
 	_reload()
@@ -122,6 +123,29 @@ func _check_stale() -> void:
 	DirAccess.remove_absolute(NOTES + "/climb_2.json")
 	_reload()
 	_check("no climbs: knows nothing", _known() == [] and _memory.last_judged.is_empty())
+
+
+## Numbers changed in a .tres since the file was written.
+func _check_other_rules() -> void:
+	_fresh()
+	_dash_climb(6)
+	var before := _state()
+	_memory.RULES.min_fights = 7
+	_thoughts = 0
+	_reload()
+	_check("another proof rule: thinks again", _thoughts == 1 and _known() == [])
+	_memory.RULES.min_fights = 6
+	_reload()
+	_check("and once more when it is back", _thoughts == 2 and _state() == before)
+	var habit: Resource = _memory.HABITS.habits[0]
+	var full: float = habit.full
+	habit.full = 1.0
+	_reload()
+	_check("another habit: thinks again", _thoughts == 3 and _state() != before)
+	habit.full = full
+	_reload()
+	_reload()
+	_check("the same rules: doesn't", _thoughts == 4 and _state() == before)
 
 
 func _check_failed_save() -> void:

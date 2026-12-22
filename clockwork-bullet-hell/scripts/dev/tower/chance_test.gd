@@ -1,0 +1,113 @@
+extends "res://scripts/dev/tower/habit_test.gd"
+## Dev test (not part of the game): a player without a style gets no habits, and one with a
+## style does. Made-up players, each 2 climbs of 12 fights. Prints how often a habit is proven.
+##   godot --headless --path . -s res://scripts/dev/tower/chance_test.gd
+## Exit code 1 when a check fails.
+
+const RANDOM_PLAYERS := 200
+const STYLE_PLAYERS := 100
+const STYLE_QUESTIONS: Array[StringName] = [&"danger", &"watch"]
+## Notes of one fight, from and to.
+const NOTES_PER_FIGHT := {&"danger": [3, 10], &"watch": [1, 4]}
+
+var _rng := RandomNumberGenerator.new()
+
+
+func _run() -> void:
+	_rng.seed = 21
+	_check_chance()
+	_check_sure()
+	for ready: float in [1.0, 0.5]:
+		_check_random_players(ready)
+		for habit: Resource in load(LIST).habits:
+			if habit.question in STYLE_QUESTIONS:
+				_check_style(habit, ready)
+
+
+func _check_chance() -> void:
+	var two: Array = [&"watch", &"walk"]
+	var fight := _answers(&"watch", 6, &"danger", two) + _answers(&"walk", 4, &"danger", two)
+	var habit: RefCounted = _judge([_repeat(fight, 8)])["saved_by_watch"]
+	_check("6 of 10 is little when there were only two answers: %s" % habit.reason, not habit.proven and habit.strength == 0.0
+		and "chance" in habit.reason)
+	habit = _judge([_repeat(_answers(&"watch", 6) + _answers(&"walk", 4), 8)])["saved_by_watch"]
+	_check("and enough with four (%.2f)" % habit.strength, habit.proven and is_equal_approx(habit.strength, 2.0 / 3.0))
+	habit = _judge([_repeat(_answers(&"watch", 8, &"danger", two) + _answers(&"walk", 2, &"danger", two), 8)])["saved_by_watch"]
+	_check("full strength moves up as far as the beginning (%.2f)" % habit.strength, habit.proven and is_equal_approx(habit.strength, 0.5))
+	var three: Array = [&"watch", &"walk", &"away"]
+	fight = _answers(&"watch", 5, &"danger", three) + _answers(&"walk", 5, &"danger", three)
+	habit = _judge([_repeat(fight, 4) + _repeat(_answers(&"watch", 5, &"danger", two) + _answers(&"walk", 5, &"danger", two), 4)])["saved_by_watch"]
+	_check("chance is an average: %s" % habit.reason, not habit.proven and "0.57" in habit.reason)
+	habit = _judge([_repeat(_answers(&"wall", 6, &"spot") + _answers(&"floor", 4, &"spot"), 8)])["along_walls"]
+	_check("places are not measured against chance", habit.proven)
+
+
+func _check_sure() -> void:
+	var habit: RefCounted = _judge([_repeat(_answers(&"far", 6, &"distance"), 6) + _repeat(_answers(&"middle", 6, &"distance"), 4)])["keeps_far"]
+	_check("6 of 10 fights far, the others not at all: %s" % habit.reason, not habit.proven and habit.strength > 0.0
+		and "sure" in habit.reason)
+	habit = _judge([_repeat(_answers(&"far", 6, &"distance") + _answers(&"middle", 4, &"distance"), 10)])["keeps_far"]
+	_check("6 of 10 in every fight: sure", habit.proven)
+	habit = _judge([_repeat(_answers(&"far", 6, &"distance"), 60) + _repeat(_answers(&"middle", 6, &"distance"), 40)])["keeps_far"]
+	_check("60 of 100 fights: sure too", habit.proven)
+
+
+func _check_random_players(ready: float) -> void:
+	var proven := {}
+	var strongest := {}
+	for i in RANDOM_PLAYERS:
+		var found := _judge(_climbs(ready, null))
+		for habit: Resource in load(LIST).habits:
+			if habit.question in STYLE_QUESTIONS:
+				var id := String(habit.id)
+				proven[id] = proven.get(id, 0) + int(found[id].proven)
+				strongest[id] = maxf(strongest.get(id, 0.0), found[id].strength)
+	for id: String in proven:
+		_check("no style, dash and watch ready %.1f: %s proven for %d of %d, strength at most %.2f" % [
+			ready, id, proven[id], RANDOM_PLAYERS, strongest[id]], proven[id] <= 6 and strongest[id] <= 0.3)
+
+
+func _check_style(habit: Resource, ready: float) -> void:
+	var id := String(habit.id)
+	var proven: int = 0
+	var others := {}
+	for i in STYLE_PLAYERS:
+		var found := _judge(_climbs(ready, habit))
+		for other: String in found:
+			if other == id:
+				proven += int(found[id].proven)
+			elif found[other].proven:
+				others[other] = others.get(other, 0) + 1
+	_check("style %s, ready %.1f: proven for %d of %d, others %s" % [id, ready, proven, STYLE_PLAYERS, others], proven >= 95)
+	_check("never its opposite", others.get(String(habit.opposite), 0) == 0)
+
+
+## `style` is the habit that decides 80 percent of the answers it can; the rest is random.
+func _climbs(ready: float, style: Resource) -> Array:
+	var climbs := []
+	for c in 2:
+		var fights := []
+		for f in 12:
+			var fight := []
+			for question: StringName in STYLE_QUESTIONS:
+				for n in _rng.randi_range(NOTES_PER_FIGHT[question][0], NOTES_PER_FIGHT[question][1]):
+					fight += _choice(question, ready, style)
+			fights.append(fight)
+		climbs.append(fights)
+	return climbs
+
+
+## Empty if there was only one answer left.
+func _choice(question: StringName, ready: float, style: Resource) -> Array:
+	var possible: Array = ANSWERS[question].duplicate()
+	if question == &"danger" and _rng.randf() >= ready:
+		possible.erase(&"through")
+		possible.erase(&"away")
+	if question == &"danger" and _rng.randf() >= ready:
+		possible.erase(&"watch")
+	if possible.size() < 2:
+		return []
+	var answer: StringName = possible[_rng.randi() % possible.size()]
+	if style and style.question == question and style.answers[0] in possible and _rng.randf() < 0.8:
+		answer = style.answers[0]
+	return _answers(answer, 1, question, possible)

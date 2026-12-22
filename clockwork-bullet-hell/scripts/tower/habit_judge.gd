@@ -2,7 +2,13 @@ class_name HabitJudge
 extends RefCounted
 ## Finds the known habits in the notes of closed climbs. Every fight has one vote, so a long
 ## fight proves no more than a short one, and older climbs count less.
+## A habit has to be more than chance, and sure enough: naming one the player doesn't have is
+## worse than missing one.
 ## Safe in a background thread: only plain data, no nodes, no autoloads, nothing translated.
+
+## Raise this when the same notes and numbers are judged in another way: then the tower thinks
+## again about what it knew (KnowledgeFile). Changed numbers in a .tres are noticed anyway.
+const VERSION: int = 2
 
 
 ## All habits of `list`, proven or not, strongest first. `ages` belongs to `climbs`
@@ -18,7 +24,8 @@ static func judge(climbs: Array[Dictionary], ages: Array[int], list: HabitList, 
 
 ## One entry for every fight with notes that count for this choice: {"climb": number,
 ## "fight": int, "notes": the ones that count, "matching": how many of them have one of
-## `answers`, "weight": float}. `needs` are answers that must have been possible too.
+## `answers`, "lucky": how many would have by chance, "weight": float}. `needs` are answers
+## that must have been possible too.
 static func fight_shares(climbs: Array[Dictionary], ages: Array[int], question: StringName,
 		answers: Array[StringName], needs: Array[StringName], rules: ProofRules) -> Array[Dictionary]:
 	var fights: Array[Dictionary] = []
@@ -29,9 +36,10 @@ static func fight_shares(climbs: Array[Dictionary], ages: Array[int], question: 
 				continue
 			if not by_number.has(note.fight):
 				var notes: Array[MomentNote] = []
-				by_number[note.fight] = {"climb": climbs[i]["number"], "fight": note.fight, "notes": notes, "matching": 0}
+				by_number[note.fight] = {"climb": climbs[i]["number"], "fight": note.fight, "notes": notes, "matching": 0, "lucky": 0.0}
 			by_number[note.fight]["notes"].append(note)
 			by_number[note.fight]["matching"] += int(note.answer in answers)
+			by_number[note.fight]["lucky"] += _chance(note, answers)
 		for fight: Dictionary in by_number.values():
 			fight["weight"] = fight_weight(ages[i], fight["notes"].size(), rules)
 			fights.append(fight)
@@ -43,14 +51,29 @@ static func fight_weight(age: int, counted: int, rules: ProofRules) -> float:
 	return pow(rules.age_weight, age) * minf(float(counted) / rules.full_fight_notes, 1.0)
 
 
-## The average over fights from fight_shares(). 0 without any.
-static func share_of(fights: Array[Dictionary]) -> float:
+## The average over fights from fight_shares(), of what they `count`: "matching" for the real
+## share, "lucky" for the one by chance. 0 without any.
+static func share_of(fights: Array[Dictionary], count: String = "matching") -> float:
 	var sum: float = 0.0
 	var weights: float = 0.0
 	for fight in fights:
-		sum += fight["weight"] * fight["matching"] / fight["notes"].size()
+		sum += fight["weight"] * fight[count] / fight["notes"].size()
 		weights += fight["weight"]
 	return sum / weights if weights > 0.0 else 0.0
+
+
+## The standard error of `share`: how far it may be off, judging by how different the fights
+## are. 1 with a single fight, which says nothing about that.
+static func error_of(fights: Array[Dictionary], share: float) -> float:
+	if fights.size() < 2:
+		return 1.0
+	var sum: float = 0.0
+	var weights: float = 0.0
+	for fight in fights:
+		var off: float = float(fight["matching"]) / fight["notes"].size() - share
+		sum += pow(fight["weight"] * off, 2.0)
+		weights += fight["weight"]
+	return sqrt(sum * fights.size() / (fights.size() - 1.0)) / weights
 
 
 ## Only real choices count, and not reacting is none.
@@ -63,12 +86,25 @@ static func _counts(note: MomentNote, answers: Array[StringName], needs: Array[S
 	return note.is_choice_for(answers)
 
 
+## How likely a random pick from the possible answers is one of `answers`.
+static func _chance(note: MomentNote, answers: Array[StringName]) -> float:
+	var matching: int = 0
+	for option in note.possible:
+		matching += int(option in answers)
+	return float(matching) / note.possible.size()
+
+
 static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: HabitData, rules: ProofRules) -> TowerFinding:
 	var fights := fight_shares(climbs, ages, habit.question, habit.answers, habit.needs, rules)
 	var finding := TowerFinding.new()
 	finding.id = habit.id
 	finding.share = share_of(fights)
-	finding.strength = clampf((finding.share - habit.begin) / (habit.full - habit.begin), 0.0, 1.0)
+	var chance := share_of(fights, "lucky")
+	var begin := habit.begin
+	if habit.over_chance > 0.0:
+		begin = maxf(begin, chance + habit.over_chance)
+	var full := minf(habit.full + begin - habit.begin, 1.0)
+	finding.strength = clampf((finding.share - begin) / (full - begin), 0.0, 1.0) if full > begin else 0.0
 	finding.fights = fights.size()
 	var numbers: Dictionary[int, bool] = {}
 	for fight in fights:
@@ -81,8 +117,11 @@ static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: Hab
 		missing.append("only %d of %d notes" % [finding.notes, rules.min_notes])
 	if finding.fights < rules.min_fights:
 		missing.append("only %d of %d fights" % [finding.fights, rules.min_fights])
+	var error := rules.sure_errors * error_of(fights, finding.share)
 	if finding.strength <= 0.0:
-		missing.append("share %.2f is not above %.2f" % [finding.share, habit.begin])
+		missing.append("share %.2f is not above %.2f (chance %.2f)" % [finding.share, begin, chance])
+	elif finding.share - error < begin:
+		missing.append("not sure enough: share %.2f, give or take %.2f, has to stay above %.2f" % [finding.share, error, begin])
 	finding.reason = ", ".join(missing)
 	finding.proven = missing.is_empty()
 	return finding

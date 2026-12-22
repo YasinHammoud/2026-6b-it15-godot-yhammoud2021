@@ -10,6 +10,7 @@ answers = Array[StringName]([&"walk"])
 opposite = &"dashes_through"
 begin = 0.6
 full = 0.9
+over_chance = 0.15
 sentence = "You walked out of about %d of 10 shots."
 clause = "you walked out of about %d of 10 shots"
 gear = &"gun"

@@ -19,3 +19,6 @@ extends Resource
 @export var min_fights: int = 6
 ## A fight with fewer notes about a habit has a weaker vote on it.
 @export var full_fight_notes: int = 4
+## The share must still be high enough after taking off this many standard errors: the more
+## the fights differ, the more proof it takes.
+@export var sure_errors: float = 1.0
