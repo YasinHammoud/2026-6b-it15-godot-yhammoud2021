@@ -194,8 +194,11 @@ func go_to_workshop() -> void:
 	get_tree().change_scene_to_file(WORKSHOP_SCENE)  # workshop.gd then calls enter_menu()
 
 
-## Back to the main menu (from pause, game over or win).
+## Back to the main menu (from pause, game over or win). Saves first: the menu may switch to
+## the other save file, and what an abandoned run changed is only in memory.
 func go_to_menu() -> void:
+	if practice == null:
+		Unlocks.save()
 	practice = null
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MENU_SCENE)  # main_menu.gd then calls enter_menu()

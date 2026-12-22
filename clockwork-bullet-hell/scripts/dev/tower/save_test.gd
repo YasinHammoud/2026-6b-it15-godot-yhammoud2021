@@ -32,6 +32,8 @@ func _process(_delta: float) -> bool:
 		_check_start_over(normal)
 		_check_refusals(bytes)
 		_check_unlocked()
+		_check_unreadable()
+		_check_failed_start_over()
 	print("FAILED" if _failed else "ALL PASSED")
 	quit(1 if _failed else 0)
 	return true
@@ -113,6 +115,91 @@ func _check_unlocked() -> void:
 	_check("exists() before and after remove()", tower_save.exists())
 	tower_save.remove()
 	_check("removed", not tower_save.exists() and not FileAccess.file_exists(TOWER))
+
+
+## A save that is there but can't be read must survive the game.
+func _check_unreadable() -> void:
+	var zeros := PackedByteArray()
+	zeros.resize(400)
+	for damage: Array in [["damaged", "[unlocks]\nwatches=Packed(".to_utf8_buffer()], ["full of zeros", zeros], ["missing", null]]:
+		_write_save(true)
+		_reload()
+		var normal := _collection()
+		var good := FileAccess.get_file_as_bytes(SAVE)
+		_unlocks.start_tower_save()
+		_damage(SAVE, damage[1])
+		_unlocks.use_normal_save()
+		_play_on()
+		_check("%s save.cfg: not touched after switching to it" % damage[0], _is_still(SAVE, damage[1]))
+		_unlocks.use_normal_save()
+		_play_on()
+		_check("%s save.cfg: not touched after a second try" % damage[0], _is_still(SAVE, damage[1]))
+		_damage(SAVE, good)
+		_unlocks.use_normal_save()
+		_check("%s save.cfg: readable again, everything is back" % damage[0], _collection() == normal
+			and _unlocks.banked == 123 and _unlocks.stats == STATS)
+		_play_on()
+		_check("%s save.cfg: saving works again" % damage[0], FileAccess.get_file_as_bytes(SAVE) != good)
+		_damage(TOWER, damage[1])
+		_unlocks.use_tower_save()
+		_play_on()
+		_check("%s tower save: not touched" % damage[0], _is_still(TOWER, damage[1]))
+		_unlocks.use_normal_save()
+		if damage[1] != null:  # as at the start of the game
+			_unlocks.set(&"_had_normal_save", false)
+			_damage(SAVE, damage[1])
+			_reload()
+			_play_on()
+			_check("%s save.cfg at startup: not touched" % damage[0], _is_still(SAVE, damage[1]))
+	_unlocks.set(&"_had_normal_save", false)
+	DirAccess.remove_absolute(SAVE)
+	_reload()
+	_play_on()
+	_check("no save.cfg at startup: a new game, saved", FileAccess.file_exists(SAVE) and _unlocks.stats.wins == 1)
+
+
+## The old save and its notes stay when the new copy can't be written or put in place.
+func _check_failed_start_over() -> void:
+	_write_save(true)
+	_reload()
+	_check("start over once more", _unlocks.start_tower_save())
+	_play_on()
+	DirAccess.make_dir_recursive_absolute(NOTES)
+	FileAccess.open(NOTES + "/climb_1.cfg", FileAccess.WRITE).store_string("notes")
+	var tower := FileAccess.get_file_as_bytes(TOWER)
+	FileAccess.set_read_only_attribute(TOWER, true)
+	_check_kept("read-only tower save", tower)
+	FileAccess.set_read_only_attribute(TOWER, false)
+	DirAccess.make_dir_absolute(TOWER + ".tmp")
+	_check_kept("no room for the new copy", tower)
+	DirAccess.remove_absolute(TOWER + ".tmp")
+	_check("start over works again", _unlocks.start_tower_save() and not FileAccess.file_exists(NOTES + "/climb_1.cfg")
+		and FileAccess.get_file_as_bytes(TOWER) != tower)
+
+
+func _check_kept(why: String, tower: PackedByteArray) -> void:
+	_check("%s: start over says no" % why, not _unlocks.start_tower_save())
+	_check("%s: save and notes stay" % why, FileAccess.get_file_as_bytes(TOWER) == tower
+		and FileAccess.file_exists(NOTES + "/climb_1.cfg") and not FileAccess.file_exists(TOWER + ".tmp"))
+
+
+func _play_on() -> void:
+	_unlocks.mark_seen(&"y")
+	_unlocks.end_run(true, 700, 60)
+
+
+## Puts `bytes` in the file's place; null deletes it.
+func _damage(path: String, bytes: Variant) -> void:
+	if bytes == null:
+		DirAccess.remove_absolute(path)
+	else:
+		FileAccess.open(path, FileAccess.WRITE).store_buffer(bytes)
+
+
+func _is_still(path: String, bytes: Variant) -> bool:
+	if bytes == null:
+		return not FileAccess.file_exists(path)
+	return FileAccess.get_file_as_bytes(path) == bytes
 
 
 ## A save as the game wrote it before there was a second one, with every field filled.

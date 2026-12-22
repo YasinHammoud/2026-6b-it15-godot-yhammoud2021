@@ -9,6 +9,13 @@
 [ext_resource type="PackedScene" path="res://ui/menu/dev_panel.tscn" id="6_dev"]
 [ext_resource type="PackedScene" path="res://ui/menu/tower_panel.tscn" id="8_tower"]
 
+[sub_resource type="StyleBoxFlat" id="note_back"]
+content_margin_left = 5.0
+content_margin_top = 1.0
+content_margin_right = 5.0
+content_margin_bottom = 1.0
+bg_color = Color(0.169, 0.141, 0.125, 0.9)
+
 [node name="MainMenu" type="Control" unique_id=1842672040]
 layout_mode = 3
 anchors_preset = 15
@@ -31,6 +38,19 @@ offset_right = 256.0
 offset_bottom = 103.0
 texture = ExtResource("7_logo")
 stretch_mode = 2
+
+[node name="SaveNote" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 40.0
+offset_top = 109.0
+offset_right = 344.0
+offset_bottom = 139.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_styles/normal = SubResource("note_back")
+text = "Your save can't be read right now. Nothing will be saved until it can."
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Buttons" type="VBoxContainer" parent="." unique_id=1570327294]
 layout_mode = 0

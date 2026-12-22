@@ -30,6 +30,18 @@ msgstr "Steig noch einmal hinauf, mit allem, was du hast: Deine Uhren, deine Waf
 msgid "Start over? This deletes your Tower Remembers save and what the tower knows about you. Your normal save stays as it is."
 msgstr "Wirklich neu anfangen? Damit löschst du deinen Spielstand von „Der Turm erinnert sich“ und alles, was der Turm über dich weiß. Dein normaler Spielstand bleibt, wie er ist."
 
+#. Main menu: a save file can't be read or written
+msgid "Your save can't be read right now. Nothing will be saved until it can."
+msgstr "Dein Spielstand lässt sich gerade nicht lesen. Bis das wieder geht, wird nichts gespeichert."
+
+#. Main menu: a save file can't be read or written
+msgid "The tower's save can't be read right now. Try again, or start over."
+msgstr "Der Spielstand vom Turm lässt sich gerade nicht lesen. Versuch es noch mal oder fang neu an."
+
+#. Main menu: a save file can't be read or written
+msgid "That didn't work. Everything is as it was before."
+msgstr "Das hat nicht geklappt. Es ist alles noch wie vorher."
+
 #. Main menu and settings
 msgid "Tutorial"
 msgstr "Tutorial"

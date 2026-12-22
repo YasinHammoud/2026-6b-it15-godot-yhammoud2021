@@ -29,6 +29,10 @@ const GUNS: Array[GunData] = [
 
 ## The save file in use: SAVE_PATH, or TowerSave.PATH in The Tower Remembers.
 var save_path: String = SAVE_PATH
+## That file is there but can't be read (locked, damaged): nothing is saved until it can.
+var save_unreadable: bool = false
+## A normal save was read or written since the game started, so a missing one is no new game.
+var _had_normal_save: bool = false
 var stats: Dictionary = {
 	"runs": 0, "wins": 0, "best_score": 0, "bosses_beaten": 0,
 	"abilities_used": 0, "fastest_room": 0.0,
@@ -310,24 +314,32 @@ func is_tower_save() -> bool:
 	return save_path == TowerSave.PATH
 
 
-## Switching only reads: what wasn't saved yet stays behind, as when the game is closed.
+## Switching only reads: what wasn't saved yet is lost (GameState.go_to_menu() saves first).
+## A save that couldn't be read is tried again, even if it is the one in use.
 func use_normal_save() -> void:
-	if save_path != SAVE_PATH:
+	if save_path != SAVE_PATH or _should_retry():
 		_switch_to(SAVE_PATH)
 
 
 func use_tower_save() -> void:
-	if not is_tower_save():
+	if not is_tower_save() or _should_retry():
 		_switch_to(TowerSave.PATH)
 
 
 ## Copies the normal save into a new tower save (an older one is deleted, with its notes)
-## and switches to it. Returns false, and stays in the save in use, if it can't.
+## and switches to it. Returns false if it can't: a tower save is never in use unread.
 func start_tower_save() -> bool:
 	if TowerSave.copy_from(SAVE_PATH) != OK:
 		return false
 	_switch_to(TowerSave.PATH)
+	if save_unreadable:  # e.g. another program holds the new file
+		use_normal_save()
+		return false
 	return true
+
+
+func _should_retry() -> bool:
+	return save_unreadable and not dev_unlocked
 
 
 func _switch_to(path: String) -> void:
@@ -381,7 +393,7 @@ func _forget() -> void:
 
 
 func save() -> void:
-	if dev_unlocked:
+	if dev_unlocked or save_unreadable:
 		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("unlocks", "watches", _ids(_unlocked))
@@ -395,13 +407,23 @@ func save() -> void:
 	codex.save_to(cfg)
 	for key: String in stats:
 		cfg.set_value("stats", key, stats[key])
-	cfg.save(save_path)
+	if cfg.save(save_path) == OK and save_path == SAVE_PATH:
+		_had_normal_save = true
 
 
-func _load() -> void:
+## Only a normal save that was never there is a new game. Any other file that can't be read
+## is left alone: an empty collection must never be written over it.
+func _load() -> Error:
 	var cfg := ConfigFile.new()
-	if cfg.load(save_path) != OK:
-		return
+	var error := SaveFile.read(save_path, cfg)
+	var new_game: bool = error == ERR_FILE_NOT_FOUND and save_path == SAVE_PATH and not _had_normal_save
+	save_unreadable = error != OK and not new_game
+	if save_unreadable:
+		push_warning("%s can't be read (%s): nothing is saved until it can" % [save_path, error_string(error)])
+	if error != OK:
+		return error
+	if save_path == SAVE_PATH:
+		_had_normal_save = true
 	_read_ids(cfg, "watches", _unlocked)
 	_read_ids(cfg, "feats", _feats)
 	_read_ids(cfg, "folios", _folios)
@@ -413,6 +435,7 @@ func _load() -> void:
 	codex.load_from(cfg)
 	for key: String in stats:
 		stats[key] = cfg.get_value("stats", key, stats[key])
+	return OK
 
 
 func _ids(list: Array[StringName]) -> PackedStringArray:

@@ -14,16 +14,15 @@ static func exists() -> bool:
 	return FileAccess.file_exists(PATH)
 
 
-## Writes a fresh copy of the save at `normal_path` (the file, not what is in memory). An older
-## copy and its notes are removed first, but only once the normal save could be read.
+## Writes a fresh copy of the save at `normal_path` (the file, not what is in memory). It takes
+## the place of an older copy, whose notes are deleted; if anything fails, both stay.
 static func copy_from(normal_path: String) -> Error:
 	if Unlocks.dev_unlocked:
 		return ERR_LOCKED
 	var normal := ConfigFile.new()
-	var error := normal.load(normal_path)
+	var error := SaveFile.read(normal_path, normal)
 	if error != OK:
 		return error
-	remove()
 	var copy := ConfigFile.new()
 	for section: String in ["unlocks", CodexLog.SECTION, "stats"]:
 		if not normal.has_section(section):
@@ -34,23 +33,30 @@ static func copy_from(normal_path: String) -> Error:
 				value = 0.0 if value is float else 0
 			copy.set_value(section, key, value)
 	copy.set_value("unlocks", "banked_cogs", 0)
-	return copy.save(PATH)
+	error = SaveFile.replace(PATH, copy)
+	if error == OK:
+		_remove_notes()
+	return error
 
 
 ## Deletes the save and everything the tower knows.
 static func remove() -> void:
+	_remove_notes()
+	if exists():
+		DirAccess.remove_absolute(PATH)
+
+
+static func _remove_notes() -> void:
 	if DirAccess.dir_exists_absolute(NOTES_DIR):
 		for file: String in DirAccess.get_files_at(NOTES_DIR):
 			DirAccess.remove_absolute(NOTES_DIR.path_join(file))
-	if exists():
-		DirAccess.remove_absolute(PATH)
 
 
 ## The final boss was beaten in the normal save, whichever save is in use now. `stats.wins`
 ## can't tell: older builds counted a win earlier in the tower.
 static func is_unlocked() -> bool:
 	var normal := ConfigFile.new()
-	if normal.load(Unlocks.SAVE_PATH) != OK:
+	if SaveFile.read(Unlocks.SAVE_PATH, normal) != OK:
 		return false
 	var codex := CodexLog.new()
 	codex.load_from(normal)

@@ -2,12 +2,13 @@ class_name TowerPanel
 extends Control
 ## Main menu panel of The Tower Remembers (the second save file, see TowerSave). Without
 ## such a save it explains the mode; for "Start over" it asks first. Start copies the normal
-## save and leads to its workshop. Esc or Back closes the panel.
+## save and leads to its workshop; if that fails, a line says so. Esc or Back closes the panel.
 
 signal closed
 
 @onready var _explain: Label = $Explain
 @onready var _confirm: Label = $Confirm
+@onready var _failed: Label = $Failed
 @onready var _start: Button = $Buttons/Start
 @onready var _back: Button = $Buttons/Back
 
@@ -22,6 +23,7 @@ func _ready() -> void:
 func open(start_over: bool) -> void:
 	_explain.visible = not start_over
 	_confirm.visible = start_over
+	_failed.hide()
 	_start.text = "Start over" if start_over else "Start"
 	show()
 	if start_over:
@@ -45,5 +47,4 @@ func _on_start() -> void:
 	if Unlocks.start_tower_save():
 		GameState.go_to_workshop()
 	else:
-		push_warning("The tower save could not be written")
-		close()
+		_failed.show()

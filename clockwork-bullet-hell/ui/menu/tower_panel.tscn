@@ -42,9 +42,9 @@ horizontal_alignment = 1
 [node name="Explain" type="Label" parent="."]
 layout_mode = 0
 offset_left = 154.0
-offset_top = 128.0
+offset_top = 124.0
 offset_right = 486.0
-offset_bottom = 232.0
+offset_bottom = 216.0
 text = "Climb again with everything you own: your watches, guns and codex come along, your cogs start at 0. The tower watches how you fight and remembers it. Your normal save stays as it is."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -54,13 +54,25 @@ autowrap_mode = 2
 visible = false
 layout_mode = 0
 offset_left = 154.0
-offset_top = 128.0
+offset_top = 124.0
 offset_right = 486.0
-offset_bottom = 232.0
+offset_bottom = 216.0
 text = "Start over? This deletes your Tower Remembers save and what the tower knows about you. Your normal save stays as it is."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="Failed" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 154.0
+offset_top = 217.0
+offset_right = 486.0
+offset_bottom = 233.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "That didn't work. Everything is as it was before."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Buttons" type="HBoxContainer" parent="."]
 layout_mode = 0

@@ -15,6 +15,7 @@ extends Control
 func _ready() -> void:
 	GameState.enter_menu()
 	Unlocks.use_normal_save()
+	_show_save_note()
 	var won: bool = Unlocks.has_seen(&"ending")
 	$Night.visible = not won
 	$Dawn.visible = won
@@ -50,11 +51,24 @@ func _set_up_tower() -> void:
 
 
 func _on_tower() -> void:
-	if TowerSave.exists():
-		Unlocks.use_tower_save()
-		GameState.go_to_workshop()
-	else:
+	if not TowerSave.exists():
 		$TowerPanel.open(false)
+		return
+	Unlocks.use_tower_save()
+	if Unlocks.save_unreadable:
+		Unlocks.use_normal_save()
+		_show_save_note(true)
+	else:
+		GameState.go_to_workshop()
+
+
+## Nobody should start playing without knowing that a save can't be read.
+func _show_save_note(tower: bool = false) -> void:
+	$SaveNote.visible = Unlocks.save_unreadable or tower
+	if Unlocks.save_unreadable:
+		$SaveNote.text = "Your save can't be read right now. Nothing will be saved until it can."
+	elif tower:
+		$SaveNote.text = "The tower's save can't be read right now. Try again, or start over."
 
 
 ## A run played now would not be saved: the button says so, and the tower's save stays shut.
@@ -62,6 +76,7 @@ func _show_dev_state() -> void:
 	$Buttons/TestArena.text = "Dev: all unlocked" if Unlocks.dev_unlocked else "Test Arena (dev)"
 	_tower.disabled = Unlocks.dev_unlocked
 	_start_over.disabled = Unlocks.dev_unlocked
+	_show_save_note()  # switching it off reads the save again
 
 
 ## The button opens the panel; closing the panel gives focus back to the button.
