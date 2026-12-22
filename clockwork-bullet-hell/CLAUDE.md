@@ -15,6 +15,11 @@ Read `PROJECT.md` first. It maps the project and its current status. `ROADMAP.md
 - Make small edits in place rather than rewriting whole files.
 - Before each commit, do one quick smoke check: launch headless and confirm there are no errors.
 
+## Slow tests and checks
+- Still run every test and check you normally would, just as often, including the slow ones. Make them finish sooner instead: split slow ones into parts that don't depend on each other and run those at the same time in one tool call.
+- Run at most 4 Godot processes at once, each with its own scratch `APPDATA` folder so they never touch the real save. Run `--import` on its own, before the others start.
+- When you write a test script, make it finish in about a minute, unless it needs a longer run to give a reliable answer.
+
 ## Git
 - Commit after each step with conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`).
 - Never force-push. Never commit the repo-root `project.godot` or `icon.svg.import`, and don't touch other top-level folders.

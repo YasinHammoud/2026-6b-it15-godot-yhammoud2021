@@ -32,6 +32,8 @@ The spec is `clockwork-bullet-hell/assets/README.md` (sizes, pivots, which scene
 - Static things (tiles, props, pickups, UI) are single images unless the README says otherwise.
 
 ## Making art (Claude)
+Make visuals look better: go for a polished, finished sprite rather than the simplest one that passes the check, within the palette, size and style rules above.
+
 1. Read the README row and, if the asset exists, `preview()` the current one.
 2. Write a throwaway script in `/tmp` using `pixel.py` (text grid to PNG, palette keys, `outline()`, `shift()` to make frames, `save_sheet()` which refuses reserved colours, `preview()`):
    ```python
