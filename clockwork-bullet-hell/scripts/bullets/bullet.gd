@@ -108,7 +108,7 @@ func _bounce_or_free(hit: Dictionary) -> void:
 		return
 	bounces -= 1
 	if tricks:
-		tricks.on_bounce()
+		tricks.on_bounce(self)
 	velocity = velocity.bounce(normal)
 	rotation = velocity.angle()
 	global_position = hit.position + normal * 2.0
@@ -124,7 +124,7 @@ func _on_body_entered(body: Node2D) -> void:
 		# A target that ignores the hit (e.g. mid-dash) lets the bullet fly on.
 		if not body.take_hit(damage):
 			if body is Player and (body as Player).is_dodging():
-				(body as Player).dodged_bullet.emit()
+				(body as Player).dodge(self)
 			return
 		if winds_watch and is_in_group(&"player_bullets"):
 			GameState.report_damage(damage)

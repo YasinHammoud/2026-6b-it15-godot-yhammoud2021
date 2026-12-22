@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FittingPair" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_pair.gd" id="1_pair"]
+
+[resource]
+script = ExtResource("1_pair")
+id = &"leap_return"
+first = &"grasshopper_lever"
+second = &"grace_note"
+description = "Bullets you leap through fly back at your enemies."
+shot_damage = 3

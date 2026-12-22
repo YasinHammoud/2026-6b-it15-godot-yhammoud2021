@@ -2,13 +2,16 @@ class_name PauseFittings
 extends PanelContainer
 ## The pause screen's fitting list: one placed `Rows/RowN` per slot the worn watch
 ## has (Balance, Barrel, Gear Train, in that order; Gold has 4), each with a
-## Frame (+ Icon), a Name and what it does. `Closed` names slots this watch lacks.
+## Frame (+ Icon), a Name and what it does. `Closed` names slots this watch
+## lacks. `pairs_panel` (under the controls) says what worn pairs add (FittingPair).
 
 const SLOT_NAMES: Dictionary[int, String] = {
 	FittingData.Slot.BALANCE: "Balance",
 	FittingData.Slot.BARREL: "Barrel",
 	FittingData.Slot.GEAR_TRAIN: "Gear Train",
 }
+
+@export var pairs_panel: Control
 
 var _fittings: FittingSlots
 
@@ -44,6 +47,11 @@ func refresh() -> void:
 			i += 1
 	for r in range(i, _rows.size()):
 		_rows[r].hide()
+	var lines: PackedStringArray = []
+	for pair in _fittings.pairs:
+		lines.append("%s:\n%s" % [_fittings.pair_name(pair), tr(pair.description)])
+	pairs_panel.visible = not lines.is_empty()
+	(pairs_panel.get_node(^"Text") as Label).text = "\n".join(lines)
 	_closed.visible = not closed.is_empty()
 	_closed.text = tr("%s slot: Silver or Gold watch") % ", ".join(closed)
 

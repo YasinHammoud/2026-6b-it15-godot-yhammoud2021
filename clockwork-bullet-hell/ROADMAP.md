@@ -192,7 +192,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Economy: cogs come in far too fast (Yasin, Dec 21): shop prices ~2x, S fittings 80-110, watches Silver 250 / Gold 550-650 (Dec 21)
 - [x] S fittings: Shrapnel Wheel (shards re-split), Strike Hammer (echoes chain), Fusee (3 uses); can't be tuned; Ticking Lure to A (Dec 21)
 - [ ] Yasin plays the new prices and the 3 S fittings (where the Fusee stored number sits on the HUD)
-- [ ] Fitting combos: 5-6 cheap pairs, no S, after Yasin's playtest of the 12 new fittings
+- [x] Fitting pairs: 7 synergies with a bonus of their own, no S (spec 2026-12-22-fitting-pairs-design.md) (Dec 22, tested by script)
+- [ ] Yasin plays the 7 pairs: numbers, how often a pair comes together, the texts on the floor and on the pause screen
 - [ ] Decide: hazards for stage 2 (Clock Hand, Gear Conveyor, Escapement Gate or none)
 - [x] Replace the boss lift: jammed escapement-wheel gear stair in every boss room, unjams when you walk up after the kill (Yasin picked A, Dec 17)
 - [x] Playtest stage 2: transition, +4 ticks, siege rooms and tiles (is the terracotta grid too busy?), gear stair spot

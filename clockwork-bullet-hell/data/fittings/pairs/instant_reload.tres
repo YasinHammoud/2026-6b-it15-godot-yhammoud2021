@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FittingPair" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_pair.gd" id="1_pair"]
+
+[resource]
+script = ExtResource("1_pair")
+id = &"instant_reload"
+first = &"rewind_spring"
+second = &"windlass_ratchet"
+description = "Empty the fast magazine without a pause, and the next reload is instant."
+longest_pause = 0.6

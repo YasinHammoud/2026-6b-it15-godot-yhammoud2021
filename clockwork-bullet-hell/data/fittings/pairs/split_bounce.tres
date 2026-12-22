@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FittingPair" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_pair.gd" id="1_pair"]
+
+[resource]
+script = ExtResource("1_pair")
+id = &"split_bounce"
+first = &"crown_wheel"
+second = &"cannon_differential"
+description = "Split shots bounce up to 3 times and get stronger every time."
+split_bounces = 3
+bounce_growth = 1.3
+bounce_damage = 0.5

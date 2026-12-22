@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FittingPair" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_pair.gd" id="1_pair"]
+
+[resource]
+script = ExtResource("1_pair")
+id = &"bomb_chain"
+first = &"petard"
+second = &"close_gear"
+description = "Bomb kills count as close kills, and each one drops a smaller bomb."
+blast_damage = 4
+blast_radius = 44.0
+blast_fuse = 0.5

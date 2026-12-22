@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FittingPair" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_pair.gd" id="1_pair"]
+
+[resource]
+script = ExtResource("1_pair")
+id = &"walking_ring"
+first = &"thirteenth_bell"
+second = &"paddle_wheel"
+description = "Walking during a fight adds shots to your next ring, up to 26 in all."
+shots_per_second = 1.0
+most_extra = 13

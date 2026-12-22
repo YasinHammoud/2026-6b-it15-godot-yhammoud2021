@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FittingPair" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_pair.gd" id="1_pair"]
+
+[resource]
+script = ExtResource("1_pair")
+id = &"hungry_clock"
+first = &"ticking_lure"
+second = &"mantlet"
+description = "The clock swallows bullets, winds your watch and explodes at the end."
+blast_damage = 3
+blast_radius = 56.0
+swallow_radius = 14.0
+damage_each = 1.0
+blast_cap = 12

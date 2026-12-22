@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FittingPair" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_pair.gd" id="1_pair"]
+
+[resource]
+script = ExtResource("1_pair")
+id = &"coin_shots"
+first = &"coin_escapement"
+second = &"brass_hoard"
+description = "The bullets shoot at your enemies before they drop as cogs."
+shot_damage = 3

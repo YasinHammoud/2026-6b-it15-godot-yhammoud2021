@@ -5,6 +5,7 @@ extends Area2D
 ## the icon follows live) or dropped by a swap. Standing on it shows its name and
 ## effect; `interact` (E, through the player's `Interactor`) fits it to the worn
 ## watch. If that slot was full, the old fitting stays here instead. It never vanishes.
+## If it completes a pair with what the player wears, the pair's bonus stands there too.
 
 ## Emitted when the player fits it (treasure offers remove the other choice).
 signal taken(pickup: FittingPickup)
@@ -17,6 +18,8 @@ signal taken(pickup: FittingPickup)
 ## > 0: the time lender's, taking it lends him this many ticks (TimeLender).
 var loan: int = 0
 var _time: float = 0.0
+## The fittings of the player standing on it.
+var _reader: FittingSlots
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _mark: Sprite2D = $Sprite2D/Tuned
@@ -42,7 +45,11 @@ func _physics_process(delta: float) -> void:
 	_sprite.position.y = sin(_time * 4.0) * 2.0
 	var near: bool = false
 	for body in get_overlapping_bodies():
-		near = near or body is Player
+		if body is Player:
+			near = true
+			if not _name.visible:  # just stepped on it
+				_reader = (body as Player).fittings
+				_refresh()
 	_name.visible = near and fitting != null
 
 
@@ -78,3 +85,6 @@ func _refresh() -> void:
 	_mark.visible = fitting != null and fitting.is_tuned
 	# Under the pickup while you stand on it: what it does (the prompt names it).
 	_name.text = fitting.effect_text() if fitting else "?"
+	var pair: FittingPair = _reader.would_pair(fitting) if fitting and is_instance_valid(_reader) else null
+	if pair:
+		_name.text += "\n+ " + tr(pair.description)

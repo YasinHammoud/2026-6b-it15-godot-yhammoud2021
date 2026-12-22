@@ -41,6 +41,9 @@ var _dash_dir: Vector2 = Vector2.ZERO
 var _dash_speed: float = 0.0
 ## > 0: a leap that pushes enemy bullets this close away where it lands.
 var _land_clear: float = 0.0
+## The running dash is a leap (Grasshopper Lever + Grace Note).
+var _leaping: bool = false
+const RETURNED: PackedScene = preload("res://scenes/bullets/player_bullet.tscn")
 var _ghost_wait: float = 0.0
 ## Seconds left of the red "got hit" flash.
 var _hurt_flash: float = 0.0
@@ -154,6 +157,16 @@ func is_dodging() -> bool:
 	return _dash_iframes_left > 0.0
 
 
+## An enemy bullet met you mid-dash. Leaping with a Grasshopper Lever and a Grace Note sends
+## it back.
+func dodge(bullet: Bullet) -> void:
+	dodged_bullet.emit()
+	var pair: FittingPair = fittings.pair(&"leap_return") if _leaping else null
+	if pair:
+		ReturnShot.fire(RETURNED, bullet.global_position, self, pair)
+		bullet.queue_free()
+
+
 ## Stands still, unhurt and fully visible, while a scene plays (`on` false: you play again).
 func hold(on: bool) -> void:
 	if on:
@@ -205,6 +218,7 @@ func _start_dash(input: Vector2) -> void:
 	_dash_left = stats.dash_time
 	_dash_speed = stats.dash_speed
 	_land_clear = 0.0
+	_leaping = false
 	_dash_iframes_left = stats.dash_time + stats.dash_iframes_extra
 	_dash_cooldown = stats.dash_time + stats.dash_cooldown
 	health.invincible = true
@@ -223,6 +237,7 @@ func leap(distance: float, clear: float) -> void:
 		_start_dash(input.normalized())
 		_dash_speed = distance / stats.dash_time
 		_land_clear = clear
+		_leaping = true
 	_dash_cooldown = 0.0
 
 

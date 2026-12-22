@@ -60,13 +60,14 @@ text = "Score 0
 Cogs 0"
 autowrap_mode = 3
 
-[node name="Fittings" type="PanelContainer" parent="."]
+[node name="Fittings" type="PanelContainer" parent="." node_paths=PackedStringArray("pairs_panel")]
 layout_mode = 0
 offset_left = 160.0
 offset_top = 56.0
 offset_right = 428.0
 offset_bottom = 340.0
 script = ExtResource("2_fit")
+pairs_panel = NodePath("../Pairs")
 
 [node name="List" type="VBoxContainer" parent="Fittings"]
 layout_mode = 2
@@ -258,6 +259,7 @@ layout_mode = 2
 theme_override_constants/line_spacing = 0
 text = "What it does"
 autowrap_mode = 3
+
 [node name="Closed" type="Label" parent="Fittings/List"]
 modulate = Color(1, 1, 1, 0.6)
 custom_minimum_size = Vector2(240, 0)
@@ -270,7 +272,23 @@ layout_mode = 0
 offset_left = 440.0
 offset_top = 56.0
 offset_right = 620.0
+offset_bottom = 204.0
+
+[node name="Pairs" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 208.0
+offset_right = 620.0
 offset_bottom = 340.0
+
+[node name="Text" type="Label" parent="Pairs"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_constants/line_spacing = 0
+text = "What a pair adds"
+autowrap_mode = 3
 
 [node name="Columns" type="HBoxContainer" parent="Controls"]
 layout_mode = 2

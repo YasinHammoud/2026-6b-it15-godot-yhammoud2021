@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FittingPairTable" format=3]
+
+[ext_resource type="Script" path="res://scripts/fittings/fitting_pair_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_pair.gd" id="1_pair"]
+[ext_resource type="Resource" path="res://data/fittings/pairs/split_bounce.tres" id="2_split_bounce"]
+[ext_resource type="Resource" path="res://data/fittings/pairs/leap_return.tres" id="3_leap_return"]
+[ext_resource type="Resource" path="res://data/fittings/pairs/coin_shots.tres" id="4_coin_shots"]
+[ext_resource type="Resource" path="res://data/fittings/pairs/bomb_chain.tres" id="5_bomb_chain"]
+[ext_resource type="Resource" path="res://data/fittings/pairs/walking_ring.tres" id="6_walking_ring"]
+[ext_resource type="Resource" path="res://data/fittings/pairs/hungry_clock.tres" id="7_hungry_clock"]
+[ext_resource type="Resource" path="res://data/fittings/pairs/instant_reload.tres" id="8_instant_reload"]
+
+[resource]
+script = ExtResource("1_table")
+pairs = Array[ExtResource("1_pair")]([ExtResource("2_split_bounce"), ExtResource("3_leap_return"), ExtResource("4_coin_shots"), ExtResource("5_bomb_chain"), ExtResource("6_walking_ring"), ExtResource("7_hungry_clock"), ExtResource("8_instant_reload")])

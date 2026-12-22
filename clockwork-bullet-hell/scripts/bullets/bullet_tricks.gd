@@ -7,6 +7,7 @@ const SIGHT: float = 260.0
 const BURST_SPREAD: float = 0.6
 const BURST_LIFETIME: float = 0.45
 const BACK_TURN: float = 14.0  # radians per second on the way back
+const GROWN_LIFETIME: float = 4.0  # seconds left after a bounce, enough to cross any room
 
 ## Crown Wheel: after a bounce, turn to the nearest enemy (radians per second).
 var bounce_homing: float = 0.0
@@ -21,6 +22,9 @@ var home: Node2D
 var sweeps: float = 0.0
 ## A burst shot starts inside the enemy it came from: that one is not hit again.
 var ignored: Node2D
+## Crown Wheel + Cannon Differential: size and extra damage with every bounce.
+var growth: float = 1.0
+var growth_damage: int = 0
 
 var _age: float = 0.0
 var _hunting: bool = false
@@ -28,7 +32,7 @@ var _returning: bool = false
 
 
 func is_idle() -> bool:
-	return bounce_homing <= 0.0 and burst_count <= 0 and turn_after <= 0.0 and return_after <= 0.0 and sweeps <= 0.0
+	return bounce_homing <= 0.0 and burst_count <= 0 and turn_after <= 0.0 and return_after <= 0.0 and sweeps <= 0.0 and growth_damage <= 0
 
 
 ## Every frame, before the bullet moves.
@@ -52,8 +56,18 @@ func tick(bullet: Bullet, delta: float) -> void:
 			bullet.queue_free()
 
 
-func on_bounce() -> void:
+func on_bounce(bullet: Bullet) -> void:
 	_hunting = bounce_homing > 0.0
+	if growth_damage > 0:
+		bullet.damage += growth_damage
+		bullet.scale *= growth
+		bullet.lifetime = maxf(bullet.lifetime, GROWN_LIFETIME)
+
+
+## A split shot of the pair: what each bounce adds to it.
+func grow_with(pair: FittingPair, bullet: Bullet) -> void:
+	growth = pair.bounce_growth
+	growth_damage = maxi(roundi(bullet.damage * pair.bounce_damage), 1)
 
 
 ## True when the bullet turns back at a wall instead of breaking.

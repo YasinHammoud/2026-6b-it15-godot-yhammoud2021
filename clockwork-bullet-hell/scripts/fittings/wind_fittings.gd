@@ -13,6 +13,9 @@ const GROUP: StringName = &"cover_watch"
 @export var player: Player
 @export var gun: Gun
 
+## Every kill counts as a close one right now (a blast of Petard + Close Gear).
+static var all_close: bool = false
+
 ## Seconds since the last shot, counted only in a fight.
 var _quiet: float = 0.0
 
@@ -23,8 +26,20 @@ func _ready() -> void:
 	player.picked_cogs.connect(_on_picked_cogs)
 
 
-## Remontoire: winds after `idle_delay` s without a shot; tuned, faster standing still.
 func _process(delta: float) -> void:
+	_wind_idle(delta)
+	_walk_up_ring(delta)
+
+
+## Thirteenth Bell + Paddle Wheel: steps in a fight add shots to the next ring.
+func _walk_up_ring(delta: float) -> void:
+	var pair: FittingPair = slot.fittings.pair(&"walking_ring") if slot.fittings else null
+	if pair and player.is_walking() and slot.in_fight():
+		slot.fittings.ring_extra = minf(slot.fittings.ring_extra + pair.shots_per_second * delta, pair.most_extra)
+
+
+## Remontoire: winds after `idle_delay` s without a shot; tuned, faster standing still.
+func _wind_idle(delta: float) -> void:
 	var own: FittingData = _owner(&"idle_wind")
 	if own == null or not slot.in_fight():
 		_quiet = 0.0
@@ -48,10 +63,16 @@ func enemy_bullet_hit_wall(at: Vector2) -> void:
 	_load(_best(&"cover_ammo"))
 
 
+## Ticking Lure + Mantlet: the clock swallowed an enemy bullet, however far away.
+func bullet_swallowed() -> void:
+	slot.wind_share(_best(&"cover_wind"))
+	_load(_best(&"cover_ammo"))
+
+
 ## Close Gear: an enemy died at `at`.
 func enemy_died(at: Vector2) -> void:
 	var own: FittingData = _owner(&"close_kill_wind")
-	if own == null or not _close(at, own.close_range):
+	if own == null or not (all_close or _close(at, own.close_range)):
 		return
 	slot.wind_share(_best(&"close_kill_wind"))
 	_load(_best(&"close_kill_ammo"))

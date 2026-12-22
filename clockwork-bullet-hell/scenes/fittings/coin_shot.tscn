@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/bullets/player_bullet.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/fittings/coin_shot.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_cog.png" id="3_tex"]
+
+[node name="CoinShot" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+charged_texture = null
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("3_tex")

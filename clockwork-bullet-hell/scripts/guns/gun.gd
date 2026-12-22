@@ -23,6 +23,8 @@ var bounces: int = 0
 ## Every `split_every`th shot fires `split_count` bullets (Cannon Differential; 0 = off).
 var split_every: int = 0
 var split_count: int = 3
+## Crown Wheel + Cannon Differential: split shots bounce more and grow (null = not worn).
+var split_pair: FittingPair
 const SPLIT_ANGLE: float = 0.21  # ~12 degrees between split bullets
 ## Shots curve toward enemies ahead, degrees per second (Feather Vane; 0 = off).
 var homing: float = 0.0
@@ -62,6 +64,10 @@ var _boost_left: float = 0.0
 ## Rewind Spring: fire-rate multiplier until this magazine is empty (1 = off), tuned it pierces.
 var _rewind: float = 1.0
 var _rewind_pierce: bool = false
+## Rewind Spring + Windlass Ratchet: longest pause between shots that keeps the streak (0 = off).
+var longest_pause: float = 0.0
+var _streak: bool = false
+var _paused_for: float = 0.0
 
 @onready var _muzzle: Marker2D = $Muzzle
 
@@ -79,6 +85,7 @@ func equip(gun: GunData) -> void:
 		$Sprite2D.texture = data.sprite
 	_reload_left = 0.0
 	_rewind = 1.0
+	_streak = false
 	ammo = data.magazine_size
 	ammo_changed.emit(ammo, data.magazine_size, false)
 
@@ -90,12 +97,17 @@ func rewind(rate: float, pierce: bool) -> void:
 	add_ammo()
 	_rewind = maxf(rate, 1.0)
 	_rewind_pierce = pierce
+	_streak = longest_pause > 0.0
+	_paused_for = 0.0
 
 
 func _process(delta: float) -> void:
 	PlayerNote.last_call = is_last_note()
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_chain_left -= delta
+	_paused_for += delta
+	if _paused_for > maxf(longest_pause, data.fire_interval * 1.5 if data else 0.0):
+		_streak = false
 	if _reload_left > 0.0:
 		_reload_left -= delta
 		if _reload_left <= 0.0:
@@ -159,7 +171,9 @@ func add_ammo(count: int = 1000) -> void:
 func reload() -> void:
 	if data == null or data.magazine_size <= 0 or is_reloading() or ammo >= data.magazine_size:
 		return
-	_reload_left = data.reload_time
+	# An unbroken Rewind Spring magazine is full again on the next frame.
+	_reload_left = 0.001 if _streak and ammo <= 0 else data.reload_time
+	_streak = false
 	_rewind = 1.0  # a Rewind Spring magazine ends with it
 	AudioManager.play(&"reload")
 	ammo_changed.emit(ammo, data.magazine_size, true)
@@ -199,6 +213,7 @@ func try_fire() -> void:
 		if ammo <= 0:
 			reload()  # auto-reload on the last shot
 	_cooldown = data.fire_interval / rewound_rate
+	_paused_for = 0.0
 	fired.emit()
 	var spread: float = deg_to_rad(randf_range(-data.spread_degrees, data.spread_degrees))
 	var direction := Vector2.RIGHT.rotated(global_rotation + spread)
@@ -269,6 +284,9 @@ func _teach(bullet: Bullet, splits: bool, heavy: bool) -> void:
 	tricks.take_shrapnel(shrapnel)
 	tricks.orbit_laps = orbit_laps
 	tricks.pivot = get_parent() as Node2D
+	if splits and split_pair:
+		bullet.bounces = maxi(bounces, split_pair.split_bounces)
+		tricks.grow_with(split_pair, bullet)
 	if not tricks.is_idle():
 		bullet.tricks = tricks
 

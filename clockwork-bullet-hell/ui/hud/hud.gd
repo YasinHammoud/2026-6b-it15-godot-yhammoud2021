@@ -60,6 +60,7 @@ func bind(player: Player) -> void:
 	_pause.bind(player.fittings)
 	($HintBar as HintBar).bind(player)
 	player.fittings.fitted.connect(func(f: FittingData) -> void: flash_message(tr(f.display_name).to_upper(), 1.2))
+	player.fittings.paired.connect(func(p: FittingPair) -> void: flash_message(player.fittings.pair_name(p).to_upper(), 2.5))
 	player.fittings.refused.connect(func(_f: FittingData) -> void: flash_message("NEEDS A SILVER OR GOLD WATCH", 1.2))
 	_update_buffs()
 	_on_watch_changed(player.watch_slot.watch)

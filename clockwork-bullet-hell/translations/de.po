@@ -2425,3 +2425,31 @@ msgstr "Läutest du die Glocke, bleiben die Türen zu, bis die Welle besiegt ist
 #. First-time hints in a run
 msgid "He keeps some of your ticks until this floor's boss is dead. Nobody else has his fittings."
 msgstr "Er behält ein paar deiner Ticks, bis der Boss im Stockwerk besiegt ist. Seine Bauteile hat sonst niemand."
+
+#. Fitting pairs: what wearing both adds
+msgid "Split shots bounce up to 3 times and get stronger every time."
+msgstr "Geteilte Schüsse prallen dreimal ab und werden jedes Mal stärker."
+
+#. Fitting pairs: what wearing both adds
+msgid "Bullets you leap through fly back at your enemies."
+msgstr "Kugeln, durch die du springst, fliegen auf deine Gegner zurück."
+
+#. Fitting pairs: what wearing both adds
+msgid "The bullets shoot at your enemies before they drop as cogs."
+msgstr "Die Kugeln fliegen erst auf deine Gegner, bevor sie als Zahnräder liegen bleiben."
+
+#. Fitting pairs: what wearing both adds
+msgid "Bomb kills count as close kills, and each one drops a smaller bomb."
+msgstr "Was deine Bombe erledigt, zählt als Nahkampf, und jeder dieser Gegner hinterlässt eine kleinere Bombe."
+
+#. Fitting pairs: what wearing both adds
+msgid "Walking during a fight adds shots to your next ring, up to 26 in all."
+msgstr "Jeder Schritt im Kampf bringt mehr Kugeln für die nächste Salve, bis zu 26."
+
+#. Fitting pairs: what wearing both adds
+msgid "The clock swallows bullets, winds your watch and explodes at the end."
+msgstr "Der Wecker schluckt Kugeln, zieht deine Uhr auf und explodiert am Ende."
+
+#. Fitting pairs: what wearing both adds
+msgid "Empty the fast magazine without a pause, and the next reload is instant."
+msgstr "Schießt du das schnelle Magazin ohne Pause leer, lädst du danach sofort nach."

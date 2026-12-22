@@ -7,18 +7,25 @@ extends Node
 ## empty and are never saved.
 
 const TABLE: FittingSlotTable = preload("res://data/fittings/slot_table.tres")
+const PAIRS: FittingPairTable = preload("res://data/fittings/pair_table.tres")
 
 ## A fitting was fitted (for the HUD).
 signal fitted(fitting: FittingData)
 ## A fitting couldn't be fitted: its slot is closed on this watch.
 signal refused(fitting: FittingData)
 signal changed
+## The fitting just fitted completes a pair (for the HUD).
+signal paired(pair: FittingPair)
 
 @export var watch_slot: WatchSlot
 @export var gun: Gun
 
 ## Slot -> fittings in that slot, oldest first.
 var _fitted: Dictionary[int, Array] = {}
+## The pairs the worn fittings complete.
+var pairs: Array[FittingPair] = []
+## Thirteenth Bell + Paddle Wheel: shots walked up for the next ring (WindFittings).
+var ring_extra: float = 0.0
 
 
 func is_open(slot: FittingData.Slot) -> bool:
@@ -74,6 +81,7 @@ func fit(fitting: FittingData) -> FittingData:
 		return fitting
 	if has(fitting):
 		return fitting
+	var before: Array[FittingPair] = pairs
 	var list: Array = _fitted.get(fitting.slot, [])
 	var old: FittingData = null
 	if list.size() >= capacity(fitting.slot):
@@ -83,7 +91,41 @@ func fit(fitting: FittingData) -> FittingData:
 	_update_gun()
 	fitted.emit(fitting)
 	changed.emit()
+	for made in pairs:
+		if made not in before:
+			paired.emit(made)
 	return old
+
+
+## The worn pair called `pair_id`, or null.
+func pair(pair_id: StringName) -> FittingPair:
+	for worn in pairs:
+		if worn.id == pair_id:
+			return worn
+	return null
+
+
+## The pair `fitting` would complete if it were fitted now, or null.
+func would_pair(fitting: FittingData) -> FittingPair:
+	if not can_fit(fitting) or has(fitting):
+		return null
+	var held: Array[FittingData] = fittings_in(fitting.slot)
+	var out: FittingData = held[0] if held.size() >= capacity(fitting.slot) else null
+	for f in all():
+		if f == out:
+			continue  # it would be swapped out
+		for made in PAIRS.pairs:
+			if made.joins(f.id, fitting.id):
+				return made
+	return null
+
+
+## "Crown Wheel + Cannon Differential", in the player's language.
+func pair_name(made: FittingPair) -> String:
+	var names: Dictionary[StringName, String] = {}
+	for f in all():
+		names[f.id] = tr(f.display_name)
+	return "%s + %s" % [names.get(made.first, ""), names.get(made.second, "")]
 
 
 ## Every fitted fitting (to carry them to the next stage).
@@ -143,8 +185,12 @@ func owner_of(effect: StringName) -> FittingData:
 
 
 func _update_gun() -> void:
+	pairs = PAIRS.active(all())
 	if gun == null:
 		return
+	gun.split_pair = pair(&"split_bounce")
+	var streak: FittingPair = pair(&"instant_reload")
+	gun.longest_pause = streak.longest_pause if streak else 0.0
 	gun.split_every = 0
 	gun.heavy_every = 0
 	gun.bounces = int(best(&"bounces"))
@@ -176,6 +222,9 @@ func _update_gun() -> void:
 ## Thirteenth Bell: a ring of gun shots round the player when the ability is used.
 func ring_bell() -> void:
 	var shots := int(best(&"bell_shots"))
+	if pair(&"walking_ring"):
+		shots += int(ring_extra)
+	ring_extra = 0.0
 	if gun and shots > 0:
 		gun.fire_ring(shots, best(&"bell_return"))
 
