@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/last_enemy_arrow.gd" id="1_arrow"]
+[ext_resource type="Texture2D" path="res://assets/ui/last_enemy_arrow.png" id="2_tex"]
+[ext_resource type="Material" path="res://shaders/clean_rotate.tres" id="3_rot"]
+
+[node name="LastEnemyArrow" type="Sprite2D"]
+process_mode = 1
+material = ExtResource("3_rot")
+texture = ExtResource("2_tex")
+script = ExtResource("1_arrow")

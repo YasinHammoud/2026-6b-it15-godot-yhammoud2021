@@ -346,6 +346,9 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Full playtests, fix bugs (notes in `docs/PLAYTEST.md`)
 - [x] Performance check (Dec 22, by script on Yasin's PC): every boss and a crowd of 24 enemies stay under 4 ms a frame, 1000 bullets take 4 ms (16.7 ms is the limit for 60 FPS); floors load ahead in the background
 - [ ] Performance check on a weak laptop
+- [x] Movement runs at 120 steps a second (Dec 22; same speeds and boss fire as at 60 by script)
+- [x] Arrow to the last enemy when it is off the screen (Dec 22)
+- [ ] Yasin plays both: the feel at 120 steps, and the arrow
 - [ ] Export a Windows build
 - [ ] Final docs (`PROJECT.md`, `GDD.md` up to date)
 - [ ] Hand in

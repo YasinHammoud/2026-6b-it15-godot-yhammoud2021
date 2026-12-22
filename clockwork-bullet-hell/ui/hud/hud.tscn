@@ -17,6 +17,7 @@
 
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="20_settings"]
 [ext_resource type="PackedScene" path="res://ui/hud/hint_bar.tscn" id="33_hint"]
+[ext_resource type="PackedScene" path="res://ui/hud/last_enemy_arrow.tscn" id="34_arrow"]
 [ext_resource type="PackedScene" path="res://ui/hud/unlock_toast.tscn" id="21_toast"]
 [ext_resource type="PackedScene" path="res://ui/hud/run_end_panel.tscn" id="22_end"]
 [ext_resource type="PackedScene" path="res://ui/hud/minimap.tscn" id="23_minimap"]
@@ -425,6 +426,10 @@ offset_bottom = 112.0
 theme_override_colors/font_color = Color(0.94, 0.89, 0.77, 1)
 theme_override_constants/outline_size = 4
 text = "7/7"
+
+[node name="LastEnemyArrow" parent="." instance=ExtResource("34_arrow")]
+visible = false
+position = Vector2(354, 180)
 
 [node name="Minimap" parent="." instance=ExtResource("23_minimap")]
 offset_left = 564.0

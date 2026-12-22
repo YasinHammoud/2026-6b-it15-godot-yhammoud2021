@@ -30,6 +30,7 @@ extends CanvasLayer
 @onready var _minimap: Minimap = $Minimap
 ## The same map, big and centred, shown while the `map` key is held.
 @onready var _big_map: Minimap = $BigMap
+@onready var _last_enemy_arrow: LastEnemyArrow = $LastEnemyArrow
 
 var _message_tween: Tween
 var _shield: int = 0
@@ -47,6 +48,7 @@ func _ready() -> void:
 
 func bind(player: Player) -> void:
 	_wristwatch.bind(player.health)
+	_last_enemy_arrow.player = player
 	player.watch_slot.failed.connect(_on_watch_failed)
 	player.watch_slot.wind_changed.connect(func(_w: float) -> void: _update_wind(player.watch_slot))
 	player.gun.charged_shots_changed.connect(_on_charged_shots_changed)
@@ -116,6 +118,12 @@ func add_room(cell: Vector2i, room: Room) -> void:
 ## The first visit to a kind of room explains it.
 func enter_room(room: Room) -> void:
 	($HintBar as HintBar).enter_room(room)
+	track_room(room)
+
+
+## The arrow to the last enemy looks at this room's fight.
+func track_room(room: Room) -> void:
+	_last_enemy_arrow.track(room)
 
 
 func visit_room(cell: Vector2i) -> void:

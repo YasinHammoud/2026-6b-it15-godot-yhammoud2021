@@ -45,6 +45,7 @@ func _ready() -> void:
 	_room.entry = _player.global_position
 	_place_bosses()
 	_room.set_active(true)
+	_hud.track_room(_room)
 	if _setup.bosses.is_empty():  # an arena with its boss already placed in the room
 		for enemy in _room.get_enemies():
 			if enemy is Boss:
