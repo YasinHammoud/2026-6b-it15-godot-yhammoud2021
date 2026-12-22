@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Resource" path="res://data/hazards/pendulum.tres" id="9_data"]
 [ext_resource type="Script" path="res://scripts/hazards/pendulum.gd" id="1_pendulum"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hazards/pendulum_pivot.png" id="2_pivot"]
 [ext_resource type="Texture2D" path="res://assets/sprites/hazards/pendulum_rod.png" id="3_arm"]
@@ -12,6 +13,7 @@ size = Vector2(24, 12)
 [node name="Pendulum" type="Node2D"]
 z_index = -5
 script = ExtResource("1_pendulum")
+data = ExtResource("9_data")
 danger_radius = 26.0
 
 [node name="Pivot" type="Node2D" parent="."]

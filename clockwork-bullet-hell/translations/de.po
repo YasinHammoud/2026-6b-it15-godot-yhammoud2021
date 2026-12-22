@@ -359,8 +359,40 @@ msgid "Workshop"
 msgstr "Werkstatt"
 
 #. Win and death screen
-msgid "Score  %d\nRooms cleared  %d / %d\nTime  %d:%02d\nCogs banked  %d"
-msgstr "Punkte  %d\nRäume geschafft  %d / %d\nZeit  %d:%02d\nZahnräder mitgebracht  %d"
+msgid "Stopped by"
+msgstr "Erwischt von"
+
+#. Win and death screen
+msgid "Time"
+msgstr "Zeit"
+
+#. Win and death screen
+msgid "Rooms cleared"
+msgstr "Räume geschafft"
+
+#. Win and death screen
+msgid "Score"
+msgstr "Punkte"
+
+#. Win and death screen
+msgid "New best!"
+msgstr "Neuer Rekord!"
+
+#. Win and death screen
+msgid "Cogs kept"
+msgstr "Zahnräder behalten"
+
+#. Win and death screen
+msgid "Ready at the bench: %s"
+msgstr "Bereit an der Werkbank: %s"
+
+#. Win and death screen
+msgid "Steam Vent"
+msgstr "Dampfventil"
+
+#. Win and death screen
+msgid "Pendulum"
+msgstr "Pendel"
 
 #. Messages in the middle of the screen
 msgid "WAVE %d / %d"

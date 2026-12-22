@@ -13,6 +13,8 @@ const SLOW_TINT: Color = Color(0.6, 0.8, 1.0)
 
 var velocity: Vector2 = Vector2.ZERO
 var damage: int = 1
+## Enemy bullets: the EnemyData of who fired it (null = a boss).
+var shooter: Resource
 ## Piercing bullets fly on after hitting a target (walls still stop them).
 var pierce: bool = false
 ## Player bullets: a landed hit winds the watch's spring (GameState.report_damage).
@@ -131,7 +133,8 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	if body.has_method("take_hit"):
 		# A target that ignores the hit (e.g. mid-dash) lets the bullet fly on.
-		if not body.take_hit(damage):
+		var landed: bool = (body as Player).take_hit(damage, shooter) if body is Player else body.take_hit(damage)
+		if not landed:
 			if body is Player and (body as Player).is_dodging():
 				(body as Player).dodge(self)
 			return

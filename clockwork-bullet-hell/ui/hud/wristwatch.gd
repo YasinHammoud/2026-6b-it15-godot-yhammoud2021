@@ -1,10 +1,10 @@
 class_name Wristwatch
 extends Control
 ## HUD health bar: a wristwatch whose 12 hour ticks are HP pips.
-## The 12 tick sprites are placed in hud.tscn under Ticks (Tick01 at one o'clock
+## The 12 tick sprites are placed in wristwatch.tscn under Ticks (Tick01 at one o'clock
 ## ... Tick12 at twelve); this script only swaps textures and turns the hands.
 ## Each watch brings its own art (WatchData "Wristwatch art", see assets/README.md);
-## the art placed in hud.tscn is the default.
+## the art placed in wristwatch.tscn is the default.
 
 @export var tick_lit: Texture2D
 @export var tick_dim: Texture2D
@@ -28,6 +28,23 @@ func _ready() -> void:
 	for child in $Ticks.get_children():
 		if child is Sprite2D:
 			_ticks.append(child)
+
+
+## Without a Health to follow (the win and death screen).
+func show_ticks(hp: int, max_hp: int) -> void:
+	_on_health_changed(hp, max_hp)
+
+
+## The second hand strains for one more tick, falls back and stays still.
+func stop() -> void:
+	if not is_processing():
+		return
+	set_process(false)
+	AudioManager.play(&"watch_tick")
+	var at: float = _second_hand.rotation
+	var tween := create_tween()
+	tween.tween_property(_second_hand, ^"rotation", at + TAU / 60.0, 0.06)
+	tween.tween_property(_second_hand, ^"rotation", at, 0.3).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
 
 func bind(health: Health) -> void:

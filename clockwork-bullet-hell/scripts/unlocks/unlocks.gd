@@ -35,6 +35,8 @@ var selected_gun_path: String = ""
 var banked: int = 0
 ## Cogs banked at the end of the last run (for the run-end screen).
 var last_banked: int = 0
+## The last run beat the best score.
+var new_best: bool = false
 var _unlocked: Array[StringName] = []
 var _feats: Array[StringName] = []
 var _folios: Array[StringName] = []
@@ -232,6 +234,7 @@ func begin_run() -> void:
 
 
 func end_run(won: bool, score: int, cogs: int) -> void:
+	new_best = score > stats.best_score
 	stats.best_score = maxi(stats.best_score, score)
 	if won:
 		stats.wins += 1

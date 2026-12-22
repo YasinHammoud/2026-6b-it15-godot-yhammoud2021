@@ -37,6 +37,10 @@ var cogs: int = 0
 var run_time: float = 0.0
 var rooms_cleared: int = 0
 var rooms_total: int = 0
+## What hit the player last (EnemyData, BossData or HazardData), for the death screen.
+var last_hit_by: Resource = null
+## The fittings worn when the last stair was climbed (the ending's scenes have none).
+var won_with: Array[FittingData] = []
 ## The stage the run is on (1 = the first). Set by start_game() and next_stage().
 var stage_number: int = 1
 ## What the player brings into the next stage while its scene loads (null otherwise).
@@ -86,6 +90,8 @@ func start_game() -> void:
 	score = 0
 	health = START_HEALTH
 	run_time = 0.0
+	last_hit_by = null
+	won_with = []
 	rooms_cleared = 0
 	cogs = 0
 	score_changed.emit(score)
@@ -262,6 +268,9 @@ func go_to_ending() -> void:
 		return
 	Unlocks.end_run(true, score, cogs)
 	ending = true
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player:
+		won_with = player.fittings.all()
 	get_tree().change_scene_to_file(ENDING_SCENE)
 
 

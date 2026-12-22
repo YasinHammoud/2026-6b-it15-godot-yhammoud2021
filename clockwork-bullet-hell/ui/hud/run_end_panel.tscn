@@ -1,6 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/hud/run_end_panel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://ui/hud/wristwatch.tscn" id="2_watch"]
+[ext_resource type="Script" path="res://ui/hud/run_end_rows.gd" id="3_rows"]
+[ext_resource type="Script" path="res://ui/hud/run_end_tower.gd" id="4_tower"]
+[ext_resource type="Texture2D" path="res://assets/ui/run_end_tower.png" id="5_tower"]
+[ext_resource type="Texture2D" path="res://assets/ui/run_end_floor.png" id="6_floor"]
+[ext_resource type="Texture2D" path="res://assets/ui/last_enemy_arrow.png" id="7_arrow"]
+[ext_resource type="Texture2D" path="res://assets/ui/theme/panel.png" id="8_frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_cog.png" id="9_cog"]
 
 [node name="RunEndPanel" type="Control"]
 layout_mode = 3
@@ -13,18 +21,13 @@ script = ExtResource("1_panel")
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
-color = Color(0.06, 0.04, 0.03, 0.75)
+color = Color(0.06, 0.04, 0.03, 0.88)
 
-[node name="Box" type="VBoxContainer" parent="."]
+[node name="Title" type="Label" parent="."]
 layout_mode = 0
-offset_left = 170.0
-offset_top = 70.0
-offset_right = 470.0
-offset_bottom = 300.0
-theme_override_constants/separation = 8
-
-[node name="Title" type="Label" parent="Box"]
-layout_mode = 2
+offset_top = 14.0
+offset_right = 640.0
+offset_bottom = 50.0
 theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
 theme_override_constants/outline_size = 8
@@ -32,31 +35,233 @@ theme_override_font_sizes/font_size = 32
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Box"]
-layout_mode = 2
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 0
+offset_top = 52.0
+offset_right = 640.0
+offset_bottom = 80.0
 text = "Your watch stopped."
 horizontal_alignment = 1
 
-[node name="Stats" type="Label" parent="Box"]
-layout_mode = 2
-size_flags_vertical = 3
-text = "Score  0
-Rooms cleared  0 / 0
-Time  0:00"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Watch" parent="." instance=ExtResource("2_watch")]
+offset_left = 28.0
+offset_top = 90.0
+offset_right = 92.0
+offset_bottom = 154.0
+scale = Vector2(3, 3)
 
-[node name="Buttons" type="HBoxContainer" parent="Box"]
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 90.0
+offset_right = 520.0
+offset_bottom = 300.0
+theme_override_constants/separation = 7
+script = ExtResource("3_rows")
+
+[node name="Killer" type="HBoxContainer" parent="Rows"]
 layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Frame" type="NinePatchRect" parent="Rows/Killer"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("8_frame")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Picture" type="TextureRect" parent="Rows/Killer/Frame"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 48.0
+offset_bottom = 48.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Rows/Killer"]
+layout_mode = 2
+size_flags_horizontal = 3
 alignment = 1
-theme_override_constants/separation = 12
 
-[node name="Retry" type="Button" parent="Box/Buttons"]
+[node name="By" type="Label" parent="Rows/Killer/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.58, 0.44, 1)
+text = "Stopped by"
+
+[node name="Name" type="Label" parent="Rows/Killer/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+autowrap_mode = 2
+
+[node name="Time" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Key" type="Label" parent="Rows/Time"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.58, 0.44, 1)
+text = "Time"
+
+[node name="Value" type="Label" parent="Rows/Time"]
+layout_mode = 2
+text = "0:00"
+
+[node name="Rooms" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Key" type="Label" parent="Rows/Rooms"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.58, 0.44, 1)
+text = "Rooms cleared"
+
+[node name="Value" type="Label" parent="Rows/Rooms"]
+layout_mode = 2
+text = "0 / 0"
+
+[node name="Score" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Key" type="Label" parent="Rows/Score"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.58, 0.44, 1)
+text = "Score"
+
+[node name="Value" type="Label" parent="Rows/Score"]
+layout_mode = 2
+text = "0"
+
+[node name="Fittings" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Key" type="Label" parent="Rows/Fittings"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.58, 0.44, 1)
+text = "Fittings"
+
+[node name="Cogs" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Key" type="Label" parent="Rows/Cogs"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.58, 0.44, 1)
+text = "Cogs kept"
+
+[node name="Value" type="Label" parent="Rows/Cogs"]
+layout_mode = 2
+text = "+0"
+
+[node name="Best" type="Label" parent="Rows/Score"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "New best!"
+
+[node name="Icon" type="TextureRect" parent="Rows/Cogs"]
+layout_mode = 2
+texture = ExtResource("9_cog")
+stretch_mode = 3
+
+[node name="Icons" type="HBoxContainer" parent="Rows/Fittings"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Icon1" type="TextureRect" parent="Rows/Fittings/Icons"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Icon2" type="TextureRect" parent="Rows/Fittings/Icons"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Icon3" type="TextureRect" parent="Rows/Fittings/Icons"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Icon4" type="TextureRect" parent="Rows/Fittings/Icons"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Icon5" type="TextureRect" parent="Rows/Fittings/Icons"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Icon6" type="TextureRect" parent="Rows/Fittings/Icons"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="Bench" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "Ready at the bench: %s"
+autowrap_mode = 2
+
+[node name="Tower" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 560.0
+offset_top = 118.0
+offset_right = 604.0
+offset_bottom = 250.0
+script = ExtResource("4_tower")
+
+[node name="Tower" type="Sprite2D" parent="Tower"]
+texture = ExtResource("5_tower")
+centered = false
+
+[node name="Floors" type="Node2D" parent="Tower"]
+
+[node name="Floor1" type="Sprite2D" parent="Tower/Floors"]
+position = Vector2(22, 117.5)
+texture = ExtResource("6_floor")
+
+[node name="Floor2" type="Sprite2D" parent="Tower/Floors"]
+position = Vector2(22, 91.5)
+texture = ExtResource("6_floor")
+
+[node name="Floor3" type="Sprite2D" parent="Tower/Floors"]
+position = Vector2(22, 65.5)
+texture = ExtResource("6_floor")
+
+[node name="Floor4" type="Sprite2D" parent="Tower/Floors"]
+position = Vector2(22, 39.5)
+texture = ExtResource("6_floor")
+
+[node name="Here" type="Sprite2D" parent="Tower"]
+position = Vector2(-8.5, 117.5)
+texture = ExtResource("7_arrow")
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 318.0
+offset_right = 470.0
+offset_bottom = 340.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Retry" type="Button" parent="Buttons"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "Retry"
 
-[node name="MainMenu" type="Button" parent="Box/Buttons"]
+[node name="MainMenu" type="Button" parent="Buttons"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 text = "Workshop"

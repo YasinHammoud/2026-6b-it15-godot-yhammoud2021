@@ -177,8 +177,11 @@ func hold(on: bool) -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
 
 
-## Called by enemy bullets. Returns false if the hit was ignored.
-func take_hit(amount: int) -> bool:
+## Called by enemy bullets. Returns false if the hit was ignored. `by` is the data of what
+## hit (enemy or hazard); without it, it was the boss of the room.
+func take_hit(amount: int, by: Resource = null) -> bool:
+	if health.is_alive() and not health.is_invulnerable():
+		GameState.last_hit_by = by if by else _boss_here()
 	var blocked: bool = not health.is_invulnerable() and health.is_alive() and watch_slot.spend_stored()
 	if blocked:
 		health.start_invulnerable()
@@ -189,6 +192,13 @@ func take_hit(amount: int) -> bool:
 		Fx.shake(self, &"player_hit")
 		hit.emit()
 	return landed
+
+
+func _boss_here() -> Resource:
+	for enemy: Node in get_tree().get_nodes_in_group(&"enemies"):
+		if enemy is Boss:
+			return (enemy as Boss).data
+	return null
 
 
 ## Called by pickups. Returns false if the pickup is no use right now (it stays).

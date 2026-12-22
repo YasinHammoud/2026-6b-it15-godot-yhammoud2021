@@ -344,6 +344,8 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `wind_gauge_fill.png` | 16x3 | top-left | same | Fills left to right as the spring winds; full = the ability is free. |
 | `wind_gauge_full.png` | 18x5 | top-left | `ui/hud/hud.tscn` (WindFull) | Glowing bar over the gauge (1 px bigger on every side) while the spring is fully wound. |
 | `last_enemy_arrow.png` | 13x13 | centre | `ui/hud/last_enemy_arrow.tscn` | Arrow to the last enemy of a room: a brass arrowhead without a shaft (Yasin's pick). Points right; the game turns it (Claude, Dec 22). |
+| `run_end_tower.png` | 44x132 | top-left | `ui/hud/run_end_panel.tscn` | The tower on the win and death screen, 4 dark windows at y 39, 65, 91, 117 (Claude, Dec 22; placeholder). |
+| `run_end_floor.png` | 12x15 | centre | same | Lit window laid over each floor that was reached. |
 | `parts/turret_ring.png` | 16x16 | top-left | `data/parts/turret_ring.tres` | Boss part from The Da Vinci Tank, shown in the unlock banner (placeholder: copy of the Crown Wheel icon). |
 | `parts/master_calipers.png` | 16x16 | top-left | `data/parts/master_calipers.tres` | Boss part from The Toolmaker: brass calipers (Claude, Dec 20). |
 | `parts/loose_tooth.png` | 16x16 | top-left | `data/parts/loose_tooth.tres` | Boss part from The Loose Gears: a broken brass tooth (Claude, Dec 20). |

@@ -75,6 +75,8 @@ func aim_angle() -> float:
 func fire(angle: float, from: Vector2 = global_position, speed_scale: float = 1.0) -> Bullet:
 	var bullet: Bullet = attack.bullet_scene.instantiate()
 	bullet.setup(from, Vector2.RIGHT.rotated(angle) * attack.bullet_speed * speed_scale, attack.bullet_damage)
+	var enemy := get_parent() as Enemy
+	bullet.shooter = enemy.data if enemy else null
 	get_tree().current_scene.add_child(bullet)
 	return bullet
 

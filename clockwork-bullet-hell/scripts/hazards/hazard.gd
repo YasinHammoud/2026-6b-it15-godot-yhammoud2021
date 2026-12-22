@@ -10,6 +10,8 @@ extends Node2D
 
 enum State { IDLE, WARN, ACTIVE }
 
+## Its name and picture on the death screen.
+@export var data: HazardData
 @export_range(2, 16) var every_n_beats: int = 2
 @export_range(0, 15) var beat_offset: int = 0
 ## How long (in beats) it hurts once it fires.
@@ -89,8 +91,8 @@ func _hurt_overlaps() -> void:
 	for body in _hit_area.get_overlapping_bodies():
 		if body in _hit or not body.has_method(&"take_hit"):
 			continue
-		var amount: int = player_damage if body.is_in_group(&"player") else enemy_damage
-		if body.take_hit(amount):  # a dashing player is missed and can still be hit later
+		var landed: bool = (body as Player).take_hit(player_damage, data) if body is Player else body.take_hit(enemy_damage)
+		if landed:  # a dashing player is missed and can still be hit later
 			_hit.append(body)
 
 

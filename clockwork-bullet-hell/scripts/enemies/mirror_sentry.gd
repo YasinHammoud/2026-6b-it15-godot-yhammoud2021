@@ -89,7 +89,7 @@ func _shine(delta: float, player: Node2D) -> void:
 
 func _hurt(player: Node2D) -> void:
 	if not _landed and player and _touches(player):
-		_landed = player.call(&"take_hit", data.attack.bullet_damage)
+		_landed = player.call(&"take_hit", data.attack.bullet_damage, data)
 
 
 func _touches(target: Node2D) -> bool:

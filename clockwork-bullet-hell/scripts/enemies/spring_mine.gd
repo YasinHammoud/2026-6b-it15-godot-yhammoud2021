@@ -69,7 +69,10 @@ func _explode() -> void:
 	_exploded = true
 	var player := _target()
 	if player and global_position.distance_to(player.global_position) <= data.blast_radius:
-		player.take_hit(data.attack.bullet_damage)
+		if player is Player:
+			(player as Player).take_hit(data.attack.bullet_damage, data)
+		else:
+			player.take_hit(data.attack.bullet_damage)
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		if node != self and node is Node2D and node.has_method("take_hit") \
 				and global_position.distance_to((node as Node2D).global_position) <= data.blast_radius:

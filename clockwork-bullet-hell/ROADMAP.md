@@ -349,6 +349,8 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [x] Movement runs at 120 steps a second (Dec 22; same speeds and boss fire as at 60 by script)
 - [x] Arrow to the last enemy when it is off the screen (Dec 22)
 - [ ] Yasin plays both: the feel at 120 steps, and the arrow
+- [x] New game over and win screen (Dec 22): last tick, what killed you, tower, record, fittings, bench
+- [ ] Yasin plays the new game over screen; redraw the tower if wanted
 - [ ] Export a Windows build
 - [ ] Final docs (`PROJECT.md`, `GDD.md` up to date)
 - [ ] Hand in
