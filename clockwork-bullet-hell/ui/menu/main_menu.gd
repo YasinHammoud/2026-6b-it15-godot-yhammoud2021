@@ -65,10 +65,19 @@ func _on_tower() -> void:
 ## Nobody should start playing without knowing that a save can't be read.
 func _show_save_note(tower: bool = false) -> void:
 	$SaveNote.visible = Unlocks.save_unreadable or tower
+	$SaveNote/Lines/Path.hide()
 	if Unlocks.save_unreadable:
-		$SaveNote.text = "Your save can't be read right now. Nothing will be saved until it can."
+		$SaveNote/Lines/Text.text = "Your save can't be read right now. Nothing will be saved until it can.\nIf it stays like this, close the game and move or delete save.cfg."
+		show_path(ProjectSettings.globalize_path(Unlocks.SAVE_PATH))
 	elif tower:
-		$SaveNote.text = "The tower's save can't be read right now. Try again, or start over."
+		$SaveNote/Lines/Text.text = "The tower's save can't be read right now. Try again, or start over."
+
+
+## Where that file is, if it fits on one line (the text above names the file anyway).
+func show_path(path: String) -> void:
+	var line: Label = $SaveNote/Lines/Path
+	line.text = path
+	line.visible = line.get_minimum_size().x <= $SaveNote/Lines.custom_minimum_size.x
 
 
 ## A run played now would not be saved: the button says so, and the tower's save stays shut.

@@ -39,19 +39,6 @@ offset_bottom = 103.0
 texture = ExtResource("7_logo")
 stretch_mode = 2
 
-[node name="SaveNote" type="Label" parent="."]
-visible = false
-layout_mode = 0
-offset_left = 40.0
-offset_top = 109.0
-offset_right = 344.0
-offset_bottom = 139.0
-theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
-theme_override_styles/normal = SubResource("note_back")
-text = "Your save can't be read right now. Nothing will be saved until it can."
-vertical_alignment = 1
-autowrap_mode = 2
-
 [node name="Buttons" type="VBoxContainer" parent="." unique_id=1570327294]
 layout_mode = 0
 offset_left = 40.0
@@ -99,6 +86,35 @@ focus_neighbor_left = NodePath("../Buttons/Tower")
 focus_neighbor_top = NodePath("../Buttons/Play")
 focus_neighbor_bottom = NodePath("../Buttons/Tutorial")
 text = "Start over"
+
+[node name="SaveNote" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 34.0
+offset_top = 316.0
+offset_right = 606.0
+offset_bottom = 357.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("note_back")
+
+[node name="Lines" type="VBoxContainer" parent="SaveNote"]
+custom_minimum_size = Vector2(562, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Text" type="Label" parent="SaveNote/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+text = "Your save can't be read right now. Nothing will be saved until it can.
+If it stays like this, close the game and move or delete save.cfg."
+autowrap_mode = 2
+
+[node name="Path" type="Label" parent="SaveNote/Lines"]
+auto_translate_mode = 2
+layout_mode = 2
+text = "C:/Users/you/AppData/Roaming/Godot/app_userdata/Clockwork Bullet Hell/save.cfg"
 
 [node name="SettingsPanel" parent="." unique_id=866813108 instance=ExtResource("3_settings")]
 visible = false

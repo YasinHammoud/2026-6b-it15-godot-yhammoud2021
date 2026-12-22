@@ -136,6 +136,7 @@ func _check_unreadable() -> void:
 	var damaged := FileAccess.get_file_as_bytes(SAVE)
 	await _quit_to_menu()
 	_check("damaged save: the menu says so", _shown(^"SaveNote"))
+	await _check_note_fits()
 	await _quit_to_menu()
 	_check("damaged save: still there, still said", _shown(^"SaveNote") and FileAccess.get_file_as_bytes(SAVE) == damaged)
 	FileAccess.open(SAVE, FileAccess.WRITE).store_buffer(good)
@@ -147,6 +148,31 @@ func _check_unreadable() -> void:
 	_check("damaged tower save: said in the menu, normal save in use", current_scene.scene_file_path == MENU
 		and _shown(^"SaveNote") and not _unlocks.is_tower_save() and _unlocks.banked == 123)
 	_check("damaged tower save: left alone", FileAccess.get_file_as_bytes(TOWER) == damaged)
+
+
+## What to do about it is on the screen in both languages, next to nothing else.
+func _check_note_fits() -> void:
+	var settings: Node = root.get_node(^"Settings")
+	var note := current_scene.get_node(^"SaveNote") as Control
+	for language: String in ["de", "en"]:
+		settings.language = language
+		settings.apply()
+		await _wait(3)
+		var text := note.get_node_or_null(^"Lines/Text") as Label
+		var path := note.get_node_or_null(^"Lines/Path") as Label
+		_check("%s: the note names the file to move or delete" % language, text != null and "save.cfg" in text.atr(text.text)
+			and (language == "en") == ("delete save.cfg" in text.atr(text.text)))
+		if text == null or path == null:
+			continue
+		current_scene.show_path("C:/Users/yhamm/AppData/Roaming/Godot/app_userdata/Clockwork Bullet Hell/save.cfg")
+		await _wait(3)
+		var clear := Rect2(0, 0, 640, 360).encloses(note.get_global_rect())
+		for button: Control in current_scene.get_node(^"Buttons").get_children():
+			clear = clear and not (button.visible and button.get_global_rect().intersects(note.get_global_rect()))
+		_check("%s: it fits, with the path" % language, clear and path.visible and text.get_line_count() == 2
+			and path.get_minimum_size().x <= path.size.x)
+		current_scene.show_path("C:/" + "a_long_folder/".repeat(9) + "save.cfg")
+		_check("%s: a path that is too long is left out" % language, not path.visible)
 
 
 func _check_failed_start() -> void:

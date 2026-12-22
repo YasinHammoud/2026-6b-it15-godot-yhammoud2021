@@ -1,31 +1,72 @@
 class_name SaveFile
 extends RefCounted
-## Reads and replaces a collection save (see Unlocks and TowerSave) without ever taking a
-## broken file for an empty one.
+## Reads and writes a collection save (see Unlocks and TowerSave) so that neither a crash nor
+## a locked or damaged file can cost the player anything. A save is written next to the old
+## one (TEMPORARY), checked, renamed to FINISHED and only then put in the old one's place.
 
 ## Every save has this section; a file without it was damaged (e.g. full of zeros).
 const SECTION: String = "unlocks"
+## Perhaps half-written: never read.
 const TEMPORARY: String = ".tmp"
+## Complete: read when the game was stopped after the old save was gone.
+const FINISHED: String = ".new"
+## Virus scanners hold a fresh file for a moment, so moving it is tried a few times.
+const TRIES: int = 4
+const RETRY_MSEC: int = 10
+
+
+static func exists(path: String) -> bool:
+	_recover(path)
+	return FileAccess.file_exists(path)
 
 
 ## ERR_FILE_NOT_FOUND: there is nothing to read (no file, or an empty one). Any other error:
 ## there is something, but it can't be read (locked, damaged).
 static func read(path: String, into: ConfigFile) -> Error:
+	_recover(path)
 	var error := into.load(path)
 	if error == OK and not into.has_section(SECTION):
 		return ERR_FILE_NOT_FOUND if FileAccess.get_file_as_bytes(path).is_empty() else ERR_FILE_CORRUPT
 	return error
 
 
-## Writes the new file next to the old one and only then puts it in its place, so the old
-## one stays when something goes wrong.
-static func replace(path: String, with: ConfigFile) -> Error:
-	var temporary := path + TEMPORARY
-	var error := with.save(temporary)
-	if error == OK and FileAccess.get_file_as_string(temporary) != with.encode_to_text():
+## The old file stays when something goes wrong.
+static func write(path: String, from: ConfigFile) -> Error:
+	var error := from.save(path + TEMPORARY)
+	if error == OK and FileAccess.get_file_as_string(path + TEMPORARY) != from.encode_to_text():
 		error = ERR_FILE_CANT_WRITE  # e.g. the disk is full
 	if error == OK:
-		error = DirAccess.rename_absolute(temporary, path)
-	if error != OK and FileAccess.file_exists(temporary):
-		DirAccess.remove_absolute(temporary)
+		error = _move(path + TEMPORARY, path + FINISHED)
+	if error == OK:
+		error = _move(path + FINISHED, path)
+	if error != OK:
+		_delete(path + TEMPORARY)
+		if FileAccess.file_exists(path):  # else the finished one is all there is
+			_delete(path + FINISHED)
 	return error
+
+
+static func remove(path: String) -> void:
+	for file: String in [path + TEMPORARY, path + FINISHED, path]:
+		_delete(file)
+
+
+## Windows can't swap two files in one step: Godot deletes the old one, then renames.
+static func _recover(path: String) -> void:
+	if not FileAccess.file_exists(path) and FileAccess.file_exists(path + FINISHED):
+		_move(path + FINISHED, path)
+
+
+static func _move(from: String, to: String) -> Error:
+	var error := DirAccess.rename_absolute(from, to)
+	for i in TRIES - 1:
+		if error == OK:
+			break
+		OS.delay_msec(RETRY_MSEC)
+		error = DirAccess.rename_absolute(from, to)
+	return error
+
+
+static func _delete(path: String) -> void:
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)

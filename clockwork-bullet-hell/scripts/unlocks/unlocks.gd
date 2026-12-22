@@ -407,7 +407,10 @@ func save() -> void:
 	codex.save_to(cfg)
 	for key: String in stats:
 		cfg.set_value("stats", key, stats[key])
-	if cfg.save(save_path) == OK and save_path == SAVE_PATH:
+	var error := SaveFile.write(save_path, cfg)
+	if error != OK:
+		push_warning("%s can't be written (%s): the old one stays" % [save_path, error_string(error)])
+	elif save_path == SAVE_PATH:
 		_had_normal_save = true
 
 

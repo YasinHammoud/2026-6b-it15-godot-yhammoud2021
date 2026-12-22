@@ -2,16 +2,19 @@ class_name TowerSave
 extends RefCounted
 ## The second save file, for The Tower Remembers: a copy of everything owned in the normal
 ## save, with no cogs and all stats at 0. There is one at a time. What the tower knows about
-## the player lies next to it in NOTES_DIR. Unlocks switches between the two saves.
+## the player lies next to it in NOTES_DIR (which may not exist). Unlocks switches between the
+## two saves.
 
 const PATH: String = "user://tower_save.cfg"
 const NOTES_DIR: String = "user://tower_notes"
+## Where the notes wait while a new save takes the old one's place; never read.
+const OLD_NOTES_DIR: String = "user://tower_notes_old"
 ## Beating it once in the normal save opens the mode.
 const FINAL_BOSS: String = "res://data/bosses/master_mechanism.tres"
 
 
 static func exists() -> bool:
-	return FileAccess.file_exists(PATH)
+	return SaveFile.exists(PATH)
 
 
 ## Writes a fresh copy of the save at `normal_path` (the file, not what is in memory). It takes
@@ -33,23 +36,22 @@ static func copy_from(normal_path: String) -> Error:
 				value = 0.0 if value is float else 0
 			copy.set_value(section, key, value)
 	copy.set_value("unlocks", "banked_cogs", 0)
-	error = SaveFile.replace(PATH, copy)
+	error = _put_notes_aside()
+	if error != OK:
+		return error
+	error = SaveFile.write(PATH, copy)
 	if error == OK:
-		_remove_notes()
+		_delete_folder(OLD_NOTES_DIR)
+	elif DirAccess.dir_exists_absolute(OLD_NOTES_DIR):
+		DirAccess.rename_absolute(OLD_NOTES_DIR, NOTES_DIR)
 	return error
 
 
 ## Deletes the save and everything the tower knows.
 static func remove() -> void:
-	_remove_notes()
-	if exists():
-		DirAccess.remove_absolute(PATH)
-
-
-static func _remove_notes() -> void:
-	if DirAccess.dir_exists_absolute(NOTES_DIR):
-		for file: String in DirAccess.get_files_at(NOTES_DIR):
-			DirAccess.remove_absolute(NOTES_DIR.path_join(file))
+	_delete_folder(NOTES_DIR)
+	_delete_folder(OLD_NOTES_DIR)
+	SaveFile.remove(PATH)
 
 
 ## The final boss was beaten in the normal save, whichever save is in use now. `stats.wins`
@@ -61,3 +63,25 @@ static func is_unlocked() -> bool:
 	var codex := CodexLog.new()
 	codex.load_from(normal)
 	return codex.kills(load(FINAL_BOSS)) > 0
+
+
+## Moves all notes away in one step, so a new save can't get any of them. Fails, and moves
+## nothing, if one of them couldn't be deleted afterwards (read-only, or open elsewhere).
+static func _put_notes_aside() -> Error:
+	if not _delete_folder(OLD_NOTES_DIR):
+		return ERR_FILE_NO_PERMISSION
+	if not DirAccess.dir_exists_absolute(NOTES_DIR):
+		return OK
+	for file: String in DirAccess.get_files_at(NOTES_DIR):
+		if FileAccess.get_read_only_attribute(NOTES_DIR.path_join(file)):
+			return ERR_FILE_NO_PERMISSION
+	return DirAccess.rename_absolute(NOTES_DIR, OLD_NOTES_DIR)
+
+
+## True if the folder is gone (or never was).
+static func _delete_folder(folder: String) -> bool:
+	if DirAccess.dir_exists_absolute(folder):
+		for file: String in DirAccess.get_files_at(folder):
+			DirAccess.remove_absolute(folder.path_join(file))
+		DirAccess.remove_absolute(folder)
+	return not DirAccess.dir_exists_absolute(folder)

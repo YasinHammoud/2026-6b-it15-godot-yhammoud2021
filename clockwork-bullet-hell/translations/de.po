@@ -31,8 +31,8 @@ msgid "Start over? This deletes your Tower Remembers save and what the tower kno
 msgstr "Wirklich neu anfangen? Damit löschst du deinen Spielstand von „Der Turm erinnert sich“ und alles, was der Turm über dich weiß. Dein normaler Spielstand bleibt, wie er ist."
 
 #. Main menu: a save file can't be read or written
-msgid "Your save can't be read right now. Nothing will be saved until it can."
-msgstr "Dein Spielstand lässt sich gerade nicht lesen. Bis das wieder geht, wird nichts gespeichert."
+msgid "Your save can't be read right now. Nothing will be saved until it can.\nIf it stays like this, close the game and move or delete save.cfg."
+msgstr "Dein Spielstand lässt sich gerade nicht lesen. Bis das wieder geht, wird nichts gespeichert.\nBleibt das so, schließ das Spiel und verschieb oder lösch die Datei save.cfg."
 
 #. Main menu: a save file can't be read or written
 msgid "The tower's save can't be read right now. Try again, or start over."
