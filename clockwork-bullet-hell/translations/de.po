@@ -2542,7 +2542,7 @@ msgstr "Wenn du auf einen Schuss reagierst, dem du auch zu Fuß ausweichen könn
 
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "you dash through about %d of 10 shots you react to and could have walked away from"
-msgstr "rollst du durch etwa %d von 10 Schüssen, auf die du reagierst, obwohl du ihnen auch zu Fuß ausweichen könntest"
+msgstr "rollst du durch etwa %d von 10 Schüssen, auf die du reagierst und denen du auch zu Fuß ausweichen könntest"
 
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "You walked out of about %d of 10 shots."
@@ -2710,11 +2710,11 @@ msgstr "{when} bleibst du fast immer in Deckung {otherwise}."
 
 #. The Tower Remembers: personal patterns. {when} is the start of the sentence, with its comma if it needs one (see below)
 msgid "{when} about {often} of 10 times you stay in the open even with cover nearby {otherwise}."
-msgstr "{when} bleibst du etwa {often} von 10 Mal im Freien, obwohl Deckung in der Nähe ist {otherwise}."
+msgstr "{when} bleibst du etwa {often} von 10 Mal ohne Deckung, obwohl welche in der Nähe ist {otherwise}."
 
 #. The Tower Remembers: personal patterns. {when} is the start of the sentence, with its comma if it needs one (see below)
 msgid "{when} you almost always stay in the open even with cover nearby {otherwise}."
-msgstr "{when} bleibst du fast immer im Freien, obwohl Deckung in der Nähe ist {otherwise}."
+msgstr "{when} bleibst du fast immer ohne Deckung, obwohl welche in der Nähe ist {otherwise}."
 
 #. The Tower Remembers: personal patterns. {when} is the start of the sentence, with its comma if it needs one (see below)
 msgid "{when} you stand in a corner about {often} of 10 times {otherwise}."
@@ -2725,12 +2725,12 @@ msgid "{when} you almost always stand in a corner {otherwise}."
 msgstr "{when} stehst du fast immer in einer Ecke {otherwise}."
 
 #. The Tower Remembers: personal patterns. {when} is the start of the sentence, with its comma if it needs one (see below)
-msgid "{when} you stay close to a wall about {often} of 10 times {otherwise}."
-msgstr "{when} bleibst du etwa {often} von 10 Mal dicht an einer Wand {otherwise}."
+msgid "{when} about {often} of 10 times you stay along a wall, but out of the corners {otherwise}."
+msgstr "{when} bleibst du etwa {often} von 10 Mal an einer Wand, aber nicht in einer Ecke {otherwise}."
 
 #. The Tower Remembers: personal patterns. {when} is the start of the sentence, with its comma if it needs one (see below)
-msgid "{when} you almost always stay close to a wall {otherwise}."
-msgstr "{when} bleibst du fast immer dicht an einer Wand {otherwise}."
+msgid "{when} you almost always stay along a wall, but out of the corners {otherwise}."
+msgstr "{when} bleibst du fast immer an einer Wand, aber nicht in einer Ecke {otherwise}."
 
 #. The Tower Remembers: personal patterns. {when} is the start of the sentence, with its comma if it needs one (see below)
 msgid "{when} you stay away from the walls about {often} of 10 times {otherwise}."
@@ -2882,7 +2882,7 @@ msgstr "noch zwei oder drei Gegner übrig sind"
 
 #. The Tower Remembers: the start of a personal pattern, put together. {fight} is one of the last four lines, or left out with the space before it
 msgid "there are four or more enemies"
-msgstr "du gegen vier oder mehr Gegner kämpfst"
+msgstr "es vier oder mehr Gegner sind"
 
 #. The Tower Remembers: the start of a personal pattern, put together. {fight} is one of the last four lines, or left out with the space before it
 msgid "your health is low {fight}"

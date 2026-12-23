@@ -86,8 +86,8 @@ const ANSWERS: Dictionary[String, Array] = {
 		"{when} you almost always stay in the open even with cover nearby {otherwise}."],
 	"spot:corner": ["{when} you stand in a corner about {often} of 10 times {otherwise}.",
 		"{when} you almost always stand in a corner {otherwise}."],
-	"spot:wall": ["{when} you stay close to a wall about {often} of 10 times {otherwise}.",
-		"{when} you almost always stay close to a wall {otherwise}."],
+	"spot:wall": ["{when} about {often} of 10 times you stay along a wall, but out of the corners {otherwise}.",
+		"{when} you almost always stay along a wall, but out of the corners {otherwise}."],
 	"spot:floor": ["{when} you stay away from the walls about {often} of 10 times {otherwise}.",
 		"{when} you almost always stay away from the walls {otherwise}."],
 }
