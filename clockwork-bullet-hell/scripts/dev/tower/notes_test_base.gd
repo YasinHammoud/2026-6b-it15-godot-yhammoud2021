@@ -49,6 +49,15 @@ func _fresh() -> void:
 func _reload() -> void:
 	_unlocks.use_normal_save()
 	_unlocks.use_tower_save()
+	_settle()
+
+
+## The tower thinks in the background. This waits until it is done and knows the result.
+func _settle() -> void:
+	if _memory.is_thinking():
+		var running: RefCounted = _memory._thought
+		running.wait()
+		_memory._finish(running)
 
 
 ## A whole climb: one entry per fight, with its number of notes.
@@ -57,6 +66,7 @@ func _play(fights: Array) -> void:
 	for notes: int in fights:
 		_fight(notes)
 	_memory.end_climb()
+	_settle()
 
 
 func _fight(notes: int) -> void:

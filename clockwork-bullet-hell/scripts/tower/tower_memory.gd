@@ -20,11 +20,21 @@ var last_judged: Array[TowerFinding] = []
 ## Climbs whose last save failed, by number.
 var _unsaved: Dictionary[int, Dictionary] = {}
 var _store := ClimbStore.new()
+## The one that counts, and all whose threads may still run.
+var _thought: TowerThought
+var _running: Array[TowerThought] = []
 
 
 func _ready() -> void:
 	Unlocks.save_switched.connect(_reload)
 	_reload()
+
+
+## The next start thinks again, because knowledge.json is about other climbs then.
+func _exit_tree() -> void:
+	_stop_thinking()
+	for running in _running:
+		running.wait()
 
 
 ## Only in real climbs of the tower save, and only while that can be saved. Everything below
@@ -83,6 +93,11 @@ func age_of(climb: Dictionary) -> int:
 	return age
 
 
+## What it knows is still from before the last climb, or none after loading.
+func is_thinking() -> bool:
+	return _thought != null
+
+
 func _is_open() -> bool:
 	return not climbs.is_empty() and not climbs[-1]["closed"]
 
@@ -137,6 +152,7 @@ func _reload() -> void:
 		_save_unsaved()
 	_unsaved.clear()
 	climbs.clear()
+	_stop_thinking()
 	_know([])
 	if Unlocks.is_tower_save() and not Unlocks.save_unreadable:
 		climbs = _store.load_all()
@@ -158,13 +174,34 @@ func _remember() -> void:
 		_know(known)
 
 
+## In the background: a new climb may begin meanwhile, and what the tower then knows is from
+## before. Closed climbs never change, so the thread can read their notes.
 func _think() -> void:
+	if _thought:
+		_thought.stopped = true  # its thread may run a moment longer, but nobody waits for it
 	var closed := _closed_climbs()
 	var ages: Array[int] = []
 	for climb in closed:
 		ages.append(age_of(climb))
-	_know(HabitJudge.judge(closed, ages, HABITS, RULES))
-	KnowledgeFile.save(closed, last_judged, HABITS, RULES)
+	_thought = TowerThought.new(closed, ages, HABITS, RULES)
+	_running.append(_thought)
+	_thought.start(_finish)
+
+
+## Nothing of what was being thought counts or is written any more.
+func _stop_thinking() -> void:
+	for running in _running:
+		running.stop_for_good()
+	_thought = null
+
+
+func _finish(done: TowerThought) -> void:
+	done.wait()
+	_running.erase(done)
+	if done != _thought:
+		return
+	_thought = null
+	_know(done.judged)
 	thought.emit()
 
 

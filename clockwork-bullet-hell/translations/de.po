@@ -2607,3 +2607,160 @@ msgstr "Beim Kämpfen bleibst du dicht an der Wand."
 #. The Tower Remembers: what the tower knows about you. Its gear phrase comes before the lines that start with a small letter
 msgid "you fight with your back to the wall"
 msgstr "bleibst du beim Kämpfen dicht an der Wand"
+
+#. The Tower Remembers: the proof under a personal pattern
+msgid "Seen {notes} times in {fights} fights."
+msgstr "{notes}-mal in {fights} Kämpfen beobachtet."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you dash through about {often} of 10 shots (otherwise {otherwise} of 10)."
+msgstr "{when} rollst du durch etwa {often} von 10 Schüssen durch (sonst durch {otherwise} von 10)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you dash out of the way of about {often} of 10 shots (otherwise {otherwise} of 10)."
+msgstr "{when} rollst du etwa {often} von 10 Schüssen aus dem Weg (sonst {otherwise} von 10)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you walk out of the way of about {often} of 10 shots (otherwise {otherwise} of 10)."
+msgstr "{when} läufst du etwa {often} von 10 Schüssen einfach aus dem Weg (sonst {otherwise} von 10)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you reach for your watch in danger about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} greifst du in Gefahr etwa {often} von 10 Mal zur Uhr (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, about {often} of 10 times you only use your watch once you're in trouble (otherwise {otherwise} of 10)."
+msgstr "{when} setzt du deine Uhr etwa {often} von 10 Mal erst ein, wenn es brenzlig wird (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you use your watch as soon as it is wound about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} setzt du deine Uhr etwa {often} von 10 Mal ein, sobald sie aufgezogen ist (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you keep your watch wound and wait about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} hebst du dir deine aufgezogene Uhr etwa {often} von 10 Mal erst mal auf (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you wait a few seconds before using your wound watch about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} wartest du etwa {often} von 10 Mal ein paar Sekunden, bevor du deine aufgezogene Uhr einsetzt (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you fight up close about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} kämpfst du etwa {often} von 10 Mal aus nächster Nähe (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you keep a medium distance about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} hältst du etwa {often} von 10 Mal mittleren Abstand (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you fight from far away about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} kämpfst du etwa {often} von 10 Mal aus der Ferne (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you stay behind cover about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} bleibst du etwa {often} von 10 Mal in Deckung (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you fight without cover about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} kämpfst du etwa {often} von 10 Mal ohne Deckung (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you fight in a corner about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} kämpfst du etwa {often} von 10 Mal in einer Ecke (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you stay close to a wall about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} bleibst du etwa {often} von 10 Mal dicht an einer Wand (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: personal patterns. {when} is the start of the sentence, put together from the lines below
+msgid "{when}, you stay away from the walls about {often} of 10 times (otherwise {otherwise} of 10)."
+msgstr "{when} hältst du dich etwa {often} von 10 Mal von den Wänden fern (sonst {otherwise} von 10 Mal)."
+
+#. The Tower Remembers: the situation of a personal pattern, what kind of fight it is
+msgid "in a boss fight"
+msgstr "im Bosskampf"
+
+#. The Tower Remembers: the situation of a personal pattern, what kind of fight it is
+msgid "in an ordinary fight"
+msgstr "in einem normalen Kampf"
+
+#. The Tower Remembers: the situation of a personal pattern, what kind of fight it is
+msgid "at the start of a fight"
+msgstr "zu Beginn eines Kampfs"
+
+#. The Tower Remembers: the situation of a personal pattern, what kind of fight it is
+msgid "in the middle of a fight"
+msgstr "mitten im Kampf"
+
+#. The Tower Remembers: the situation of a personal pattern, what kind of fight it is
+msgid "at the start of a boss fight"
+msgstr "zu Beginn eines Bosskampfs"
+
+#. The Tower Remembers: the situation of a personal pattern, what kind of fight it is
+msgid "in the middle of a boss fight"
+msgstr "mitten im Bosskampf"
+
+#. The Tower Remembers: the situation of a personal pattern, what kind of fight it is
+msgid "at the start of an ordinary fight"
+msgstr "zu Beginn eines normalen Kampfs"
+
+#. The Tower Remembers: the situation of a personal pattern, what kind of fight it is
+msgid "in the middle of an ordinary fight"
+msgstr "mitten in einem normalen Kampf"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgid "with {state}"
+msgstr "bei {state}"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgid "with {state} and {other}"
+msgstr "bei {state} und {other}"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgid "{fight} with {state}"
+msgstr "{fight} mit {state}"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgctxt "with"
+msgid "only one enemy left"
+msgstr "nur noch einem Gegner"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgctxt "with"
+msgid "two or three enemies left"
+msgstr "zwei oder drei Gegnern"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgctxt "with"
+msgid "four or more enemies"
+msgstr "vier oder mehr Gegnern"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgctxt "with"
+msgid "low health"
+msgstr "wenig Leben"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgctxt "with"
+msgid "enough health"
+msgstr "genug Leben"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgctxt "with"
+msgid "a fully wound watch"
+msgstr "voll aufgezogener Uhr"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgctxt "with"
+msgid "a watch that isn't fully wound"
+msgstr "nicht voll aufgezogener Uhr"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgctxt "with"
+msgid "few bullets around you"
+msgstr "wenigen Kugeln um dich herum"
+
+#. The Tower Remembers: the situation of a personal pattern; follows "with" (German "bei" or "mit", so the dative)
+msgctxt "with"
+msgid "many bullets around you"
+msgstr "vielen Kugeln um dich herum"

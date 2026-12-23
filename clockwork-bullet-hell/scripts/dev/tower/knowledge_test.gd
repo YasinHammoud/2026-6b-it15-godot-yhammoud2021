@@ -53,6 +53,7 @@ func _check_open_climb() -> void:
 	_reload()
 	_check("nor when it has to think again", _state() == before and FileAccess.file_exists(KNOWLEDGE))
 	_memory.end_climb()
+	_settle()
 	_check("they count once it closes", _state() != before and _known() == ["walks_out"])
 
 
@@ -63,7 +64,8 @@ func _check_reload() -> void:
 	_memory.begin_climb()
 	_dash_fight(&"walk", 1)
 	_dash_fight(&"through", 2)
-	_memory.end_climb()  # a share with many digits
+	_memory.end_climb()
+	_settle()  # a share with many digits
 	var before := _state()
 	_thoughts = 0
 	_reload()
@@ -207,6 +209,7 @@ func _check_time() -> void:
 	var start := Time.get_ticks_usec()
 	_memory.end_climb()
 	var ms := (Time.get_ticks_usec() - start) / 1000.0
+	_settle()
 	print("     closing the 8th climb of 1500 notes: %.1f ms" % ms)
 	_check("under %d ms" % MAX_THINK_MS, ms < MAX_THINK_MS and _memory.last_judged[0].climbs == 8)
 
@@ -216,6 +219,7 @@ func _dash_climb(fights: int, answer: StringName = &"through") -> void:
 	for i in fights:
 		_dash_fight(answer)
 	_memory.end_climb()
+	_settle()
 
 
 ## `count` notes with `answer`, then one with another.
@@ -232,6 +236,7 @@ func _answer_climb(fights: int, count: int, answer: StringName, possible: Array)
 			_memory.add_note(_note(answer, possible))
 		_memory.finish_fight()
 	_memory.end_climb()
+	_settle()
 
 
 func _known() -> Array:

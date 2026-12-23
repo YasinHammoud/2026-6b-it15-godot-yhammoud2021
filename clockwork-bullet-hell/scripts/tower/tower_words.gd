@@ -10,6 +10,8 @@ const GEAR_FOLDERS: Dictionary[String, String] = {"gun": "res://data/guns", "wor
 
 ## Empty for something this version doesn't know.
 static func sentence(finding: TowerFinding) -> String:
+	if finding.kind == &"pattern":
+		return PatternWords.sentence(finding)
 	var habit := HABITS.find(finding.id)
 	if habit == null:
 		return ""
@@ -20,11 +22,13 @@ static func sentence(finding: TowerFinding) -> String:
 
 
 static func proof(finding: TowerFinding) -> String:
-	return _translate("About %d of 10, from %d fights.") % [_tenths(finding.share), finding.fights]
+	if finding.kind == &"pattern":  # its sentence has the shares
+		return translate("Seen {notes} times in {fights} fights.").format({"notes": finding.notes, "fights": finding.fights})
+	return translate("About %d of 10, from %d fights.") % [tenths(finding.share), finding.fights]
 
 
 static func _fill(text: String, finding: TowerFinding) -> String:
-	return _translate(text).replace("%d", str(_tenths(finding.share)))
+	return translate(text).replace("%d", str(tenths(finding.share)))
 
 
 ## "With the Crossbow", if all the proof comes from one gun or watch that is still in the game.
@@ -35,7 +39,7 @@ static func _gear_phrase(finding: TowerFinding) -> String:
 	for piece: String in gear:
 		var gear_name := _gear_name(piece, str(gear[piece]))
 		if not gear_name.is_empty():
-			return _translate("With the %s", piece) % _translate(gear_name)
+			return translate("With the %s", piece) % translate(gear_name)
 	return ""
 
 
@@ -49,10 +53,10 @@ static func _gear_name(piece: String, id: String) -> String:
 
 
 ## The tiny extra: a share of 0.85 can lose its last digit in a file, and must stay 9 of 10.
-static func _tenths(share: float) -> int:
+static func tenths(share: float) -> int:
 	return roundi(share * 10.0 + 1e-9)
 
 
 ## `context` tells apart texts that are the same in English.
-static func _translate(text: String, context: String = "") -> String:
+static func translate(text: String, context: String = "") -> String:
 	return TranslationServer.translate(text, context)

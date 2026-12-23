@@ -14,13 +14,17 @@ const ROUNDING: float = 1e-9
 
 
 ## All habits of `list`, proven or not, strongest first. `ages` belongs to `climbs`
-## (TowerMemory.age_of). Never pass the climb being played.
-static func judge(climbs: Array[Dictionary], ages: Array[int], list: HabitList, rules: ProofRules) -> Array[TowerFinding]:
+## (TowerMemory.age_of). Never pass the climb being played. Stops early, with nothing, once
+## `is_stopped` says so.
+static func judge(climbs: Array[Dictionary], ages: Array[int], list: HabitList, rules: ProofRules,
+		is_stopped: Callable = func() -> bool: return false) -> Array[TowerFinding]:
 	var findings: Array[TowerFinding] = []
 	for habit in list.habits:
+		if is_stopped.call():
+			return []
 		findings.append(_judge_habit(climbs, ages, habit, rules))
 	_settle_opposites(findings, list)
-	findings.sort_custom(_is_stronger)
+	findings.sort_custom(is_stronger)
 	return findings
 
 
@@ -173,7 +177,7 @@ static func _settle_opposites(findings: Array[TowerFinding], list: HabitList) ->
 
 
 ## With the same strength, the one with more proof.
-static func _is_stronger(a: TowerFinding, b: TowerFinding) -> bool:
+static func is_stronger(a: TowerFinding, b: TowerFinding) -> bool:
 	if a.strength != b.strength:
 		return a.strength > b.strength
 	if a.fights != b.fights:

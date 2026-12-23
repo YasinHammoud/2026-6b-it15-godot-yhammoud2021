@@ -25,3 +25,25 @@ extends Resource
 ## The share must still be high enough after taking off this many standard errors: the more
 ## the fights differ, the more proof it takes.
 @export var sure_errors: float = 1.0
+
+@export_group("Personal patterns")
+## A pattern needs this many notes ...
+@export var pattern_notes: int = 15
+## ... from this many fights ...
+@export var pattern_fights: int = 5
+## ... in this many climbs, both in its situation and outside it.
+@export var pattern_climbs: int = 2
+## The share must be this much higher than otherwise ...
+@export_range(0.0, 1.0) var pattern_difference: float = 0.3
+## ... and this much higher is full strength.
+@export_range(0.0, 1.0) var pattern_full: float = 0.6
+## Luck: the notes are shuffled this often, and a pattern has to be clearer than the clearest
+## thing found in this many of the copies.
+@export var shuffles: int = 100
+@export var beats: int = 95
+## If the answer is a habit anyway, the pattern's share has to be this much above it.
+@export_range(0.0, 1.0) var over_habit: float = 0.2
+## Two pieces are one too many if one of them alone makes this part of the difference.
+@export_range(0.0, 1.0) var piece_alone: float = 0.8
+## Rejected patterns to keep for the debug view.
+@export var rejected_kept: int = 20

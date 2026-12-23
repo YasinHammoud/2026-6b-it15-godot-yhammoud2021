@@ -39,6 +39,8 @@ static func load_for(climbs: Array[Dictionary], list: HabitList, rules: ProofRul
 		var finding := TowerFinding.from_data(saved)
 		if finding == null:
 			return nothing
+		if finding.kind == &"pattern" and TowerWords.sentence(finding).is_empty():
+			return nothing
 		judged.append(finding)
 		if finding.kind == &"habit":
 			habits.append(finding.id)
@@ -51,9 +53,9 @@ static func _is_complete(ids: Array[StringName], list: HabitList) -> bool:
 		func(habit: HabitData) -> bool: return habit.id in ids)
 
 
-## Changes with every number and word in the .tres files, and with HabitJudge.VERSION.
+## Changes with every number and word in the .tres files, and with the VERSION of both searches.
 static func _rules_version(list: HabitList, rules: ProofRules) -> String:
-	var values: Array = [HabitJudge.VERSION]
+	var values: Array = [HabitJudge.VERSION, PatternSearch.VERSION]
 	for resource: Resource in [rules] + list.habits:
 		for property in resource.get_script().get_script_property_list():
 			if property["usage"] & PROPERTY_USAGE_STORAGE:

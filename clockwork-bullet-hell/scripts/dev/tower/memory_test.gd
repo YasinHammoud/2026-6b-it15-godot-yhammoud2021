@@ -101,6 +101,7 @@ func _check_unfinished_fight() -> void:
 	_fight(2)
 	_memory.add_note(_note())
 	_memory.end_climb()
+	_settle()
 	_memory.thought.disconnect(count)
 	_check("the tower thought once", thought.size() == 1)
 	_memory.add_note(_note())
