@@ -23,6 +23,8 @@ func _run() -> void:
 		_check("tower save: the pin barrel is there", false)
 		return
 	await _check_open_and_close()
+	await _check_prompts()
+	await _check_no_way_behind()
 	await _check_order()
 	await _check_language()
 	await _check_thinking()
@@ -51,6 +53,34 @@ func _check_open_and_close() -> void:
 		_check("%s closes it, still in the workshop" % close, not _panel().visible and current_scene.scene_file_path == WORKSHOP)
 		await _walk()
 		_check("and the player can walk", _at("Player").position.distance_to(before) > 5.0)
+
+
+## Nothing of the prompt sticks out beside an open panel, at any station.
+func _check_prompts() -> void:
+	var prompt: Label = _at("Player/Interactor/Prompt")
+	for station: Array in [["Barrel", "BarrelPanel", 66], ["Bench", "BenchPanel", 22], ["Rack", "RackPanel", 22], ["Lectern", "CodexPanel", 22]]:
+		_at("Player").global_position = _at("Props/" + station[0]).global_position + Vector2(0, station[2])
+		await _settle_player()
+		var before := prompt.visible
+		await _press(&"interact")
+		await _settle_player()
+		var panel: Control = _at("UI/" + station[1])
+		_check("%s: interact opens its panel" % station[0], before and panel.visible)
+		_check("%s: the prompt is gone then" % station[0], not prompt.visible)
+		panel.close()
+		await _settle_player()
+		_check("%s: and comes back" % station[0], prompt.visible)
+
+
+## The prompt would cover the player's head there.
+func _check_no_way_behind() -> void:
+	var player: Node2D = _at("Player")
+	player.global_position = Vector2(120, 56)
+	Input.action_press(&"move_left")
+	await _physics(120)
+	Input.action_release(&"move_left")
+	_check("no way in between the barrel and the wall (x %d)" % player.global_position.x, player.global_position.x > 85.0 and player.global_position.x < 115.0)
+	_check("no prompt over the head beside its top", not _at("Player/Interactor/Prompt").visible)
 
 
 func _check_order() -> void:
@@ -164,6 +194,20 @@ func _check_broken_marks() -> void:
 	_check("a broken marks file: no marks, the climbs are fine", _memory.marks.is_empty() and _memory.climbs.size() == 3)
 	_memory.mark(_memory.findings[0].id, true)
 	_reload()
+	var good: Dictionary = _memory.marks.values()[0].duplicate()
+	var bad := {"no_words": {"is_me": true, "climb": 3}, "a_number": 5}
+	for wrong: Array in [["sentence", 7], ["is_me", "yes"], ["climb", "three"], ["climb", null]]:
+		var entry := good.duplicate()
+		entry[wrong[0]] = wrong[1]
+		bad["%s %s" % wrong] = entry
+	_write(MARKS, JSON.stringify(bad.merged({"good": good})).to_utf8_buffer())
+	_reload()
+	_check("marks with wrong types are left out: %s" % [_memory.marks.keys()], _memory.marks.keys() == ["good"])
+	good["earlier"] = "nothing"
+	_write(MARKS, JSON.stringify({String(_memory.findings[0].id): good}).to_utf8_buffer())
+	_reload()
+	_memory.mark(_memory.findings[0].id, false)
+	_reload()
 	_check("marking works again, the broken file is kept", _memory.marks.size() == 1 and FileAccess.file_exists(MARKS + ".broken"))
 
 
@@ -193,6 +237,9 @@ func _check_details() -> void:
 	_check("chance and error are real", _memory.last_judged.any(func(f: RefCounted) -> bool:
 		return f.kind == &"habit" and f.chance > 0.1 and f.error > 0.0 and f.error < 0.5))
 	var rejected: Array = _memory.last_judged.filter(func(f: RefCounted) -> bool: return f.kind == &"pattern" and not f.proven)
+	rejected.sort_custom(load("res://scripts/tower/habit_judge.gd").is_stronger)
+	var places: Array = rejected.slice(0, 10).map(func(f: RefCounted) -> int: return text.find("- %s:" % f.id))
+	_check("rejected patterns: strongest first", places[0] > 0 and range(1, 10).all(func(i: int) -> bool: return places[i] > places[i - 1]))
 	_check("the 10 strongest of %d rejected patterns with reasons" % rejected.size(), rejected.size() > 10
 		and rejected.slice(0, 10).all(func(f: RefCounted) -> bool: return f.id in text and f.reason in text) and not rejected[10].id + ":" in text)
 	_check("the thrown-away moments", "forced 2, false_alarm 1, something_new 1" in text)
@@ -215,6 +262,10 @@ func _check_scrolling() -> void:
 		way[1].call(false)
 		await _frames(2)
 		_check("it scrolls with the %s, focus stays" % way[0], scroll.scroll_vertical > 5 and _focus() == "Back")
+	scroll.scroll_vertical = 100000
+	await _frames(2)
+	var room := scroll.get_global_rect().end.y - _details_label().get_global_rect().end.y
+	_check("room below the last line (%d px)" % room, room >= 6.0)
 	scroll.scroll_vertical = 0
 	await _key(KEY_PAGEDOWN)
 	_check("Page Down goes a page on", scroll.scroll_vertical > 100)
@@ -234,9 +285,13 @@ func _check_scrolling() -> void:
 func _check_fits() -> void:
 	for language: String in ["en", "de"]:
 		await _set_language(language)
-		_know(_findings.longest(func(f: RefCounted) -> int: return _say(f).length()))
+		_know(_findings.seven())
 		_panel().open()
 		await _frames(3)
+		_know(_findings.longest(_room_for))
+		_panel().open()
+		await _frames(3)
+		print("     %s" % "\n     ".join(_sentences()))
 		var rows: Control = _at("UI/BarrelPanel/Rows")
 		var fits: bool = _sentences().size() == 5 and rows.get_global_rect().end.y <= _at("UI/BarrelPanel/Back").global_position.y
 		for row: Control in rows.get_children():
@@ -247,6 +302,16 @@ func _check_fits() -> void:
 		_check("%s: so does the title" % language, title.get_minimum_size().x <= title.size.x)
 		_panel().close()
 	await _set_language("en")
+
+
+## In a row as wide as they are: the height first, then the length.
+func _room_for(finding: RefCounted) -> float:
+	var label: Label = _at("UI/BarrelPanel/Rows").get_child(0).get_node(^"Texts/Sentence")
+	var font := label.get_theme_font(&"font")
+	var height: float = 0.0
+	for text: String in [_say(finding), _prove(finding)]:
+		height += font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, label.size.x, label.get_theme_font_size(&"font_size")).y
+	return height * 1000.0 + _say(finding).length()
 
 
 func _check_release() -> void:
@@ -268,14 +333,12 @@ func _open_workshop() -> void:
 
 func _stand_at_barrel() -> void:
 	_at("Player").global_position = _barrel().global_position + Vector2(0, 66)
-	for i in 5:
-		await physics_frame
+	await _settle_player()
 
 
 func _walk() -> void:
 	Input.action_press(&"move_right")
-	for i in 20:
-		await physics_frame
+	await _physics(20)
 	Input.action_release(&"move_right")
 
 
@@ -320,7 +383,11 @@ func _status() -> String:
 
 
 func _details_text() -> String:
-	return _at("UI/BarrelPanel/DetailsText/Text").text
+	return _details_label().text
+
+
+func _details_label() -> Label:
+	return _at("UI/BarrelPanel/DetailsText").find_child("Text")
 
 
 func _sentences() -> Array:
@@ -383,6 +450,18 @@ func _send_axis(axis: JoyAxis, value: float) -> void:
 	event.axis = axis
 	event.axis_value = value
 	Input.parse_input_event(event)
+
+
+## A stopped player leaves the physics and is only found by the stations again a step later.
+func _settle_player() -> void:
+	await _frames(3)
+	await _physics(5)
+	await _frames(3)
+
+
+func _physics(count: int) -> void:
+	for i in count:
+		await physics_frame
 
 
 func _frames(count: int) -> void:

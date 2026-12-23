@@ -25,6 +25,14 @@ func _ready() -> void:
 	_prompt.hide()
 
 
+## Whoever stops the player (an open panel in the workshop) also stops the prompt. It is top level
+## and would stay on the screen otherwise.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED and is_node_ready():
+		target = null
+		_prompt.hide()
+
+
 func _physics_process(_delta: float) -> void:
 	target = _find_target()
 	if target == null:

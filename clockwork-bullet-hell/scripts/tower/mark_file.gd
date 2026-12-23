@@ -48,9 +48,15 @@ static func load_all() -> Dictionary:
 		return {}
 	var marks: Dictionary = json.data
 	for id: String in marks.keys():
-		if not marks[id] is Dictionary:
+		if not _is_mark(marks[id]):
 			marks.erase(id)
 	return marks
+
+
+## Entries somebody edited into something else are left out; the others stay.
+static func _is_mark(entry: Variant) -> bool:
+	return (entry is Dictionary and entry.get("sentence") is String and entry.get("is_me") is bool
+		and (entry.get("climb") is float or entry.get("climb") is int))
 
 
 static func _path() -> String:

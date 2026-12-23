@@ -20,10 +20,10 @@
 [ext_resource type="PackedScene" path="res://ui/workshop/barrel_panel.tscn" id="18_barrel"]
 
 [sub_resource type="RectangleShape2D" id="Rect_barrel_reach"]
-size = Vector2(94, 110)
+size = Vector2(94, 70)
 
 [sub_resource type="RectangleShape2D" id="Rect_barrel_body"]
-size = Vector2(62, 78)
+size = Vector2(62, 94)
 
 [node name="Workshop" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
@@ -95,7 +95,7 @@ prompt = "Pin barrel"
 prompt_offset = Vector2(0, -59)
 
 [node name="Reach" parent="Props/Barrel" index="0"]
-position = Vector2(0, 8)
+position = Vector2(0, 28)
 shape = SubResource("Rect_barrel_reach")
 
 [node name="Sprite2D" parent="Props/Barrel" index="1"]
@@ -103,7 +103,7 @@ texture = ExtResource("17_barrel_tex")
 hframes = 7
 
 [node name="CollisionShape2D" parent="Props/Barrel/Body" index="0"]
-position = Vector2(0, 4)
+position = Vector2(0, -3)
 shape = SubResource("Rect_barrel_body")
 
 [node name="Player" parent="." instance=ExtResource("6_player")]

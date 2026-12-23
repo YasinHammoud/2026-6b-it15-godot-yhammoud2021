@@ -22,7 +22,7 @@ func longest(measure: Callable) -> Array:
 	var table: GDScript = load("res://scripts/tower/note_table.gd")
 	var all: Array = []
 	for each: Resource in load("res://data/tower/habit_list.tres").habits:
-		for gear: Dictionary in [{}, {"gun": "brass_pistol"}, {"worn": "mainspring_heart"}, {"worn": "tempo_regulator"}]:
+		for gear in _all_gear():
 			all.append(habit(each.id, 0.9, 1.0, gear))
 	for question: StringName in table.ANSWERS:
 		var pieces: Array = table.PIECES.keys().filter(func(piece: StringName) -> bool: return not piece in table.LEFT_OUT.get(question, []))
@@ -56,6 +56,14 @@ func _made(id: StringName, kind: StringName, strength: float, share: float, data
 	finding.proven = true
 	finding.data = data
 	return finding
+
+
+func _all_gear() -> Array[Dictionary]:
+	var all: Array[Dictionary] = [{}]
+	for piece: String in ["gun", "worn"]:
+		for file in ResourceLoader.list_directory("res://data/guns" if piece == "gun" else "res://data/watches"):
+			all.append({piece: file.get_basename()})
+	return all
 
 
 func _pairs(values: Dictionary, pieces: Array) -> Array[Dictionary]:

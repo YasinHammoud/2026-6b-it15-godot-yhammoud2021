@@ -110,4 +110,4 @@ func _refresh() -> void:
 	_status.visible = known.is_empty() and not _in_details()
 	_status.text = "The tower is still thinking..." if TowerMemory.is_thinking() else "The tower doesn't know you yet."
 	if _in_details():
-		($DetailsText/Text as Label).text = TowerDetails.text()
+		($DetailsText/Margin/Text as Label).text = TowerDetails.text()

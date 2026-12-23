@@ -3,27 +3,31 @@ extends RefCounted
 ## For debug builds, in English: everything behind the tower's sentences as one text, to find
 ## out why one of them is wrong or missing.
 
-## Rejected patterns to show, clearest first.
+## Rejected patterns to show, strongest first.
 const REJECTED: int = 10
 
 
 static func text() -> String:
 	var habits: PackedStringArray = []
 	var patterns: PackedStringArray = []
-	var rejected: PackedStringArray = []
+	var rejected: Array[TowerFinding] = []
 	for finding in TowerMemory.last_judged:
 		if finding.kind == &"habit":
 			habits.append(_habit(finding))
 		elif finding.proven:
 			patterns.append(_pattern(finding))
-		elif rejected.size() < REJECTED:
-			rejected.append(_pattern(finding))
+		else:
+			rejected.append(finding)
+	rejected.sort_custom(HabitJudge.is_stronger)
+	var strongest: PackedStringArray = []
+	for finding in rejected.slice(0, REJECTED):
+		strongest.append(_pattern(finding))
 	var parts: PackedStringArray = []
 	if TowerMemory.is_thinking():
 		parts.append("STILL THINKING: this is from before the last climb.")
 	parts.append(_part("HABITS, strongest first (+ proven, - not)", habits))
 	parts.append(_part("PATTERNS, strongest first", patterns))
-	parts.append(_part("REJECTED PATTERNS, the %d clearest" % REJECTED, rejected))
+	parts.append(_part("REJECTED PATTERNS, strongest first (%d of the %d clearest)" % [strongest.size(), rejected.size()], strongest))
 	parts.append(_part("ANSWERS in all finished climbs", _answers()))
 	parts.append(_part("CLIMBS, with the moments thrown away", _climbs()))
 	return "\n\n".join(parts)
