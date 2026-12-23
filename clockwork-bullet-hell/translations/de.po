@@ -2764,3 +2764,19 @@ msgstr "wenigen Kugeln um dich herum"
 msgctxt "with"
 msgid "many bullets around you"
 msgstr "vielen Kugeln um dich herum"
+
+#. The Tower Remembers: the pin barrel in the workshop and its report
+msgid "Pin barrel"
+msgstr "Walze"
+
+#. The Tower Remembers: the pin barrel in the workshop and its report
+msgid "What the tower knows about you"
+msgstr "Was der Turm über dich weiß"
+
+#. The Tower Remembers: the pin barrel in the workshop and its report
+msgid "The tower doesn't know you yet."
+msgstr "Der Turm kennt dich noch nicht."
+
+#. The Tower Remembers: the pin barrel in the workshop and its report
+msgid "The tower is still thinking..."
+msgstr "Der Turm denkt noch nach ..."

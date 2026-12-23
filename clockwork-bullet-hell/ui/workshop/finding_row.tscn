@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/workshop/finding_row.gd" id="1_row"]
+
+[node name="FindingRow" type="HBoxContainer"]
+custom_minimum_size = Vector2(556, 0)
+theme_override_constants/separation = 10
+script = ExtResource("1_row")
+
+[node name="Texts" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 1
+
+[node name="Sentence" type="Label" parent="Texts"]
+auto_translate_mode = 2
+layout_mode = 2
+text = "With low health, you reach for your watch in danger about 9 of 10 times (otherwise 3 of 10)."
+autowrap_mode = 2
+
+[node name="Proof" type="Label" parent="Texts"]
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.66, 0.28, 1)
+text = "Seen 148 times in 36 fights."
+autowrap_mode = 2
+
+[node name="Marks" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="Me" type="Button" parent="Marks"]
+auto_translate_mode = 2
+custom_minimum_size = Vector2(92, 20)
+layout_mode = 2
+toggle_mode = true
+text = "That's me"
+
+[node name="NotMe" type="Button" parent="Marks"]
+auto_translate_mode = 2
+custom_minimum_size = Vector2(92, 20)
+layout_mode = 2
+toggle_mode = true
+text = "That's not me"

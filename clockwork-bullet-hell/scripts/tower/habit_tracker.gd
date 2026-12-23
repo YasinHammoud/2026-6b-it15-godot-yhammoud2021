@@ -114,6 +114,7 @@ func note(question: StringName, answer: StringName, possible: Array[StringName],
 ## A moment was thrown away (see `discarded`).
 func discard(kind: StringName) -> void:
 	discarded[kind] += 1
+	TowerMemory.add_discarded(kind)
 
 
 func _many_bullets() -> bool:

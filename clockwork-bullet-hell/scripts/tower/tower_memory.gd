@@ -17,6 +17,8 @@ var climbs: Array[Dictionary] = []
 var findings: Array[TowerFinding] = []
 ## For the debug view: everything it judged, also what isn't proven. Strongest first.
 var last_judged: Array[TowerFinding] = []
+## What the player said about the tower's sentences, by finding id (MarkFile).
+var marks: Dictionary = {}
 ## Climbs whose last save failed, by number.
 var _unsaved: Dictionary[int, Dictionary] = {}
 var _store := ClimbStore.new()
@@ -78,6 +80,14 @@ func add_note(note: MomentNote) -> void:
 		climbs[-1]["notes"].append(note)
 
 
+## A moment that made no note, and why (HabitTracker.discard). Counted per climb, and saved with
+## the next fight that has notes.
+func add_discarded(kind: StringName) -> void:
+	if is_recording() and _is_open():
+		var counts: Dictionary = climbs[-1].get_or_add("discarded", {})
+		counts[String(kind)] = counts.get(String(kind), 0) + 1
+
+
 func finish_fight() -> void:
 	if is_recording() and _is_open() and _count_fight(climbs[-1]):
 		_save(climbs[-1])
@@ -96,6 +106,19 @@ func age_of(climb: Dictionary) -> int:
 ## What it knows is still from before the last climb, or none after loading.
 func is_thinking() -> bool:
 	return _thought != null
+
+
+## "That's me" or "That's not me" for something the tower found. It changes nothing the tower
+## knows; it shows whether the rules are right.
+func mark(id: StringName, is_me: bool) -> void:
+	if not is_recording():
+		return
+	var closed := _closed_climbs()
+	for finding in findings:
+		if finding.id == id:
+			var climb: int = closed[-1]["number"] if closed else 0
+			marks[String(id)] = MarkFile.make(finding, is_me, climb, marks.get(String(id), {}))
+			MarkFile.save(marks)
 
 
 func _is_open() -> bool:
@@ -154,8 +177,10 @@ func _reload() -> void:
 	climbs.clear()
 	_stop_thinking()
 	_know([])
+	marks = {}
 	if Unlocks.is_tower_save() and not Unlocks.save_unreadable:
 		climbs = _store.load_all()
+		marks = MarkFile.load_all()
 	for climb in climbs.slice(0, -1):
 		climb["closed"] = true  # a newer one began
 	_forget_old()  # a file that couldn't be deleted is there again

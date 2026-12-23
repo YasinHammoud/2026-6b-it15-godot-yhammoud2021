@@ -118,6 +118,8 @@ static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: Hab
 	finding.id = habit.id
 	finding.share = share_of(fights)
 	var chance := share_of(fights, "lucky")
+	finding.chance = chance
+	finding.error = error_of(fights, finding.share)
 	var begin := habit.begin
 	if habit.over_chance > 0.0:
 		begin = maxf(begin, chance + habit.over_chance)
@@ -139,7 +141,7 @@ static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: Hab
 	var effective := effective_fights(fights)
 	if effective < rules.min_effective_fights:
 		missing.append("too little recent proof: worth %.1f of %.1f fights" % [effective, rules.min_effective_fights])
-	var error := rules.sure_errors * error_of(fights, finding.share)
+	var error := rules.sure_errors * finding.error
 	if finding.strength <= 0.0:
 		missing.append("share %.2f is not above %.2f (chance %.2f)" % [finding.share, begin, chance])
 	elif finding.share - error < begin:

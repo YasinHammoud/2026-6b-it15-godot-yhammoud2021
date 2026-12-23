@@ -14,6 +14,10 @@ var strength: float = 0.0
 var share: float = 0.0
 ## Patterns: how often in all other situations.
 var other_share: float = 0.0
+## Habits, for the debug view: the share of a player who picks at random, and how far `share` may
+## be off (HabitJudge.error_of).
+var chance: float = 0.0
+var error: float = 0.0
 ## Plain counts of the proof, however old.
 var notes: int = 0
 var fights: int = 0
@@ -29,6 +33,7 @@ var data: Dictionary = {}
 
 func to_data() -> Dictionary:
 	return {"id": id, "kind": kind, "strength": strength, "share": share, "other_share": other_share,
+		"chance": chance, "error": error,
 		"notes": notes, "fights": fights, "climbs": climbs, "proven": proven, "reason": reason, "data": data}
 
 
@@ -36,7 +41,7 @@ func to_data() -> Dictionary:
 static func from_data(saved: Variant) -> TowerFinding:
 	if not saved is Dictionary:
 		return null
-	for key: String in ["strength", "share", "other_share"]:
+	for key: String in ["strength", "share", "other_share", "chance", "error"]:
 		if not _is_number(saved.get(key), 1.0):
 			return null
 	for key: String in ["notes", "fights", "climbs"]:
@@ -53,6 +58,8 @@ static func from_data(saved: Variant) -> TowerFinding:
 	finding.strength = saved["strength"]
 	finding.share = saved["share"]
 	finding.other_share = saved["other_share"]
+	finding.chance = saved["chance"]
+	finding.error = saved["error"]
 	finding.notes = int(saved["notes"])
 	finding.fights = int(saved["fights"])
 	finding.climbs = int(saved["climbs"])

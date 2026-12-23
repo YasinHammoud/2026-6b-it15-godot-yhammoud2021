@@ -8,6 +8,8 @@ signal used
 
 ## Shown over the station, after the interact key.
 @export var prompt: String = "Use"
+## Where the prompt sits, from the middle of the station.
+@export var prompt_offset: Vector2 = Vector2(0, -35)
 
 
 func _ready() -> void:
@@ -16,6 +18,10 @@ func _ready() -> void:
 
 func interact_prompt() -> String:
 	return prompt
+
+
+func interact_offset() -> Vector2:
+	return prompt_offset
 
 
 func interact(_player: Player) -> void:

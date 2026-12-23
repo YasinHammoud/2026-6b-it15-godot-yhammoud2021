@@ -4,11 +4,12 @@ extends Room
 ## screen lead here). A placed room you walk around in. Its stations open the
 ## placed panels: Bench (craft tier 2-3 watches), Rack (pick the one watch for
 ## the run) and Lectern (the codex: every watch, hints and stats). Walking
-## through the top door (the tower) starts a run. After the intro the master's note
+## through the top door (the tower) starts a run. In The Tower Remembers there is also the pin
+## Barrel, which tells what the tower knows about the player. After the intro the master's note
 ## (NotePanel) opens first. Esc goes back to the menu.
 
 @onready var _player: Player = $Player
-@onready var _panels: Array[Control] = [$UI/BenchPanel, $UI/RackPanel, $UI/CodexPanel, $UI/NotePanel]
+@onready var _panels: Array[Control] = [$UI/BenchPanel, $UI/RackPanel, $UI/CodexPanel, $UI/NotePanel, $UI/BarrelPanel]
 @onready var _drawer: Label = $UI/Drawer
 @onready var _hint: Label = $UI/Hint
 ## The hint as written in the scene, with {pause} for the key.
@@ -25,6 +26,10 @@ func _ready() -> void:
 	$Props/Bench.used.connect($UI/BenchPanel.open)
 	$Props/Rack.used.connect($UI/RackPanel.open)
 	$Props/Lectern.used.connect($UI/CodexPanel.open)
+	if Unlocks.is_tower_save():
+		$Props/Barrel.used.connect($UI/BarrelPanel.open)
+	else:
+		$Props/Barrel.free()
 	for panel in _panels:
 		panel.closed.connect(_update_drawer)
 	Unlocks.banked_changed.connect(func(_c: int) -> void: _update_drawer())

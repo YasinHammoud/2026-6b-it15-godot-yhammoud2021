@@ -7,6 +7,9 @@ const HABITS: HabitList = preload("res://data/tower/habit_list.tres")
 ## Where the pieces of a note's situation that name gear come from.
 const GEAR_FOLDERS: Dictionary[String, String] = {"gun": "res://data/guns", "worn": "res://data/watches"}
 
+## See in_english().
+static var _english: bool = false
+
 
 ## Empty for something this version doesn't know.
 static func sentence(finding: TowerFinding) -> String:
@@ -25,6 +28,15 @@ static func proof(finding: TowerFinding) -> String:
 	if finding.kind == &"pattern":  # its sentence has the shares
 		return translate("Seen {notes} times in {fights} fights.").format({"notes": finding.notes, "fights": finding.fights})
 	return translate("About %d of 10, from %d fights.") % [tenths(finding.share), finding.fights]
+
+
+## The sentence and its proof in English, whatever the language is: for what is written down.
+## Only on the main thread.
+static func in_english(finding: TowerFinding) -> PackedStringArray:
+	_english = true
+	var words: PackedStringArray = [sentence(finding), proof(finding)]
+	_english = false
+	return words
 
 
 static func _fill(text: String, finding: TowerFinding) -> String:
@@ -59,4 +71,4 @@ static func tenths(share: float) -> int:
 
 ## `context` tells apart texts that are the same in English.
 static func translate(text: String, context: String = "") -> String:
-	return TranslationServer.translate(text, context)
+	return text if _english else String(TranslationServer.translate(text, context))

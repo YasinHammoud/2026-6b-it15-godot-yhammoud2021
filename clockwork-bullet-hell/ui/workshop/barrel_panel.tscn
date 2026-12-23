@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/workshop/barrel_panel.gd" id="1_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/panel.png" id="2_frame"]
+[ext_resource type="PackedScene" path="res://ui/workshop/finding_row.tscn" id="3_row"]
+
+[node name="BarrelPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("1_panel")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Frame" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 610.0
+offset_bottom = 354.0
+texture = ExtResource("2_frame")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 12.0
+offset_right = 590.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
+theme_override_font_sizes/font_size = 18
+text = "What the tower knows about you"
+horizontal_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 44.0
+offset_right = 598.0
+offset_bottom = 320.0
+theme_override_constants/separation = 8
+
+[node name="Finding1" parent="Rows" instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="Finding2" parent="Rows" instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="Finding3" parent="Rows" instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="Finding4" parent="Rows" instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="Finding5" parent="Rows" instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 150.0
+offset_right = 590.0
+offset_bottom = 206.0
+text = "The tower doesn't know you yet."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="DetailsText" type="ScrollContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 42.0
+offset_top = 44.0
+offset_right = 598.0
+offset_bottom = 320.0
+horizontal_scroll_mode = 0
+
+[node name="Text" type="Label" parent="DetailsText"]
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 3
+text = "HABITS"
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 326.0
+offset_right = 360.0
+offset_bottom = 348.0
+text = "Back"
+
+[node name="Details" type="Button" parent="."]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 518.0
+offset_top = 326.0
+offset_right = 598.0
+offset_bottom = 348.0
+text = "Details"
