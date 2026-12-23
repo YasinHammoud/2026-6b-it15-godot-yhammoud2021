@@ -612,7 +612,9 @@ func _fresh(worn: String = "gearheart", fitting: String = "", enemy_scene: Strin
 	_tracker.player = _player
 	_tracker.live = practice
 	_world.add_child(_tracker)
-	_tracker.noted.connect(func(note: RefCounted) -> void: _notes.append(note))
+	_tracker.noted.connect(func(note: RefCounted) -> void:
+		if note.question == &"danger":  # watch_place_test.gd looks at the others
+			_notes.append(note))
 	var game: Node = root.get_node(^"GameState")
 	game.practice = load("res://scripts/dev/practice_setup.gd").new() if practice else null
 	game.start_game()

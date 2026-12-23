@@ -18,6 +18,10 @@ func _ready() -> void:
 	_arrow.visible = false
 
 
+func is_charging() -> bool:
+	return _charge_left > 0.0
+
+
 func _move(player: Node2D) -> Vector2:
 	if _charge_left > 0.0:
 		velocity = _dir * data.charge_speed * TimeWarp.enemy_scale()  # full speed at once

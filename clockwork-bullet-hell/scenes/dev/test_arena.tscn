@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/components/follow_camera.gd" id="4_follow"]
 [ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://scenes/tower/habit_tracker.tscn" id="6_tracker"]
+[ext_resource type="PackedScene" path="res://scenes/dev/note_readout.tscn" id="7_notes"]
 
 [node name="TestArena" type="Node2D"]
 script = ExtResource("1_arena")
@@ -30,13 +31,15 @@ live = true
 layer = 5
 
 [node name="Status" type="Label" parent="DevBar"]
-offset_left = 120.0
+offset_left = 8.0
 offset_top = 340.0
-offset_right = 520.0
+offset_right = 632.0
 offset_bottom = 356.0
 theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 8
-text = "F1 god mode   F2 refill HP   F3 wind watch   F5 restart fight   F6 test menu"
+text = "F1 god mode   F2 refill HP   F3 wind watch   F4 notes   F5 restart fight   F6 test menu"
 horizontal_alignment = 1
+
+[node name="Notes" parent="DevBar" instance=ExtResource("7_notes")]

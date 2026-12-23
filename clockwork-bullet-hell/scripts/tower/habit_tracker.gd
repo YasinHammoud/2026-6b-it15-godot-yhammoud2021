@@ -2,8 +2,9 @@ class_name HabitTracker
 extends Node
 ## Watches the player fight in The Tower Remembers and writes down their choices as MomentNotes
 ## for TowerMemory. It knows when a fight runs, when a choice counts and what the situation is;
-## the children find the moments: `Danger` (DangerWatcher). Placed in every stage after the
-## Player, so that it sees where they went this frame. It is off when nothing records.
+## the children find the moments: `Danger` (DangerWatcher), `Watch` (WatchWatcher) and `Place`
+## (PlaceWatcher). Placed in every stage after the Player, so that it sees where they went this
+## frame. It is off when nothing records.
 
 signal noted(note: MomentNote)
 
@@ -23,11 +24,15 @@ var _in_control: bool = false
 var _recording: bool = false
 
 @onready var danger: DangerWatcher = $Danger
+@onready var watch: WatchWatcher = $Watch
+@onready var place: PlaceWatcher = $Place
 
 
 func _ready() -> void:
 	set_physics_process(false)
 	danger.setup(self)
+	watch.setup(self)
+	place.setup(self)
 	player.watch_slot.about_to_use.connect(_on_watch_about_to_use)
 	player.watch_slot.used.connect(_on_watch_used)
 	player.died.connect(_end_fight)
@@ -57,6 +62,8 @@ func _physics_process(delta: float) -> void:
 	if _fighting and player.can_process():
 		_fight_time += delta
 	danger.tick(delta)
+	watch.tick(delta)
+	place.tick(delta)
 
 
 ## From the first living enemy until the room is cleared, the player dies or leaves. The
@@ -75,6 +82,11 @@ func is_in_control() -> bool:
 ## dash or a lunge makes them untouchable at once, but pressing it still counts.
 func is_recording() -> bool:
 	return _recording
+
+
+## The room the player is in.
+func current_room() -> Room:
+	return _room
 
 
 func living_enemies() -> Array[Node]:
@@ -137,6 +149,7 @@ func _name_of(gear: Resource) -> StringName:
 ## whether it is used in danger, until `danger.watch_used()` takes the use as the answer.
 func _on_watch_about_to_use() -> void:
 	danger.before_watch()
+	watch.used()
 
 
 ## One place for the use, so that the order is certain: `danger` closes its moment last.
@@ -151,4 +164,6 @@ func _end_fight() -> void:
 	_in_control = false
 	_recording = false
 	danger.drop()
+	watch.drop()
+	place.drop()
 	TowerMemory.finish_fight()

@@ -54,6 +54,37 @@ extends Resource
 ## A dash goes against a bullet when it is this close to the opposite direction.
 @export var against_degrees: float = 60.0
 
+@export_group("Watch")
+## A wound watch used within this many seconds is used at once ...
+@export var once_time: float = 2.0
+## ... and one still wound after this many is saved.
+@export var saved_time: float = 8.0
+
+@export_group("Place")
+## One note per this many seconds, from looks this far apart.
+@export var stretch_time: float = 4.0
+@export var place_every: float = 0.1
+## The share of its looks a place needs to be where they spent most of the stretch.
+@export_range(0.5, 1.0) var clear_share: float = 0.6
+## The share of the stretch that must say something about a question at all.
+@export_range(0.0, 1.0) var least_seen: float = 0.5
+## After the nearest enemy came, fell or charged, where they are counts again this much later;
+## close and far only once that enemy had the time to get to where it wants to be.
+@export var settle_time: float = 1.0
+## Close and far are this much, px, nearer or farther than the enemy wants to be.
+@export var distance_band: float = 40.0
+## The same for enemies that stand still or go their own way, plain distance.
+@export var still_close: float = 90.0
+@export var still_far: float = 190.0
+## Where else they could have been: places up to this far away, px, this far apart.
+@export var place_reach: float = 360.0
+@export var place_step: float = 60.0
+## Cover counts when a piece is this near, px, and hides them when it is `cover_near`.
+@export var cover_reach: float = 160.0
+@export var cover_near: float = 30.0
+## Along a wall means this near to it, px.
+@export var wall_near: float = 36.0
+
 @export_group("Situation")
 ## This many ticks or fewer are low health.
 @export var low_health: int = 3

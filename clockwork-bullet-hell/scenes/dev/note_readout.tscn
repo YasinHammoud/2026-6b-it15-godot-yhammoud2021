@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/note_readout.gd" id="1_readout"]
+
+[node name="NoteReadout" type="Label"]
+auto_translate_mode = 2
+visible = false
+offset_left = 8.0
+offset_top = 200.0
+offset_right = 632.0
+offset_bottom = 336.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "No notes yet. God mode makes none."
+vertical_alignment = 2
+autowrap_mode = 2
+mouse_filter = 2
+script = ExtResource("1_readout")

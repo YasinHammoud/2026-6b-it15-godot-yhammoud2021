@@ -3,7 +3,8 @@ extends Node2D
 ## Dev builds only: one placed room where the enemies, bosses and watch picked
 ## in the main menu's DevPanel (GameState.practice) are fought straight away.
 ## Nothing here is saved (no unlocks, stats or cogs). Keys: F1 god mode,
-## F2 refill HP, F3 wind the watch, F5 restart the fight, F6 back to the menu.
+## F2 refill HP, F3 wind the watch, F4 what the tower notes about you, F5 restart the fight,
+## F6 back to the menu.
 ## Release builds go straight back to the menu.
 
 ## Gap between bosses when more than one is picked.
@@ -18,6 +19,7 @@ var _setup: PracticeSetup
 @onready var _status: Label = $DevBar/Status
 ## Watches you as in The Tower Remembers (`live`), but saves nothing.
 @onready var _tracker: HabitTracker = $HabitTracker
+@onready var _notes: NoteReadout = $DevBar/Notes
 
 
 func _ready() -> void:
@@ -47,6 +49,7 @@ func _ready() -> void:
 	_room.entry = _player.global_position
 	_place_bosses()
 	_room.set_active(true)
+	_tracker.noted.connect(_notes.add)
 	_tracker.enter_room(_room)
 	_hud.track_room(_room)
 	if _setup.bosses.is_empty():  # an arena with its boss already placed in the room
@@ -76,6 +79,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_F3:
 			_player.watch_slot.wind = 1.0
 			_player.watch_slot.wind_changed.emit(1.0)
+		KEY_F4:
+			_notes.visible = not _notes.visible
 		KEY_F5:
 			GameState.restart()
 		KEY_F6:

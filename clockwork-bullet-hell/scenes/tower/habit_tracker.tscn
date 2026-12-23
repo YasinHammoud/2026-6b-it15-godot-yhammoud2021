@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/tower/habit_tracker.gd" id="1_tracker"]
 [ext_resource type="Resource" path="res://data/tower/tracking_rules.tres" id="2_rules"]
 [ext_resource type="Script" path="res://scripts/tower/danger_watcher.gd" id="3_danger"]
+[ext_resource type="Script" path="res://scripts/tower/watch_watcher.gd" id="4_watch"]
+[ext_resource type="Script" path="res://scripts/tower/place_watcher.gd" id="5_place"]
 
 [node name="HabitTracker" type="Node"]
 script = ExtResource("1_tracker")
@@ -10,3 +12,9 @@ rules = ExtResource("2_rules")
 
 [node name="Danger" type="Node" parent="."]
 script = ExtResource("3_danger")
+
+[node name="Watch" type="Node" parent="."]
+script = ExtResource("4_watch")
+
+[node name="Place" type="Node" parent="."]
+script = ExtResource("5_place")
