@@ -1,8 +1,8 @@
 class_name WalkPath
 extends RefCounted
 ## Where a body would get to if it kept moving with one velocity for a while: straight on, along
-## the wall it meets and past its end, or to a stop in a corner. Used for the player as they move now, and for
-## every way they could have walked instead (DangerForecast, DangerThreat).
+## the wall it meets and past its end, or to a stop in a corner. Used for the player as they move
+## now, and for every way they could have walked instead (DangerForecast, DangerThreat).
 
 ## Lets go of a wall, so that sliding along it isn't stopped by the same wall again.
 const OFF_WALL: float = 0.1
@@ -16,9 +16,9 @@ var _ways: Array[Vector2] = []
 
 
 ## Slides as CharacterBody2D does in its floating mode: along a wall it keeps its full speed,
-## and straight against one it stops.
-func _init(body: CharacterBody2D, velocity: Vector2, seconds: float) -> void:
-	var at := Transform2D(0.0, body.global_position)
+## and straight against one it stops. It starts where the body is, or at `from`.
+func _init(body: CharacterBody2D, velocity: Vector2, seconds: float, from: Vector2 = Vector2.INF) -> void:
+	var at := Transform2D(0.0, body.global_position if from == Vector2.INF else from)
 	var bump := KinematicCollision2D.new()
 	var speed: float = velocity.length()
 	if speed < 1.0 or not body.test_move(at, velocity * seconds, bump):
@@ -46,6 +46,7 @@ func _init(body: CharacterBody2D, velocity: Vector2, seconds: float) -> void:
 		if not body.test_move(at, velocity * step, bump):  # the wall ends here
 			_add(time, at.origin, velocity)
 			return
+
 
 func at(time: float) -> Vector2:
 	var part: int = _times.size() - 1

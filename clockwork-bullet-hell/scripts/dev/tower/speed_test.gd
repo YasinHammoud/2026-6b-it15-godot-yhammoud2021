@@ -1,12 +1,14 @@
 extends SceneTree
 ## Dev test (not part of the game): how much time the HabitTracker costs in the worst fight.
 ##   godot --headless --fixed-fps 120 --path . -s res://scripts/dev/tower/speed_test.gd
-## 1000 bullets fly around a player who strafes and dashes for 20 s. The bullets can't hit, so
+## 1000 bullets fly around a player who strafes and dashes for 20 s, and every second 100 of
+## them are aimed at the player at once. The bullets can't hit, so
 ## the tracker looks all the time. Only the tracker is timed, never the bullets.
 ## Point the APPDATA environment variable at a scratch folder first. Exit code 1 when it fails.
 
 const BULLETS := 1000
 const SECONDS := 20.0
+const AIMED := 100
 const TICK := 1.0 / 120.0
 ## Most the tracker may cost per 60th of a second on average, and in a single call, in ms.
 const MOST_ON_AVERAGE := 0.3
@@ -40,6 +42,7 @@ func _run() -> void:
 	var times: Array[float] = []
 	var checks: int = 0
 	var most_alive: int = 0
+	var most_threats: int = 0
 	for step in roundi(SECONDS / TICK):
 		var alive: Array[Node] = get_nodes_in_group(&"enemy_bullets")
 		most_alive = maxi(most_alive, alive.size())
@@ -52,6 +55,13 @@ func _run() -> void:
 			bullet.collision_mask = 0
 			bullet.collision_layer = 0
 			_world.add_child(bullet)
+		if step % 120 == 8:
+			# They meet where the player will be in 0.7 s if they go on.
+			var goal: Vector2 = _player.global_position + _player.velocity * 0.7
+			for i in AIMED:
+				var way := Vector2.from_angle(TAU * i / AIMED)
+				alive[i].global_position = goal + way * (84.0 + i % 5 * 2.0)
+				alive[i].velocity = -way * 120.0
 		if step % 60 == 0:
 			_steer(step / 60)
 		await physics_frame
@@ -59,6 +69,8 @@ func _run() -> void:
 		_tracker._physics_process(TICK)
 		times.append((Time.get_ticks_usec() - before) / 1000.0)
 		checks += 1 if _tracker.danger.in_danger() else 0
+		if _tracker.danger.in_danger():
+			most_threats = maxi(most_threats, _tracker.danger.seeker.moment._threats.size())
 	for action in MOVES:
 		Input.action_release(action)
 	Input.action_release(&"dash")
@@ -66,13 +78,13 @@ func _run() -> void:
 	var average: float = sum / (SECONDS * 60.0)
 	var sorted: Array = times.duplicate()
 	sorted.sort()
-	print("%d bullets, %d notes, %d of %d ticks in danger, thrown away %s" % [most_alive, _notes, checks, times.size(), _tracker.discarded])
+	print("%d bullets, at most %d in one moment, %d notes, %d of %d ticks in danger, thrown away %s" % [most_alive, most_threats, _notes, checks, times.size(), _tracker.discarded])
 	print("slowest calls (ms): ", sorted.slice(-5))
 	var fast: bool = average <= MOST_ON_AVERAGE
 	var smooth: bool = sorted[-1] <= MOST_AT_ONCE
 	print("%s %.3f ms per 60th of a second on average (at most %.1f)" % ["ok  " if fast else "FAIL", average, MOST_ON_AVERAGE])
 	print("%s %.3f ms for the slowest call (at most %.1f)" % ["ok  " if smooth else "FAIL", sorted[-1], MOST_AT_ONCE])
-	var busy: bool = _notes > 5 and most_alive == BULLETS
+	var busy: bool = _notes > 5 and most_alive == BULLETS and most_threats >= AIMED / 2
 	print("%s the tracker had work to do" % ["ok  " if busy else "FAIL"])
 	print("ALL PASSED" if fast and smooth and busy else "FAILED")
 	_world.free()

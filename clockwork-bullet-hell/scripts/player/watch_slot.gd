@@ -11,6 +11,8 @@ signal used(watch: WatchData)
 signal failed
 ## Emitted when the spring winds or empties (0..max_wind()).
 signal wind_changed(wind: float)
+## A use begins that will work: nothing is spent and nothing has happened yet.
+signal about_to_use
 ## Strike Hammer struck again; `strikes` counts the echoes of this use.
 signal echoed(strikes: int)
 
@@ -112,10 +114,11 @@ func can_use() -> bool:
 		and (cost() == 0 or health.hp > cost()))
 
 
-## Using it saves you from bullets, through the watch or a worn fitting.
+## Using it now saves you from bullets, through the watch or a worn fitting.
 func protects() -> bool:
+	var steers: bool = user is Player and (user as Player).steer != Vector2.ZERO
 	return watch != null and (watch.protects or (fittings != null
-		and fittings.all().any(func(f: FittingData) -> bool: return f.protects_on_use())))
+		and fittings.all().any(func(f: FittingData) -> bool: return f.protects_on_use(steers))))
 
 
 func use() -> void:
@@ -126,6 +129,8 @@ func use() -> void:
 		return
 	if watch == null or watch.ability_scene == null or _cooldown > 0.0:
 		return
+	if can_use():
+		about_to_use.emit()
 	var price := cost()
 	if price > 0 and not health.spend(price):
 		failed.emit()

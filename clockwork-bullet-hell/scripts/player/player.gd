@@ -28,6 +28,8 @@ signal picked_cogs(amount: int)
 var drift: Vector2 = Vector2.ZERO
 ## Seconds left soaked by the river's splash: walking at `SOAKED` of the normal speed.
 var soaked_left: float = 0.0
+## The bullet that `dodged_bullet` is about.
+var last_dodged: Bullet
 ## Where the player steers, 0 to 1 long, also while a wall or a dash decides where they go.
 var steer: Vector2 = Vector2.ZERO
 const SOAKED: float = 2.0 / 3.0
@@ -176,6 +178,7 @@ func is_dodging() -> bool:
 ## An enemy bullet met you mid-dash. Leaping with a Grasshopper Lever and a Grace Note sends
 ## it back.
 func dodge(bullet: Bullet) -> void:
+	last_dodged = bullet
 	dodged_bullet.emit()
 	var pair: FittingPair = fittings.pair(&"leap_return") if _leaping else null
 	if pair:

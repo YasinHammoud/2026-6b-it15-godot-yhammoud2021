@@ -8,6 +8,9 @@ extends Resource
 @export var answers: Array[StringName] = []
 ## Answers that must have been possible too, or the moment doesn't count.
 @export var needs: Array[StringName] = []
+## Being hit without a reaction counts against it: "walked out of 7 of 10 shots" is only true if
+## the shots that hit are among the ten.
+@export var with_hits: bool = false
 ## The habit that says the opposite. The tower never claims both.
 @export var opposite: StringName = &""
 @export_group("Shares")

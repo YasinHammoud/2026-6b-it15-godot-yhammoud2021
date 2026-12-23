@@ -19,11 +19,16 @@ var _flights: PackedVector2Array = []
 var _reaches: PackedFloat32Array = []
 ## Seconds until a wall stops it, below 0 = not asked yet.
 var _stops: PackedFloat32Array = []
+## One query for all of them. The world and the drafted walls are those of the last look.
+var _ray := PhysicsRayQueryParameters2D.create(Vector2.ZERO, Vector2.ZERO, Bullet.WORLD_LAYER)
+var _space: PhysicsDirectSpaceState2D
+var _drafted: Array[Node] = []
 
 
 func _init(player: Player, rules: TrackingRules) -> void:
 	_player = player
 	_rules = rules
+	_ray.hit_from_inside = true
 	_size = ((player.get_node(^"CollisionShape2D") as CollisionShape2D).shape as CircleShape2D).radius
 
 
@@ -42,7 +47,8 @@ func hits_within(velocity: Vector2, seconds: float) -> Array[Bullet]:
 
 ## True if standing still or walking in one of the directions avoids every seen bullet.
 func safe_walk_exists() -> bool:
-	_look()
+	if Engine.get_physics_frames() - _looked > 1:  # those of the last frame are as good
+		_look()
 	if _is_safe(_player.drift):
 		return true
 	for i in _rules.walk_directions:
@@ -90,6 +96,8 @@ func _look() -> void:
 	_flights.clear()
 	_reaches.clear()
 	_stops.clear()
+	_space = _player.get_world_2d().direct_space_state
+	_drafted = _player.get_tree().get_nodes_in_group(DRAFTING_WALLS)
 	var me: Vector2 = _player.global_position
 	var warp: float = TimeWarp.bullet_scale()
 	var ahead: float = _rules.look_ahead
@@ -125,20 +133,20 @@ func _screen() -> Rect2:
 
 ## Walls and cover stop a bullet, and so does a wall from the Drafting Watch.
 func _stop_of(i: int) -> float:
-	if _stops[i] < 0.0:
-		_stops[i] = INF
-		var from: Vector2 = _spots[i]
-		var to: Vector2 = from + _flights[i] * _rules.look_ahead
-		var query := PhysicsRayQueryParameters2D.create(from, to, Bullet.WORLD_LAYER)
-		query.hit_from_inside = true
-		var hit: Dictionary = _player.get_world_2d().direct_space_state.intersect_ray(query)
-		if not hit.is_empty():
-			to = hit.position
-		for wall: Node in _player.get_tree().get_nodes_in_group(DRAFTING_WALLS):
-			var cut: Variant = wall.call(&"cut", from, to)
-			if cut != null:
-				to = cut
-				hit = {"position": cut}
-		if not hit.is_empty():
-			_stops[i] = from.distance_to(to) / maxf(_flights[i].length(), 1.0)
+	if _stops[i] >= 0.0:
+		return _stops[i]
+	_stops[i] = INF
+	_ray.from = _spots[i]
+	_ray.to = _spots[i] + _flights[i] * _rules.look_ahead
+	var hit: Dictionary = _space.intersect_ray(_ray)
+	var is_stopped: bool = not hit.is_empty()
+	if is_stopped:
+		_ray.to = hit.position
+	for wall: Node in _drafted:
+		var cut: Variant = wall.call(&"cut", _ray.from, _ray.to)
+		if cut != null:
+			_ray.to = cut
+			is_stopped = true
+	if is_stopped:
+		_stops[i] = _ray.from.distance_to(_ray.to) / maxf(_flights[i].length(), 1.0)
 	return _stops[i]

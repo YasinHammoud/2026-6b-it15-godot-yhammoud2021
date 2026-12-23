@@ -8,7 +8,7 @@ extends RefCounted
 
 ## Raise this when the same notes and numbers are judged in another way: then the tower thinks
 ## again about what it knew (KnowledgeFile). Changed numbers in a .tres are noticed anyway.
-const VERSION: int = 3
+const VERSION: int = 4
 ## Sums of weights are off by about this much at most: that is no difference.
 const ROUNDING: float = 1e-9
 
@@ -31,14 +31,14 @@ static func judge(climbs: Array[Dictionary], ages: Array[int], list: HabitList, 
 ## One entry for every fight with notes that count for this choice: {"climb": number,
 ## "fight": int, "notes": the ones that count, "matching": how many of them have one of
 ## `answers`, "lucky": how many would have by chance, "weight": float}. `needs` are answers
-## that must have been possible too.
+## that must have been possible too. `with_hits`: not reacting counts as another choice.
 static func fight_shares(climbs: Array[Dictionary], ages: Array[int], question: StringName,
-		answers: Array[StringName], needs: Array[StringName], rules: ProofRules) -> Array[Dictionary]:
+		answers: Array[StringName], needs: Array[StringName], rules: ProofRules, with_hits: bool = false) -> Array[Dictionary]:
 	var fights: Array[Dictionary] = []
 	for i in climbs.size():
 		var by_number: Dictionary[int, Dictionary] = {}
 		for note: MomentNote in climbs[i]["notes"]:
-			if note.question != question or not _counts(note, answers, needs):
+			if note.question != question or not _counts(note, answers, needs, with_hits):
 				continue
 			if not by_number.has(note.fight):
 				var notes: Array[MomentNote] = []
@@ -94,9 +94,9 @@ static func error_of(fights: Array[Dictionary], share: float) -> float:
 	return minf(sqrt(sum * effective / (effective - 1.0)) / weights, 1.0)
 
 
-## Only real choices count, and not reacting is none.
-static func _counts(note: MomentNote, answers: Array[StringName], needs: Array[StringName]) -> bool:
-	if note.answer == &"none":
+## Only real choices count. Not reacting is none, but `with_hits` it says that they didn't do it.
+static func _counts(note: MomentNote, answers: Array[StringName], needs: Array[StringName], with_hits: bool) -> bool:
+	if note.answer == &"none" and not with_hits:
 		return false
 	for need in needs:
 		if not need in note.possible:
@@ -113,7 +113,7 @@ static func _chance(note: MomentNote, answers: Array[StringName]) -> float:
 
 
 static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: HabitData, rules: ProofRules) -> TowerFinding:
-	var fights := fight_shares(climbs, ages, habit.question, habit.answers, habit.needs, rules)
+	var fights := fight_shares(climbs, ages, habit.question, habit.answers, habit.needs, rules, habit.with_hits)
 	var finding := TowerFinding.new()
 	finding.id = habit.id
 	finding.share = share_of(fights)

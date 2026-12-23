@@ -85,9 +85,21 @@ func _check_proof() -> void:
 
 func _check_none() -> void:
 	var fight := _answers(&"through", 6) + _answers(&"walk", 4)
-	var before := _texts(_judge([_repeat(fight, 6)]))
-	var after := _texts(_judge([_repeat(fight + _answers(&"none", 30), 6) + _repeat(_answers(&"none", 9), 3)]))
-	_check("not reacting changes nothing", before == after)
+	var before := _judge([_repeat(fight, 6)])
+	var after := _judge([_repeat(fight + _answers(&"none", 30), 6) + _repeat(_answers(&"none", 9), 3)])
+	before.erase("walks_out")
+	after.erase("walks_out")
+	_check("not reacting changes nothing for the other habits", _texts(before) == _texts(after))
+	fight = _answers(&"walk", 6) + _answers(&"none", 6)
+	var habit: RefCounted = _judge([_repeat(fight, 8)])["walks_out"]
+	_check("hit in 6 of 12: walked out of half of them, no habit (%.2f)" % habit.share, is_equal_approx(habit.share, 0.5) and not habit.proven)
+	habit = _judge([_repeat(_answers(&"walk", 9) + _answers(&"none", 3), 8)])["walks_out"]
+	_check("hit in 3 of 12: a habit, 7.5 of 10", habit.proven and is_equal_approx(habit.share, 0.75))
+	var found := _judge([_repeat(_answers(&"through", 5) + _answers(&"drift", 5), 8)])
+	_check("moving on by habit counts against dashing through", is_equal_approx(found["dashes_through"].share, 0.5))
+	_check("  and is no walking out", found["walks_out"].share == 0.0 and not found["walks_out"].proven)
+	found = _judge([_repeat(_answers(&"drift", 12), 8)])
+	_check("nothing but moving on: no habit at all", found.values().all(func(f: RefCounted) -> bool: return not f.proven))
 
 
 func _check_change() -> void:

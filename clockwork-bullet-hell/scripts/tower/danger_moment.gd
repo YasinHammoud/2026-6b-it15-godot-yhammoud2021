@@ -3,10 +3,11 @@ extends RefCounted
 ## One dangerous moment: the bullets that arrive together, what the player could do about them
 ## and the situation when it began. DangerWatcher decides when it ends and with which answer.
 
-var threats: Array[DangerThreat] = []
 var possible: Array[StringName] = []
 var situation: Dictionary[StringName, StringName] = {}
 var age: float = 0.0
+## By the bullet's instance id.
+var _threats: Dictionary[int, DangerThreat] = {}
 var _rules: TrackingRules
 
 
@@ -24,48 +25,57 @@ func allow(answers: Array[StringName]) -> void:
 
 
 func has(bullet: Bullet) -> bool:
-	return threats.any(func(t: DangerThreat) -> bool: return t.bullet == bullet)
+	return _threats.has(bullet.get_instance_id())
 
 
-func tick(delta: float, me: Vector2, steer: Vector2) -> void:
+func add(threat: DangerThreat) -> void:
+	_threats[threat.bullet.get_instance_id()] = threat
+
+
+func tick(delta: float, me: Vector2) -> void:
 	age += delta
-	for threat in threats:
-		threat.tick(delta, me, steer)
+	for threat: DangerThreat in _threats.values():
+		threat.tick(delta, me)
+
+
+func start_jump_shadow(shadow: WalkPath, ago: float) -> void:
+	for threat: DangerThreat in _threats.values():
+		if not threat.is_over:
+			threat.start_jump_shadow(shadow, ago)
 
 
 func is_over() -> bool:
-	return threats.all(func(t: DangerThreat) -> bool: return t.is_over)
+	return _threats.values().all(func(t: DangerThreat) -> bool: return t.is_over)
 
 
-## The player changed course since it began.
-func has_turned() -> bool:
-	return threats.any(func(t: DangerThreat) -> bool: return t.turned)
+## One of the bullets comes within `room` px of someone on `path` (DangerThreat.comes_near).
+func comes_near(path: WalkPath, room: float, warp: float, ago: float = 0.0) -> bool:
+	return _threats.values().any(func(t: DangerThreat) -> bool: return t.comes_near(path, room, warp, ago))
 
 
-## The change of course is what made a bullet miss.
-func walked_out() -> bool:
-	return threats.any(func(t: DangerThreat) -> bool: return t.turned and t.hit_shadow)
+func hit_shadow() -> bool:
+	return _threats.values().any(func(t: DangerThreat) -> bool: return t.hit_shadow)
 
 
-## Walking has answered it already, before any bullet is there: the change of course saves the
-## player, and on all these `paths` they stay well clear of every bullet.
-func is_walked_clear(paths: Array[WalkPath], warp: float) -> bool:
-	var saved := false
-	for threat in threats:
-		for path in paths:
-			if threat.comes_near(path, _rules.clear_distance, _rules.look_ahead, warp):
-				return false
-		saved = saved or (threat.turned and threat.dooms_shadow(warp))
-	return saved
+func hit_jump_shadow() -> bool:
+	return _threats.values().any(func(t: DangerThreat) -> bool: return t.hit_jump_shadow)
+
+
+func dooms_shadow(warp: float) -> bool:
+	return _threats.values().any(func(t: DangerThreat) -> bool: return t.dooms_shadow(warp))
+
+
+func dooms_jump_shadow(warp: float) -> bool:
+	return _threats.values().any(func(t: DangerThreat) -> bool: return t.dooms_jump_shadow(warp))
 
 
 func touches(me: Vector2, slack: float) -> bool:
-	return threats.any(func(t: DangerThreat) -> bool: return t.touches(me, slack))
+	return _threats.values().any(func(t: DangerThreat) -> bool: return t.touches(me, slack))
 
 
 ## A dash from `from` towards `way`, now ended at `me`, went against a bullet and past it.
 func dashed_past(from: Vector2, way: Vector2, me: Vector2) -> bool:
-	for threat in threats:
+	for threat: DangerThreat in _threats.values():
 		# A bullet that hangs in the air is passed in the direction it was met.
 		var incoming: Vector2 = threat.flight if threat.flight != Vector2.ZERO else from - threat.spot
 		if (absf(way.angle_to(-incoming)) <= deg_to_rad(_rules.against_degrees)

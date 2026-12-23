@@ -12,8 +12,9 @@ signal noted(note: MomentNote)
 ## The test arena: notes are made and shown, but TowerMemory doesn't keep them.
 @export var live: bool = false
 
-## Moments that were no choice (`forced`) or no danger after all (`false_alarm`).
-var discarded: Dictionary[StringName, int] = {&"forced": 0, &"false_alarm": 0}
+## Moments that were no choice (`forced`), no danger after all (`false_alarm`), or over before
+## anybody could react, because the player was moving anyway (`drift`).
+var discarded: Dictionary[StringName, int] = {&"forced": 0, &"false_alarm": 0, &"drift": 0}
 var _room: Room
 var _fighting: bool = false
 ## Seconds of this fight in which the player was in control.
@@ -27,6 +28,7 @@ var _recording: bool = false
 func _ready() -> void:
 	set_physics_process(false)
 	danger.setup(self)
+	player.watch_slot.about_to_use.connect(_on_watch_about_to_use)
 	player.watch_slot.used.connect(_on_watch_used)
 	player.died.connect(_end_fight)
 
@@ -109,7 +111,7 @@ func note(question: StringName, answer: StringName, possible: Array[StringName],
 	noted.emit(made)
 
 
-## A moment was thrown away (`forced` or `false_alarm`).
+## A moment was thrown away (see `discarded`).
 func discard(kind: StringName) -> void:
 	discarded[kind] += 1
 
@@ -130,8 +132,13 @@ func _name_of(gear: Resource) -> StringName:
 	return StringName(gear.resource_path.get_file().get_basename()) if gear else &""
 
 
-## One place for the use, so that the order is certain: who wants to know whether it was used
-## in danger has to ask before `danger` takes it as the answer.
+## Nothing has been spent and nothing has happened yet. After this, danger.in_danger() says
+## whether it is used in danger, until `danger.watch_used()` takes the use as the answer.
+func _on_watch_about_to_use() -> void:
+	danger.before_watch()
+
+
+## One place for the use, so that the order is certain: `danger` closes its moment last.
 func _on_watch_used(_watch: WatchData) -> void:
 	danger.watch_used()
 

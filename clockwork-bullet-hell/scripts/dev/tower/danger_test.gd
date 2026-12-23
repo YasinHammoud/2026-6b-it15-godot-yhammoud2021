@@ -87,6 +87,7 @@ func _answers() -> void:
 	_hold([&"move_up"])
 	_bullet(START + Vector2(-130, -125), Vector2(SPEED, 0))
 	await _until_danger()
+	await _wait(0.15)
 	_hold([])
 	await _finish("stop walking and let it pass in front", &"walk")
 	_fresh("pocket_bellows")
@@ -246,7 +247,7 @@ func _watches() -> void:
 
 func _changed_mind() -> void:
 	_fresh()
-	await _shot_and_wait(0.05)
+	await _shot_and_wait(0.15)
 	_hold([&"move_up"])
 	await _wait(0.3)  # 36 px clear of it
 	_hold([&"move_right", &"dash"])
@@ -299,14 +300,14 @@ func _early_and_late() -> void:
 	var lead: float = (_only_bullet().global_position.distance_to(START) - 9.0) / SPEED
 	_check("danger starts about 0.6 s before the hit (%.3f)" % lead, lead > 0.53 and lead <= 0.605)
 	_fresh()
-	_tracker.danger._check_left = 9.0  # no regular look before the dash
+	_tracker.danger.seeker._check_left = 9.0  # no regular look before the dash
 	_bullet(START + Vector2(-80, 0), Vector2(SPEED, 0))
 	await _wait(0.25)
 	_check("nothing noticed yet", not _tracker.danger.in_danger())
 	_hold([&"move_left", &"dash"])
 	await _finish("dash between two looks", &"through")
 	_fresh()
-	_tracker.danger._check_left = 9.0
+	_tracker.danger.seeker._check_left = 9.0
 	_bullet(START + Vector2(-80, 0), Vector2(SPEED, 0))
 	await _wait(0.25)
 	_hold([&"move_up"])
@@ -441,7 +442,7 @@ func _bent_bullets() -> void:
 	_check("a written line hangs: no danger", not _tracker.danger.in_danger())
 	bullet.velocity = Vector2(175, 0)
 	await _until_danger()
-	await _wait(0.05)
+	await _wait(0.15)
 	_hold([&"move_up"])
 	await _finish("the line flies, the player walks", &"walk")
 
@@ -638,7 +639,7 @@ func _enemy() -> Node:
 
 
 func _forecast() -> RefCounted:
-	return _tracker.danger.forecast
+	return _tracker.danger.seeker.forecast
 
 
 func _bullet(from: Vector2, flight: Vector2, scene: String = BULLET) -> Area2D:
@@ -685,6 +686,15 @@ func _hold(actions: Array) -> void:
 				Input.action_press(action)
 		elif Input.is_action_pressed(action):
 			Input.action_release(action)
+
+
+## Steers with a stick.
+func _steer(way: Vector2) -> void:
+	for pair: Array in [[&"move_right", way.x], [&"move_left", -way.x], [&"move_down", way.y], [&"move_up", -way.y]]:
+		if pair[1] > 0.01:
+			Input.action_press(pair[0], pair[1])
+		else:
+			Input.action_release(pair[0])
 
 
 func _wait(seconds: float) -> void:

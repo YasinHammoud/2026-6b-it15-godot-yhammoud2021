@@ -7,6 +7,7 @@ script = ExtResource("1_habit")
 id = &"walks_out"
 question = &"danger"
 answers = Array[StringName]([&"walk"])
+with_hits = true
 opposite = &"dashes_through"
 begin = 0.6
 full = 0.9

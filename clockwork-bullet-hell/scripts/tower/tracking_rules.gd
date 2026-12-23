@@ -15,22 +15,40 @@ extends Resource
 ## A moment never lasts longer (bullets that hang in the air).
 @export var longest: float = 1.5
 
+@export_group("Meaning it")
+## A jump of the course is an answer to the danger from this many seconds after it began ...
+@export var react_after: float = 0.1
+## ... until this many.
+@export var react_until: float = 0.45
+## Safe this soon, just by moving on: there was no choice yet, and no note.
+@export var drift_until: float = 0.3
+## A jump is the next step of a rhythm, and no answer, if it turns by the same angle as the
+## last one, give or take this, after the same time, give or take this share.
+@export var rhythm_degrees: float = 20.0
+@export var rhythm_share: float = 0.3
+
 @export_group("Walking")
 ## Directions tried to find out whether walking could save you.
 @export var walk_directions: int = 16
 ## Room, px, a walk needs beside every bullet to count as a way out: nobody aims a gap to the pixel.
 @export var walk_margin: float = 2.0
-## You go "as you do now" once you steered the same way this long. Shorter is changing keys.
+## Seconds within which a jump of the course happens. Shorter than this is changing keys.
 @export var steady_time: float = 0.05
+## Steering that changes this much within `steady_time`, in degrees and share of full speed, is
+## a jump. Less is a steady turn: a circle of 1 s turns 18 degrees.
+@export var jump_degrees: float = 30.0
+@export var jump_pace: float = 0.3
+## Pushing the stick less than this is standing.
+@export var stand_share: float = 0.2
 ## Steering changes smaller than this, in degrees and share of full speed, are the same way.
 @export var same_degrees: float = 12.0
 @export var same_pace: float = 0.15
 ## A new course turns at least this much, starts or stops, or changes pace by this share.
 @export var turn_degrees: float = 35.0
 @export var turn_pace: float = 0.5
-## Walked this far clear of every bullet, px: the danger is answered, a later dash is about
-## something else.
-@export var clear_distance: float = 24.0
+## Room, px, beside every bullet from which on the danger is answered: a dash or a watch use
+## after that is about something else.
+@export var clear_room: float = 15.0
 
 @export_group("Dashing")
 ## A dash goes against a bullet when it is this close to the opposite direction.
@@ -51,6 +69,11 @@ extends Resource
 ## True when steering `to` instead of `from` is a new course.
 func is_turn(from: Vector2, to: Vector2) -> bool:
 	return _differs(from, to, turn_degrees, turn_pace)
+
+
+## True when steering changed from `from` to `to` within `steady_time` by more than a turning stick does.
+func is_jump(from: Vector2, to: Vector2) -> bool:
+	return _differs(from, to, jump_degrees, jump_pace)
 
 
 ## True when `to` is still the same way as `from`, apart from a trembling thumb.
