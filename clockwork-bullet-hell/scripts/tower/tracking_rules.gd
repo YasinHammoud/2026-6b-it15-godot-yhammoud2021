@@ -22,10 +22,16 @@ extends Resource
 @export var react_until: float = 0.45
 ## Safe this soon, just by moving on: there was no choice yet, and no note.
 @export var drift_until: float = 0.3
-## A jump is the next step of a rhythm, and no answer, if it turns by the same angle as the
-## last one, give or take this, after the same time, give or take this share.
+## A jump is the next step of a rhythm, and no answer, if it turns by the same angle as one of
+## the last two, give or take this, after the same time, give or take this share.
 @export var rhythm_degrees: float = 20.0
 @export var rhythm_share: float = 0.3
+## Starting and stopping are only a rhythm if they come at least this often, in seconds. Who
+## stands longer and then steps aside means it.
+@export var rhythm_stand: float = 0.5
+## Three courses in a row, each kept for less than this many seconds: they jump so often that
+## another jump is no answer. The time to react is about this long too.
+@export var restless_time: float = 0.3
 
 @export_group("Walking")
 ## Directions tried to find out whether walking could save you.

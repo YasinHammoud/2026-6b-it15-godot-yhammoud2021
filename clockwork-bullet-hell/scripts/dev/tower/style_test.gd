@@ -1,4 +1,4 @@
-extends "res://scripts/dev/tower/danger_test.gd"
+extends "res://scripts/dev/tower/intent_test.gd"
 ## Dev test (not part of the game): bots with a style fight real enemies, and the tower has to
 ## name the habits they have and no others. Each bot has 16 fights in 2 climbs.
 ##   godot --headless --fixed-fps 120 --path . -s res://scripts/dev/tower/style_test.gd -- BOT [SEED] [SECONDS]
@@ -9,22 +9,34 @@ extends "res://scripts/dev/tower/danger_test.gd"
 const FIGHTS: Array = [["cog_turret", "windup_soldier", "windup_soldier"], ["organ_gun", "clock_scribe"],
 	["cog_turret", "ballista", "peacock_fountain"], ["hour_figure", "drum_major", "windup_soldier"]]
 ## Name: how it moves, how it answers a shot (with which share), and the danger habits it has.
-## `keys` and `stick` go round in circles, one lap in 1.6 s; `sides` strafes left and right.
+## `keys` and `stick` go round in circles, one lap in 1.6 s; `sides` strafes left and right;
+## the movements that are not here are in intent_test.
+## random_walk may get its habit or not: it really is hit in about every third danger, so its
+## share lies right where the habit begins.
 const BOTS: Dictionary = {
 	"random": ["random", {}, []],
 	"circle_keys": ["keys", {}, []],
 	"circle_stick": ["stick", {}, []],
 	"sides": ["sides", {}, []],
 	"sides_through": ["sides", {"through": 1.0}, ["dashes_through"]],
+	"zigzag": ["zigzag", {}, []],
+	"weave": ["weave", {}, []],
+	"stop_and_go": ["stop and go", {}, []],
+	"tapping": ["tapping", {}, []],
+	"fast": ["fast strafing", {}, []],
 	"still_through": ["still", {"through": 1.0}, ["dashes_through"]],
 	"random_through": ["random", {"through": 1.0}, ["dashes_through"]],
 	"keys_through": ["keys", {"through": 1.0}, ["dashes_through"]],
 	"stick_through": ["stick", {"through": 1.0}, ["dashes_through"]],
 	"still_walk": ["still", {"walk": 1.0}, ["walks_out"]],
-	"random_walk": ["random", {"walk": 1.0}, ["walks_out"]],
+	"random_walk": ["random", {"walk": 1.0}, ["walks_out", "?"]],
 	"random_mixed": ["random", {"walk": 0.7, "through": 0.3}, ["walks_out", "?"]],
 }
 const LAP := 1.6
+## The share of walks_out: at most this for bots that never react, at least this for those that
+## walk out. The habit begins at 0.6.
+const HALF_WAY := 0.45
+const STEPS: Array[String] = ["zigzag", "weave", "stop and go", "tapping", "fast strafing"]
 ## What a bot that answers looks at: shots that hit within this time, after 0.15 to 0.3 s.
 const AHEAD := 0.6
 
@@ -78,6 +90,10 @@ func _judge_bot(climbs: Array[Dictionary], expected: Array) -> void:
 				finding.share, finding.strength, finding.reason])
 		if finding.proven:
 			proven.append(String(finding.id))
+		if finding.id == &"walks_out" and _answers_with.is_empty():
+			_check("never reacts: walks_out at most %.2f" % HALF_WAY, finding.share <= HALF_WAY, "%.2f" % finding.share)
+		elif finding.id == &"walks_out" and _answers_with.get("walk", 0.0) == 1.0:
+			_check("always walks out: walks_out at least %.2f" % HALF_WAY, finding.share >= HALF_WAY, "%.2f" % finding.share)
 	if "?" in expected:
 		_check("no other habit than %s" % [expected], proven.all(func(id: String) -> bool: return id in expected))
 	else:
@@ -102,6 +118,7 @@ func _fight(names: Array, seconds: float) -> void:
 	var seen_for: float = 0.0
 	var delay: float = 0.2
 	var side: float = 1.0
+	var step: int = 0
 	for frame in roundi(seconds * 120):
 		_time = 0.0
 		_player.health.set_hp(12)
@@ -118,6 +135,9 @@ func _fight(names: Array, seconds: float) -> void:
 				keep = randf_range(0.35, 0.5)
 				side = -side
 				_steer(Vector2(side, 0))
+			elif _moves in STEPS and keep <= 0.0:
+				keep = _restless_step(_moves, step)
+				step += 1
 			elif keep <= 0.0:
 				keep = randf_range(0.3, 0.8)
 				_steer(Vector2.ZERO if _moves == "still" or randf() < 0.1 else Vector2.from_angle(TAU / 8 * randi_range(0, 7)))

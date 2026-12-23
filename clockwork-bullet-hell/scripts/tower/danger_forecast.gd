@@ -34,21 +34,20 @@ func _init(player: Player, rules: TrackingRules) -> void:
 
 ## The seen bullets that hit within `seconds` if the player goes on with `velocity`.
 func hits_within(velocity: Vector2, seconds: float) -> Array[Bullet]:
-	_look()
+	_scan_if_old()
 	var hits: Array[Bullet] = []
 	if _near.is_empty():
 		return hits
 	var path := WalkPath.new(_player, velocity, seconds)
 	for i in _near.size():
-		if _meets(i, path, _reaches[i], seconds):
+		if is_instance_valid(_near[i]) and _meets(i, path, _reaches[i], seconds):
 			hits.append(_near[i])
 	return hits
 
 
 ## True if standing still or walking in one of the directions avoids every seen bullet.
 func safe_walk_exists() -> bool:
-	if Engine.get_physics_frames() - _looked > 1:  # those of the last frame are as good
-		_look()
+	_scan_if_old()
 	if _is_safe(_player.drift):
 		return true
 	for i in _rules.walk_directions:
@@ -71,6 +70,12 @@ static func flight_of(bullet: Bullet, warp: float) -> Vector2:
 	return bullet.velocity * (warp if bullet.affected_by_time_warp else 1.0) + bullet.carried
 
 
+## The bullets of the last frame are as good.
+func _scan_if_old() -> void:
+	if Engine.get_physics_frames() - _looked > 1:
+		scan()
+
+
 func _is_safe(velocity: Vector2) -> bool:
 	var path := WalkPath.new(_player, velocity, _rules.look_ahead)
 	for i in _near.size():
@@ -86,7 +91,7 @@ func _meets(i: int, path: WalkPath, reach: float, seconds: float) -> bool:
 
 ## Collects the bullets that could touch the player within `look_ahead`, wherever they walk.
 ## Once per physics frame at most: this is the part that looks at every bullet.
-func _look() -> void:
+func scan() -> void:
 	var frame: int = Engine.get_physics_frames()
 	if frame == _looked:
 		return

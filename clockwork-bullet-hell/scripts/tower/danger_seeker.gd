@@ -15,6 +15,7 @@ var _rules: TrackingRules
 var _check_left: float = 0.0
 var _rest_left: float = 0.0
 ## What is left to do in the next frames.
+var _is_scan_due: bool = false
 var _is_seek_due: bool = false
 var _is_walk_due: bool = false
 
@@ -42,18 +43,21 @@ func look(is_answered: bool) -> void:
 		ask_for_walk()
 	elif _is_seek_due:
 		_seek()
+	elif _is_scan_due:
+		_scan()
 	elif course.has_jumped or (_check_left <= 0.0 and course.is_steady()):
 		_review()
 		if moment:
-			_is_seek_due = true
+			_is_scan_due = true
 		else:
-			_seek()
+			_scan()
 
 
 ## Everything at once: the player answers right now. The danger may have come up since the
 ## last look.
 func look_now() -> void:
 	_review()
+	forecast.scan()
 	_seek()
 	ask_for_walk()
 	if moment:
@@ -63,6 +67,7 @@ func look_now() -> void:
 func close() -> void:
 	moment = null
 	escape = null
+	_is_scan_due = false
 	_is_seek_due = false
 	_is_walk_due = false
 	_rest_left = _rules.rest_time
@@ -83,13 +88,28 @@ func _review() -> void:
 			moment.allow(_ready_answers())
 
 
+## Looks at every bullet, one frame before _seek() needs it: that alone takes half the time.
+func _scan() -> void:
+	_is_scan_due = false
+	if _can_seek():
+		forecast.scan()
+		_is_seek_due = true
+	else:
+		_check_left = _rules.check_every
+
+
+func _can_seek() -> bool:
+	return moment.age <= _rules.join_time if moment else (_rest_left <= 0.0 and _tracker.is_recording())
+
+
 ## Looks ahead along the player's course: opens a moment, or adds bullets to the open one.
 func _seek() -> void:
 	# A new danger began with the last jump, or somewhere between the last look and this one.
 	var unseen: float = minf((_rules.check_every - _check_left) / 2.0, course.age())
 	_check_left = _rules.check_every
+	_is_scan_due = false
 	_is_seek_due = false
-	if moment.age > _rules.join_time if moment else (_rest_left > 0.0 or not _tracker.is_recording()):
+	if not _can_seek():
 		return
 	var hits: Array[Bullet] = forecast.hits_within(course.velocity, _rules.look_ahead)
 	if hits.is_empty():

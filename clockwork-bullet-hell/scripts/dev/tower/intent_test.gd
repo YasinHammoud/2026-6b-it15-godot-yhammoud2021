@@ -1,6 +1,6 @@
 extends "res://scripts/dev/tower/danger_test.gd"
 ## Dev test (not part of the game): did the player mean it? Walking out on purpose, moving on by
-## habit (`drift`), what got ready during a moment, and answers at the last instant.
+## habit or restless (`drift`), what got ready during a moment, and answers at the last instant.
 ##   godot --headless --fixed-fps 120 --path . -s res://scripts/dev/tower/intent_test.gd
 ## Point the APPDATA environment variable at a scratch folder first. Exit code 1 when it fails.
 
@@ -9,6 +9,7 @@ func _run() -> void:
 	_warp = load("res://scripts/components/time_warp.gd")
 	await _on_purpose()
 	await _circles()
+	await _restless()
 	await _ready_meanwhile()
 	await _last_instant()
 	_clear()
@@ -115,6 +116,82 @@ func _circles() -> void:
 
 func _distance(thing: Node2D) -> float:
 	return thing.global_position.distance_to(_player.global_position)
+
+
+## Who changes course all the time has not answered a shot by changing it once more. But who
+## stands, steps aside and stands again has, even if the shots come regularly.
+func _restless() -> void:
+	seed(5)
+	for way: String in ["zigzag", "weave", "stop and go", "tapping", "fast strafing"]:
+		var jumps: Array[bool] = await _jumps_of(func(step: int) -> float: return _restless_step(way, step))
+		var habit: int = jumps.count(true)
+		# Two thirds: the weave turns twice in eight steps as it never did just before.
+		_check("%s: %d of %d jumps are habit" % [way, habit, jumps.size()], jumps.size() >= 20 and habit * 3 >= jumps.size() * 2)
+	# One step aside for every shot, and calm strafing where no jump follows from the last ones.
+	var jumps: Array[bool] = await _jumps_of(func(step: int) -> float:
+		_steer(Vector2(0, 1 if step % 4 == 1 else -1) if step % 2 else Vector2.ZERO)
+		return 0.25 if step % 2 else 0.8)
+	_check("stands for 0.8 s and steps aside: no step begins by habit (%s)" % [jumps], jumps.size() >= 15 and not true in _every_second(jumps))
+	jumps = await _jumps_of(func(step: int) -> float:
+		_steer(Vector2.from_angle(TAU / 8 * [0, 3, 1, 6, 4, 7, 2, 5][step % 8]))
+		return [0.35, 0.9, 0.55][step % 3])
+	_check("calm strafing here and there: no habit (%s)" % [jumps], jumps.size() >= 15 and not true in jumps)
+	_fresh()
+	for i in 10:
+		_bullet(_player.global_position + Vector2(-130, 0), Vector2(SPEED, 0))
+		await _until_danger()
+		await _wait(0.2)
+		_steer(Vector2.UP if i % 2 else Vector2.DOWN)
+		await _wait(0.3)
+		_steer(Vector2.ZERO)
+		await _wait(0.6)
+	var steps_aside: int = _notes.filter(func(n: RefCounted) -> bool: return n.answer == &"walk").size()
+	_check("stands and steps aside 10 times, always at the same pace: walks (%d)" % steps_aside, steps_aside >= 9, _seen())
+
+
+## Moves for 15 s; `next` steers a step and returns its length. For every jump of the course
+## after the first four: is it one by habit?
+func _jumps_of(next: Callable) -> Array[bool]:
+	_fresh()
+	var course: RefCounted = _tracker.danger.seeker.course
+	var jumps: Array[bool] = []
+	var step: int = 0
+	var left: float = 0.0
+	for f in 120 * 15:
+		left -= 1.0 / 120.0
+		if left <= 0.0:
+			left += next.call(step)
+			step += 1
+		await physics_frame
+		if course.has_jumped:
+			jumps.append(course.is_in_rhythm)
+	_steer(Vector2.ZERO)
+	return jumps.slice(4)
+
+
+## The jumps that start walking, if standing and walking take turns and the first one starts it.
+func _every_second(jumps: Array[bool]) -> Array:
+	return range(0, jumps.size(), 2).map(func(i: int) -> bool: return jumps[i])
+
+
+## Steers the next step and returns how long it takes.
+func _restless_step(way: String, step: int) -> float:
+	match way:
+		"zigzag":
+			_steer(Vector2.RIGHT.rotated(PI / 4 * (1 if step % 2 else -1)) * (1 if step % 16 < 8 else -1))
+			return 0.3
+		"weave":
+			_steer([Vector2.LEFT, Vector2.UP, Vector2.RIGHT, Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.DOWN][step % 8])
+			return randf_range(0.27, 0.33)
+		"stop and go":
+			_steer(Vector2.from_angle(TAU / 4 * (step / 4)) if step % 2 else Vector2.ZERO)
+			return 0.3
+		"tapping":
+			_steer(Vector2.from_angle(TAU / 4 * (step / 6)) if step % 2 else Vector2.ZERO)
+			return 0.12 if step % 2 else 0.2
+	_steer(Vector2.from_angle(TAU / 8 * randi_range(0, 7)))
+	return randf_range(0.12, 0.28)
+
 
 func _ready_meanwhile() -> void:
 	var all: Array = [&"through", &"away", &"walk", &"watch"]
