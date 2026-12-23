@@ -77,7 +77,8 @@ func _carry_enemies(step: Vector2) -> void:
 			enemy.take_hit(_damage)
 			if enemy is CharacterBody2D:
 				_carried[enemy] = CARRY
-	for enemy: Node in _carried.keys():
+	# No type here: one that died since the last step is already freed, and a typed loop fails on it.
+	for enemy in _carried.keys():
 		if not is_instance_valid(enemy) or _carried[enemy] <= 0.0:
 			_carried.erase(enemy)
 			continue
