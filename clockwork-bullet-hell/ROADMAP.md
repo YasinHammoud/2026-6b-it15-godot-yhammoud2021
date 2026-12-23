@@ -354,6 +354,9 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [x] Yasin plays both: the feel at 120 steps, and the arrow
 - [x] New game over and win screen (Dec 22): last tick, what killed you, tower, record, fittings, bench
 - [x] Yasin plays the new game over screen; redraw the tower if wanted
+- [x] The Tower Remembers, part 1 (Dec 23): a mode after the first win with its own save; the tower notes how you play, finds habits and personal patterns, and the pin barrel in the workshop tells them. Tested with scripted players
+- [ ] Yasin plays three climbs in The Tower Remembers and marks the report
+- [ ] Design the enemies' reactions (part 2)
 - [ ] Export a Windows build
 - [ ] Final docs (`PROJECT.md`, `GDD.md` up to date)
 - [ ] Hand in
