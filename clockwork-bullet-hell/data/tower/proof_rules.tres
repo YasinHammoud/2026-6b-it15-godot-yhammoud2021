@@ -10,6 +10,7 @@ age_weight = 0.7
 short_climb_fights = 3
 min_notes = 12
 min_fights = 6
+min_showing_fights = 4
 min_effective_fights = 3.0
 full_fight_notes = 4
 sure_errors = 1.0

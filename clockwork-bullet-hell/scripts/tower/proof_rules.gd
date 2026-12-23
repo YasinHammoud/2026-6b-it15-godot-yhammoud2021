@@ -17,6 +17,9 @@ extends Resource
 @export var min_notes: int = 12
 ## ... from this many fights, however old.
 @export var min_fights: int = 6
+## The habit must show in this many separate fights: their own share is above its beginning, so
+## that one or two strong fights can't make a habit.
+@export var min_showing_fights: int = 4
 ## Weak votes (old climbs, few notes) prove less: together they must be worth this many full
 ## ones, or a single recent fight could outvote all the others.
 @export var min_effective_fights: float = 3.0

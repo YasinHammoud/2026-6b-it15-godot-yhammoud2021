@@ -18,6 +18,7 @@ func _run() -> void:
 	_check_chance()
 	_check_sure()
 	_check_recent_fight()
+	_check_showing()
 	_check_rounding()
 	for ready: float in [1.0, 0.5]:
 		_check_random_players(ready)
@@ -64,6 +65,17 @@ func _check_recent_fight() -> void:
 	var climbs := [_repeat(_answers(&"walk", 6), 6)] + _repeat([], 6) + [_repeat(_answers(&"watch", 6), 6)]
 	_check("6 new fights are enough", _judge(climbs)["saved_by_watch"].proven)
 
+
+## However strong two fights are: a habit shows again and again.
+func _check_showing() -> void:
+	var old := [_repeat(_answers(&"walk", 2), 5)] + _repeat([], 4)
+	var habit: RefCounted = _judge(old + [_repeat(_answers(&"watch", 8), 2)])["saved_by_watch"]
+	_check("5 old fights without the watch, 4 climbs, 2 new ones with it: %s" % habit.reason,
+		not habit.proven and "only 2 of 4 fights show it" in habit.reason)
+	_check("4 new ones with it are enough", _judge(old + [_repeat(_answers(&"watch", 8), 4)])["saved_by_watch"].proven)
+	var hardly := _answers(&"watch", 3) + _answers(&"walk", 7)
+	habit = _judge([_repeat(_answers(&"watch", 10), 3) + _repeat(hardly, 5)])["saved_by_watch"]
+	_check("a fight with 3 of 10 doesn't show it: %s" % habit.reason, not habit.proven and "only 3 of 4 fights show it" in habit.reason)
 
 ## Sums of weights are never quite exact.
 func _check_rounding() -> void:

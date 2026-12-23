@@ -8,7 +8,7 @@ extends RefCounted
 
 ## Raise this when the same notes and numbers are judged in another way: then the tower thinks
 ## again about what it knew (KnowledgeFile). Changed numbers in a .tres are noticed anyway.
-const VERSION: int = 4
+const VERSION: int = 5
 ## Sums of weights are off by about this much at most: that is no difference.
 const ROUNDING: float = 1e-9
 
@@ -128,8 +128,10 @@ static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: Hab
 		finding.strength = clampf((finding.share - begin) / (full - begin), 0.0, 1.0)
 	finding.fights = fights.size()
 	var numbers: Dictionary[int, bool] = {}
+	var showing: int = 0
 	for fight in fights:
 		finding.notes += fight["notes"].size()
+		showing += int(float(fight["matching"]) / fight["notes"].size() > begin + ROUNDING)
 		numbers[fight["climb"]] = true
 	finding.climbs = numbers.size()
 	finding.data = {"gear": _common_gear(fights, habit.gear)}
@@ -138,6 +140,8 @@ static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: Hab
 		missing.append("only %d of %d notes" % [finding.notes, rules.min_notes])
 	if finding.fights < rules.min_fights:
 		missing.append("only %d of %d fights" % [finding.fights, rules.min_fights])
+	if showing < rules.min_showing_fights:
+		missing.append("only %d of %d fights show it" % [showing, rules.min_showing_fights])
 	var effective := effective_fights(fights)
 	if effective < rules.min_effective_fights:
 		missing.append("too little recent proof: worth %.1f of %.1f fights" % [effective, rules.min_effective_fights])
