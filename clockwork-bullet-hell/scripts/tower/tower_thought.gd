@@ -22,7 +22,7 @@ var _task: int = -1
 
 func _init(closed: Array[Dictionary], ages: Array[int], habits: HabitList, rules: ProofRules) -> void:
 	for climb in closed:
-		climbs.append({"number": climb["number"], "notes": climb["notes"]})
+		climbs.append({"number": climb["number"], "fights": climb["fights"], "notes": climb["notes"]})
 	_ages = ages
 	_habits = habits
 	_rules = rules

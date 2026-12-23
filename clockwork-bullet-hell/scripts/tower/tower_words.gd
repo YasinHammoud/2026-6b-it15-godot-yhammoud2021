@@ -26,7 +26,7 @@ static func sentence(finding: TowerFinding) -> String:
 
 static func proof(finding: TowerFinding) -> String:
 	if finding.kind == &"pattern":  # its sentence has the shares
-		return translate("Seen {notes} times in {fights} fights.").format({"notes": finding.notes, "fights": finding.fights})
+		return translate("From {notes} moments in {fights} fights.").format({"notes": finding.notes, "fights": finding.fights})
 	return translate("About %d of 10, from %d fights.") % [tenths(finding.share), finding.fights]
 
 

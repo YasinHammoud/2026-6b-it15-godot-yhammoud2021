@@ -14,6 +14,8 @@ var proof: PatternProof
 var difference: float = 0.0
 ## Empty while nothing speaks against it.
 var reason: String = ""
+## The one that is named in its place, or null.
+var replaced_by: PatternCandidate
 
 
 func _init(in_table: NoteTable, in_situation: int, with_answer: int, how_clear: float) -> void:
@@ -44,11 +46,16 @@ func doubt(habits: Array[TowerFinding], rules: ProofRules) -> String:
 		var part := proof.difference(climb)
 		if part < difference / 2.0:
 			return "only one climb shows it: difference %.2f, without that climb %.2f" % [difference, part]
+	var nearby := proof.difference_nearby()
+	if nearby < maxf(difference / 2.0, rules.pattern_nearby):
+		return "it only changes in the course of the climbs: difference %.2f, at the same time %.2f" % [difference, nearby]
 	for finding in habits:
 		var habit := HABITS.find(finding.id)
-		if (finding.proven and habit and habit.question == table.question and table.answers[answer] in habit.answers
-				and proof.shares().y < finding.share + rules.over_habit):
-			return "a habit says that already: %s" % finding.id
+		if finding.proven and habit and habit.question == table.question and table.answers[answer] in habit.answers:
+			# A habit of several answers doesn't say how often each of them is given.
+			var known := finding.share if habit.answers.size() == 1 else table.usual[answer]
+			if proof.shares().y < known + rules.over_habit:
+				return "a habit says that already: %s" % finding.id
 	return ""
 
 
@@ -73,9 +80,13 @@ func pieces() -> Dictionary:
 
 ## For the debug view and the id, e.g. "against=boss,health=low".
 func situation_name() -> String:
+	return name_of(pieces())
+
+
+static func name_of(situation_pieces: Dictionary) -> String:
 	var parts: PackedStringArray = []
-	for piece: StringName in pieces():
-		parts.append("%s=%s" % [piece, pieces()[piece]])
+	for piece: StringName in situation_pieces:
+		parts.append("%s=%s" % [piece, situation_pieces[piece]])
 	return ",".join(parts)
 
 

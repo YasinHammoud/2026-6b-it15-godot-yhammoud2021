@@ -38,6 +38,8 @@ extends Resource
 @export var pattern_climbs: int = 2
 ## The share must be this much higher than otherwise ...
 @export_range(0.0, 1.0) var pattern_difference: float = 0.3
+## ... and at least half of that, and this much, among notes from the same part of the same climb ...
+@export_range(0.0, 1.0) var pattern_nearby: float = 0.2
 ## ... and this much higher is full strength.
 @export_range(0.0, 1.0) var pattern_full: float = 0.6
 ## Luck: the notes are shuffled this often, and a pattern has to be clearer than the clearest

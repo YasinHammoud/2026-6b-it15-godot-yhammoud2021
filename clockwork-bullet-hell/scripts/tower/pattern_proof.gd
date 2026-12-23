@@ -14,8 +14,8 @@ var climbs: PackedInt32Array = [0, 0]
 ## Worth this many fights of the same weight.
 var effective: PackedFloat64Array = [0.0, 0.0]
 
-## Per climb, half and kind of options: weight outside, inside, weight of the answer outside,
-## inside.
+## Per climb, third of it, half and kind of options: weight outside, inside, weight of the answer
+## outside, inside.
 var _sums: PackedFloat64Array = []
 var _kinds: int = 0
 
@@ -25,7 +25,7 @@ var _kinds: int = 0
 static func measure(table: NoteTable, situation: int, answer: int, rules: ProofRules, same: int = -1) -> PatternProof:
 	var proof := PatternProof.new()
 	proof._kinds = table.option_kinds * 2
-	proof._sums.resize((table.climbs.size() - 1) * 2 * proof._kinds * 4)
+	proof._sums.resize((table.climbs.size() - 1) * 6 * proof._kinds * 4)
 	var inside := table.cells_inside(situation)
 	var control := table.cells_inside(same) if same >= 0 else PackedByteArray()
 	control.resize(inside.size())
@@ -44,7 +44,7 @@ static func measure(table: NoteTable, situation: int, answer: int, rules: ProofR
 				continue
 			# Fights with this situation are split evenly between the halves, and so are the rest.
 			var which := INSIDE if count[INSIDE] > 0 else OUTSIDE
-			var start := (c * 2 + turn[which] % 2) * proof._kinds * 4
+			var start := (c * 6 + table.thirds[f] * 2 + turn[which] % 2) * proof._kinds * 4
 			turn[which] += 1
 			var weight: Array[float] = [0.0, 0.0]
 			for side in 2:
@@ -78,7 +78,7 @@ func shares(without_climb: int = -1, half: int = -1) -> Vector2:
 	for kind in _kinds:
 		var parts: Array[float] = [0.0, 0.0, 0.0, 0.0]
 		for group in _sums.size() / (_kinds * 4):
-			if group / 2 != without_climb and (half < 0 or group % 2 == half):
+			if group / 6 != without_climb and (half < 0 or group % 2 == half):
 				for i in 4:
 					parts[i] += _sums[(group * _kinds + kind) * 4 + i]
 		if parts[OUTSIDE] > 0.0 and parts[INSIDE] > 0.0:
@@ -91,6 +91,23 @@ func shares(without_climb: int = -1, half: int = -1) -> Vector2:
 func difference(without_climb: int = -1, half: int = -1) -> float:
 	var both := shares(without_climb, half)
 	return both.y - both.x
+
+
+## The difference if notes are only compared with others from the same third of the same climb.
+## Things that change in the course of every climb, like health, don't look connected then.
+func difference_nearby() -> float:
+	var sum: float = 0.0
+	var weights: float = 0.0
+	for first in range(0, _sums.size(), _kinds * 8):  # both halves
+		for kind in _kinds:
+			var parts: Array[float] = [0.0, 0.0, 0.0, 0.0]
+			for i in 4:
+				parts[i] = _sums[first + kind * 4 + i] + _sums[first + (_kinds + kind) * 4 + i]
+			if parts[OUTSIDE] > 0.0 and parts[INSIDE] > 0.0:
+				var weight := parts[OUTSIDE] * parts[INSIDE] / (parts[OUTSIDE] + parts[INSIDE])
+				sum += weight * (parts[3] / parts[INSIDE] - parts[2] / parts[OUTSIDE])
+				weights += weight
+	return sum / weights if weights > 0.0 else 0.0
 
 
 ## Per kind of options (twice, for `control`): 1 if there are notes on both sides.

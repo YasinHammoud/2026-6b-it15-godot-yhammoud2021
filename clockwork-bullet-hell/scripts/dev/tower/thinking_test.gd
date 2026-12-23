@@ -61,7 +61,7 @@ func _check_big() -> void:
 	_unlocks.use_normal_save()
 	_unlocks.use_tower_save()
 	_check("the same after loading, without thinking", _state() == before and _thoughts == 0 and not _memory.is_thinking())
-	_check("a pattern can be said: %s" % _sentence("danger:watch:health=low"), _sentence("danger:watch:health=low").begins_with("With low health, you reach for your watch"))
+	_check("a pattern can be said: %s" % _sentence("danger:watch:health=low"), _sentence("danger:watch:health=low").begins_with("With low health, you use your watch"))
 	DirAccess.remove_absolute(KNOWLEDGE)
 	_reload()
 	_check("and the same thought again", _state() == before and _thoughts == 1)

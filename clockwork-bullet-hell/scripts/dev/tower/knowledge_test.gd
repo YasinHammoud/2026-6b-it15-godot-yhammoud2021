@@ -72,7 +72,7 @@ func _check_reload() -> void:
 	_check("known again after loading, without thinking", _state() == before and _thoughts == 0 and _known() == ["dashes_through"])
 	var words: GDScript = load("res://scripts/tower/tower_words.gd")
 	_check("and it can be said: %s %s" % [words.sentence(_memory.findings[0]), words.proof(_memory.findings[0])],
-		words.sentence(_memory.findings[0]).begins_with("With the Crossbow you dashed") and "8 fights" in words.proof(_memory.findings[0]))
+		words.sentence(_memory.findings[0]).begins_with("With the Crossbow you dash through") and "8 fights" in words.proof(_memory.findings[0]))
 	_unlocks.use_normal_save()
 	_check("the normal save: nothing known", _known() == [] and _memory.last_judged.is_empty())
 

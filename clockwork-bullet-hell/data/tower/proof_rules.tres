@@ -18,6 +18,7 @@ pattern_notes = 15
 pattern_fights = 5
 pattern_climbs = 2
 pattern_difference = 0.3
+pattern_nearby = 0.2
 pattern_full = 0.6
 shuffles = 100
 beats = 95

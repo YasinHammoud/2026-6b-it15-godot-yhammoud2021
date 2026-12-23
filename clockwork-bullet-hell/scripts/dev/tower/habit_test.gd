@@ -47,7 +47,7 @@ func _check_dashes() -> void:
 		and is_equal_approx(habit.strength, 1.0) and habit.reason == "")
 	_check("60 notes, 6 fights, 1 climb", habit.notes == 60 and habit.fights == 6 and habit.climbs == 1)
 	_check("the sentence says 8 of 10", _words.sentence(habit) ==
-		"You dashed through about 8 of 10 shots you could have walked away from.")
+		"When you react to a shot you could have walked away from, you dash through it about 8 of 10 times.")
 	_check("and so does the proof", _words.proof(habit) == "About 8 of 10, from 6 fights.")
 	habit.share = 0.85
 	var before: String = _words.proof(habit)
@@ -137,7 +137,7 @@ func _check_gear() -> void:
 	_check("for a watch habit the watch comes first", _say([_repeat(once, 6)], "watch_once") == "With the Orrery you use your watch as soon as it is wound.")
 	var dash := _answers(&"through", 3, &"danger", [], {&"gun": &"crossbow"})
 	_check("with a number in it", _say([_repeat(dash, 6)], "dashes_through") ==
-		"With the Crossbow you dashed through about 10 of 10 shots you could have walked away from.")
+		"With the Crossbow you dash through about 10 of 10 shots you react to and could have walked away from.")
 
 
 func _check_german() -> void:

@@ -9,6 +9,7 @@ extends "res://scripts/dev/tower/notes_test_base.gd"
 const MADE := preload("res://scripts/dev/tower/made_up_climbs.gd")
 const RULES := "res://data/tower/proof_rules.tres"
 const LUCK_SETS := 200
+## Of that many sets: 5 percent.
 const MOST_LUCKY := 10
 const LOW := {&"health": &"low"}
 const LOW_BOSS := {&"against": &"boss", &"health": &"low"}
@@ -29,9 +30,11 @@ func _run() -> void:
 		_check_options()
 		_check_old_proof()
 		_check_no_reaction()
+		_check_drift()
+		_check_names()
 		_check_luck("3 climbs of 12 fights", {})
-		_check_luck("all five questions", {questions = MADE.ANSWERS.keys()})
 	if part in [0, 3]:
+		_check_luck("all five questions", {questions = MADE.ANSWERS.keys()}, 600)
 		_check_luck("strong leanings", {leaning = 3.0})
 		_check_luck("fights of 60 to 120 notes", {notes = [60, 120]})
 		_check_luck("each fight leans like the last one", {mood = 0.9})
@@ -42,6 +45,8 @@ func _run() -> void:
 		_check_luck("2 climbs of 4 fights, strong leanings", {climbs = 2, fights = 4, leaning = 3.0})
 		_check_luck("8 climbs, strong leanings", {climbs = 8, leaning = 2.0})
 		_check_luck("fights of 1 to 40 notes", {notes = [1, 40]})
+		_check_door()
+		_check_enemies()
 
 
 func _check_hidden() -> void:
@@ -51,8 +56,9 @@ func _check_hidden() -> void:
 	_check_found("boss fight -> watch, 80 instead of 20 percent", 50, 45, {hidden = {question = &"danger", answer = &"watch",
 		when = {&"against": &"boss"}, inside = 0.8, outside = 0.2}}, "danger:watch:against=boss")
 	_check_found("fights of 60 to 120 notes", 20, 18, {notes = [60, 120], hidden = _hidden(LOW)}, "danger:watch:health=low")
-	_check_found("many bullets -> close", 50, 45, {questions = MADE.ANSWERS.keys(),
-		hidden = {question = &"distance", answer = &"close", when = {&"bullets": &"many"}, inside = 0.8, outside = 0.2}}, "distance:close:bullets=many")
+	_check_found("low health -> far away", 50, 45, {questions = MADE.ANSWERS.keys(),
+		hidden = {question = &"distance", answer = &"far", when = LOW, inside = 0.8, outside = 0.2}}, "distance:far:health=low")
+	_check_corner()
 
 
 ## What isn't a pattern, or isn't one the tower may name.
@@ -170,15 +176,98 @@ func _check_no_reaction() -> void:
 	_check("drifts when health is low: uses the watch when it is fine (%d of 20), drifting is never named" % right, right >= 18 and drifting == 0)
 
 
-func _check_luck(what: String, fields: Dictionary) -> void:
+## "Back to the wall" counts corners too, but it doesn't say that they are only used against bosses.
+func _check_corner() -> void:
+	var walls := func(note: RefCounted, _climb: int) -> StringName:
+		if _rng.randf() < (0.65 if note.situation[&"against"] == &"boss" else 0.1):
+			return &"corner"
+		return &"wall" if _rng.randf() < 0.8 else &"floor"
+	var hit: int = 0
+	var habits: int = 0
+	for i in 50:
+		var made := _made(i, {questions = [&"spot"], pick = walls})
+		var known := _habits(made)
+		habits += int(known.any(func(f: RefCounted) -> bool: return f.id == &"along_walls" and f.proven))
+		hit += int("spot:corner:against=boss" in _proven(_search(made, i, known)))
+	_check("boss -> corner, 65 instead of 10 percent: found in %d of 50 sets (back to the wall is a habit in %d)" % [hit, habits], hit >= 45 and habits >= 45)
+
+
+## In the second half of every climb health is low, and the watch is used more and more, whatever
+## the health is: that is no health pattern. A real one is still found then.
+func _check_drift() -> void:
+	var falls := func(note: RefCounted, _climb: int) -> void:
+		note.situation[&"health"] = &"low" if _rng.randf() < (0.95 if note.fight > 5 else 0.05) else &"fine"
+	var drifts := func(note: RefCounted, _climb: int) -> StringName:
+		return &"watch" if _rng.randf() < 0.05 + 0.9 * note.fight / 11.0 else _any(note.possible, &"watch")
+	var really := func(note: RefCounted, _climb: int) -> StringName:
+		var share: float = 0.5 if note.situation[&"health"] == &"low" else 0.0
+		return &"watch" if _rng.randf() < 0.1 + share + 0.3 * note.fight / 11.0 else _any(note.possible, &"watch")
+	var named: int = 0
+	var found: int = 0
+	for i in 50:
+		var made := _made(i, {prepare = falls, pick = drifts})
+		named += int(_proven(_search(made, i, _no_habits(made))).any(func(id: String) -> bool: return "health" in id))
+		made = _made(i, {prepare = falls, pick = really})
+		found += int("danger:watch:health=low" in _proven(_search(made, i, _no_habits(made))))
+	_check("the watch more and more in every climb, while health falls: named %d of 50, a real one on top found %d of 50" % [named, found], named <= 5 and found >= 40)
+
+
+## A pattern may only go because of another one that stays, and none is said in two ways.
+func _check_names() -> void:
+	var gone: Array[String] = []
+	var twice: int = 0
+	for i in 150:
+		var made := _made(i, {climbs = 8, notes = [3, 20], prepare = _alone_boss, hidden = {question = &"danger", answer = &"through",
+			when = {&"against": &"boss"}, inside = 0.75, outside = 0.35}})
+		var found := _search(made, i)
+		var ids := _proven(found)
+		for finding in found:
+			for text: String in ["it is really ", " explains it"]:
+				if text in finding.reason:
+					var other: String = finding.reason.get_slice(text, 1) if text.begins_with("it") else finding.reason.get_slice(text, 0)
+					if not ids.any(func(id: String) -> bool: return id.ends_with(":" + other)):
+						gone.append("%d %s: %s" % [i, finding.id, finding.reason])
+			if "&" in finding.reason:
+				gone.append(finding.reason)
+		twice += int("danger:through:against=boss" in ids and "danger:through:fight=start,enemies=one" in ids)
+	_check("whatever takes the place of a pattern stays %s" % [gone.slice(0, 3)], gone.is_empty())
+	_check("a boss is not named a second time as a start with one enemy (%d of 150)" % twice, twice == 0)
+
+
+## Only a boss is alone from the start.
+func _alone_boss(note: RefCounted, _climb: int) -> void:
+	if note.situation[&"against"] == &"boss":
+		note.situation[&"enemies"] = &"one"
+	elif note.situation[&"fight"] == &"start":
+		note.situation[&"enemies"] = &"many"
+
+
+## At the start they stand at the door, whatever they like; afterwards they like nothing.
+func _check_door() -> void:
+	var at_door := func(note: RefCounted, _climb: int) -> StringName:
+		if note.situation[&"fight"] == &"start" and _rng.randf() < 0.8:
+			return &"wall" if note.question == &"spot" else (&"far" if note.question == &"distance" else &"open")
+		return _any(note.possible)
+	_check_luck("standing at the door first", {questions = [&"spot", &"distance", &"cover"], notes = [3, 8], pick = at_door})
+
+
+## The nearest of many enemies is closer than a single one, and bosses keep another distance.
+func _check_enemies() -> void:
+	var by_enemies := func(note: RefCounted, _climb: int) -> StringName:
+		var far: float = 0.85 if note.situation[&"against"] == &"boss" else (0.7 if note.situation[&"enemies"] == &"one" else 0.25)
+		return &"far" if _rng.randf() < far else _any(note.possible, &"far")
+	_check_luck("the enemies decide the distance", {questions = [&"distance"], pick = by_enemies})
+
+
+func _check_luck(what: String, fields: Dictionary, sets: int = LUCK_SETS) -> void:
 	var lucky: int = 0
 	var named := {}
-	for i in LUCK_SETS:
+	for i in sets:
 		var ids := _proven(_search(_made(1000 + i, fields), i))
 		lucky += int(not ids.is_empty())
 		for id: String in ids:
 			named[id] = true
-	_check("nothing hidden, %s: a pattern in %d of %d sets %s" % [what, lucky, LUCK_SETS, named.keys()], lucky <= MOST_LUCKY)
+	_check("nothing hidden, %s: a pattern in %d of %d sets %s" % [what, lucky, sets, named.keys()], lucky * LUCK_SETS <= MOST_LUCKY * sets)
 
 
 func _check_found(what: String, sets: int, least: int, fields: Dictionary, id: String) -> void:
