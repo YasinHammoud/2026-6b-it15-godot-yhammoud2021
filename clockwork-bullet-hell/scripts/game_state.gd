@@ -57,6 +57,8 @@ var note_pending: bool = false
 var ending: bool = false
 ## The ending was started from Collectibles: it leads to the workshop, not to a result.
 var ending_replay: bool = false
+## Scenes that load_ahead() has started to read.
+var _ahead: PackedStringArray = []
 
 
 func _ready() -> void:
@@ -141,6 +143,17 @@ func play() -> void:
 func load_ahead(scene_path: String) -> void:
 	if ResourceLoader.load_threaded_get_status(scene_path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		ResourceLoader.load_threaded_request(scene_path)
+		if not scene_path in _ahead:
+			_ahead.append(scene_path)
+
+
+## Waits for scenes still being read. The arena shares scripts with them, and the game can hang
+## for good if both are loaded at the same moment.
+func _finish_loading_ahead() -> void:
+	for scene_path in _ahead:
+		if ResourceLoader.load_threaded_get_status(scene_path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			ResourceLoader.load_threaded_get(scene_path)
+	_ahead.clear()
 
 
 ## Changes to a scene that was perhaps loaded ahead (waits for the rest if it isn't done).
@@ -162,6 +175,7 @@ func go_to_arena(setup: PracticeSetup) -> void:
 	last_practice = setup
 	stage_number = 1
 	get_tree().paused = false
+	_finish_loading_ahead()
 	get_tree().change_scene_to_file(ARENA_SCENE if setup.arena == "" else setup.arena)  # test_arena.gd then calls start_game()
 
 
