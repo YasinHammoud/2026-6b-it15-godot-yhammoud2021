@@ -40,7 +40,7 @@ func hits_within(velocity: Vector2, seconds: float) -> Array[Bullet]:
 		return hits
 	var path := WalkPath.new(_player, velocity, seconds)
 	for i in _near.size():
-		if is_instance_valid(_near[i]) and _meets(i, path, _reaches[i], seconds):
+		if _is_there(_near[i]) and _meets(i, path, _reaches[i], seconds):
 			hits.append(_near[i])
 	return hits
 
@@ -70,10 +70,16 @@ static func flight_of(bullet: Bullet, warp: float) -> Vector2:
 	return bullet.velocity * (warp if bullet.affected_by_time_warp else 1.0) + bullet.carried
 
 
-## The bullets of the last frame are as good.
+## The bullets of the last two frames are as good: scan, search and the question whether a walk
+## saves come one frame after the other.
 func _scan_if_old() -> void:
-	if Engine.get_physics_frames() - _looked > 1:
+	if Engine.get_physics_frames() - _looked > 2:
 		scan()
+
+
+## Untyped: it may be freed since the scan.
+func _is_there(bullet: Variant) -> bool:
+	return is_instance_valid(bullet) and not bullet.is_queued_for_deletion()
 
 
 func _is_safe(velocity: Vector2) -> bool:

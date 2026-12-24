@@ -28,9 +28,15 @@ const BOTS: Dictionary = {
 	"random_through": ["random", {"through": 1.0}, ["dashes_through"]],
 	"keys_through": ["keys", {"through": 1.0}, ["dashes_through"]],
 	"stick_through": ["stick", {"through": 1.0}, ["dashes_through"]],
+	"tapping_through": ["tapping", {"through": 1.0}, ["dashes_through"]],
+	"fast_through": ["fast strafing", {"through": 1.0}, ["dashes_through"]],
 	"still_walk": ["still", {"walk": 1.0}, ["walks_out"]],
 	"random_walk": ["random", {"walk": 1.0}, ["walks_out", "?"]],
 	"random_mixed": ["random", {"walk": 0.7, "through": 0.3}, ["walks_out", "?"]],
+	"tapping_mixed": ["tapping", {"walk": 0.7, "through": 0.3}, ["walks_out", "?"]],
+	"fast_mixed": ["fast strafing", {"walk": 0.7, "through": 0.3}, ["walks_out", "?"]],
+	"tapping_watch": ["tapping", {"walk": 0.7, "watch": 0.3}, ["walks_out", "?"]],
+	"fast_watch": ["fast strafing", {"walk": 0.7, "watch": 0.3}, ["walks_out", "?"]],
 }
 const LAP := 1.6
 ## The share of walks_out: at most this for bots that never react, at least this for those that
@@ -101,7 +107,7 @@ func _judge_bot(climbs: Array[Dictionary], expected: Array) -> void:
 
 
 func _fight(names: Array, seconds: float) -> void:
-	_fresh("gearheart", "", "res://scenes/enemies/%s.tscn" % names[0], 0)
+	_fresh("pocket_bellows" if _answers_with.has("watch") else "gearheart", "", "res://scenes/enemies/%s.tscn" % names[0], 0)
 	for i in names.size():
 		var enemy: Node2D = load("res://scenes/enemies/%s.tscn" % names[i]).instantiate()
 		enemy.position = Vector2(250 + 230 * i, 100 + 120 * (i % 2))
@@ -127,6 +133,7 @@ func _fight(names: Array, seconds: float) -> void:
 		keep -= 1.0 / 120
 		busy -= 1.0 / 120
 		Input.action_release(&"dash")
+		Input.action_release(&"watch_ability")
 		if busy <= 0.0:
 			if _moves in ["keys", "stick"]:
 				var angle: float = TAU * frame / 120.0 / LAP
@@ -158,12 +165,17 @@ func _fight(names: Array, seconds: float) -> void:
 ## False if it can't do what it wants.
 func _answer(threat: Area2D) -> bool:
 	var against: Vector2 = -threat.velocity.normalized()
-	var what: String = "walk" if randf() < _answers_with.get("walk", 0.0) else "through"
+	var what: String = "walk" if randf() < _answers_with.get("walk", 0.0) else ("watch" if _answers_with.has("watch") else "through")
 	if what == "through":
 		if not _player.is_dash_ready():
 			return false
 		_steer(against)
 		Input.action_press(&"dash")
+	elif what == "watch":
+		_player.watch_slot.wind = 1.0
+		if not _player.watch_slot.can_use():
+			return false
+		Input.action_press(&"watch_ability")
 	else:
 		var side: Vector2 = against.orthogonal()
 		_steer(side if side.dot(_player.global_position - threat.global_position) >= 0.0 else -side)

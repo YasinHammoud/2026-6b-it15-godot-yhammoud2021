@@ -20,6 +20,8 @@ var old_velocity: Vector2 = Vector2.ZERO
 ## two (circles with keys, zigzag, stop and go), after about the same time, or all three came so
 ## fast that one falls into every danger.
 var is_in_rhythm: bool = false
+## It repeats the very last one: going round in circles or from side to side.
+var repeats_last: bool = false
 var _rules: TrackingRules
 ## How they steered in the last `steady_time` seconds.
 var _recent: Array[Vector2] = []
@@ -78,6 +80,7 @@ func _follow_rhythm(new_steer: Vector2) -> void:
 	var jump := Vector2(_turn_to(new_steer), _kept - _between)
 	is_in_rhythm = (_past.any(_is_repeat.bind(jump)) or (_past.size() == 2
 		and maxf(jump.y, maxf(_past[0].y, _past[1].y)) < _rules.restless_time))
+	repeats_last = not _past.is_empty() and _is_repeat(_past[0], jump)
 	_past.push_front(jump)
 	_past.resize(mini(_past.size(), 2))
 	_kept = _between

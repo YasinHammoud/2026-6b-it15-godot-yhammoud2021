@@ -53,6 +53,7 @@ func _run() -> void:
 	await _watches()
 	await _changed_mind()
 	await _early_and_late()
+	await _on_time()
 	await _moved_by_others()
 	await _bent_bullets()
 	await _not_recording()
@@ -356,6 +357,31 @@ func _early_and_late() -> void:
 	_player.health.invincible = false  # the safe time ends, and something is right there
 	_player.take_hit(1)
 	await _finish("dashed, and hit as the dash ends", &"away")
+
+## Every shot hits a player who stands still, so it is known when the danger really began. The
+## tower looks every few frames only: it may be a little late, but must know how late.
+func _on_time() -> void:
+	var late: float = 0.0
+	var error: float = 0.0
+	for i in 12:
+		_fresh()
+		_bullet(START + Vector2(-110.0 - i * 0.7, 0), Vector2(SPEED, 0))
+		await _until_danger()
+		var since: float = 0.6 - (_only_bullet().global_position.distance_to(START) - 9.0) / SPEED
+		late += since / 12.0
+		# The tracker counts this frame before it uses the age.
+		error += (_tracker.danger.seeker.moment.age + 1.0 / 120.0 - since) / 12.0
+	# Half the 6 frames between two looks, one to search and one until it shows here.
+	_check("a moment opens 5 frames late on average (%.3f)" % late, late <= 0.044)
+	_check("and knows its age, on average to 0.005 s (%.3f)" % error, absf(error) <= 0.005)
+	_fresh()
+	var gone: Node2D = _bullet(START + Vector2(-60, 0), Vector2(SPEED, 0))
+	await _wait(0.25)
+	_forecast().scan()
+	_check("a shot that hits is found", _forecast().hits_within(Vector2.ZERO, 0.6) == [gone])
+	gone.queue_free()
+	_check("but not once it is on its way out", _forecast().hits_within(Vector2.ZERO, 0.6).is_empty())
+
 
 # --- Someone else did it ---
 

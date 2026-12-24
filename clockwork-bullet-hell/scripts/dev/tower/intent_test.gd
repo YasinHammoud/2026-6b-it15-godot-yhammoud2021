@@ -52,6 +52,14 @@ func _on_purpose() -> void:
 	await _shot_and_wait(0.49)
 	_hold([&"move_up"])
 	await _finish("a step long after: drift", &"drift", [&"through", &"away", &"walk"])
+	# Walks and stands in turns, and the next step comes 0.15 s after the danger began. It may
+	# have been an answer or not: nobody can tell, but it counts as a moment without a dash.
+	_fresh()
+	_bullet(START + Vector2(-213, 0), Vector2(SPEED, 0))
+	for way: Vector2 in [Vector2.ZERO, Vector2.UP, Vector2.ZERO, Vector2.DOWN, Vector2.ZERO, Vector2.UP, Vector2.ZERO]:
+		_steer(way)
+		await _wait(0.25)
+	await _finish("an answer in the rhythm of stop and go: drift, and not thrown away", &"drift", [&"through", &"away", &"walk"])
 	# Steps out, then back into its way, then out again too late to be the first answer.
 	_fresh()
 	await _shot_and_wait(0.12)

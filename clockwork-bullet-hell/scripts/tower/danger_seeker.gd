@@ -14,6 +14,8 @@ var _player: Player
 var _rules: TrackingRules
 var _check_left: float = 0.0
 var _rest_left: float = 0.0
+## How long a danger found by the next _seek() has been there already, on average.
+var _unseen: float = 0.0
 ## What is left to do in the next frames.
 var _is_scan_due: bool = false
 var _is_seek_due: bool = false
@@ -32,6 +34,7 @@ func _init(tracker: HabitTracker) -> void:
 func follow(delta: float) -> void:
 	_rest_left -= delta
 	_check_left -= delta
+	_unseen += delta
 	course.tick(delta, _player)
 
 
@@ -45,7 +48,7 @@ func look(is_answered: bool) -> void:
 		_seek()
 	elif _is_scan_due:
 		_scan()
-	elif course.has_jumped or (_check_left <= 0.0 and course.is_steady()):
+	elif course.has_jumped or (_check_left < 0.001 and course.is_steady()):
 		_review()
 		if moment:
 			_is_scan_due = true
@@ -57,7 +60,7 @@ func look(is_answered: bool) -> void:
 ## last look.
 func look_now() -> void:
 	_review()
-	forecast.scan()
+	_scan()
 	_seek()
 	ask_for_walk()
 	if moment:
@@ -90,12 +93,14 @@ func _review() -> void:
 
 ## Looks at every bullet, one frame before _seek() needs it: that alone takes half the time.
 func _scan() -> void:
+	# A new danger began with the last jump, or somewhere between the last scan and this one.
+	if not _is_seek_due:
+		_unseen = (_rules.check_every - _check_left) / 2.0
+	_check_left = _rules.check_every
 	_is_scan_due = false
-	if _can_seek():
+	_is_seek_due = _can_seek()
+	if _is_seek_due:
 		forecast.scan()
-		_is_seek_due = true
-	else:
-		_check_left = _rules.check_every
 
 
 func _can_seek() -> bool:
@@ -104,10 +109,6 @@ func _can_seek() -> bool:
 
 ## Looks ahead along the player's course: opens a moment, or adds bullets to the open one.
 func _seek() -> void:
-	# A new danger began with the last jump, or somewhere between the last look and this one.
-	var unseen: float = minf((_rules.check_every - _check_left) / 2.0, course.age())
-	_check_left = _rules.check_every
-	_is_scan_due = false
 	_is_seek_due = false
 	if not _can_seek():
 		return
@@ -116,7 +117,7 @@ func _seek() -> void:
 		return
 	if moment == null:
 		moment = DangerMoment.new(_rules, _ready_answers(), _tracker.situation())
-		moment.age = unseen
+		moment.age = minf(_unseen, course.age())
 		escape = DangerEscape.new(moment, course.steer, _rules)
 		_is_walk_due = true
 	var shadow := WalkPath.new(_player, course.velocity, _rules.longest)
