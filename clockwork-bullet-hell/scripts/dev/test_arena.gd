@@ -36,6 +36,7 @@ func _ready() -> void:
 	if _setup.gun:
 		_player.gun.equip(_setup.gun)
 	_player.health.god_mode = _setup.god_mode
+	_notes.visible = _setup.shows_notes
 	_hud.bind(_player)
 	for fitting in _setup.fittings:
 		_player.fittings.fit(fitting)
@@ -80,7 +81,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_player.watch_slot.wind = 1.0
 			_player.watch_slot.wind_changed.emit(1.0)
 		KEY_F4:
-			_notes.visible = not _notes.visible
+			_setup.shows_notes = not _setup.shows_notes
+			_notes.visible = _setup.shows_notes
 		KEY_F5:
 			GameState.restart()
 		KEY_F6:

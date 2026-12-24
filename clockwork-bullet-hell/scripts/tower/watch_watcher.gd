@@ -56,7 +56,7 @@ func used() -> void:
 
 
 func _answer() -> StringName:
-	if _tracker.danger.in_danger() or _tracker.player.health.hp <= _rules.low_health:
+	if _tracker.danger.is_watch_needed() or _tracker.player.health.hp <= _rules.low_health:
 		return NEED
 	return ONCE if _clock <= _rules.once_time else BETWEEN
 

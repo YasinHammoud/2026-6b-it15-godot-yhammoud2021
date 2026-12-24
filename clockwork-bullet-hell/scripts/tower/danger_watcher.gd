@@ -23,6 +23,7 @@ var _dash_from: Vector2
 var _dash_way: Vector2
 ## What the watch use that comes next will mean, or nothing (see before_watch).
 var _watch_answer: StringName = &""
+var _is_watch_needed: bool = false
 
 
 func setup(tracker: HabitTracker) -> void:
@@ -40,6 +41,12 @@ func setup(tracker: HabitTracker) -> void:
 ## A bullet is about to hit, and the player has not answered it yet.
 func in_danger() -> bool:
 	return seeker.moment != null
+
+
+## In before_watch(), a bullet was still about to hit them: they had not walked clear of it.
+## Any watch may be used then, also one that doesn't protect.
+func is_watch_needed() -> bool:
+	return _is_watch_needed
 
 
 ## Forgets the open moment: it can't be judged any more.
@@ -60,13 +67,16 @@ func tick(delta: float) -> void:
 ## a use may stop the bullets, start a dash or make the watch rest, so it is judged now.
 func before_watch() -> void:
 	_watch_answer = &""
+	_is_watch_needed = false
 	if _dashing:
 		return
 	seeker.look_now()
-	if in_danger() and _player.watch_slot.protects():
-		_watch_answer = _moved_clear()
-		if _watch_answer == DangerEscape.NOTHING:
-			_watch_answer = WATCH
+	if not in_danger():
+		return
+	var moved: StringName = _moved_clear()
+	_is_watch_needed = moved == DangerEscape.NOTHING
+	if _player.watch_slot.protects():
+		_watch_answer = WATCH if _is_watch_needed else moved
 
 
 func watch_used() -> void:

@@ -19,6 +19,8 @@ var fittings: Array[FittingData] = []
 ## The DevPanel's Fitting item, to show it again.
 var fitting_choice: int = 0
 var god_mode: bool = false
+## F4: the tower's notes are shown.
+var shows_notes: bool = false
 
 
 func is_empty() -> bool:
