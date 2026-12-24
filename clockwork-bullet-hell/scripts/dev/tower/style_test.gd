@@ -33,6 +33,8 @@ const BOTS: Dictionary = {
 	"still_walk": ["still", {"walk": 1.0}, ["walks_out"]],
 	"random_walk": ["random", {"walk": 1.0}, ["walks_out", "?"]],
 	"random_mixed": ["random", {"walk": 0.7, "through": 0.3}, ["walks_out", "?"]],
+	"keys_mixed": ["keys", {"walk": 0.7, "through": 0.3}, ["walks_out", "?"]],
+	"stick_mixed": ["stick", {"walk": 0.7, "through": 0.3}, ["walks_out", "?"]],
 	"tapping_mixed": ["tapping", {"walk": 0.7, "through": 0.3}, ["walks_out", "?"]],
 	"fast_mixed": ["fast strafing", {"walk": 0.7, "through": 0.3}, ["walks_out", "?"]],
 	"tapping_watch": ["tapping", {"walk": 0.7, "watch": 0.3}, ["walks_out", "?"]],
