@@ -168,7 +168,10 @@ func _check_opposites() -> void:
 	var close := _answers(&"close", 5, &"distance", [&"close", &"middle"])
 	var found := _judge([_repeat(far, 6) + _repeat(close, 6)])
 	_check("far and close just as strong: neither", not found["keeps_far"].proven and not found["keeps_close"].proven)
-	var both := _answers(&"once", 9, &"watch") + _answers(&"saved", 10, &"watch")
+	var once: Array = [&"once", &"between"]
+	var saved: Array = [&"saved", &"between"]
+	var both := _answers(&"once", 6, &"watch", once) + _answers(&"between", 4, &"watch", once) \
+			+ _answers(&"saved", 7, &"watch", saved) + _answers(&"between", 3, &"watch", saved)
 	found = _judge([_repeat(both, 6)])
 	_check("at once and saved: only the stronger one", found["saves_watch"].proven and not found["watch_once"].proven
 		and "saves_watch" in found["watch_once"].reason)
