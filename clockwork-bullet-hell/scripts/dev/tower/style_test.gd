@@ -34,7 +34,7 @@ const BOTS: Dictionary = {
 }
 const LAP := 1.6
 ## The share of walks_out: at most this for bots that never react, at least this for those that
-## walk out. The habit begins at 0.6.
+## walk out. The habit begins at 0.5.
 const HALF_WAY := 0.45
 const STEPS: Array[String] = ["zigzag", "weave", "stop and go", "tapping", "fast strafing"]
 ## What a bot that answers looks at: shots that hit within this time, after 0.15 to 0.3 s.

@@ -14,7 +14,8 @@ const KEYS: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move
 	&"aim_left", &"aim_right", &"aim_up", &"aim_down"]
 const VIEW := Rect2(0, 0, 640, 360)
 
-## What it does about a shot: `through`, `away`, `walk`, `watch`, or empty for chance.
+## What it does about a shot: `through`, `away`, `walk`, `watch`, `nothing` (it never even
+## looks), or empty for chance.
 var danger: String = ""
 ## The same at 3 ticks or fewer, if it is something else.
 var danger_low: String = ""
@@ -64,8 +65,9 @@ func play(delta: float) -> void:
 	if _busy > 0.0:
 		_steer(_course)
 		return
-	_steer(_careful(walk.steer(delta)))
-	var threat: Bullet = null if _player.health.is_invulnerable() or _rest > 0.0 else _threat()
+	var wish := _as_pressed(walk.steer(delta))
+	_steer(wish if danger == "nothing" else _careful(wish))
+	var threat: Bullet = null if _player.health.is_invulnerable() or _rest > 0.0 or danger == "nothing" else _threat()
 	if threat == null:
 		_seen_for = 0.0
 		return
@@ -225,9 +227,13 @@ func _shoot(delta: float) -> void:
 		_release(&"shoot")
 
 
+## The way it really goes: keys only know eight.
+func _as_pressed(way: Vector2) -> Vector2:
+	return Vector2.from_angle(snappedf(way.angle(), TAU / 8.0)) if with_keys and way != Vector2.ZERO else way
+
+
 func _steer(way: Vector2) -> void:
-	if with_keys and way != Vector2.ZERO:
-		way = Vector2.from_angle(snappedf(way.angle(), TAU / 8.0))
+	way = _as_pressed(way)
 	_now = way
 	_stick([&"move_right", &"move_left", &"move_down", &"move_up"], way)
 
