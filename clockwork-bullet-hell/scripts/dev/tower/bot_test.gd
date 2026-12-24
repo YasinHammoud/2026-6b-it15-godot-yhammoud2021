@@ -7,8 +7,8 @@ extends SceneTree
 ## Options: --tries 10, --seed 1, --climbs 2, --rooms 2 and --bosses 0 (each per floor),
 ## --longest 75 (s), --out FOLDER (keeps every try's notes there, for bot_judge.gd). Start several
 ## styles at once, each with its own APPDATA. Without a style it prints their names.
-## A watch only winds about once per fight, so watch_once and saves_watch need climbs of real
-## length to be known: --rooms 5 --bosses 1.
+## Watch and distance give only about one note per fight, so watch_once, saves_watch, keeps_far
+## and keeps_close need climbs of real length to be known: --rooms 5 --bosses 1.
 ## Exit code 1 when a limit is missed.
 
 ## Style: what the bot does (see bot_player.gd; `place` is `likes` in bot_walk.gd), the habit
