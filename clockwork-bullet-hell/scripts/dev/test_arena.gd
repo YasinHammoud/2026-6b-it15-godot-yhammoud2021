@@ -89,7 +89,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			GameState.go_to_menu()
 		_:
 			return
-	get_viewport().set_input_as_handled()
+	if is_inside_tree():  # not after F5 and F6: the scene is already changing
+		get_viewport().set_input_as_handled()
 
 
 ## Bosses picked in the DevPanel, in a row at the room's BossSpawn (the room tracks them).
