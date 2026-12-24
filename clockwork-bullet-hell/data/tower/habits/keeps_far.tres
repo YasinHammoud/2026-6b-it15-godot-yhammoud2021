@@ -10,6 +10,7 @@ answers = Array[StringName]([&"far"])
 opposite = &"keeps_close"
 begin = 0.5
 full = 0.8
+over_chance = 0.2
 sentence = "You fight from far away."
 clause = "you fight from far away"
 gear = &"gun"

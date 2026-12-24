@@ -8,7 +8,7 @@ extends RefCounted
 
 ## Raise this when the same notes and numbers are judged in another way: then the tower thinks
 ## again about what it knew (KnowledgeFile). Changed numbers in a .tres are noticed anyway.
-const VERSION: int = 5
+const VERSION: int = 6
 ## Sums of weights are off by about this much at most: that is no difference.
 const ROUNDING: float = 1e-9
 
@@ -45,7 +45,7 @@ static func fight_shares(climbs: Array[Dictionary], ages: Array[int], question: 
 				by_number[note.fight] = {"climb": climbs[i]["number"], "fight": note.fight, "notes": notes, "matching": 0, "lucky": 0.0}
 			by_number[note.fight]["notes"].append(note)
 			by_number[note.fight]["matching"] += int(note.answer in answers)
-			by_number[note.fight]["lucky"] += _chance(note, answers)
+			by_number[note.fight]["lucky"] += note.chance_of(answers)
 		for fight: Dictionary in by_number.values():
 			fight["weight"] = fight_weight(ages[i], fight["notes"].size(), rules)
 			fights.append(fight)
@@ -102,14 +102,6 @@ static func _counts(note: MomentNote, answers: Array[StringName], needs: Array[S
 		if not need in note.possible:
 			return false
 	return note.is_choice_for(answers)
-
-
-## How likely a random pick from the possible answers is one of `answers`.
-static func _chance(note: MomentNote, answers: Array[StringName]) -> float:
-	var matching: int = 0
-	for option in note.possible:
-		matching += int(option in answers)
-	return float(matching) / note.possible.size()
 
 
 static func _judge_habit(climbs: Array[Dictionary], ages: Array[int], habit: HabitData, rules: ProofRules) -> TowerFinding:

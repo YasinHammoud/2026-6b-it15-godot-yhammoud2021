@@ -82,9 +82,15 @@ extends Resource
 ## The same for enemies that stand still or go their own way, plain distance.
 @export var still_close: float = 90.0
 @export var still_far: float = 190.0
-## Where else they could have been: places up to this far away, px, this far apart.
-@export var place_reach: float = 360.0
-@export var place_step: float = 60.0
+## So many imaginary players who don't care are in the same fight (CarelessPlayers). Half of them
+## stroll and rest this many seconds wherever they arrive, the others take steps of this many px.
+@export var careless_players: int = 24
+@export var careless_rest: float = 1.0
+@export var careless_step: float = 80.0
+## Nobody chose the door they came in by: this near to it, px, where they are says nothing.
+@export var door_reach: float = 50.0
+## A distance that more than this share of them would have got was no choice.
+@export_range(0.0, 1.0) var most_likely: float = 0.7
 ## Cover counts when a piece is this near, px, and hides them when it is `cover_near`.
 @export var cover_reach: float = 160.0
 @export var cover_near: float = 30.0
@@ -101,6 +107,25 @@ extends Resource
 ## This many bullets within `bullet_radius` px are many.
 @export var many_bullets: int = 12
 @export var bullet_radius: float = 120.0
+
+
+## What most of a stretch was like (answer -> looks), or empty: seen too rarely, or no clear winner.
+func clear_winner(answers: Dictionary, looks: int) -> StringName:
+	var seen: int = 0
+	for answer: StringName in answers:
+		seen += answers[answer]
+	if seen == 0 or seen < looks * least_seen:
+		return &""
+	var best: StringName = most(answers)
+	return best if answers[best] >= seen * clear_share else &""
+
+
+func most(answers: Dictionary) -> StringName:
+	var best: StringName = answers.keys()[0]
+	for answer: StringName in answers:
+		if answers[answer] > answers[best]:
+			best = answer
+	return best
 
 
 ## True when steering `to` instead of `from` is a new course.

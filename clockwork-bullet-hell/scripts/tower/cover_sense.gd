@@ -42,6 +42,11 @@ func answer(foe: Node2D) -> StringName:
 	return BEHIND if passed.any(func(piece: RID) -> bool: return piece in near) else &""
 
 
+## A piece of cover or an inner wall is this near.
+func is_beside(reach: float) -> bool:
+	return not _pieces(reach).is_empty()
+
+
 func _pieces(reach: float) -> Array[RID]:
 	var circle := CircleShape2D.new()
 	circle.radius = reach

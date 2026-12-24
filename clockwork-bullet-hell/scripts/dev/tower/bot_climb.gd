@@ -21,6 +21,8 @@ const FLOORS: Array[Dictionary] = [
 ]
 const LOW: int = 3
 
+## Which of FLOORS it climbs.
+var floors: Array[int] = [0, 1, 2]
 var rooms_per_floor: int = 2
 var bosses_per_floor: int = 0
 ## A fight is left after this many game seconds.
@@ -78,7 +80,7 @@ func play(bot: RefCounted, protecting: bool) -> void:
 	_player.died.connect(func() -> void:
 		deaths += 1
 		push_warning("the bot died of ", GameState.last_hit_by.resource_path if GameState.last_hit_by else "?"))
-	for stage in FLOORS:
+	for stage: Dictionary in floors.map(func(number: int) -> Dictionary: return FLOORS[number]):
 		var numbers: Array = range(1, int(stage["count"]) + 1)
 		numbers.shuffle()
 		for i in rooms_per_floor:

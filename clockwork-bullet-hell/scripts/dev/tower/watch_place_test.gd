@@ -18,6 +18,8 @@ const STRETCH := 4.1
 ## Every note as "question answer", and the notes themselves.
 var _seen: Array[String] = []
 var _all: Array = []
+## Also note a distance that nearly every place in the room would have given.
+var _without_choice: bool = true
 
 
 func _run() -> void:
@@ -32,6 +34,9 @@ func _run() -> void:
 	await _who_moves()
 	await _distances()
 	await _comes_and_goes()
+	_without_choice = false
+	await _chances()
+	_careless()
 	await _covers()
 	await _spots()
 	await _carried()
@@ -84,18 +89,34 @@ func _wound() -> void:
 		opens += 1
 	var agree: bool = true
 	var both: int = 0
-	for i in 14:  # from 10 frames before the danger opens: also between two of the watcher's looks
+	for i in 28:  # from 10 frames before the danger opens: also between two of the watcher's looks
 		_begin("pocket_bellows")
 		_player.global_position = START
 		await _wait(0.1)
 		_bullet(START + Vector2(-129, 0), Vector2(SPEED, 0))
-		await _frames(opens - 10 + i)
+		if i < 14:
+			await _frames(opens - 10 + i)
+		else:  # or walks up after 0.15 s, 2 to 41 px
+			await _frames(opens + 18)
+			_hold([&"move_up"])
+			await _frames(2 + 3 * (i - 14))
 		await _use()
 		var needed: bool = _first(&"watch") != null and _first(&"watch").answer == &"need"
 		var saved_by_it: bool = _first(&"danger") != null and _first(&"danger").answer == &"watch"
 		agree = agree and needed == saved_by_it
 		both += int(needed and saved_by_it)
-	_check("the watch and the danger note always agree (%d of 14 in need)" % both, agree and both >= 4 and both < 14)
+	_check("the watch and the danger note always agree (%d of 28 in need)" % both, agree and both >= 8 and both < 24)
+	for worn: String in ["pocket_bellows", "gearheart"]:
+		_begin(worn)
+		_player.global_position = START
+		await _wait(0.1)
+		await _shot_and_wait(0.2)
+		_hold([&"move_up"])
+		await _wait(0.3)  # 36 px: the bullet will miss
+		await _use()
+		_expect("%s: walked clear of the bullet, then used it" % worn, &"watch", ["once"])
+		await _wait(0.5)
+		_expect("  that was the answer to the danger", &"danger", ["walk"])
 	_begin()  # an attack watch: no answer to the bullet, but still used in need
 	_player.global_position = START
 	await _shot_and_wait(0.1)
@@ -360,6 +381,60 @@ func _comes_and_goes() -> void:
 	_expect_all("the fight ends within a stretch", [])
 
 
+# --- How likely a distance was for somebody who doesn't care ---
+
+func _chances() -> void:
+	var hopper := "res://scenes/enemies/spring_hopper.tscn"
+	await _stand(hopper, 150.0)
+	_expect_all("one hopper in a big room, nearly every place is far from it: no choice", ["spot floor"])
+	await _stand(TURRET, 220.0)
+	var note: RefCounted = _first(&"distance")
+	var sum: float = 0.0
+	for answer: StringName in note.chances:
+		sum += note.chances[answer]
+	_check("a turret: the note has a chance for every possible distance %s" % note.chances,
+		_sorted(note.chances.keys()) == _sorted(note.possible) and absf(sum - 1.0) < 0.03)
+	_begin()
+	_player.global_position = OPEN_SPOT
+	_room.entry = OPEN_SPOT + Vector2(40, 0)
+	_tracker.rules.most_likely = 1.0  # only the door matters here
+	_enemy().global_position = OPEN_SPOT + Vector2(-220, 0)
+	await _wait(STRETCH)
+	_expect_all("still at the door they came in by", [])
+	_player.global_position += Vector2(0, 60)
+	await _wait(STRETCH)
+	_expect("  they left it", &"distance", ["far"])
+
+
+## The imaginary players the chances come from, in a room of 900 x 600 without cover.
+func _careless() -> void:
+	_begin()
+	_player.global_position = OPEN_SPOT
+	var rules: Resource = load("res://data/tower/tracking_rules.tres").duplicate()
+	rules.careless_players = 200
+	var ground := Rect2(5000, 5000, 900, 600)
+	var walkers: RefCounted = load("res://scripts/tower/careless_players.gd").new(_player, rules)
+	var from: Vector2 = _player.global_position
+	_player.global_position = ground.get_center()
+	var ring := func(at: Vector2) -> StringName: return &"close" if at.distance_to(ground.get_center()) < 90.0 else &"far"
+	var side := func(at: Vector2) -> StringName: return &"close" if at.x < ground.get_center().x else &"far"
+	var found: Array[Dictionary] = []
+	for question: Callable in [side, ring, func(_at: Vector2) -> StringName: return &"far"]:
+		for i in 400:  # half a minute to spread out
+			walkers.stroll(ground, 0.1)
+		walkers.forget_stretch()
+		for i in 40:
+			walkers.stroll(ground, 0.1)
+			walkers.look(question)
+		found.append(walkers.chances(&"far", 40))
+	_player.global_position = from
+	_check("half of the careless are on the left: %s" % found[0], absf(found[0][&"close"] - 0.5) < 0.12)
+	_check("few stay close to one spot: %s" % found[1], found[1].get(&"close", 0.0) < 0.2)
+	_check("one answer everywhere: no other was possible %s" % found[2], found[2] == {&"far": 1.0})
+	walkers.forget_stretch()
+	walkers.look(side)
+	_check("too short to judge anybody: %s" % walkers.chances(&"far", 40), walkers.chances(&"far", 40) == {&"far": 0.0})
+
 # --- Cover ---
 
 func _covers() -> void:
@@ -410,6 +485,19 @@ func _spots() -> void:
 		_player.global_position = case[1]
 		await _wait(STRETCH)
 		_expect(case[0], &"spot", [case[2]])
+	for case: Array in [["at an inner wall", PILLAR + Vector2(40, 0)], ["a pillar 60 px away", PILLAR + Vector2(76, 0)]]:
+		_begin()
+		_player.global_position = case[1]
+		await _wait(STRETCH)
+		_expect(case[0], &"spot", [] if case[0] == "at an inner wall" else ["floor"])
+	_begin()
+	await _wait(3.0)
+	_player.health.set_hp(2)
+	_player.watch_slot.wind = 0.0
+	await _wait(STRETCH - 3.0)
+	_check("a note tells how it was most of the 4 s, not at the end", _first(&"spot").situation[&"health"] == &"fine"
+		and _first(&"spot").situation[&"wound"] == &"yes")
+	_player.global_position = OPEN_SPOT
 	_check("  all spots were possible", _sorted(_first(&"spot").possible) == ["corner", "floor", "wall"])
 	_begin()
 	_player.global_position = Vector2(440, 100)
@@ -462,6 +550,7 @@ func _arena() -> void:
 	current_scene = _world
 	_player = _world.get_node(^"Player")
 	var readout: Label = _world.get_node(^"DevBar/Notes")
+	_player.global_position.x -= 110.0  # away from where it came in
 	_world.get_node(^"HabitTracker").noted.connect(_remember)
 	_check("the arena's notes are hidden at first", not readout.visible)
 	var key := InputEventKey.new()
@@ -472,6 +561,7 @@ func _arena() -> void:
 	_check("F4 shows them", readout.is_visible_in_tree())
 	_check("notes arrive in the arena", not _all.is_empty() and "spot: " in readout.text)
 	print("     ", readout.text.replace("\n", "\n     "))
+	_check("F5 keeps them on the screen", game.practice.shows_notes)
 	for i in 7:
 		readout.add(_all[0])
 	_check("the last five notes stay", readout.text.count("\n") == 4)
@@ -483,6 +573,9 @@ func _arena() -> void:
 ## Like _fresh(), with the player on open floor far from the enemy, and all notes are kept.
 func _begin(worn: String = "gearheart", fitting: String = "", enemy_scene: String = TURRET, enemies: int = 1) -> void:
 	_fresh(worn, fitting, enemy_scene, enemies)
+	_tracker.rules = _tracker.rules.duplicate()
+	_tracker.place._rules = _tracker.rules
+	_tracker.rules.most_likely = 1.0 if _without_choice else 0.7
 	_player.global_position = OPEN_SPOT
 	_seen.clear()
 	_all.clear()

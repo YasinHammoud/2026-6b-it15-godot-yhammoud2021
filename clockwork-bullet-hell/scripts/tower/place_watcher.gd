@@ -14,12 +14,15 @@ var _player: Player
 var _rules: TrackingRules
 var _distance: DistanceSense
 var _cover: CoverSense
+var _careless: CarelessPlayers
 ## Since the last look; also runs while nothing is recorded.
 var _since_look: float = 0.0
 var _look_left: float = 0.0
 var _looks: int = 0
 ## Question -> answer -> looks in this stretch.
 var _counts: Dictionary[StringName, Dictionary] = {}
+## The same for the pieces of the situation: a note tells how it was most of the time.
+var _situations: Dictionary[StringName, Dictionary] = {}
 
 
 func setup(tracker: HabitTracker) -> void:
@@ -28,15 +31,16 @@ func setup(tracker: HabitTracker) -> void:
 	_rules = tracker.rules
 	_distance = DistanceSense.new(_player, _rules)
 	_cover = CoverSense.new(_player, _rules)
+	_careless = CarelessPlayers.new(_player, _rules)
 
 
 ## The fight is over: half a stretch says nothing.
 func drop() -> void:
-	_counts.clear()
-	_looks = 0
+	_begin_stretch()
 	_look_left = 0.0
 	_since_look = 0.0
 	_distance.forget()
+	_careless.forget()
 
 
 func tick(delta: float) -> void:
@@ -50,59 +54,68 @@ func tick(delta: float) -> void:
 	_look()
 	if _looks >= roundi(_rules.stretch_time / _rules.place_every):
 		_finish()
-		_counts.clear()
-		_looks = 0
+		_begin_stretch()
+
+
+func _begin_stretch() -> void:
+	_counts.clear()
+	_situations.clear()
+	_careless.forget_stretch()
+	_looks = 0
 
 
 func _look() -> void:
 	_looks += 1
-	if not _is_fenced():
-		_count(&"spot", _spot())
+	var at: Dictionary[StringName, StringName] = _tracker.situation()
+	for piece in at:
+		_count(_situations, piece, at[piece])
 	_distance.look(FoeDistance.bodies(_tracker.current_room()), _since_look)
+	_careless.stroll(_tracker.current_room().floor_rect(), _since_look)
 	_since_look = 0.0
-	_count(&"distance", _distance.answer())
+	# Every fight starts there, in a wall and far from the enemies: nobody chose that.
+	if _player.global_position.distance_to(_tracker.current_room().entry) <= _rules.door_reach:
+		return
+	# An inner wall is neither open floor nor a wall to stand at.
+	if not _is_fenced() and not _cover.is_beside(_rules.wall_near):
+		_count(_counts, &"spot", _spot())
+	var distance: StringName = _distance.answer()
+	if distance != &"":
+		_count(_counts, &"distance", distance)
+		_careless.look(_distance.answer_at)
 	if _distance.is_settled():
-		_count(&"cover", _cover.answer(_distance.nearest))
+		_count(_counts, &"cover", _cover.answer(_distance.nearest))
 
 
 ## An empty answer: this look says nothing about it.
-func _count(question: StringName, answer: StringName) -> void:
+func _count(counts: Dictionary[StringName, Dictionary], about: StringName, answer: StringName) -> void:
 	if answer != &"":
-		var answers: Dictionary = _counts.get_or_add(question, {})
+		var answers: Dictionary = counts.get_or_add(about, {})
 		answers[answer] = answers.get(answer, 0) + 1
 
 
 func _finish() -> void:
-	var at: Dictionary[StringName, StringName] = _tracker.situation()  # once: it counts bullets
+	var at: Dictionary[StringName, StringName] = {}
+	for piece in _situations:
+		at[piece] = _rules.most(_situations[piece])
 	for question in _counts:
-		var answer: StringName = _most(_counts[question])
+		var answer: StringName = _rules.clear_winner(_counts[question], _looks)
 		if answer == &"":
 			continue
-		var possible: Array[StringName] = _possible(question, answer)
-		if possible.size() > 1:
-			_tracker.note(question, answer, possible, at.duplicate())
+		match question:
+			&"spot":
+				_tracker.note(question, answer, [CORNER, WALL, FLOOR], at.duplicate())
+			&"cover":
+				_tracker.note(question, answer, [CoverSense.BEHIND, CoverSense.OPEN], at.duplicate())
+			&"distance":
+				_note_distance(answer, at.duplicate())
 
 
-## Where they spent most of the stretch, or empty: seen too rarely, or no clear winner.
-func _most(answers: Dictionary) -> StringName:
-	var seen: int = 0
-	var best: StringName = &""
-	for answer: StringName in answers:
-		seen += answers[answer]
-		if best == &"" or answers[answer] > answers[best]:
-			best = answer
-	if seen < _looks * _rules.least_seen or answers[best] < seen * _rules.clear_share:
-		return &""
-	return best
-
-
-func _possible(question: StringName, answer: StringName) -> Array[StringName]:
-	match question:
-		&"spot":
-			return [CORNER, WALL, FLOOR]
-		&"cover":
-			return [CoverSense.BEHIND, CoverSense.OPEN]
-	return _distance.possible(answer, _tracker.current_room().floor_rect())
+## In a big room nearly everybody is far from an enemy that never moves. The note says how likely
+## each distance was, and there is none if there was hardly a choice.
+func _note_distance(answer: StringName, at: Dictionary[StringName, StringName]) -> void:
+	var chances: Dictionary[StringName, float] = _careless.chances(answer, _looks)
+	if chances.size() > 1 and chances.values().max() <= _rules.most_likely:
+		_tracker.note(&"distance", answer, chances.keys(), at, chances)
 
 
 func _spot() -> StringName:

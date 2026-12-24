@@ -5,12 +5,15 @@ extends RefCounted
 ## docs/superpowers/specs/2026-12-22-tower-remembers-tracking-design.md).
 ## Notes from another version are read as far as possible: unknown words are kept.
 
-const KEYS: Array[String] = ["question", "answer", "possible", "situation", "fight"]
+const KEYS: Array[String] = ["question", "answer", "possible", "situation", "fight", "chances"]
 
 var question: StringName = &""
 ## `none` (didn't react) can be the answer but is never in `possible`.
 var answer: StringName = &""
 var possible: Array[StringName] = []
+## Possible answer -> how likely somebody without a style would have given it, together 1. Empty
+## (also in older files): all the same.
+var chances: Dictionary[StringName, float] = {}
 ## Piece -> value, e.g. health -> low.
 var situation: Dictionary[StringName, StringName] = {}
 ## The fight in its climb, from 0. Set by TowerMemory.add_note().
@@ -23,6 +26,8 @@ var unknown: Dictionary[String, String] = {}
 func to_data() -> Dictionary:
 	var data: Dictionary = {"question": question, "answer": answer, "possible": possible,
 		"situation": situation, "fight": fight}
+	if not chances.is_empty():
+		data["chances"] = chances
 	if not unknown.is_empty():
 		data.merge(unknown)
 	return data
@@ -47,6 +52,8 @@ static func from_data(data: Variant) -> MomentNote:
 			var value := _word(data["situation"][piece])
 			if value and _word(piece):
 				note.situation[_word(piece)] = value
+	if data.get("chances") is Dictionary:
+		note._read_chances(data["chances"])
 	if data.get("fight") is float or data.get("fight") is int:
 		note.fight = maxi(int(data["fight"]), 0)
 	for key: Variant in data:
@@ -66,6 +73,29 @@ func is_choice_for(answers: Array[StringName]) -> bool:
 		else:
 			outside = true
 	return inside and outside
+
+
+## How likely it was to give one of `answers` without a style.
+func chance_of(answers: Array[StringName]) -> float:
+	var sum := 0.0
+	for option in possible:
+		if option in answers:
+			sum += chances.get(option, 0.0) if not chances.is_empty() else 1.0 / possible.size()
+	return sum
+
+
+## Only if they fit the possible answers: half of them would be worse than none.
+func _read_chances(data: Dictionary) -> void:
+	var read: Dictionary[StringName, float] = {}
+	var sum := 0.0
+	for option in possible:
+		var chance: Variant = data.get(option)
+		if not (chance is float or chance is int) or not (chance >= 0.0 and chance <= 1.0):
+			return
+		read[option] = chance
+		sum += chance
+	if absf(sum - 1.0) < 0.05:
+		chances = read
 
 
 ## Empty if it is no text.

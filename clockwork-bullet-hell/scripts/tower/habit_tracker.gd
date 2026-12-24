@@ -112,13 +112,15 @@ func situation() -> Dictionary[StringName, StringName]:
 	}
 
 
-## Writes a note down. `possible` never has `none`.
-func note(question: StringName, answer: StringName, possible: Array[StringName], at: Dictionary[StringName, StringName]) -> void:
+## Writes a note down. `possible` never has `none`. `chances`: see MomentNote.
+func note(question: StringName, answer: StringName, possible: Array[StringName], at: Dictionary[StringName, StringName],
+		chances: Dictionary[StringName, float] = {}) -> void:
 	var made := MomentNote.new()
 	made.question = question
 	made.answer = answer
 	made.possible = possible
 	made.situation = at
+	made.chances = chances
 	TowerMemory.add_note(made)
 	noted.emit(made)
 
@@ -145,8 +147,8 @@ func _name_of(gear: Resource) -> StringName:
 	return StringName(gear.resource_path.get_file().get_basename()) if gear else &""
 
 
-## Nothing has been spent and nothing has happened yet. After this, danger.in_danger() says
-## whether it is used in danger, until `danger.watch_used()` takes the use as the answer.
+## Nothing has been spent and nothing has happened yet. After before_watch(),
+## danger.is_watch_needed() says whether a bullet would hit them without it.
 func _on_watch_about_to_use() -> void:
 	danger.before_watch()
 	watch.used()

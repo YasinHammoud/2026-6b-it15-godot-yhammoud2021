@@ -10,7 +10,7 @@ const HIDE := Vector2(1.5, 3.5)
 const PEEK := Vector2(0.7, 1.3)
 
 ## `any`, `far`, `close`, `cover`, `wall`, `middle` (keeps some distance), `still`, or `door`
-## (stays where it came in for the first seconds, then anywhere).
+## (stays where it came in for the first seconds, then anywhere), or `random` (any key at any time).
 var likes: String = "any"
 ## How often it goes just anywhere instead.
 var slips: float = 0.15
@@ -19,6 +19,7 @@ var _player: Player
 var _room: Room
 var _goal: Vector2
 var _path: PackedVector2Array = []
+var _way: Vector2
 var _left: float = 0.0
 var _peeking: bool = false
 var _time: float = 0.0
@@ -40,6 +41,11 @@ func enter(player: Player, room: Room) -> void:
 func steer(delta: float) -> Vector2:
 	_time += delta
 	_left -= delta
+	if likes == "random":
+		if _left <= 0.0:
+			_left = randf_range(0.3, 0.8)
+			_way = Vector2.ZERO if randf() < 0.1 else Vector2.from_angle(TAU / 8.0 * randi_range(0, 7))
+		return _way
 	if _left <= 0.0:
 		_pick()
 		_path = NavigationServer2D.map_get_path(_player.get_world_2d().navigation_map, _player.global_position, _goal, true)

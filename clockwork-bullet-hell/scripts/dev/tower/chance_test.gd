@@ -42,7 +42,14 @@ func _check_chance() -> void:
 	habit = _judge([_repeat(fight, 4) + _repeat(_answers(&"watch", 5, &"danger", two) + _answers(&"walk", 5, &"danger", two), 4)])["saved_by_watch"]
 	_check("chance is an average: %s" % habit.reason, not habit.proven and "0.57" in habit.reason)
 	habit = _judge([_repeat(_answers(&"wall", 6, &"spot") + _answers(&"floor", 4, &"spot"), 8)])["along_walls"]
-	_check("places are not measured against chance", habit.proven)
+	_check("spots are not measured against chance", habit.proven)
+	for case: Array in [[0.3, true], [0.6, false]]:  # 7 of 10 far
+		var notes := _answers(&"far", 7, &"distance") + _answers(&"middle", 3, &"distance")
+		for note: RefCounted in notes:
+			note.chances.assign({&"close": 0.1, &"middle": 0.9 - case[0], &"far": case[0]})
+		habit = _judge([_repeat(notes, 8)])["keeps_far"]
+		_check("7 of 10 far where %.0f percent of the room was far: %s (chance %.2f)" % [100 * case[0], "a habit" if case[1] else "none", habit.chance],
+			habit.proven == case[1] and is_equal_approx(habit.chance, case[0]))
 
 
 func _check_sure() -> void:

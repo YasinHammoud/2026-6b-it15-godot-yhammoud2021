@@ -14,6 +14,8 @@ var nearest: Node2D
 var _player: Player
 var _rules: TrackingRules
 var _foes: Array[Node2D] = []
+## Enemy (instance id) -> where close ends and far begins, asked once per look.
+var _limits: Dictionary[int, Vector2] = {}
 var _nearest_id: int = 0
 ## Enemy (instance id) -> seconds it still has to get to its place.
 var _on_the_way: Dictionary[int, float] = {}
@@ -40,6 +42,9 @@ func forget() -> void:
 ## `delta` is the time since the last look.
 func look(foes: Array[Node2D], delta: float) -> void:
 	_foes = foes
+	_limits.clear()
+	for foe in foes:
+		_limits[foe.get_instance_id()] = FoeDistance.limits(foe, _rules)
 	_settle_left -= delta
 	nearest = _nearest_to(_player.global_position)
 	var before: Dictionary[int, float] = _on_the_way
@@ -79,29 +84,14 @@ func answer() -> StringName:
 	if not is_settled() or FoeDistance.is_searching(nearest):
 		return &""
 	var found: StringName = _answer_at(_player.global_position, nearest)
-	if found != MIDDLE and (_on_the_way[_nearest_id] > 0.0 or _came_to.has(_nearest_id)):
+	if _on_the_way[_nearest_id] > 0.0 or (found != MIDDLE and _came_to.has(_nearest_id)):
 		return &""
 	return found
 
 
-## Among many enemies there may be no place far from all of them. Looks round the player for
-## free places they could have walked to.
-func possible(given: StringName, ground: Rect2) -> Array[StringName]:
-	var found: Array[StringName] = [given]
-	var query := PhysicsPointQueryParameters2D.new()
-	query.collision_mask = EnemyBrain.WALK_LAYERS
-	var reach: float = _rules.place_step
-	while reach <= _rules.place_reach and found.size() < 3:
-		for i in _rules.walk_directions:
-			var spot: Vector2 = _player.global_position + Vector2.from_angle(TAU * i / _rules.walk_directions) * reach
-			var foe: Node2D = _nearest_to(spot) if ground.has_point(spot) else null
-			if foe == null or _answer_at(spot, foe) in found:
-				continue
-			query.position = spot
-			if _player.get_world_2d().direct_space_state.intersect_point(query, 1).is_empty():
-				found.append(_answer_at(spot, foe))
-		reach += _rules.place_step
-	return found
+## The answer for somebody who stands at `spot`.
+func answer_at(spot: Vector2) -> StringName:
+	return _answer_at(spot, _nearest_to(spot))
 
 
 func _nearest_to(spot: Vector2) -> Node2D:
@@ -116,6 +106,6 @@ func _nearest_to(spot: Vector2) -> Node2D:
 
 
 func _answer_at(spot: Vector2, foe: Node2D) -> StringName:
-	var limits: Vector2 = FoeDistance.limits(foe, _rules)
+	var limits: Vector2 = _limits[foe.get_instance_id()]
 	var gap: float = foe.global_position.distance_to(spot)
 	return CLOSE if gap < limits.x else (FAR if gap > limits.y else MIDDLE)

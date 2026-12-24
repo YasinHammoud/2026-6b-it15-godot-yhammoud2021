@@ -56,6 +56,19 @@ func _check_unknown() -> void:
 	var note: RefCounted = _memory.climbs[0].notes[0]
 	_check("unknown answer and piece are kept", note.answer == &"swim" and note.possible == [&"swim", &"walk"]
 		and note.situation == {&"health": &"low", &"moon": &"full"})
+	_check("a note without chances, from an older file: both the same", note.chances.is_empty()
+		and is_equal_approx(note.chance_of([&"walk"] as Array[StringName]), 0.5))
+	var chances := {"far": 0.7, "middle": 0.2, "close": 0.1}
+	var file := {"question": "distance", "answer": "far", "possible": ["close", "middle", "far"], "chances": chances}
+	var script: GDScript = load("res://scripts/tower/moment_note.gd")
+	var far: RefCounted = script.from_data(JSON.parse_string(JSON.stringify(script.from_data(file).to_data())))
+	_check("chances are saved and read", is_equal_approx(far.chance_of([&"far"] as Array[StringName]), 0.7)
+		and is_equal_approx(far.chance_of([&"far", &"close"] as Array[StringName]), 0.8) and far.unknown.is_empty())
+	for wrong: Variant in [{"far": 0.7}, {"far": 0.7, "middle": 0.2, "close": "0.1"}, {"far": 7, "middle": 2, "close": 1},
+			{"far": 0.1, "middle": 0.1, "close": 0.1}, {"far": -1.0, "middle": 1.0, "close": 1.0}, [0.7], "far"]:
+		file["chances"] = wrong
+		var note_read: RefCounted = script.from_data(file)
+		_check("chances %s: read without them" % str(wrong), note_read != null and note_read.chances.is_empty())
 	_check("an unknown key is kept as text", note.to_data().get("weather") == "rain" and _memory.climbs[0].get("mood") == "calm")
 
 
