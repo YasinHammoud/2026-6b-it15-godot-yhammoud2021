@@ -190,3 +190,15 @@ extends Resource
 ## Seconds of the lift, and how long before its end the bell rings (the warning).
 @export var tower_lift: float = 1.5
 @export var tower_bell: float = 0.5
+@export_group("Siege Tower")
+## Seconds shut (it rolls at `move_speed`, armoured), the flaps' rattle (the warning) and open.
+@export var siege_shut_time: float = 4.5
+@export var siege_rattle: float = 0.6
+@export var siege_open_time: float = 4.0
+## Seconds between two rows while shut and while open (0 = none), and the slits' warning glow.
+@export var siege_row_gap: float = 1.5
+@export var siege_open_row_gap: float = 0.0
+@export var siege_row_warning: float = 0.5
+## Helpers per opening, and the most of them alive at once.
+@export var siege_helpers: int = 2
+@export var siege_helper_limit: int = 4

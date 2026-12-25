@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/stages/surprise_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/mini_boss_reward.tscn" id="2_reward"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/siege_tower.tscn" id="3_mini"]
 
 [resource]
 script = ExtResource("1_data")
+mini_boss = ExtResource("3_mini")
 mini_boss_chance = 0.3333
 reward = ExtResource("2_reward")

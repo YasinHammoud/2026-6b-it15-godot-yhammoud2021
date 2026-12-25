@@ -2994,3 +2994,11 @@ msgstr "Kugelturm"
 #. Minibosses: name, then the codex line
 msgid "One ball, four turns, one minute. It was a lovely clock until someone stood next to it."
 msgstr "Eine Kugel, vier Runden, eine Minute. Eine wunderschöne Uhr, solange niemand danebenstand."
+
+#. Minibosses: name, then the codex line
+msgid "Siege Tower"
+msgstr "Belagerungsturm"
+
+#. Minibosses: name, then the codex line
+msgid "Built to climb walls. It has been looking for one ever since."
+msgstr "Gebaut, um Mauern zu bezwingen. Seitdem sucht er eine."

@@ -379,6 +379,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [x] Room looks for the rest of floors 1, 2 and 3 (Dec 25): 26 rooms, 12 looks, 11 fight rooms stay basic
 - [ ] Yasin sees the decorated rooms while playing and says what to change
 - [x] Minibosses, step 1 (Dec 25): the surprise in a fight room, entrance, reward and the Ball Tower (floor 1)
+- [x] Minibosses, step 2 (Dec 25): the Siege Tower (floor 2)
 - [ ] Export a Windows build
 - [ ] Final docs (`PROJECT.md`, `GDD.md` up to date)
 - [ ] Hand in

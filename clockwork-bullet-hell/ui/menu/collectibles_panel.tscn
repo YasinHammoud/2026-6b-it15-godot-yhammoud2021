@@ -126,6 +126,7 @@
 [ext_resource type="Resource" path="res://data/unlocks/floodgate.tres" id="unlocks_floodgate"]
 [ext_resource type="Resource" path="res://data/codex/folio_floodgate.tres" id="codex_folio_floodgate"]
 [ext_resource type="Resource" path="res://data/bosses/ball_tower.tres" id="bosses_ball_tower"]
+[ext_resource type="Resource" path="res://data/bosses/siege_tower.tres" id="bosses_siege_tower"]
 
 [node name="CollectiblesPanel" type="Control" node_paths=PackedStringArray("replay_slot", "ending_slot")]
 layout_mode = 3
@@ -405,6 +406,10 @@ subject = ExtResource("bosses_master_mechanism")
 [node name="BallTower" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("bosses_ball_tower")
+
+[node name="SiegeTower" parent="Tabs/Bosses/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("bosses_siege_tower")
 
 [node name="Fittings" type="ScrollContainer" parent="Tabs"]
 visible = false

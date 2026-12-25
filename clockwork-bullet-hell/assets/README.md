@@ -194,6 +194,9 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/ball_tower.png` | 64x80 | centre | `scenes/bosses/ball_tower.tscn` (Body) | Claude, Dec 25: miniboss of floor 1. Tapering tower with gears inside, four turns of brass track, plinth with the ball cup. `ball_tower.gd` runs the balls along the drawn track (`TOP` to `BOTTOM`), so keep it in place when redrawing. |
 | `bosses/ball_tower_bell.png` | 54x12 (3 frames of 18x12) | centre | `ball_tower.tscn` (Bell) | Rest, swung left, swung right. |
 | `bosses/ball_tower_ball.png` | 48x12 (4 frames of 12x12) | centre | `ball_tower.tscn` (Ball1, Ball2) | Teal crystal ball, the shine rolls round. |
+| `bosses/siege_tower.png` | 256x80 (4 frames of 64x80) | centre | `scenes/bosses/siege_tower.tscn` (Body) | Claude, Dec 25: miniboss of floor 2. Timber tower with iron corners, battlements and velvet pennants; the frames only turn the wheels. |
+| `bosses/siege_tower_flap.png` | 90x40 (3 frames of 30x40) | centre | `siege_tower.tscn` (Flap) | Shut, ajar (rattles), open with its mainspring showing and the ramp down. |
+| `bosses/siege_tower_slits.png` | 68x12 (2 frames of 34x12) | centre | `siege_tower.tscn` (Slits) | Dark, and glowing (a row comes). |
 | `bosses/loose_gear_big.png` | 912x76 (12 frames of 76x76) | centre | `scenes/bosses/loose_gears.tscn` (Big/Wheel) | Claude, Dec 20: steel gear, 16 teeth, brass band, ivory hub (the eye). The 12 frames are a quarter turn, light stays top left, so teeth and spokes must repeat every quarter. Teeth reach 34 px. |
 | `bosses/loose_gear_mid.png` | 696x58 (12 frames of 58x58) | centre | (Mid/Wheel) | Claude, Dec 20: brass, 12 teeth, 26 px. |
 | `bosses/loose_gear_small.png` | 504x42 (12 frames of 42x42) | centre | (Small/Wheel) | Claude, Dec 20: copper, 8 teeth, 18 px. Also the stand-in for the governor beside the boss bar (`ui/hud/governor_gauge.tscn`) until Yasin draws one. |
