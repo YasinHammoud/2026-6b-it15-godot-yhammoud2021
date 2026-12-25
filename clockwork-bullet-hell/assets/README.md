@@ -397,14 +397,35 @@ under a room's `Decor` node, no collision. Floor pieces are flat, dark and at `z
 
 | File | Size | Used by | Notes |
 |---|---|---|---|
-| `gear_room/floor_grate.png` | 288x160 | `room_03.tscn` | Iron grate over a pit with dark gears; a pillar stands in its middle. |
-| `gear_room/floor_grate_small.png` | 96x80 | `room_03.tscn` | Small grate, also around a pillar. |
-| `gear_room/tower_movement.png` | 144x46 | `room_03.tscn` | Tower clock movement in an iron frame: wheels and a rope drum. |
-| `gear_room/wall_wheels.png` | 80x44 | `room_03.tscn` | Loose wheels hung on the wall. |
-| `gear_room/loose_dial.png` | 40x40 | `room_03.tscn` | Old cracked dial with one hand left. |
-| `gear_room/weights.png` | 32x46 | `room_03.tscn` | Two iron weights on ropes and pulleys. |
-| `gear_room/oil_stain.png` | 40x20 | `room_03.tscn` | Flat stain. |
-| `gear_room/chain.png` | 56x14 | `room_03.tscn` | Dropped chain, lies flat along an edge. |
+| `casting/bellows.png` | 56x42 | `room_02`, `room_04` | Leather bellows on a stand. |
+| `casting/hearth.png` | 112x47 | `room_02`, `room_04` | Brick hearth with cold embers (muted brick tones, not bullet orange). |
+| `casting/ladle_rack.png` | 64x40 | `room_02`, `room_04` | Iron ladles on a rail. |
+| `casting/mould_shelf.png` | 72x44 | `room_02`, `room_04` | Cast gears and mould boxes. |
+| `casting/sand_bed.png` | 256x128 | `room_02`, `room_04` | Casting sand in a timber frame with gear moulds. |
+| `casting/sand_spill.png` | 44x18 | `room_02`, `room_04` | Spilled sand. |
+| `casting/soot.png` | 56x24 | `room_02`, `room_04` | Flat soot mark, in front of a hearth. |
+| `gear_room/chain.png` | 56x14 | `room_03`, `room_06`, `room_13`, `room_15` | Dropped chain, lies flat. |
+| `gear_room/floor_grate.png` | 288x160 | `room_03`, `room_06`, `room_13`, `room_15` | Iron grate over a pit with dark gears. |
+| `gear_room/floor_grate_small.png` | 96x80 | `room_03`, `room_06`, `room_13`, `room_15` | Small grate, also around a pillar. |
+| `gear_room/loose_dial.png` | 40x40 | `room_03`, `room_06`, `room_13`, `room_15` | Old cracked dial with one hand left. |
+| `gear_room/oil_stain.png` | 40x20 | `room_03`, `room_06`, `room_13`, `room_15` | Flat stain. |
+| `gear_room/tower_movement.png` | 144x46 | `room_03`, `room_06`, `room_13`, `room_15` | Tower clock movement in an iron frame: wheels and a rope drum. |
+| `gear_room/wall_wheels.png` | 80x44 | `room_03`, `room_06`, `room_13`, `room_15` | Loose wheels hung on the wall. |
+| `gear_room/weights.png` | 32x46 | `room_03`, `room_06`, `room_13`, `room_15` | Two iron weights on ropes and pulleys. |
+| `library/bookshelf.png` | 80x46 | `room_05`, `room_09` | Full bookshelf. |
+| `library/bookshelf_ladder.png` | 80x46 | `room_05`, `room_09` | Bookshelf with a ladder. |
+| `library/long_carpet.png` | 288x96 | `room_05`, `room_09` | Velvet carpet with gear stars. |
+| `library/loose_sheets.png` | 44x26 | `room_05`, `room_09` | Three sheets on the floor. |
+| `library/pinned_plans.png` | 72x36 | `room_05`, `room_09` | Drawings pinned to the wall. |
+| `library/reading_desk.png` | 48x46 | `room_05`, `room_09` | Desk with an open book and a candle. |
+| `library/scroll_rack.png` | 56x46 | `room_05`, `room_09` | Rolled plans in pigeonholes. |
+| `workbench/drawer_cabinet.png` | 48x46 | `room_07`, `room_14` | Cabinet of small drawers. |
+| `workbench/long_bench.png` | 128x46 | `room_07`, `room_14` | Bench with vise, movement and lamp. |
+| `workbench/movement_boxes.png` | 72x42 | `room_07`, `room_14` | Wall boxes with small movements. |
+| `workbench/paper_scraps.png` | 36x22 | `room_07`, `room_14` | Two notes on the floor. |
+| `workbench/shavings.png` | 40x18 | `room_07`, `room_14` | Wood shavings. |
+| `workbench/tool_board.png` | 72x40 | `room_07`, `room_14` | Hammer, chisel, saw, tongs, rings. |
+| `workbench/work_mat.png` | 240x136 | `room_07`, `room_14` | Dark cloth mat with chalked gear plans. |
 
 ## Boss health bar (`assets/ui/boss_bar/`)
 

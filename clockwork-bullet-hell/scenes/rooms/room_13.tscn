@@ -5,6 +5,14 @@
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="4_wall"]
 [ext_resource type="PackedScene" path="res://scenes/hazards/steam_vent.tscn" id="5_vent"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/gear_room/chain.png" id="d_chain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/gear_room/floor_grate.png" id="d_floor_grate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/gear_room/floor_grate_small.png" id="d_floor_grate_small"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/gear_room/loose_dial.png" id="d_loose_dial"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/gear_room/oil_stain.png" id="d_oil_stain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/gear_room/tower_movement.png" id="d_tower_movement"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/gear_room/wall_wheels.png" id="d_wall_wheels"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/gear_room/weights.png" id="d_weights"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(560, 110)
@@ -71,3 +79,68 @@ script = ExtResource("3_area")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area2"]
 shape = SubResource("Rect_area2")
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="FloorGrate1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(320, 640)
+texture = ExtResource("d_floor_grate")
+
+[node name="FloorGrateSmall1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(120, 128)
+texture = ExtResource("d_floor_grate_small")
+
+[node name="FloorGrateSmall2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(520, 128)
+texture = ExtResource("d_floor_grate_small")
+flip_h = true
+
+[node name="OilStain1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(90, 610)
+texture = ExtResource("d_oil_stain")
+
+[node name="OilStain2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(560, 660)
+texture = ExtResource("d_oil_stain")
+flip_h = true
+
+[node name="Chain1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(230, 180)
+texture = ExtResource("d_chain")
+
+[node name="Weights1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(40, 25)
+texture = ExtResource("d_weights")
+
+[node name="TowerMovement1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(140, 25)
+texture = ExtResource("d_tower_movement")
+
+[node name="LooseDial1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(250, 27)
+texture = ExtResource("d_loose_dial")
+
+[node name="WallWheels1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(400, 26)
+texture = ExtResource("d_wall_wheels")
+flip_h = true
+
+[node name="Weights2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(470, 25)
+texture = ExtResource("d_weights")
+
+[node name="WallWheels2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(560, 26)
+texture = ExtResource("d_wall_wheels")

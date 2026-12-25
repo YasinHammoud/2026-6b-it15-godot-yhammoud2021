@@ -4,6 +4,13 @@
 [ext_resource type="Resource" path="res://data/rooms/room_14_spawns.tres" id="2_spawns"]
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="c_inner_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/workbench/drawer_cabinet.png" id="d_drawer_cabinet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/workbench/long_bench.png" id="d_long_bench"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/workbench/movement_boxes.png" id="d_movement_boxes"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/workbench/paper_scraps.png" id="d_paper_scraps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/workbench/shavings.png" id="d_shavings"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/workbench/tool_board.png" id="d_tool_board"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/workbench/work_mat.png" id="d_work_mat"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(704, 400)
@@ -44,3 +51,84 @@ script = ExtResource("3_area")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
 shape = SubResource("Rect_area1")
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="WorkMat1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(448, 328)
+texture = ExtResource("d_work_mat")
+
+[node name="Shavings1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(110, 80)
+texture = ExtResource("d_shavings")
+
+[node name="Shavings2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(600, 78)
+texture = ExtResource("d_shavings")
+flip_h = true
+
+[node name="Shavings3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(760, 500)
+texture = ExtResource("d_shavings")
+
+[node name="PaperScraps1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(90, 540)
+texture = ExtResource("d_paper_scraps")
+
+[node name="PaperScraps2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(800, 130)
+texture = ExtResource("d_paper_scraps")
+flip_h = true
+
+[node name="Shavings4" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(220, 230)
+texture = ExtResource("d_shavings")
+flip_h = true
+
+[node name="LongBench1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(110, 25)
+texture = ExtResource("d_long_bench")
+
+[node name="MovementBoxes1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(220, 27)
+texture = ExtResource("d_movement_boxes")
+
+[node name="ToolBoard1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(310, 27)
+texture = ExtResource("d_tool_board")
+
+[node name="DrawerCabinet1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(384, 25)
+texture = ExtResource("d_drawer_cabinet")
+
+[node name="LongBench2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(560, 25)
+texture = ExtResource("d_long_bench")
+flip_h = true
+
+[node name="DrawerCabinet2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(660, 25)
+texture = ExtResource("d_drawer_cabinet")
+
+[node name="ToolBoard2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(740, 27)
+texture = ExtResource("d_tool_board")
+
+[node name="MovementBoxes2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(830, 27)
+texture = ExtResource("d_movement_boxes")

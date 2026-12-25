@@ -4,6 +4,13 @@
 [ext_resource type="Resource" path="res://data/rooms/room_04_spawns.tres" id="20_spawns"]
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="21_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="3_pillar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/casting/bellows.png" id="d_bellows"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/casting/hearth.png" id="d_hearth"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/casting/ladle_rack.png" id="d_ladle_rack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/casting/mould_shelf.png" id="d_mould_shelf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/casting/sand_bed.png" id="d_sand_bed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/casting/sand_spill.png" id="d_sand_spill"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/casting/soot.png" id="d_soot"]
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(756, 121)
 
@@ -68,3 +75,88 @@ script = ExtResource("21_area")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area3"]
 shape = SubResource("Rect_area3")
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="SandBed1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(448, 319)
+texture = ExtResource("d_sand_bed")
+
+[node name="Soot1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(140, 66)
+texture = ExtResource("d_soot")
+
+[node name="Soot2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(520, 66)
+texture = ExtResource("d_soot")
+flip_h = true
+
+[node name="SandSpill1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(300, 440)
+texture = ExtResource("d_sand_spill")
+
+[node name="SandSpill2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(620, 250)
+texture = ExtResource("d_sand_spill")
+flip_h = true
+
+[node name="SandSpill3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(180, 300)
+texture = ExtResource("d_sand_spill")
+
+[node name="Soot3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(760, 480)
+texture = ExtResource("d_soot")
+
+[node name="Bellows1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(52, 27)
+texture = ExtResource("d_bellows")
+
+[node name="Hearth1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(140, 24.5)
+texture = ExtResource("d_hearth")
+
+[node name="LadleRack1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(340, 27)
+texture = ExtResource("d_ladle_rack")
+
+[node name="MouldShelf1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(416, 26)
+texture = ExtResource("d_mould_shelf")
+
+[node name="Hearth2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(520, 24.5)
+texture = ExtResource("d_hearth")
+
+[node name="Bellows2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(608, 27)
+texture = ExtResource("d_bellows")
+flip_h = true
+
+[node name="LadleRack2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(676, 27)
+texture = ExtResource("d_ladle_rack")
+
+[node name="MouldShelf2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(756, 26)
+texture = ExtResource("d_mould_shelf")
+
+[node name="LadleRack3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(836, 27)
+texture = ExtResource("d_ladle_rack")

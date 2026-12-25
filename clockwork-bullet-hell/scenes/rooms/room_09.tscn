@@ -8,6 +8,13 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_v.tscn" id="8_wallv"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/sealed_case.tscn" id="lp_case"]
 [ext_resource type="Resource" path="res://data/codex/pages/pages_floor_1.tres" id="lp_pages"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/library/bookshelf.png" id="d_bookshelf"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/library/bookshelf_ladder.png" id="d_bookshelf_ladder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/library/long_carpet.png" id="d_long_carpet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/library/loose_sheets.png" id="d_loose_sheets"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/library/pinned_plans.png" id="d_pinned_plans"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/library/reading_desk.png" id="d_reading_desk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/library/scroll_rack.png" id="d_scroll_rack"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(320, 213)
@@ -96,3 +103,104 @@ shape = SubResource("Rect_area4")
 position = Vector2(512, 336)
 pages = ExtResource("lp_pages")
 chance = 0.4
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="LongCarpet1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(512, 344)
+texture = ExtResource("d_long_carpet")
+
+[node name="LongCarpet2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(200, 568)
+texture = ExtResource("d_long_carpet")
+
+[node name="LongCarpet3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(824, 568)
+texture = ExtResource("d_long_carpet")
+
+[node name="LooseSheets1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(120, 100)
+texture = ExtResource("d_loose_sheets")
+
+[node name="LooseSheets2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(660, 160)
+texture = ExtResource("d_loose_sheets")
+flip_h = true
+
+[node name="LooseSheets3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(900, 240)
+texture = ExtResource("d_loose_sheets")
+
+[node name="LooseSheets4" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(330, 440)
+texture = ExtResource("d_loose_sheets")
+
+[node name="Bookshelf1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(70, 25)
+texture = ExtResource("d_bookshelf")
+
+[node name="BookshelfLadder1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(154, 25)
+texture = ExtResource("d_bookshelf_ladder")
+
+[node name="ScrollRack1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(226, 25)
+texture = ExtResource("d_scroll_rack")
+
+[node name="PinnedPlans1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(296, 27)
+texture = ExtResource("d_pinned_plans")
+
+[node name="Bookshelf2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(380, 25)
+texture = ExtResource("d_bookshelf")
+flip_h = true
+
+[node name="ReadingDesk1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(450, 25)
+texture = ExtResource("d_reading_desk")
+
+[node name="PinnedPlans2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(580, 27)
+texture = ExtResource("d_pinned_plans")
+
+[node name="Bookshelf3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(664, 25)
+texture = ExtResource("d_bookshelf")
+
+[node name="ScrollRack2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(736, 25)
+texture = ExtResource("d_scroll_rack")
+
+[node name="Bookshelf4" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(810, 25)
+texture = ExtResource("d_bookshelf")
+flip_h = true
+
+[node name="BookshelfLadder2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(894, 25)
+texture = ExtResource("d_bookshelf_ladder")
+flip_h = true
+
+[node name="ReadingDesk2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(966, 25)
+texture = ExtResource("d_reading_desk")
