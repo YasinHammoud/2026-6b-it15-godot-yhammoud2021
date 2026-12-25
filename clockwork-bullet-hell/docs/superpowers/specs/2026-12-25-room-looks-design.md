@@ -6,7 +6,7 @@ Yasin, Dec 25, 2026: the rooms look plain; add decorations and different kinds o
 Fight rooms are one repeating floor and a bare wall, and all fight rooms on a floor share the same tiles. A room should tell you what the master used it for.
 
 ## Goals
-- All 37 fight rooms get one of 12 looks, 4 per floor.
+- 26 of the 37 fight rooms get one of 12 looks, 4 per floor. The other 11 stay basic (Yasin, Dec 25: "keep some of the basic rooms"), so a decorated room stays special.
 - You can name the room's job at a glance, also in the middle of a fight.
 - Fights play exactly as before.
 
@@ -28,9 +28,10 @@ Fight rooms are one repeating floor and a bare wall, and all fight rooms on a fl
 Changed from the chat: "boiler room" became the casting room, because the GDD allows pre-industrial machines only.
 
 ## Which room gets which look
-- Floor 1: gear room 03, 06, 12, 13, 15 (most have pendulums or vents); workbench 01, 07, 10, 14; library 05, 09, 11; casting 02, 04, 08.
-- Floor 2: armoury 01, 03, 10; timber 02, 07, 09; models 04, 06, 11; maps 05, 08.
-- Floor 3 (every room has water): water garden 04, 05, 10 (four basins each); music 01, 07, 08; astronomers 06, 11; lantern hall 02, 03, 09.
+- Floor 1: gear room 03, 06, 13, 15; workbench 07, 14; library 05, 09; casting 02, 04. Basic: 01, 08, 10, 11, 12.
+- Floor 2: armoury 01, 03; timber 07, 09; models 04, 11; maps 05, 08. Basic: 02, 06, 10.
+- Floor 3 (every room has water): water garden 04, 05; music 07, 08; astronomers 06, 11; lantern hall 03, 09. Basic: 01, 02, 10.
+- Which rooms stay basic is Claude's call, about a third per floor.
 - Rooms with the same look get their pieces in different places and numbers, so they are not copies.
 
 ## Rules

@@ -388,6 +388,23 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `wall_shelf.png` | 40x20 | centre | `workshop.tscn` (Decor/WallShelf, WallShelf2 flipped) | Shelf with jars, a gear and a spring on the top wall. Keep wall decor right of x 300: the HUD text covers the left. |
  workshop floor, walls and tower door reuse the room tiles.
 
+## Room decorations (`assets/sprites/decor/<look>/`)
+
+Looks only: "rooms with a job" (design: `docs/superpowers/specs/2026-12-25-room-looks-design.md`). `Sprite2D`s placed by hand
+under a room's `Decor` node, no collision. Floor pieces are flat, dark and at `z_index` -8; wall pieces stand in the top wall
+(up to 48 px high) at `z_index` -4. Pivot is always the centre. All drawn by Claude, Dec 25; Yasin can replace any file.
+
+| File | Size | Used by | Notes |
+|---|---|---|---|
+| `gear_room/floor_grate.png` | 288x160 | `room_03.tscn` | Iron grate over a pit with dark gears; a pillar stands in its middle. |
+| `gear_room/floor_grate_small.png` | 96x80 | `room_03.tscn` | Small grate, also around a pillar. |
+| `gear_room/tower_movement.png` | 144x46 | `room_03.tscn` | Tower clock movement in an iron frame: wheels and a rope drum. |
+| `gear_room/wall_wheels.png` | 80x44 | `room_03.tscn` | Loose wheels hung on the wall. |
+| `gear_room/loose_dial.png` | 40x40 | `room_03.tscn` | Old cracked dial with one hand left. |
+| `gear_room/weights.png` | 32x46 | `room_03.tscn` | Two iron weights on ropes and pulleys. |
+| `gear_room/oil_stain.png` | 40x20 | `room_03.tscn` | Flat stain. |
+| `gear_room/chain.png` | 56x14 | `room_03.tscn` | Dropped chain, lies flat along an edge. |
+
 ## Boss health bar (`assets/ui/boss_bar/`)
 
 | File | Size | Pivot | Notes |

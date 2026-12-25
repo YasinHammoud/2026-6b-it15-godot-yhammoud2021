@@ -35,6 +35,7 @@ The tools live in `clockwork-bullet-hell/addons/room_tools/` (editor plugin "Roo
 - Keep spawn areas away from the doors (the checker warns) and from cover edges; ranged enemies want long sightlines, chasers want a short path. Match the room's `SpawnRule`s to its shape (snipers in long rooms, hoppers in small ones).
 - Each room should have one idea (bunker, lanes, pillar field, corridor of pendulums). Give it a `title` only when the idea is worth announcing.
 - Door spots: a new room is most useful if it has a door combination the checker says random floors run short of (often fight rooms with 3-4 doors). See the floor-maker skill.
+- **Decorations** (looks only) are `Sprite2D`s under a room's `Decor` node, from `assets/sprites/decor/<look>/`: no collision, floor pieces flat at `z_index` -8, wall pieces in the top wall at -4, never over a door spot (closed ones can show the secret crack). The checker enforces this. Which room gets which look, and which stay basic: `docs/superpowers/specs/2026-12-25-room-looks-design.md`.
 - Room art (tiles, pillars, props) follows the pixel-art skill; floor details go on `Floor/Decor`, never on the repainted layers.
 
 ## Finding Godot

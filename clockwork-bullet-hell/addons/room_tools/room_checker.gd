@@ -36,6 +36,7 @@ func check(room: Node, kind: String) -> Array[Dictionary]:
 	_check_obstacles()
 	_check_points(kind)
 	_check_hazards()
+	_check_decor()
 	match kind:
 		"fight":
 			_check_fight()
@@ -149,6 +150,40 @@ func _check_hazards() -> void:
 		for a: Dictionary in _geo.spawn_areas:
 			if _circle_hits(center, radius, a.rect):
 				_add(ERROR, "%s overlaps %s: enemies can spawn inside it" % [node.name, a.node.name], node)
+
+
+## Looks-only sprites under `Decor` (see assets/README.md): no collision, under everything that
+## moves, inside the room, and off every door spot (a closed one can show the secret crack).
+func _check_decor() -> void:
+	var parent := _room.get_node_or_null(^"Decor")
+	if parent == null:
+		return
+	for body in parent.find_children("*", "CollisionObject2D", true, false):
+		_add(ERROR, "%s under Decor has collision: decorations are looks only" % body.name, body)
+	for node in parent.find_children("*", "Sprite2D", true, false):
+		var sprite := node as Sprite2D
+		var rect: Rect2 = _geo.local_xform(sprite) * sprite.get_rect()
+		if sprite.z_index >= 0:
+			_add(ERROR, "%s is drawn over the fight (z_index -8 for floor pieces, -4 for wall pieces)" % sprite.name, sprite)
+		if not Rect2(Vector2.ZERO, _walls.size).encloses(rect):
+			_add(ERROR, "%s sticks out of the room" % sprite.name, sprite)
+		for side in _geo.door_sides():
+			if rect.intersects(_door_gap(side)):
+				_add(ERROR, "%s covers the %s door spot" % [sprite.name, RoomWalls.DOOR_NAMES[side]], sprite)
+
+
+## The gap a door spot leaves in its wall.
+func _door_gap(side: int) -> Rect2:
+	var at := _walls.door_point(side)
+	var half := RoomWalls.DOOR_WIDTH / 2.0
+	match side:
+		RoomWalls.WallSide.TOP:
+			return Rect2(at.x - half, 0, half * 2.0, RoomWalls.TOP_THICKNESS)
+		RoomWalls.WallSide.BOTTOM:
+			return Rect2(at.x - half, _walls.size.y - RoomWalls.THICKNESS, half * 2.0, RoomWalls.THICKNESS)
+		RoomWalls.WallSide.LEFT:
+			return Rect2(0, at.y - half, RoomWalls.THICKNESS, half * 2.0)
+	return Rect2(_walls.size.x - RoomWalls.THICKNESS, at.y - half, RoomWalls.THICKNESS, half * 2.0)
 
 
 static func _circle_hits(center: Vector2, radius: float, rect: Rect2) -> bool:
