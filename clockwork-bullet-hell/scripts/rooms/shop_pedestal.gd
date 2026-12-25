@@ -18,8 +18,8 @@ extends Area2D
 	set(value):
 		icon = value
 		_refresh()
-## Sells a watch fitting instead of `item`: one of these, picked when the run starts
-## (the editor shows the first). Its icon is the fitting's own.
+## Sells a watch fitting instead of `item`: one of these, picked when you first
+## come in and never one you wear (the editor shows the first). Its icon is the fitting's own.
 @export var fittings: Array[FittingData] = []:
 	set(value):
 		fittings = value
@@ -42,14 +42,7 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
-	if not Engine.is_editor_hint() and not fittings.is_empty():
-		var table: GradeTable = GradeTable.shared()
-		var rng := RandomNumberGenerator.new()
-		rng.seed = randi()  # offers are not part of run_seed replays
-		var dealt: Array[FittingData] = table.deal(FittingSlots.usable(fittings), 1, clampi(GameState.stage_number, 1, 3), FittingData.Grade.D, rng)
-		if not dealt.is_empty():
-			_fitting = dealt[0]
-			price = table.price_for(_fitting.grade, rng)
+	set_physics_process(not Engine.is_editor_hint() and not fittings.is_empty())
 	_refresh()
 	if Engine.is_editor_hint():
 		return
@@ -58,6 +51,31 @@ func _ready() -> void:
 	body_entered.connect(func(body: Node) -> void: if body is Player and not sold: _name_label.show())
 	body_exited.connect(func(body: Node) -> void: if body is Player: _hide_name())
 	GameState.cogs_changed.connect(func(_c: int) -> void: _refresh())
+
+
+## The first frame somebody is in the shop (rooms stand still until then): now it is known
+## what you wear.
+func _physics_process(_delta: float) -> void:
+	set_physics_process(false)
+	var worn: FittingSlots = (get_tree().get_first_node_in_group(&"player") as Player).fittings
+	var from: Array[FittingData] = worn.fresh(fittings)
+	if from.is_empty():
+		from = worn.unworn(fittings)
+	var table: GradeTable = GradeTable.shared()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = randi()  # offers are not part of run_seed replays
+	var dealt: Array[FittingData] = table.deal(from, 1, clampi(GameState.stage_number, 1, 3), FittingData.Grade.D, rng)
+	if dealt.is_empty():
+		sold = true  # you wear all it has
+	else:
+		_fitting = dealt[0]
+		price = table.price_for(_fitting.grade, rng)
+	_refresh()
+
+
+## The fitting on it, or null.
+func fitting_for_sale() -> FittingData:
+	return null if sold else _fitting
 
 
 ## The language was switched: texts put together in code are built again.

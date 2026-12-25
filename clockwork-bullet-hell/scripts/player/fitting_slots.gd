@@ -53,6 +53,26 @@ static func usable(pool: Array[FittingData]) -> Array[FittingData]:
 	return Array(pool.filter(func(f: FittingData) -> bool: return f != null and opens(f.slot, watch)), TYPE_OBJECT, &"Resource", FittingData)
 
 
+## The usable fittings of `pool` you don't wear.
+func unworn(pool: Array[FittingData]) -> Array[FittingData]:
+	return usable(pool).filter(func(f: FittingData) -> bool: return not has(f))
+
+
+## Those that don't lie or stand for sale on this floor either: you could fit that one and
+## then find a worn fitting in the other offer.
+func fresh(pool: Array[FittingData]) -> Array[FittingData]:
+	var seen: Array[StringName] = []
+	for thing in get_tree().get_nodes_in_group(Interactor.GROUP):
+		var shown: FittingData = null
+		if thing is FittingPickup:
+			shown = (thing as FittingPickup).fitting
+		elif thing is ShopPedestal:
+			shown = (thing as ShopPedestal).fitting_for_sale()
+		if shown:
+			seen.append(shown.id)
+	return unworn(pool).filter(func(f: FittingData) -> bool: return f.id not in seen)
+
+
 ## The first (oldest) fitting in `slot`, or null.
 func get_fitting(slot: FittingData.Slot) -> FittingData:
 	var list: Array = _fitted.get(slot, [])

@@ -336,6 +336,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Balance pass: enemy HP, damage, spawn counts, watch costs
 - [x] Every boss +50% HP, Encore weaker (Yasin's wish, Dec 25)
 - [ ] Yasin plays the bosses with the new HP, and the weaker Encore
+- [x] Treasure rooms, shops and boss rewards never offer a fitting you wear (Dec 25, tested by script)
 - [ ] Difficulty curve over the run
 - [x] Controller support (gamepad): sticks, menus, own column in the Controls tab, button names per brand (Dec 19)
 - [x] Brass button symbols for PlayStation controllers in every prompt, after Yasin's sketch; dark plate behind the [E] prompt (Dec 20)

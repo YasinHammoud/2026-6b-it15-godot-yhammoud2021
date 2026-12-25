@@ -1,12 +1,11 @@
 class_name FittingOffer
 extends Node2D
 ## Treasure room "pick 1 of 2": the FittingPickup children placed under it each
-## get a different random fitting from `pool` when the run starts (only ones the
-## worn watch has a slot for). Taking one removes the others.
-## A boss room's `Props/BossReward` is one with `hidden_until_open`: shown in the
-## editor, hidden in game until the Stage calls `open()` after the boss dies.
-## The time lender's offer (`loan`) and the bell's prize deal when they are opened, so they
-## leave out what you wear (`skip_worn`).
+## get a different random fitting from `pool`. They are dealt when you first come in, never
+## one you wear, can't use or already saw on this floor (FittingSlots.fresh). Taking one
+## removes the others.
+## A boss room's `Props/BossReward`, the time lender's offer (`loan`) and the bell's prize
+## have `hidden_until_open`: shown in the editor, hidden in game and dealt by `open()`.
 
 ## One of them was fitted.
 signal chosen
@@ -14,8 +13,6 @@ signal chosen
 @export var pool: Array[FittingData] = []
 ## Hidden (and its pickups can't be taken) until `open()` is called.
 @export var hidden_until_open: bool = false
-## Never offers a fitting you wear when it opens. Needs `hidden_until_open`.
-@export var skip_worn: bool = false
 ## A boss's reward: nothing below GradeTable.boss_min_grade is dealt (else D).
 @export var boss_reward: bool = false
 ## A boss's own fitting: `GradeTable.boss_chance` of the time it is one of the two.
@@ -26,23 +23,29 @@ signal chosen
 
 
 func _ready() -> void:
+	set_physics_process(not hidden_until_open)
 	if hidden_until_open:
 		hide()
-	if not skip_worn:
-		_deal(FittingSlots.usable(pool))
+	for pickup in _pickups():
+		pickup.fitting = null  # the scene's own is only for the editor
 
 
-func _deal(picks: Array[FittingData]) -> void:
-	if graded:
-		var table: GradeTable = GradeTable.shared()
-		var rng := RandomNumberGenerator.new()
-		rng.seed = randi()  # offers are not part of run_seed replays
-		var first: FittingData = null
-		if boss_fitting != null and not FittingSlots.usable([boss_fitting]).is_empty() and rng.randf() < table.boss_chance:
-			first = boss_fitting
-		picks = table.deal(picks, _pickups().size(), clampi(GameState.stage_number, 1, 3), table.boss_min_grade if boss_reward else FittingData.Grade.D, rng, first)
-	else:
-		picks.shuffle()
+## The first frame somebody is in the room (rooms stand still until then).
+func _physics_process(_delta: float) -> void:
+	set_physics_process(false)
+	_deal()
+
+
+func _deal() -> void:
+	var worn: FittingSlots = (get_tree().get_first_node_in_group(&"player") as Player).fittings
+	var rng := RandomNumberGenerator.new()
+	rng.seed = randi()  # offers are not part of run_seed replays
+	var first: FittingData = null
+	if boss_fitting != null and not worn.fresh([boss_fitting]).is_empty() and rng.randf() < GradeTable.shared().boss_chance:
+		first = boss_fitting
+	var picks: Array[FittingData] = _pick(worn.fresh(pool), rng, first)
+	if picks.size() < _pickups().size():  # rather one seen before than no choice
+		picks = _pick(worn.unworn(pool), rng, first)
 	var i := 0
 	for pickup in _pickups():
 		if i >= picks.size():
@@ -53,12 +56,19 @@ func _deal(picks: Array[FittingData]) -> void:
 		pickup.taken.connect(_on_taken, CONNECT_ONE_SHOT)
 
 
+func _pick(from: Array[FittingData], rng: RandomNumberGenerator, first: FittingData) -> Array[FittingData]:
+	if not graded:
+		from.shuffle()
+		return from
+	var table: GradeTable = GradeTable.shared()
+	var lowest: int = table.boss_min_grade if boss_reward else FittingData.Grade.D
+	return table.deal(from, _pickups().size(), clampi(GameState.stage_number, 1, 3), lowest, rng, first)
+
+
 func open() -> void:
 	if visible:
 		return
-	if skip_worn:
-		var worn: FittingSlots = (get_tree().get_first_node_in_group(&"player") as Player).fittings
-		_deal(FittingSlots.usable(pool.filter(func(f: FittingData) -> bool: return not worn.has(f))))
+	_deal()
 	show()
 	Fx.spawn(self, Fx.PICKUP_FLASH, global_position)
 
