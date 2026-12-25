@@ -66,6 +66,11 @@ func perform(pattern: Pattern) -> void:
 	_perform(pattern)
 
 
+## Fires one fan around `angle` right now (for enemies that lock their aim).
+func fire_fan(angle: float) -> void:
+	_fan(angle)
+
+
 ## Angle from this emitter to the player.
 func aim_angle() -> float:
 	return _aim_angle()

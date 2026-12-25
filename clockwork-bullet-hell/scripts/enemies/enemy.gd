@@ -62,9 +62,19 @@ func _process(delta: float) -> void:
 	_body.modulate = Fx.hit_flash_color() if _flash > 0.0 else Color.WHITE
 	if _anim:
 		_anim.speed_scale = TimeWarp.enemy_scale()
-		_anim.play(&"walk" if velocity.length() > 5.0 else &"idle")
-		if absf(velocity.x) > 5.0 and _body is Sprite2D:
-			(_body as Sprite2D).flip_h = velocity.x < 0.0
+		_anim.play(_animation())
+		if _body is Sprite2D:
+			(_body as Sprite2D).flip_h = _faces_left((_body as Sprite2D).flip_h)
+
+
+## The animation to show now. Enemies with more rows than idle and walk override it.
+func _animation() -> StringName:
+	return &"walk" if velocity.length() > 5.0 else &"idle"
+
+
+## Sprites are drawn facing right; `now` is how it is turned at the moment.
+func _faces_left(now: bool) -> bool:
+	return velocity.x < 0.0 if absf(velocity.x) > 5.0 else now
 
 
 ## Called by player bullets. Returns false if the hit was ignored.

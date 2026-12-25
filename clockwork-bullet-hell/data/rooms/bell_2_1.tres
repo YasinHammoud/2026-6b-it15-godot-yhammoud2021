@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/scythed_chariot.tscn" id="3_SC"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/mirror_sentry.tscn" id="3_MS"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/drum_major.tscn" id="3_DM"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rocket_hare.tscn" id="3_RH"]
 
 [sub_resource type="Resource" id="Rule_AS"]
 script = ExtResource("2_rule")
@@ -45,8 +46,15 @@ enemy_scene = ExtResource("3_DM")
 weight = 1.0
 max_per_wave = 1
 
+[sub_resource type="Resource" id="Rule_RH"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_RH")
+weight = 2.0
+max_per_wave = 2
+group_size = 2
+
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 3
 max_enemies = 3
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_AS"), SubResource("Rule_OG"), SubResource("Rule_PA"), SubResource("Rule_SC"), SubResource("Rule_MS"), SubResource("Rule_DM")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_AS"), SubResource("Rule_OG"), SubResource("Rule_PA"), SubResource("Rule_SC"), SubResource("Rule_MS"), SubResource("Rule_DM"), SubResource("Rule_RH")])

@@ -24,6 +24,8 @@ static func bodies(room: Room) -> Array[Node2D]:
 static func is_busy(foe: Node2D, player: Player) -> bool:
 	if foe is ScythedChariot and (foe as ScythedChariot).is_charging():
 		return true
+	if foe is RocketHare and (foe as RocketHare).is_flying():
+		return true
 	if foe is Enemy:
 		return (foe as Enemy).data.move_speed > 0.0 and (foe as Enemy).foe() != player
 	if foe is LooseGear:

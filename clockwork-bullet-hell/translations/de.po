@@ -1139,6 +1139,14 @@ msgid "The garrison keeps step. Keep out of it."
 msgstr "Die ganze Garnison hält Schritt. Halt du lieber Abstand."
 
 #. Enemies: name, then the codex line
+msgid "Rocket Hare"
+msgstr "Raketenhase"
+
+#. Enemies: name, then the codex line
+msgid "It runs at you, then away from you. It only planned the first part."
+msgstr "Erst rennt er auf dich zu, dann fliegt er davon. Geplant war nur das Rennen."
+
+#. Enemies: name, then the codex line
 msgid "Candle Clock"
 msgstr "Kerzenuhr"
 

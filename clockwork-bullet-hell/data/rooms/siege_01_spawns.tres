@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/pavise_automaton.tscn" id="3_PA"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/drum_major.tscn" id="3_DM"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/organ_gun.tscn" id="3_OG"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rocket_hare.tscn" id="3_RH"]
 
 [sub_resource type="Resource" id="Rule_PA"]
 script = ExtResource("2_rule")
@@ -24,9 +25,16 @@ enemy_scene = ExtResource("3_OG")
 weight = 1.0
 max_per_wave = 1
 
+[sub_resource type="Resource" id="Rule_RH"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_RH")
+weight = 2.0
+max_per_wave = 2
+group_size = 2
+
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 2
 max_enemies = 3
 waves = 1
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_PA"), SubResource("Rule_DM"), SubResource("Rule_OG")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_PA"), SubResource("Rule_DM"), SubResource("Rule_OG"), SubResource("Rule_RH")])
