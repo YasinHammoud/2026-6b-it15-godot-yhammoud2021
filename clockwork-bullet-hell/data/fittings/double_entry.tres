@@ -13,3 +13,4 @@ slot = 2
 icon = ExtResource("2_icon")
 description = "Every shot also fires one behind you."
 back_shots = 1
+back_note_share = 0.5

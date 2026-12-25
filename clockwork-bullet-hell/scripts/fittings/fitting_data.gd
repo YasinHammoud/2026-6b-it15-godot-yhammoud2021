@@ -140,6 +140,8 @@ enum Grade { D, C, B, A, S }
 @export var heavy_sweeps: float = 0.0
 ## Lender: 1 = every shot also fires one the other way.
 @export var back_shots: int = 0
+## Share of its damage an Encore note keeps when it was fired backwards: it still comes back.
+@export var back_note_share: float = 1.0
 ## Lender: the last shot in the magazine pierces and deals this many times the damage (0 = off).
 @export var last_multiplier: float = 0.0
 ## The first shot after a dash deals this many times the damage (0 = off).
@@ -162,6 +164,9 @@ enum Grade { D, C, B, A, S }
 @export var shard_generations: int = 1
 ## Shards alive at once, at most (0 = no cap).
 @export var shard_cap: int = 0
+## Gun damage one enemy takes until the shards stuck in it hurt it, and how much (0 = off).
+@export var shard_stuck_every: int = 0
+@export var shard_stuck_damage: int = 0
 ## Orbit Cam: laps a missed shot circles you, blocking an enemy bullet.
 @export var orbit_laps: int = 0
 

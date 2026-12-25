@@ -12,6 +12,7 @@ const ORBIT_SPIN: float = 7.0  # radians per second round the player
 const ORBIT_CATCH: float = 520.0  # px per second while it flies in to the circle
 const ORBIT_NEAR: float = 40.0  # laps only count this close
 const BLOCK_RADIUS: float = 7.0
+const STUCK: StringName = &"shrapnel_stuck"
 
 ## Fletched Rounds: kills it may still fly on from.
 var kill_hops: int = 0
@@ -21,6 +22,9 @@ var shard_on_hit: int = 0
 var shard_split_chance: float = 0.0
 var shard_generations: int = 1
 var shard_cap: int = 0
+## Every `stuck_every` gun damage one enemy takes, the shards stuck in it deal `stuck_damage`.
+var stuck_every: int = 0
+var stuck_damage: int = 0
 ## 0 = a gun shot, 1 and up = a shard of that generation.
 var generation: int = 0
 ## Orbit Cam: laps round `pivot` when it misses.
@@ -45,6 +49,8 @@ func take_shrapnel(fitting: FittingData) -> void:
 	shard_split_chance = fitting.shard_split_chance
 	shard_generations = fitting.shard_generations
 	shard_cap = fitting.shard_cap
+	stuck_every = fitting.shard_stuck_every
+	stuck_damage = fitting.shard_stuck_damage
 
 
 ## A shard this shot breaks into: it shatters again by chance, and no shard is ever
@@ -64,8 +70,20 @@ func shard_tricks(hit: Node2D) -> ShotTricks:
 
 func on_hit(bullet: Bullet, body: Node2D) -> void:
 	super(bullet, body)
+	if stuck_every > 0:
+		_stick(bullet, body)
 	if shard_on_hit > 0 and not _orbiting:
 		shatter(bullet, bullet.velocity.normalized(), body)
+
+
+## Counts gun shots only: neither shards nor what the stuck ones deal add to it.
+func _stick(bullet: Bullet, body: Node2D) -> void:
+	var taken: int = int(body.get_meta(STUCK, 0)) + bullet.damage
+	body.set_meta(STUCK, taken % stuck_every)
+	var times: int = taken / stuck_every
+	if times > 0 and not _killed(body):
+		body.call(&"take_hit", times * stuck_damage)
+		Fx.spawn(body, Fx.HIT_SPARK, body.global_position, randf() * TAU)
 
 
 func tick(bullet: Bullet, delta: float) -> void:

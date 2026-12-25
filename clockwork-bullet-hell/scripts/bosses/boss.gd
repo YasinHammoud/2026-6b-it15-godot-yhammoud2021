@@ -14,6 +14,8 @@ var phase_index: int = -1
 var _time: float = 0.0
 var _flash: float = 0.0
 var _pause_left: float = 0.0
+## Brakes builds that would skip the fight.
+var governor := BossGovernor.new()
 
 @onready var health: Health = $Health
 @onready var emitter: BulletEmitter = find_child("BulletEmitter") as BulletEmitter  # may sit under Turret
@@ -23,6 +25,8 @@ var _pause_left: float = 0.0
 
 
 func _ready() -> void:
+	governor.limit = data.damage_limit
+	add_child(governor)
 	health.max_hp = data.max_hp
 	health.reset()
 	health.died.connect(_on_died)
@@ -56,6 +60,8 @@ func current_phase() -> BossPhase:
 
 ## Called by player bullets. Returns false if the hit was ignored.
 func take_hit(amount: int) -> bool:
+	if not health.is_invulnerable():
+		amount = governor.brake(amount)
 	var landed: bool = health.take_damage(amount)
 	if landed:
 		AudioManager.play(&"hit_enemy", -3.0)

@@ -77,6 +77,7 @@ music = &"boss_davinci_tank"
 lore = "A turtle of oak and iron, and the master's pride. It turns on anyone."
 portrait = ExtResource("cx_portrait")
 max_hp = 330
+damage_limit = 14.0
 score = 2000
 part = ExtResource("5_part")
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

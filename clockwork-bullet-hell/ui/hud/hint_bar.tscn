@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://data/hints/clock.tres" id="h_clock"]
 [ext_resource type="Resource" path="res://data/hints/bell.tres" id="h_bell"]
 [ext_resource type="Resource" path="res://data/hints/lender.tres" id="h_lender"]
+[ext_resource type="Resource" path="res://data/hints/governor.tres" id="h_governor"]
 
 [sub_resource type="StyleBoxTexture" id="Style_frame"]
 texture = ExtResource("2_frame")
@@ -31,7 +32,7 @@ offset_right = 540.0
 offset_bottom = 356.0
 mouse_filter = 2
 script = ExtResource("1_bar")
-hints = Array[ExtResource("3_hint")]([ExtResource("h_wound"), ExtResource("h_map"), ExtResource("h_cogs"), ExtResource("h_fitting"), ExtResource("h_shop"), ExtResource("h_clock"), ExtResource("h_bell"), ExtResource("h_lender")])
+hints = Array[ExtResource("3_hint")]([ExtResource("h_wound"), ExtResource("h_map"), ExtResource("h_cogs"), ExtResource("h_fitting"), ExtResource("h_shop"), ExtResource("h_clock"), ExtResource("h_bell"), ExtResource("h_lender"), ExtResource("h_governor")])
 
 [node name="Frame" type="PanelContainer" parent="."]
 layout_mode = 2

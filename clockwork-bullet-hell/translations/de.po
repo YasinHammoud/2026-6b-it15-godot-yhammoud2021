@@ -1511,8 +1511,8 @@ msgid "Shots that hit a wall break into 3 small shards."
 msgstr "Schüsse, die eine Wand treffen, zerspringen in 3 kleine Splitter."
 
 #. Fittings: name, codex line, effect
-msgid "Every hit breaks your shot into 3 shards. Shards can shatter again."
-msgstr "Jeder Treffer sprengt deinen Schuss in 3 Splitter. Auch Splitter können weiter zerspringen."
+msgid "Every hit breaks your shot into 3 shards. Shards can shatter again, and some stay stuck and hurt."
+msgstr "Jeder Treffer sprengt deinen Schuss in 3 Splitter. Die können weiter zerspringen, und manche bleiben stecken und tun weh."
 
 #. Fittings: name, codex line, effect
 msgid "Orbit Cam"
@@ -1695,8 +1695,8 @@ msgid "Gearheart"
 msgstr "Zahnradherz"
 
 #. Watches: name, codex line, ability
-msgid "Next 12 shots pierce and deal double damage"
-msgstr "12 Schüsse mit doppeltem Schaden, die Gegner durchschlagen"
+msgid "For one magazine, your shots pierce and deal double damage"
+msgstr "Ein Magazin lang durchschlagen deine Schüsse Gegner und machen doppelten Schaden"
 
 #. Watches: name, codex line, ability
 msgid "A watch with a gun's temper. He never finished the safety."
@@ -2493,6 +2493,9 @@ msgstr "Läutest du die Glocke, bleiben die Türen zu, bis die Welle besiegt ist
 #. First-time hints in a run
 msgid "He keeps some of your ticks until this floor's boss is dead. Nobody else has his fittings."
 msgstr "Er behält ein paar deiner Ticks, bis der Boss im Stockwerk besiegt ist. Seine Bauteile hat sonst niemand."
+
+msgid "When the gear beside a boss's name throws sparks, you deal more damage than the boss lets through. Only a quarter of the rest counts."
+msgstr "Sprühen am Zahnrad neben dem Bossnamen Funken, machst du mehr Schaden, als der Boss durchlässt. Vom Rest zählt nur ein Viertel."
 
 #. Fitting pairs: what wearing both adds
 msgid "Split shots bounce up to 3 times and get stronger every time."

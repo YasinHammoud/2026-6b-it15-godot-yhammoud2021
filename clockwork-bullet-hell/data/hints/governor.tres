@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="HintData" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/hint_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"governor"
+text = "When the gear beside a boss's name throws sparks, you deal more damage than the boss lets through. Only a quarter of the rest counts."

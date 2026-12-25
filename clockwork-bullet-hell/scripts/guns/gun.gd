@@ -47,6 +47,7 @@ var _chain_from: Bullet
 var _chain_left: float = 0.0
 ## Every shot also fires one the other way (Double Entry).
 var back_shots: bool = false
+var back_note_share: float = 1.0
 ## Damage of the last shot in the magazine, which also pierces (Final Demand; 0 = off).
 var last_multiplier: float = 0.0
 ## Damage of the first shot after a dash (Pommel Weight; 0 = off); tuned it also pierces.
@@ -140,10 +141,10 @@ func boost_time_left() -> float:
 	return maxf(_boost_left, 0.0)
 
 
-## `count` more shots pierce and deal `multiplier` times damage (adds up, so a
-## Strike Hammer echo doesn't cut the first use short).
-func charge_shots(count: int, multiplier: float) -> void:
-	charged_shots += count
+## `count` more shots pierce and deal `multiplier` times damage, never more than `most`
+## at once: a second use or a Strike Hammer echo only fills them up again.
+func charge_shots(count: int, multiplier: float, most: int) -> void:
+	charged_shots = maxi(charged_shots, mini(charged_shots + count, most))
 	_charge_multiplier = multiplier
 	charged_shots_changed.emit(charged_shots)
 
@@ -228,8 +229,12 @@ func try_fire() -> void:
 	_teach(shot, splits, heavy)
 	_chain(shot)
 	if back_shots:
-		_teach(_spawn(-direction, false, 0.0, global_position), false, false)
+		var back := _spawn(-direction, false, 0.0, global_position)
+		if back is PlayerNote:
+			back.damage = maxi(roundi(back.damage * back_note_share), 1)
+		_teach(back, false, false)
 	if charged_shots > 0:
+		shot.winds_watch = false  # the Gearheart never winds its own spring
 		charged_shots -= 1
 		charged_shots_changed.emit(charged_shots)
 	_shots += 1

@@ -13,7 +13,7 @@
 [resource]
 script = ExtResource("1_watch")
 display_name = "Gearheart"
-description = "Next 12 shots pierce and deal double damage"
+description = "For one magazine, your shots pierce and deal double damage"
 lore = "A watch with a gun's temper. He never finished the safety."
 wind_needed = 80.0
 tick_cost = 3
@@ -26,4 +26,4 @@ hand_hour = ExtResource("13_hand_hour")
 hand_second = ExtResource("14_hand_second")
 hub = ExtResource("15_hub")
 strength = 2.0
-charges = 12
+charges = 1

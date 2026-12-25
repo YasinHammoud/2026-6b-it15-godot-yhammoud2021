@@ -13,5 +13,5 @@ lore = "It goes nowhere, all day, very well."
 slot = 1
 icon = ExtResource("2_icon")
 description = "Walking during a fight winds your watch a little."
-walk_wind = 0.025
+walk_wind = 0.04
 tuned = ExtResource("3_tuned")

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="20_settings"]
 [ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="38_codex"]
 [ext_resource type="PackedScene" path="res://ui/hud/hint_bar.tscn" id="33_hint"]
+[ext_resource type="PackedScene" path="res://ui/hud/governor_gauge.tscn" id="36_governor"]
 [ext_resource type="PackedScene" path="res://ui/hud/wristwatch.tscn" id="35_wrist"]
 [ext_resource type="PackedScene" path="res://ui/hud/last_enemy_arrow.tscn" id="34_arrow"]
 [ext_resource type="PackedScene" path="res://ui/hud/unlock_toast.tscn" id="21_toast"]
@@ -256,6 +257,9 @@ theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
+
+[node name="Governor" parent="BossBar/Name" instance=ExtResource("36_governor")]
+position = Vector2(-16, 13)
 
 [node name="Bar" type="TextureProgressBar" parent="BossBar"]
 layout_mode = 2

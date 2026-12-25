@@ -94,6 +94,7 @@ lore = "Chimes the hour. In here, the hour has thirteen."
 portrait = ExtResource("cx_portrait")
 portrait_frames = Vector2i(4, 1)
 max_hp = 450
+damage_limit = 18.0
 score = 2500
 part = ExtResource("5_part")
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

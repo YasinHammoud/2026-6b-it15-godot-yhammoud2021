@@ -224,7 +224,9 @@ func _update_gun() -> void:
 	gun.burst_count = int(best(&"burst_count"))
 	gun.turn_after = best(&"turn_after")
 	gun.heavy_sweeps = best(&"heavy_sweeps")
-	gun.back_shots = best(&"back_shots") > 0.0
+	var entry: FittingData = owner_of(&"back_shots")
+	gun.back_shots = entry != null
+	gun.back_note_share = entry.back_note_share if entry else 1.0
 	gun.last_multiplier = best(&"last_multiplier")
 	gun.dash_multiplier = best(&"dash_multiplier")
 	gun.dash_pierces = best(&"dash_pierces") > 0.0

@@ -1,6 +1,6 @@
 extends WatchAbility
-## Gearheart: the user's next `charges` shots pierce and deal `strength` times
-## damage. Shows a short burst sprite on the player, then frees itself.
+## Gearheart: the user's next `charges` magazines of shots pierce and deal `strength` times
+## damage, but don't wind the watch. Shows a short burst sprite on the player, then frees itself.
 
 var _time: float = 0.0
 var _user: Node2D
@@ -12,7 +12,8 @@ func activate(data: WatchData, user: Node2D) -> void:
 	_user = user
 	var gun := user.get("gun") as Gun
 	if gun:
-		gun.charge_shots(maxi(roundi(data.charges * strength), 1), data.strength)
+		var most: int = data.charges * gun.data.magazine_size
+		gun.charge_shots(maxi(roundi(most * strength), 1), data.strength, most)
 
 
 func _process(delta: float) -> void:

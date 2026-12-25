@@ -360,6 +360,9 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [x] New game over and win screen (Dec 22): last tick, what killed you, tower, record, fittings, bench
 - [x] Yasin plays the new game over screen; redraw the tower if wanted
 - [x] The Tower Remembers, part 1 (Dec 23): a mode after the first win with its own save; the tower notes how you play, finds habits and personal patterns, and the pin barrel in the workshop tells them. Tested with scripted players
+- [x] Rebalance (Dec 25): boss damage limit with a gauge, Gearheart lasts one magazine, Shrapnel Wheel, Petard, Paddle Wheel, Double Entry and Coin Escapement
+- [ ] Yasin plays the rebalance: boss length, Gearheart, the gauge
+- [ ] Yasin draws the governor (stand-in: the small Loose Gear)
 - [ ] Yasin plays three climbs in The Tower Remembers and marks the report
 - [ ] Design the enemies' reactions (part 2)
 - [x] Room looks, step 1 (Dec 25): room 03 is a gear room (grates, tower movement, dial, weights), decoration rules in the room checker

@@ -62,6 +62,7 @@ lore = "Three gears from a clock that is gone. They still look for their place."
 portrait = ExtResource("6_portrait")
 music = &"boss_loose_gears"
 max_hp = 210
+damage_limit = 10.0
 score = 1300
 part = ExtResource("5_part")
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

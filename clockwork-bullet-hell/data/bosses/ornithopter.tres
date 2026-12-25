@@ -93,6 +93,7 @@ lore = "The wing he never dared to fly. Now it flies itself."
 portrait = ExtResource("cx_portrait")
 portrait_frames = Vector2i(2, 1)
 max_hp = 300
+damage_limit = 14.0
 score = 2000
 part = ExtResource("5_part")
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

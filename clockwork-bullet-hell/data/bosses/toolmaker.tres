@@ -69,6 +69,7 @@ portrait = ExtResource("6_portrait")
 portrait_frames = Vector2i(4, 2)
 music = &"boss_toolmaker"
 max_hp = 200
+damage_limit = 10.0
 score = 1200
 part = ExtResource("5_part")
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

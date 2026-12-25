@@ -71,6 +71,7 @@ music = &"boss_mainspring"
 lore = "The spring that drives the whole floor. It was never allowed to rest."
 portrait = ExtResource("cx_portrait")
 max_hp = 180
+damage_limit = 10.0
 score = 1000
 part = ExtResource("5_part")
 phases = Array[ExtResource("2_phase")]([SubResource("Phase_1"), SubResource("Phase_2"), SubResource("Phase_3")])

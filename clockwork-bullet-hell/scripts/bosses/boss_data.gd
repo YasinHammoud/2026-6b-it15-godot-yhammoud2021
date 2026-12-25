@@ -11,6 +11,8 @@ extends Resource
 ## Its track in assets/audio/music/ (its "_hot" layer joins in the last phase). Empty = it brings its own.
 @export var music: StringName = &""
 @export var max_hp: int = 200
+## Damage per second it takes whole; above that only a part counts (BossGovernor, 0 = no limit).
+@export var damage_limit: float = 0.0
 ## Points added to the score when it dies.
 @export var score: int = 100
 ## Seconds of invulnerability (and a flash) when a new phase starts.

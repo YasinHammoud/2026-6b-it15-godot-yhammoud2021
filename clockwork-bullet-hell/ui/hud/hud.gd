@@ -11,6 +11,7 @@ extends CanvasLayer
 @onready var _boss_bar: Control = $BossBar
 @onready var _boss_name: Label = $BossBar/Name
 @onready var _boss_hp: TextureProgressBar = $BossBar/Bar
+@onready var _governor: GovernorGauge = $BossBar/Name/Governor
 @onready var _cogs: Label = $Cogs/Count
 @onready var _charges: Label = $Charges
 @onready var _ammo_label: Label = $AmmoLabel
@@ -167,6 +168,8 @@ func show_boss(boss: Boss) -> void:
 		_boss_hp.value = hp
 		_boss_bar.visible = hp > 0)
 	boss.died.connect(func(_b: Node) -> void: _boss_bar.hide())
+	_governor.follow(boss.governor)
+	boss.governor.braked.connect(func() -> void: ($HintBar as HintBar).give(&"governor"))
 	_boss_bar.show()
 	if boss.has_signal(&"spoke"):
 		boss.connect(&"spoke", _on_boss_spoke)

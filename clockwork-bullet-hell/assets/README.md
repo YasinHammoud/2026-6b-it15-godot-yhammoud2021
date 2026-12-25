@@ -183,9 +183,9 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/toolmaker_builds.png` | 84x56 (3x2 frames of 28x28) | centre | `scenes/bosses/half_built.tscn` | Half-built helpers in 3 steps, brass wire filled in from below. Row 0 Tin Beetle, row 1 Spring Hopper. Redo it when those two change. |
 | `bosses/loose_gear_big.png` | 912x76 (12 frames of 76x76) | centre | `scenes/bosses/loose_gears.tscn` (Big/Wheel) | Claude, Dec 20: steel gear, 16 teeth, brass band, ivory hub (the eye). The 12 frames are a quarter turn, light stays top left, so teeth and spokes must repeat every quarter. Teeth reach 34 px. |
 | `bosses/loose_gear_mid.png` | 696x58 (12 frames of 58x58) | centre | (Mid/Wheel) | Claude, Dec 20: brass, 12 teeth, 26 px. |
-| `bosses/loose_gear_small.png` | 504x42 (12 frames of 42x42) | centre | (Small/Wheel) | Claude, Dec 20: copper, 8 teeth, 18 px. |
+| `bosses/loose_gear_small.png` | 504x42 (12 frames of 42x42) | centre | (Small/Wheel) | Claude, Dec 20: copper, 8 teeth, 18 px. Also the stand-in for the governor beside the boss bar (`ui/hud/governor_gauge.tscn`) until Yasin draws one. |
 | `bosses/loose_gear_eye_big.png`, `_mid`, `_small` | 12x12, 10x10, 8x8 | centre | (Eye) | Claude, Dec 20: pupil, moves in the hub towards the player. |
-| `bosses/loose_gear_sparks.png` | 128x32 (4 frames) | centre | (Sparks) | Claude, Dec 20: where two gears grind. |
+| `bosses/loose_gear_sparks.png` | 128x32 (4 frames) | centre | (Sparks) | Claude, Dec 20: where two gears grind. Also on the governor gauge. |
 | `bosses/loose_gears.png` | 112x92 | centre | `data/bosses/loose_gears.tres` | Claude, Dec 20: codex picture. |
 | `bosses/ornithopter.png` | 192x80 (2 frames of 96x80, hframes 2) | centre | `scenes/bosses/ornithopter.tscn` (Body) | Claude, Dec 17: Da Vinci's flapping machine from above, nose **up**: oak hull with iron ribs, brass crank gears in the middle, ribbed canvas batwings on wooden spars, canvas tail fan. Frame 0 wings spread, frame 1 wings raised (flap). |
 | `bosses/ornithopter_gust.png` | 768x32 (8 frames of 96x32, hframes 8) | centre | `scenes/bosses/ornithopter.tscn` (Gust/Streak1..3) | Claude, Dec 18: animated wind blowing **right**, loops: one long ribbon that ends in a curl and two short ones, ivory with plaster tails. |
