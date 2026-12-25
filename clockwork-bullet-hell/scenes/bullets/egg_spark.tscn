@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bullets/egg_spark.gd" id="1_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bullets/egg_spark.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
+radius = 3.0
+
+[node name="EggSpark" type="Area2D" groups=["enemy_bullets"]]
+collision_layer = 16
+collision_mask = 67
+monitorable = false
+script = ExtResource("1_bullet")
+lifetime = 1.2
+affected_by_time_warp = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bullet")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 4

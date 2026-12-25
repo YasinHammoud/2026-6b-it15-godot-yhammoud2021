@@ -80,6 +80,7 @@
 [ext_resource type="Resource" path="res://data/fittings/shrapnel_wheel.tres" id="f_shrapnel_wheel"]
 [ext_resource type="Resource" path="res://data/fittings/orbit_cam.tres" id="f_orbit_cam"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rocket_hare.tscn" id="e_rocket_hare"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/moving_egg.tscn" id="e_moving_egg"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -259,6 +260,11 @@ label_text = "Candle Clock"
 layout_mode = 2
 scene = ExtResource("e_peacock_fountain")
 label_text = "Peacock Fountain"
+
+[node name="MovingEgg" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_moving_egg")
+label_text = "Moving Egg"
 
 [node name="BossList" type="ScrollContainer" parent="."]
 layout_mode = 0

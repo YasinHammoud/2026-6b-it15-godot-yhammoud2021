@@ -82,3 +82,6 @@ enum SizeClass { SMALL, MEDIUM, BIG }
 ## Candle Clock: how long its candle burns, and the cooldown once it is burnt down.
 @export var burn_time: float = 0.0
 @export var burnt_cooldown: float = 0.0
+@export_group("Trail and pair")
+## Moving Egg: how long the sparks it leaves behind burn.
+@export var trail_time: float = 0.0

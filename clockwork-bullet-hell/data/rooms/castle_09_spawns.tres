@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/rooms/spawn_rule.gd" id="2_rule"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/lantern_keeper.tscn" id="3_LK"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/candle_clock.tscn" id="3_CC"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/water_bearer.tscn" id="3_WB"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/moving_egg.tscn" id="3_ME"]
 
 [sub_resource type="Resource" id="Rule_LK"]
 script = ExtResource("2_rule")
@@ -18,15 +18,16 @@ enemy_scene = ExtResource("3_CC")
 weight = 2.0
 max_per_wave = 1
 
-[sub_resource type="Resource" id="Rule_WB"]
+[sub_resource type="Resource" id="Rule_ME"]
 script = ExtResource("2_rule")
-enemy_scene = ExtResource("3_WB")
+enemy_scene = ExtResource("3_ME")
 weight = 2.0
 max_per_wave = 2
+group_size = 2
 
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 2
 max_enemies = 4
 waves = 2
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_LK"), SubResource("Rule_CC"), SubResource("Rule_WB")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_LK"), SubResource("Rule_CC"), SubResource("Rule_ME")])

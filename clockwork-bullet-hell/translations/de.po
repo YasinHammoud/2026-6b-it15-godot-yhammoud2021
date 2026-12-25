@@ -1163,6 +1163,14 @@ msgid "Opens its tail for every guest. Nobody has stayed to clap."
 msgstr "Schlägt für jeden Gast ein Rad. Zum Klatschen ist noch keiner geblieben."
 
 #. Enemies: name, then the codex line
+msgid "Moving Egg"
+msgstr "Rasendes Ei"
+
+#. Enemies: name, then the codex line
+msgid "Nobody knows who laid it. It is in a hurry to hatch."
+msgstr "Keiner weiß, wer es gelegt hat. Mit dem Schlüpfen hat es das Ei jedenfalls eilig."
+
+#. Enemies: name, then the codex line
 msgid "Organ Gun"
 msgstr "Orgelgeschütz"
 

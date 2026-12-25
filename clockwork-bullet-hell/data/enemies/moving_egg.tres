@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemies/attack_data.gd" id="2_attack"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="3_bullet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/moving_egg.png" id="cx_portrait"]
+
+[sub_resource type="Resource" id="Attack_main"]
+script = ExtResource("2_attack")
+bullet_scene = ExtResource("3_bullet")
+patterns = Array[int]([0])
+bullet_speed = 75.0
+ring_count = 6
+repeat_interval = 0.3
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Moving Egg"
+lore = "Nobody knows who laid it. It is in a hurry to hatch."
+size_class = 0
+max_hp = 6
+score = 100
+drop_chance = 0.12
+spin_speed = 0.0
+move_speed = 90.0
+keep_distance = 100.0
+acceleration = 500.0
+separation_radius = 0.0
+strafe = 0.0
+flank_angle_degrees = 0.0
+needs_line_of_sight = false
+windup_time = 0.4
+recover_time = 0.1
+cooldown = 1.0
+trail_time = 1.2
+portrait = ExtResource("cx_portrait")
+portrait_frames = Vector2i(4, 3)
+attack = SubResource("Attack_main")

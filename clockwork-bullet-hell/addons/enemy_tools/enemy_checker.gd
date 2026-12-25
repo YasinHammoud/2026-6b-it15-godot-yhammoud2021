@@ -67,8 +67,9 @@ func _check(root: Node, path: String) -> void:
 		_add(ERROR, "The root isn't in the group `enemies` (bullets, spacing and room counts use it)")
 	var attack := Kinds.attack_of_script(enemy.get_script().resource_path)
 	var flies: bool = attack != "" and Kinds.ATTACKS[attack].get("flies", false)
-	if enemy.collision_layer != 4 or enemy.collision_mask != (2 if flies else 35):
-		_add(ERROR, "Collision layer must be 3 (enemies, value 4) and mask %s" % ("player only (value 2): it flies" if flies else "world + player + water (value 35)"))
+	var mask := 2 if flies else (3 if Kinds.OVER_WATER.has(enemy.get_script().resource_path) else 35)
+	if enemy.collision_layer != 4 or enemy.collision_mask != mask:
+		_add(ERROR, "Collision layer must be 3 (enemies, value 4) and mask %d (35 = world + player + water, 3 = it crosses water, 2 = it flies)" % mask)
 	var shape := enemy.get_node_or_null(^"CollisionShape2D") as CollisionShape2D
 	var radius := 0.0
 	if shape == null or not shape.shape is CircleShape2D:

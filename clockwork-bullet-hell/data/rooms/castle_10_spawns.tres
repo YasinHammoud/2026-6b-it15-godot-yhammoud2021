@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/peacock_fountain.tscn" id="3_PF"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/lantern_keeper.tscn" id="3_LK"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/water_bearer.tscn" id="3_WB"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/moving_egg.tscn" id="3_ME"]
 
 [sub_resource type="Resource" id="Rule_PF"]
 script = ExtResource("2_rule")
@@ -24,9 +25,16 @@ enemy_scene = ExtResource("3_WB")
 weight = 2.0
 max_per_wave = 2
 
+[sub_resource type="Resource" id="Rule_ME"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_ME")
+weight = 2.0
+max_per_wave = 2
+group_size = 2
+
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 3
 max_enemies = 5
 waves = 1
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_PF"), SubResource("Rule_LK"), SubResource("Rule_WB")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_PF"), SubResource("Rule_LK"), SubResource("Rule_WB"), SubResource("Rule_ME")])

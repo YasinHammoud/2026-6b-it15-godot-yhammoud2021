@@ -10,6 +10,9 @@ const ENEMY_ART := "res://assets/sprites/enemies/"
 const BULLETS := {"enemy_bullet": "res://scenes/bullets/enemy_bullet.tscn",
 	"ballista_bolt": "res://scenes/bullets/ballista_bolt.tscn"}
 
+## Scripts of enemies that walk on water too (mask 3: world and player).
+const OVER_WATER: Array[String] = ["res://scripts/enemies/moving_egg.gd"]
+
 ## Size classes (EnemyData.SizeClass order): sprite size range in px, default hitbox radius
 ## and the placeholder PNG used until the enemy's own art exists.
 const SIZES: Array[Dictionary] = [
