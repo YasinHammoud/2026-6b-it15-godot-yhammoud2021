@@ -397,6 +397,13 @@ under a room's `Decor` node, no collision. Floor pieces are flat, dark and at `z
 
 | File | Size | Used by | Notes |
 |---|---|---|---|
+| `armoury/banner.png` | 26x43 | `siege_01`, `siege_03` | Long cloth banner. |
+| `armoury/crossbow_rack.png` | 76x40 | `siege_01`, `siege_03` | Three crossbows on a board. |
+| `armoury/drill_circle.png` | 224x224 | `siege_01`, `siege_03` | Worn painted circle for sword drill. |
+| `armoury/pike_rack.png` | 96x46 | `siege_01`, `siege_03` | Rack of pikes and halberds. |
+| `armoury/rope_coil.png` | 30x24 | `siege_01`, `siege_03` | Rope coil, flat from above. |
+| `armoury/shield_row.png` | 92x38 | `siege_01`, `siege_03` | Four painted shields. |
+| `armoury/straw.png` | 44x20 | `siege_01`, `siege_03` | Loose straw. |
 | `casting/bellows.png` | 56x42 | `room_02`, `room_04` | Leather bellows on a stand. |
 | `casting/hearth.png` | 112x47 | `room_02`, `room_04` | Brick hearth with cold embers (muted brick tones, not bullet orange). |
 | `casting/ladle_rack.png` | 64x40 | `room_02`, `room_04` | Iron ladles on a rail. |
@@ -419,6 +426,26 @@ under a room's `Decor` node, no collision. Floor pieces are flat, dark and at `z
 | `library/pinned_plans.png` | 72x36 | `room_05`, `room_09` | Drawings pinned to the wall. |
 | `library/reading_desk.png` | 48x46 | `room_05`, `room_09` | Desk with an open book and a candle. |
 | `library/scroll_rack.png` | 56x46 | `room_05`, `room_09` | Rolled plans in pigeonholes. |
+| `maps/big_compass.png` | 42x42 | `siege_05`, `siege_08` | Compass rose on the wall. |
+| `maps/campaign_map.png` | 288x176 | `siege_05`, `siege_08` | Large faded campaign map. |
+| `maps/globe.png` | 42x46 | `siege_05`, `siege_08` | Globe on a stand. |
+| `maps/plan_cabinet.png` | 68x46 | `siege_05`, `siege_08` | Cabinet with wide drawers for maps. |
+| `maps/rolled_maps.png` | 46x22 | `siege_05`, `siege_08` | Rolled maps on the floor. |
+| `maps/wall_map.png` | 92x40 | `siege_05`, `siege_08` | Framed wall map. |
+| `models/air_screw.png` | 48x46 | `siege_04`, `siege_11` | Model of the aerial screw on a stand. |
+| `models/canvas_rolls.png` | 68x46 | `siege_04`, `siege_11` | Rolls of canvas on a rack. |
+| `models/canvas_scraps.png` | 46x24 | `siege_04`, `siege_11` | Canvas cuttings. |
+| `models/glider_model.png` | 96x40 | `siege_04`, `siege_11` | Hanging glider model. |
+| `models/string.png` | 44x14 | `siege_04`, `siege_11` | Loose string. |
+| `models/wing_frame.png` | 88x40 | `siege_04`, `siege_11` | Bare wooden wing frame. |
+| `models/wing_plan.png` | 288x144 | `siege_04`, `siege_11` | Bat wing plan chalked on the floor. |
+| `timber/beam_stack.png` | 112x46 | `siege_07`, `siege_09` | Stacked beams, seen from the end. |
+| `timber/hoist.png` | 56x46 | `siege_07`, `siege_09` | Pulley with a hook and a hanging beam. |
+| `timber/offcuts.png` | 42x22 | `siege_07`, `siege_09` | Small offcuts. |
+| `timber/plank_lean.png` | 64x46 | `siege_07`, `siege_09` | Planks leaning on the wall. |
+| `timber/plank_walkway.png` | 256x48 | `siege_07`, `siege_09` | Planks laid flat over the tiles. |
+| `timber/saw_wall.png` | 76x40 | `siege_07`, `siege_09` | Frame saw and hand saws. |
+| `timber/sawdust.png` | 60x26 | `siege_07`, `siege_09` | Flat sawdust. |
 | `workbench/drawer_cabinet.png` | 48x46 | `room_07`, `room_14` | Cabinet of small drawers. |
 | `workbench/long_bench.png` | 128x46 | `room_07`, `room_14` | Bench with vise, movement and lamp. |
 | `workbench/movement_boxes.png` | 72x42 | `room_07`, `room_14` | Wall boxes with small movements. |

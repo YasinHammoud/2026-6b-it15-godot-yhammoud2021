@@ -6,6 +6,12 @@
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/low_wall_h.tscn" id="c_low_wall_h"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="c_pillar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/maps/big_compass.png" id="d_big_compass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/maps/campaign_map.png" id="d_campaign_map"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/maps/globe.png" id="d_globe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/maps/plan_cabinet.png" id="d_plan_cabinet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/maps/rolled_maps.png" id="d_rolled_maps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/maps/wall_map.png" id="d_wall_map"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(704, 288)
@@ -43,3 +49,81 @@ script = ExtResource("3_area")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
 shape = SubResource("Rect_area1")
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="CampaignMap1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(416, 248)
+texture = ExtResource("d_campaign_map")
+
+[node name="RolledMaps1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(90, 100)
+texture = ExtResource("d_rolled_maps")
+
+[node name="RolledMaps2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(700, 370)
+texture = ExtResource("d_rolled_maps")
+flip_h = true
+
+[node name="RolledMaps3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(110, 380)
+texture = ExtResource("d_rolled_maps")
+
+[node name="PlanCabinet1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(56, 25)
+texture = ExtResource("d_plan_cabinet")
+
+[node name="WallMap1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(144, 27)
+texture = ExtResource("d_wall_map")
+
+[node name="BigCompass1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(218, 27)
+texture = ExtResource("d_big_compass")
+
+[node name="Globe1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(266, 25)
+texture = ExtResource("d_globe")
+
+[node name="PlanCabinet2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(328, 25)
+texture = ExtResource("d_plan_cabinet")
+
+[node name="Globe2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(376, 25)
+texture = ExtResource("d_globe")
+
+[node name="Globe3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(462, 25)
+texture = ExtResource("d_globe")
+
+[node name="WallMap2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(536, 27)
+texture = ExtResource("d_wall_map")
+
+[node name="PlanCabinet3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(624, 25)
+texture = ExtResource("d_plan_cabinet")
+
+[node name="BigCompass2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(686, 27)
+texture = ExtResource("d_big_compass")
+
+[node name="WallMap3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(762, 27)
+texture = ExtResource("d_wall_map")

@@ -6,6 +6,13 @@
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/inner_wall.tscn" id="c_inner_wall"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="c_pillar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/models/air_screw.png" id="d_air_screw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/models/canvas_rolls.png" id="d_canvas_rolls"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/models/canvas_scraps.png" id="d_canvas_scraps"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/models/glider_model.png" id="d_glider_model"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/models/string.png" id="d_string"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/models/wing_frame.png" id="d_wing_frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/models/wing_plan.png" id="d_wing_plan"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(832, 432)
@@ -45,3 +52,97 @@ script = ExtResource("3_area")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
 shape = SubResource("Rect_area1")
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="WingPlan1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(512, 336)
+texture = ExtResource("d_wing_plan")
+
+[node name="CanvasScraps1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(100, 120)
+texture = ExtResource("d_canvas_scraps")
+
+[node name="CanvasScraps2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(900, 560)
+texture = ExtResource("d_canvas_scraps")
+flip_h = true
+
+[node name="String1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(160, 540)
+texture = ExtResource("d_string")
+
+[node name="String2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(820, 130)
+texture = ExtResource("d_string")
+flip_h = true
+
+[node name="CanvasScraps3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(780, 300)
+texture = ExtResource("d_canvas_scraps")
+
+[node name="CanvasRolls1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(56, 25)
+texture = ExtResource("d_canvas_rolls")
+
+[node name="AirScrew1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(124, 25)
+texture = ExtResource("d_air_screw")
+
+[node name="GliderModel1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(206, 27)
+texture = ExtResource("d_glider_model")
+
+[node name="WingFrame1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(308, 27)
+texture = ExtResource("d_wing_frame")
+
+[node name="AirScrew2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(386, 25)
+texture = ExtResource("d_air_screw")
+
+[node name="CanvasRolls2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(450, 25)
+texture = ExtResource("d_canvas_rolls")
+
+[node name="CanvasRolls3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(576, 25)
+texture = ExtResource("d_canvas_rolls")
+
+[node name="WingFrame2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(664, 27)
+texture = ExtResource("d_wing_frame")
+
+[node name="GliderModel2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(766, 27)
+texture = ExtResource("d_glider_model")
+
+[node name="AirScrew3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(848, 25)
+texture = ExtResource("d_air_screw")
+
+[node name="CanvasRolls4" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(918, 25)
+texture = ExtResource("d_canvas_rolls")
+
+[node name="AirScrew4" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(984, 25)
+texture = ExtResource("d_air_screw")

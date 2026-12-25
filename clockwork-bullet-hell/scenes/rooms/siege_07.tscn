@@ -5,6 +5,13 @@
 [ext_resource type="TileSet" path="res://scenes/rooms/room_tileset_siege.tres" id="5_tiles"]
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="c_pillar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/timber/beam_stack.png" id="d_beam_stack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/timber/hoist.png" id="d_hoist"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/timber/offcuts.png" id="d_offcuts"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/timber/plank_lean.png" id="d_plank_lean"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/timber/plank_walkway.png" id="d_plank_walkway"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/timber/saw_wall.png" id="d_saw_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/timber/sawdust.png" id="d_sawdust"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(640, 480)
@@ -54,3 +61,78 @@ script = ExtResource("3_area")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
 shape = SubResource("Rect_area1")
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="PlankWalkway1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(384, 336)
+texture = ExtResource("d_plank_walkway")
+
+[node name="Sawdust1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(110, 110)
+texture = ExtResource("d_sawdust")
+
+[node name="Sawdust2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(640, 560)
+texture = ExtResource("d_sawdust")
+flip_h = true
+
+[node name="Offcuts1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(150, 580)
+texture = ExtResource("d_offcuts")
+
+[node name="Offcuts2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(640, 120)
+texture = ExtResource("d_offcuts")
+flip_h = true
+
+[node name="Sawdust3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(380, 240)
+texture = ExtResource("d_sawdust")
+
+[node name="PlankLean1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(54, 25)
+texture = ExtResource("d_plank_lean")
+
+[node name="BeamStack1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(152, 25)
+texture = ExtResource("d_beam_stack")
+
+[node name="Hoist1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(246, 25)
+texture = ExtResource("d_hoist")
+
+[node name="SawWall1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(318, 27)
+texture = ExtResource("d_saw_wall")
+
+[node name="PlankLean2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(446, 25)
+texture = ExtResource("d_plank_lean")
+
+[node name="Hoist2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(514, 25)
+texture = ExtResource("d_hoist")
+
+[node name="SawWall2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(588, 27)
+texture = ExtResource("d_saw_wall")
+
+[node name="BeamStack2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(690, 25)
+texture = ExtResource("d_beam_stack")
+flip_h = true
