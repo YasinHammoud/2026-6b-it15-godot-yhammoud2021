@@ -30,7 +30,7 @@ Changed from the chat: "boiler room" became the casting room, because the GDD al
 ## Which room gets which look
 - Floor 1: gear room 03, 06, 12, 13, 15 (most have pendulums or vents); workbench 01, 07, 10, 14; library 05, 09, 11; casting 02, 04, 08.
 - Floor 2: armoury 01, 03, 10; timber 02, 07, 09; models 04, 06, 11; maps 05, 08.
-- Floor 3: rooms with water channels are water gardens first; the other looks are spread over the rest when floor 3 is built.
+- Floor 3 (every room has water): water garden 04, 05, 10 (four basins each); music 01, 07, 08; astronomers 06, 11; lantern hall 02, 03, 09.
 - Rooms with the same look get their pieces in different places and numbers, so they are not copies.
 
 ## Rules
