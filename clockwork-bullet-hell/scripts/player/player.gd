@@ -59,6 +59,7 @@ var _hurt_flash: float = 0.0
 @onready var watch_slot: WatchSlot = $WatchSlot
 @onready var fittings: FittingSlots = $Fittings
 @onready var aim: PlayerAim = $Aim
+@onready var interactor: Interactor = $Interactor
 @onready var _body: Node2D = $Body
 @onready var _anim: AnimationPlayer = $Anim
 @onready var _shield: Sprite2D = $Shield

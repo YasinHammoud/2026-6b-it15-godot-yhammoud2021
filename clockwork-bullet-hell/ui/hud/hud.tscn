@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/boss_bar/fill.png" id="10_bar_fill"]
 
 [ext_resource type="PackedScene" path="res://ui/menu/settings_panel.tscn" id="20_settings"]
+[ext_resource type="PackedScene" path="res://ui/menu/collectibles_panel.tscn" id="38_codex"]
 [ext_resource type="PackedScene" path="res://ui/hud/hint_bar.tscn" id="33_hint"]
 [ext_resource type="PackedScene" path="res://ui/hud/wristwatch.tscn" id="35_wrist"]
 [ext_resource type="PackedScene" path="res://ui/hud/last_enemy_arrow.tscn" id="34_arrow"]
@@ -17,6 +18,7 @@
 [ext_resource type="Script" path="res://ui/hud/fitting_icons.gd" id="24_fittings"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/slot_frame.png" id="25_slot"]
 [ext_resource type="Texture2D" path="res://assets/ui/fittings/tuned_mark.png" id="31_mark"]
+[ext_resource type="Texture2D" path="res://assets/ui/fittings/slot_glow.png" id="37_glow"]
 [ext_resource type="PackedScene" path="res://ui/hud/tune_panel.tscn" id="32_tune"]
 [ext_resource type="PackedScene" path="res://ui/hud/pause_screen.tscn" id="27_pause"]
 [ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_cog.png" id="28_cog"]
@@ -170,16 +172,39 @@ offset_bottom = 5.0
 mouse_filter = 2
 texture = ExtResource("31_mark")
 
-[node name="Extra" type="Label" parent="FittingIcons"]
+[node name="Slot4" type="TextureRect" parent="FittingIcons"]
+layout_mode = 0
+offset_left = 60.0
+offset_right = 76.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("25_slot")
+
+[node name="Icon" type="TextureRect" parent="FittingIcons/Slot4"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+
+[node name="Tuned" type="TextureRect" parent="FittingIcons/Slot4/Icon"]
 visible = false
 layout_mode = 0
-offset_left = 58.0
-offset_top = 2.0
-offset_right = 80.0
-offset_bottom = 16.0
-theme_override_colors/font_color = Color(1, 0.85, 0.54, 1)
-theme_override_constants/outline_size = 4
-text = "+1"
+offset_left = 11.0
+offset_top = -2.0
+offset_right = 18.0
+offset_bottom = 5.0
+mouse_filter = 2
+texture = ExtResource("31_mark")
+
+[node name="Glow" type="TextureRect" parent="FittingIcons"]
+visible = false
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = ExtResource("37_glow")
 
 [node name="Charges" type="Label" parent="."]
 visible = false
@@ -340,3 +365,7 @@ visible = false
 
 [node name="SettingsPanel" parent="." instance=ExtResource("20_settings")]
 visible = false
+
+[node name="CodexPanel" parent="." instance=ExtResource("38_codex")]
+visible = false
+can_replay = false

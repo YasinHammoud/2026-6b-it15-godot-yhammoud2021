@@ -259,7 +259,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `pickups/brass_shield.png` | 12x12 | centre | `scenes/pickups/brass_shield.tscn` | Blocks the next hit: brass buckler with an iron boss. |
 | `pickups/brass_cog.png` | 8x8 | centre | `scenes/pickups/brass_cog.tscn`, HUD has a text counter | Currency dropped by enemies: tiny brass cog. Bobs and flies to the player. |
 | `pickups/repair_kit.png` | 12x12 | centre | `scenes/pickups/repair_kit.tscn`, shop pedestal icon | Restores 3 ticks: brass oil can. |
-| `rooms/shopkeeper.png` | 24x24 | centre | `scenes/rooms/shopkeeper.tscn` | Clockwork merchant automaton: brass clock-face head with a winding stem, velvet robe. Solid (blocks walking and bullets). |
+| `rooms/shopkeeper.png` | 192x44 (4 frames of 48x44) | centre, drawn 8 px up | `scenes/rooms/shopkeeper.tscn` (`hframes` 4, `Anim` idle) | Claude, Dec 25: clockwork merchant with a pocket-watch head and clock-hand moustache, ruff, velvet coat and leather apron, tossing a cog before his drawer stall with a striped awning. Solid (blocks walking and bullets). |
 | `rooms/shop_pedestal.png` | 20x20 | centre | `scenes/rooms/shop_pedestal.tscn` (Base) | Stone column with a brass top plate that an item for sale floats on; price tag below. |
 | `rooms/treasure_chest.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` | Oak chest with brass bands and a clockwork dial lock. |
 | `rooms/treasure_chest_open.png` | 24x18 | centre | `scenes/rooms/treasure_chest.tscn` (`open_texture`) | Same chest open: lid flipped back, brass glints inside. |
@@ -373,6 +373,7 @@ move the `Tick01`..`Tick12` nodes in `ui/hud/hud.tscn`.
 | `fletched_rounds_icon.png`, `chain_drive_icon.png`, `shrapnel_wheel_icon.png`, `orbit_cam_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/<id>.tres` `icon` | Claude, Dec 21, Gear Train fittings (placeholders): round shot with a feather tail (siege); two shots on a brass chain; shot bursting into 3 shards against a stone wall; shot circling a brass cam on an orbit ring. Shots are steel, not the reserved bullet colours. |
 | `grace_note_icon.png` | 16x16 | centre (pickup), top-left (HUD) | `data/fittings/grace_note.tres` `icon` | Claude, Dec 19: small brass note with a slash (dashing through bullets winds the watch). |
 | `slot_frame.png` | 16x16 | top-left | `ui/hud/hud.tscn` (FittingIcons) | Empty open slot frame under the wristwatch; the fitting icon is drawn on top, so keep the middle 14x14 clear or dark. |
+| `slot_glow.png` | 20x20 | centre on the frame | `ui/hud/hud.tscn` (FittingIcons/Glow) | Ivory and gold ring that pulses on the slot a fitting would go into (Claude, Dec 25). |
 | `tuned_mark.png` | 7x7 | centre | HUD, pause screen, `fitting_pickup.tscn` | Small brass bead on the corner of a tuned fitting's icon. |
 | `slot_closed.png` | 16x16 | top-left | same | The Gear Train slot on a Brass watch (closed). |
 

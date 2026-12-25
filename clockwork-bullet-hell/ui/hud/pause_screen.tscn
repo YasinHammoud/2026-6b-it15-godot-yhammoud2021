@@ -46,6 +46,10 @@ text = "Resume"
 layout_mode = 2
 text = "Restart run"
 
+[node name="Collectibles" type="Button" parent="Menu"]
+layout_mode = 2
+text = "Collectibles"
+
 [node name="Settings" type="Button" parent="Menu"]
 layout_mode = 2
 text = "Settings"

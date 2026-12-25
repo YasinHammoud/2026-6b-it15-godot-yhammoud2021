@@ -5,6 +5,7 @@ extends Control
 ## follow the player's key bindings. The HUD shows it while paused.
 
 signal settings_requested
+signal codex_requested
 
 ## Action -> name in the controls list, in this order.
 const CONTROLS: Dictionary[StringName, String] = {
@@ -27,6 +28,7 @@ var _room_text: String = ""
 func _ready() -> void:
 	_resume.pressed.connect(GameState.toggle_pause)
 	$Menu/Restart.pressed.connect(GameState.restart)
+	$Menu/Collectibles.pressed.connect(codex_requested.emit)
 	$Menu/Settings.pressed.connect(settings_requested.emit)
 	$Menu/MainMenu.pressed.connect(GameState.go_to_menu)
 	Settings.changed.connect(_update_controls)

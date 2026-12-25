@@ -58,16 +58,21 @@ func unworn(pool: Array[FittingData]) -> Array[FittingData]:
 	return usable(pool).filter(func(f: FittingData) -> bool: return not has(f))
 
 
+## The fitting `thing` lies there as or sells, or null (anything else, sold).
+static func offered_by(thing: Node) -> FittingData:
+	if thing is FittingPickup:
+		return (thing as FittingPickup).fitting
+	if thing is ShopPedestal:
+		return (thing as ShopPedestal).fitting_for_sale()
+	return null
+
+
 ## Those that don't lie or stand for sale on this floor either: you could fit that one and
 ## then find a worn fitting in the other offer.
 func fresh(pool: Array[FittingData]) -> Array[FittingData]:
 	var seen: Array[StringName] = []
 	for thing in get_tree().get_nodes_in_group(Interactor.GROUP):
-		var shown: FittingData = null
-		if thing is FittingPickup:
-			shown = (thing as FittingPickup).fitting
-		elif thing is ShopPedestal:
-			shown = (thing as ShopPedestal).fitting_for_sale()
+		var shown: FittingData = offered_by(thing)
 		if shown:
 			seen.append(shown.id)
 	return unworn(pool).filter(func(f: FittingData) -> bool: return f.id not in seen)

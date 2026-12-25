@@ -17,6 +17,8 @@ const SCROLL_SPEED: float = 220.0
 @export var replay_slot: CodexSlot
 ## The same for the ending.
 @export var ending_slot: CodexSlot
+## Off in the pause menu: a replay would leave the run.
+@export var can_replay: bool = true
 
 var _slots: Array[CodexSlot] = []
 var _shown: CodexSlot
@@ -97,7 +99,7 @@ func _show_page(slot: CodexSlot) -> void:
 	_info.visible = _info.text != ""
 	_lore.text = CodexInfo.lore(subject) if known else ""
 	_shown = slot
-	_replay.visible = known and slot in [replay_slot, ending_slot]
+	_replay.visible = can_replay and known and slot in [replay_slot, ending_slot]
 	_replay.text = "Replay ending" if slot == ending_slot else "Replay intro"
 	_lay_out(known and subject is StoryEntry and (subject as StoryEntry).long_read)
 	_scroll.scroll_vertical = 0

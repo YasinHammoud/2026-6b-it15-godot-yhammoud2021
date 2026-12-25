@@ -9,12 +9,21 @@ extends Node2D
 ## and `interact(player: Player) -> void`; optional `interact_offset() -> Vector2`
 ## moves the prompt (for props with their own label above them).
 
+## Another thing (or null) can be used now (the HUD lights the slot of a fitting).
+signal target_changed(target: Area2D)
+
 const GROUP := &"interactables"
 
 ## Where the prompt sits above the target.
 @export var prompt_offset: Vector2 = Vector2(0, -35)
 
-var target: Area2D = null
+## What `interact` would use now, or null.
+var target: Area2D = null:
+	set(value):
+		if value == target:
+			return
+		target = value
+		target_changed.emit(value)
 
 @onready var _player: Player = get_parent() as Player
 @onready var _prompt: Label = $Prompt

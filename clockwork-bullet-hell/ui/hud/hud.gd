@@ -1,7 +1,7 @@
 class_name Hud
 extends CanvasLayer
 ## In-game HUD, kept free of words: wristwatch health, watch icon + spring gauge,
-## up to 3 fitting icons, buffs, ammo, cogs, minimap, boss bar and short messages.
+## a frame per fitting slot, buffs, ammo, cogs, minimap, boss bar and short messages.
 ## Everything else (menu, stats, fitting list, controls) is the PauseScreen.
 ## RunEndPanel is the win and death screen.
 
@@ -16,6 +16,7 @@ extends CanvasLayer
 @onready var _ammo_label: Label = $AmmoLabel
 @onready var _pause: PauseScreen = $PauseScreen
 @onready var _settings_panel: Control = $SettingsPanel
+@onready var _codex: CodexPanel = $CodexPanel
 
 @onready var _watch_icon: TextureRect = $WatchIcon
 @onready var _wind_gauge: TextureProgressBar = $WindGauge
@@ -43,7 +44,9 @@ func _ready() -> void:
 	GameState.cogs_changed.connect(func(c: int) -> void: _cogs.text = str(c))
 	_cogs.text = str(GameState.cogs)
 	_pause.settings_requested.connect(_open_settings)
-	_settings_panel.closed.connect(_on_settings_closed)
+	_settings_panel.closed.connect(_on_panel_closed)
+	_pause.codex_requested.connect(_open_codex)
+	_codex.closed.connect(_on_panel_closed)
 
 
 func bind(player: Player) -> void:
@@ -59,6 +62,8 @@ func bind(player: Player) -> void:
 	player.health.shield_changed.connect(func(s: int) -> void: _shield = s; _update_buffs())
 	player.picked_up.connect(func(p: PickupData) -> void: flash_message(tr(p.display_name).to_upper(), 0.8))
 	$FittingIcons.bind(player.fittings)
+	player.interactor.target_changed.connect(func(thing: Area2D) -> void:
+		($FittingIcons as FittingIcons).point_at(FittingSlots.offered_by(thing)))
 	_pause.bind(player.fittings)
 	($HintBar as HintBar).bind(player)
 	player.fittings.fitted.connect(func(f: FittingData) -> void: flash_message(tr(f.display_name).to_upper(), 1.2))
@@ -208,7 +213,12 @@ func _open_settings() -> void:
 	_settings_panel.open()
 
 
-func _on_settings_closed() -> void:
+func _open_codex() -> void:
+	_pause.hide()
+	_codex.open()
+
+
+func _on_panel_closed() -> void:
 	if GameState.state == GameState.State.PAUSED:
 		_pause.open()
 
