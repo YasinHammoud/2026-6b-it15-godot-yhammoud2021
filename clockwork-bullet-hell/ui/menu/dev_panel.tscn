@@ -86,6 +86,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/table_galleon.tscn" id="e_table_galleon"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/ball_tower.tscn" id="b_ball_tower"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/siege_tower.tscn" id="b_siege_tower"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/combination_chest.tscn" id="b_combination_chest"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -375,6 +376,12 @@ boss = true
 layout_mode = 2
 scene = ExtResource("b_siege_tower")
 label_text = "Siege Tower (mini)"
+boss = true
+
+[node name="CombinationChest" parent="BossList/Bosses" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("b_combination_chest")
+label_text = "Combination Chest (mini)"
 boss = true
 
 [node name="WatchLabel" type="Label" parent="."]

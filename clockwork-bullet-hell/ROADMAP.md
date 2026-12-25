@@ -380,6 +380,7 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [ ] Yasin sees the decorated rooms while playing and says what to change
 - [x] Minibosses, step 1 (Dec 25): the surprise in a fight room, entrance, reward and the Ball Tower (floor 1)
 - [x] Minibosses, step 2 (Dec 25): the Siege Tower (floor 2)
+- [x] Minibosses, step 3 (Dec 25): the Combination Chest (floor 3)
 - [ ] Export a Windows build
 - [ ] Final docs (`PROJECT.md`, `GDD.md` up to date)
 - [ ] Hand in

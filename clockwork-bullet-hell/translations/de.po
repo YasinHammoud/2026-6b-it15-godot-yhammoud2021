@@ -3002,3 +3002,11 @@ msgstr "Belagerungsturm"
 #. Minibosses: name, then the codex line
 msgid "Built to climb walls. It has been looking for one ever since."
 msgstr "Gebaut, um Mauern zu bezwingen. Seitdem sucht er eine."
+
+#. Minibosses: name, then the codex line
+msgid "Combination Chest"
+msgstr "Zahlenschlosstruhe"
+
+#. Minibosses: name, then the codex line
+msgid "Four dials keep it shut. Nobody ever asked what they keep it from."
+msgstr "Vier Scheiben halten sie verschlossen. Niemand hat je gefragt, wovon sie sie abhalten."

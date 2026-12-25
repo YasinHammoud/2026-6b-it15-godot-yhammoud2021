@@ -202,3 +202,18 @@ extends Resource
 ## Helpers per opening, and the most of them alive at once.
 @export var siege_helpers: int = 2
 @export var siege_helper_limit: int = 4
+@export_group("Combination Chest")
+## Seconds the dials turn, how fast (radians per second) and the time between their shots.
+@export var chest_dial_time: float = 6.0
+@export var chest_dial_speed: float = 1.1
+@export var chest_fire_gap: float = 0.4
+## All dials line up on the player: the warning, how long before the shot the aim stays put,
+## the block of bullets, how many blocks, and the warning before a further one.
+@export var chest_warning: float = 0.7
+@export var chest_lock: float = 0.15
+@export var chest_volley: AttackData
+@export var chest_volleys: int = 1
+@export var chest_next_warning: float = 0.5
+## Seconds the lid stands open, and the damage it takes then (times).
+@export var chest_open_time: float = 2.5
+@export var chest_open_damage: float = 2.0
