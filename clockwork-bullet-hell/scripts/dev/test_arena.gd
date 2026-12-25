@@ -108,7 +108,9 @@ func _place_bosses() -> void:
 		var offset := (i - (picked.size() - 1) / 2.0) * BOSS_GAP
 		boss.position = at + Vector2(offset, 0.0) - enemies.global_position
 		enemies.add_child(boss)
-		if i == 0 and boss is Boss:
+		if boss is MiniBoss:
+			_hud.announce(boss)
+		elif i == 0 and boss is Boss:
 			_hud.show_boss(boss)
 			(boss as Boss).start_music()
 

@@ -160,3 +160,6 @@ texture = ExtResource("d_mould_shelf")
 z_index = -4
 position = Vector2(836, 27)
 texture = ExtResource("d_ladle_rack")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(248, 304)

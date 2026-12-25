@@ -153,3 +153,6 @@ texture = ExtResource("d_flute_rack")
 z_index = -4
 position = Vector2(820, 25)
 texture = ExtResource("d_lute_niche")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(168, 336)

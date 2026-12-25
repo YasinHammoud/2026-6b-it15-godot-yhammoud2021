@@ -146,3 +146,6 @@ texture = ExtResource("d_canvas_rolls")
 z_index = -4
 position = Vector2(984, 25)
 texture = ExtResource("d_air_screw")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(848, 280)

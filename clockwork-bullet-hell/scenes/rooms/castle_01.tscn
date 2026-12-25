@@ -47,3 +47,6 @@ script = ExtResource("3_area")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
 shape = SubResource("Rect_area1")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(232, 280)

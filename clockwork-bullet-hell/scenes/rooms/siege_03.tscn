@@ -121,3 +121,6 @@ texture = ExtResource("d_pike_rack")
 z_index = -4
 position = Vector2(620, 27)
 texture = ExtResource("d_shield_row")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(208, 336)

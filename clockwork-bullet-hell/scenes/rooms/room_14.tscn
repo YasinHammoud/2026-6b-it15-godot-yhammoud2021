@@ -132,3 +132,6 @@ texture = ExtResource("d_tool_board")
 z_index = -4
 position = Vector2(830, 27)
 texture = ExtResource("d_movement_boxes")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(184, 192)

@@ -31,6 +31,8 @@ signal room_entered(cell: Vector2i)
 ## Which enemies this stage's rooms may spawn and the share of earlier-stage
 ## guests (`data/stages/stage_2_enemies.tres`). Empty = every SpawnRule as written.
 @export var enemies: StageEnemies
+## Minibosses and overwound enemies in this stage's fight rooms. Empty = none.
+@export var surprises: SurpriseData
 ## The game scene the boss room's gear stair leads to (`res://scenes/main_2.tscn`).
 ## Empty = climbing it wins the run and leads to the ending (the last stage).
 @export_file("*.tscn") var next_stage: String = ""
@@ -55,8 +57,12 @@ var _lender: TimeLender
 var _secret: SecretSpot
 ## Kinds of surprise rooms this run had (Room.surprise_id), this floor's too.
 var _surprises: Array[StringName] = []
+## Rolls this floor's miniboss and overwound enemies, or null.
+var _floor_surprises: FloorSurprises
 ## True once the boss is dead: the run goes on until the player climbs the gear stair.
 var boss_beaten: bool = false
+## The room whose miniboss was beaten last (it leaves no extra pickup).
+var _beaten_mini_boss: Room
 ## Ticks the time lender gave back when the boss died.
 var _returned: int = 0
 ## Seconds since the current room was entered (for the fast-clear challenge).
@@ -100,6 +106,8 @@ func _ready() -> void:
 		if r is BellRoom:
 			(r as BellRoom).round_won.connect(_on_bell_round_won.bind(r))
 	_hide_secret(rng)
+	if surprises != null:
+		_floor_surprises = FloorSurprises.new(surprises, rng)
 	var fights: int = _floor.values().filter(_is_fight).size()
 	var carried: bool = GameState.carry != null
 	if carried:  # a later stage: the run's rooms add up
@@ -254,6 +262,8 @@ func _enter_room(at: Vector2i, side: int) -> void:
 	room = _floor[at]
 	room.entry = room.spawn.global_position if side < 0 else room.entry_point(side)
 	var first_visit: bool = not room.is_cleared and room.get_enemies().is_empty()
+	if _floor_surprises and room.get_parent() == $Rooms/Pool and not room.has_started():
+		_floor_surprises.prepare(room)
 	for r: Room in get_tree().get_nodes_in_group(&"rooms"):
 		r.set_active(r == room)
 	_player.global_position = room.entry
@@ -270,7 +280,10 @@ func _enter_room(at: Vector2i, side: int) -> void:
 	if room.get_parent() == $Rooms/BossRooms and room.get_enemies().is_empty():
 		_open_lift()  # a boss room without its boss yet (stage 2 placeholders)
 	for enemy in room.get_enemies():
-		if enemy is Boss:
+		if enemy is MiniBoss:
+			$FloorTitleCard.hide()
+			_hud.announce(enemy)
+		elif enemy is Boss:
 			Unlocks.note_boss_started()
 			$FloorTitleCard.hide()
 			_intro.play(enemy, _player, _hud)  # the boss bar comes when it is over
@@ -317,7 +330,7 @@ func _on_room_cleared() -> void:
 	else:
 		_update_clock()
 		_hud.flash_message(tr("ROOM CLEARED  +%d tick") % clear_refill_ticks)
-	if _drop_rng.randf() < clear_drop_chance:
+	if _drop_rng.randf() < clear_drop_chance and room != _beaten_mini_boss:
 		_drop_pickup(room.get_center())
 	if _secret and room == _secret.from:
 		room.crack.wake()
@@ -396,7 +409,11 @@ func _take_carry(brought: RunCarry) -> void:
 ## its room then clears like any other and unlocks the gear stair (`_on_room_cleared`).
 func _on_enemy_killed(enemy: Node) -> void:
 	Unlocks.codex.note_killed(enemy.get(&"data"))
-	if enemy is Boss:
+	if enemy is MiniBoss:
+		GameState.add_score((enemy as MiniBoss).data.score)
+		_beaten_mini_boss = room
+		_give_mini_boss_reward()
+	elif enemy is Boss:
 		boss_beaten = true
 		_end_loan()
 		GameState.add_score((enemy as Boss).data.score)
@@ -404,9 +421,19 @@ func _on_enemy_killed(enemy: Node) -> void:
 	elif enemy is Enemy:
 		var data: EnemyData = (enemy as Enemy).data
 		GameState.add_score(data.score)
-		_drop_cogs(data.cogs, (enemy as Enemy).global_position)
+		_drop_cogs((enemy as Enemy).cogs(), (enemy as Enemy).global_position)
 		if _drop_rng.randf() < data.drop_chance:
 			_drop_pickup((enemy as Enemy).global_position)
+
+
+## What a miniboss leaves behind, where it first stood. Less than a boss's reward.
+func _give_mini_boss_reward() -> void:
+	var at: Vector2 = room.mini_boss_spot().global_position
+	var reward := surprises.reward.instantiate() as MiniBossReward
+	reward.position = at - room.global_position
+	reward.cogs_wanted.connect(_drop_cogs.bind(at))
+	room.add_child.call_deferred(reward)
+	reward.open.call_deferred()
 
 
 ## The first cog ever opens its codex page.

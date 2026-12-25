@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/mini_boss_reward.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/rooms/fitting_offer.gd" id="2_offer"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/fitting_pickup.tscn" id="3_fitting"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/repair_kit.tscn" id="4_kit"]
+[ext_resource type="Script" path="res://scripts/fittings/fitting_data.gd" id="5_fdata"]
+[ext_resource type="Resource" path="res://data/fittings/grasshopper_lever.tres" id="f_grasshopper_lever"]
+[ext_resource type="Resource" path="res://data/fittings/crown_wheel.tres" id="f_crown_wheel"]
+[ext_resource type="Resource" path="res://data/fittings/windlass_ratchet.tres" id="f_windlass_ratchet"]
+[ext_resource type="Resource" path="res://data/fittings/petard.tres" id="f_petard"]
+[ext_resource type="Resource" path="res://data/fittings/rewind_spring.tres" id="f_rewind_spring"]
+[ext_resource type="Resource" path="res://data/fittings/remontoire.tres" id="f_remontoire"]
+[ext_resource type="Resource" path="res://data/fittings/mantlet.tres" id="f_mantlet"]
+[ext_resource type="Resource" path="res://data/fittings/brass_hoard.tres" id="f_brass_hoard"]
+[ext_resource type="Resource" path="res://data/fittings/close_gear.tres" id="f_close_gear"]
+[ext_resource type="Resource" path="res://data/fittings/orbit_cam.tres" id="f_orbit_cam"]
+
+[node name="MiniBossReward" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Offer" type="Node2D" parent="."]
+position = Vector2(0, -8)
+script = ExtResource("2_offer")
+pool = Array[ExtResource("5_fdata")]([ExtResource("f_grasshopper_lever"), ExtResource("f_crown_wheel"), ExtResource("f_windlass_ratchet"), ExtResource("f_petard"), ExtResource("f_rewind_spring"), ExtResource("f_remontoire"), ExtResource("f_mantlet"), ExtResource("f_brass_hoard"), ExtResource("f_close_gear"), ExtResource("f_orbit_cam")])
+hidden_until_open = true
+lowest_grade = 1
+highest_grade = 2
+
+[node name="ChoiceA" parent="Offer" instance=ExtResource("3_fitting")]
+position = Vector2(-40, 0)
+fitting = ExtResource("f_grasshopper_lever")
+
+[node name="ChoiceB" parent="Offer" instance=ExtResource("3_fitting")]
+position = Vector2(40, 0)
+fitting = ExtResource("f_crown_wheel")
+
+[node name="RepairKit" parent="." instance=ExtResource("4_kit")]
+position = Vector2(0, 26)
+lifetime = 0.0

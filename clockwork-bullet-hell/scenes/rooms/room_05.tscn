@@ -194,3 +194,6 @@ flip_h = true
 z_index = -4
 position = Vector2(1030, 25)
 texture = ExtResource("d_reading_desk")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(544, 272)

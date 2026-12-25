@@ -43,6 +43,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_14.tscn" id="rt_room_14"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/room_15.tscn" id="rt_room_15"]
 [ext_resource type="PackedScene" path="res://scenes/tower/habit_tracker.tscn" id="tw_tracker"]
+[ext_resource type="Resource" path="res://data/stages/surprises_1.tres" id="su_surprises"]
 
 [node name="Stage" type="Node2D" unique_id=806686931]
 script = ExtResource("1_stage")
@@ -51,6 +52,7 @@ display_name = "The Master's Workshop"
 drop_table = ExtResource("90_drops")
 cog_scene = ExtResource("92_cog")
 floor_recipe = ExtResource("fl_recipe")
+surprises = ExtResource("su_surprises")
 next_stage = "res://scenes/main_2.tscn"
 
 [node name="Rooms" type="Node2D" parent="." unique_id=2147116236]

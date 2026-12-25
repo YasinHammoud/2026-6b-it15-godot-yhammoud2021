@@ -179,3 +179,14 @@ extends Resource
 @export var ride_speed: float = 190.0
 ## The wheels turn to the next lane for this long (the warning).
 @export var ride_turn_time: float = 0.5
+@export_group("Ball Tower")
+## Balls on the track at once, turns per round, and seconds for the first and the last turn.
+@export var tower_balls: int = 1
+@export var tower_turns: float = 4.0
+@export var tower_first_turn: float = 2.4
+@export var tower_last_turn: float = 1.4
+## Seconds between two bullets of a ball.
+@export var tower_fire_gap: float = 0.25
+## Seconds of the lift, and how long before its end the bell rings (the warning).
+@export var tower_lift: float = 1.5
+@export var tower_bell: float = 0.5

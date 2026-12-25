@@ -84,6 +84,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/pump_pair.tscn" id="e_pump_pair"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/trebuchet.tscn" id="e_trebuchet"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/table_galleon.tscn" id="e_table_galleon"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/ball_tower.tscn" id="b_ball_tower"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -361,6 +362,12 @@ boss = true
 layout_mode = 2
 scene = ExtResource("b_musical_boat")
 label_text = "The Musical Boat"
+boss = true
+
+[node name="BallTower" parent="BossList/Bosses" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("b_ball_tower")
+label_text = "Ball Tower (mini)"
 boss = true
 
 [node name="WatchLabel" type="Label" parent="."]

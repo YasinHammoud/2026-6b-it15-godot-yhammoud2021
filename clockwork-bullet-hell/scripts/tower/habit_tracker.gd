@@ -104,7 +104,7 @@ func situation() -> Dictionary[StringName, StringName]:
 		&"health": &"low" if player.health.hp <= rules.low_health else &"fine",
 		&"enemies": &"one" if enemies.size() <= 1 else (&"few" if enemies.size() <= rules.few_enemies else &"many"),
 		&"fight": &"start" if _fight_time < rules.start_seconds else &"running",
-		&"against": &"boss" if enemies.any(func(enemy: Node) -> bool: return enemy is Boss) else &"room",
+		&"against": &"boss" if enemies.any(func(enemy: Node) -> bool: return enemy is Boss and not enemy is MiniBoss) else &"room",
 		&"bullets": &"many" if _many_bullets() else &"few",
 		&"wound": &"yes" if wound else &"no",
 		&"gun": _name_of(player.gun.data),

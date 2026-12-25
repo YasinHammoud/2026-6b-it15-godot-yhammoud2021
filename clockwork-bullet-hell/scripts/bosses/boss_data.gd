@@ -19,5 +19,7 @@ extends Resource
 @export var phase_change_pause: float = 0.8
 ## Boss part kept forever when it dies (used in tier 3 watch recipes). Empty = none.
 @export var part: PartData
+## A MiniBoss: the codex says so.
+@export var mini_boss: bool = false
 ## Ordered from first to last; each starts at its start_fraction.
 @export var phases: Array[BossPhase] = []

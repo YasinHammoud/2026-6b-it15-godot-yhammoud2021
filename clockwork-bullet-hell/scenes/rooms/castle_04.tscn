@@ -155,3 +155,6 @@ texture = ExtResource("d_plant_arch")
 z_index = -4
 position = Vector2(896, 27)
 texture = ExtResource("d_planter")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(480, 336)

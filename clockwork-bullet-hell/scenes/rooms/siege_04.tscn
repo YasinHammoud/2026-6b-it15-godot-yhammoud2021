@@ -143,3 +143,6 @@ texture = ExtResource("d_wing_frame")
 z_index = -4
 position = Vector2(844, 25)
 texture = ExtResource("d_air_screw")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(152, 200)

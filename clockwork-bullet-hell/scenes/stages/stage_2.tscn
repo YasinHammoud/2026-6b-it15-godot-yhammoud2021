@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/siege_10.tscn" id="rt_siege_10"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/siege_11.tscn" id="rt_siege_11"]
 [ext_resource type="PackedScene" path="res://scenes/tower/habit_tracker.tscn" id="tw_tracker"]
+[ext_resource type="Resource" path="res://data/stages/surprises_2.tres" id="su_surprises"]
 
 [node name="Stage" type="Node2D"]
 script = ExtResource("1_stage")
@@ -44,6 +45,7 @@ next_stage = "res://scenes/main_3.tscn"
 drop_table = ExtResource("90_drops")
 cog_scene = ExtResource("92_cog")
 floor_recipe = ExtResource("fl_recipe")
+surprises = ExtResource("su_surprises")
 enemies = ExtResource("st_enemies")
 
 [node name="Rooms" type="Node2D" parent="."]

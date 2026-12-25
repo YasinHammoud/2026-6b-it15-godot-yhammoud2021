@@ -31,7 +31,8 @@ static func info(subject: Resource) -> String:
 	if subject is EnemyData:
 		return _t("Destroyed: %d") % Unlocks.codex.kills(subject)
 	if subject is BossData:
-		return _t("Boss\nDefeated: %d") % Unlocks.codex.kills(subject)
+		var kind: String = "Miniboss\nDefeated: %d" if (subject as BossData).mini_boss else "Boss\nDefeated: %d"
+		return _t(kind) % Unlocks.codex.kills(subject)
 	if subject is FittingData:
 		var slot: String = ["Balance", "Barrel", "Gear train"][(subject as FittingData).slot]
 		return _t("%s fitting\n%s") % [_t(slot), _t((subject as FittingData).description)] + _tuned_text(subject)

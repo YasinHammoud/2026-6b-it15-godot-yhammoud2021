@@ -6,6 +6,8 @@ extends CharacterBody2D
 signal died(enemy: Node)
 
 @export var data: EnemyData
+## Wound one turn too far: tougher and with one changed rule. Set before it enters the room.
+var overwound: bool = false
 
 var _flash: float = 0.0
 var _brain: EnemyBrain
@@ -32,6 +34,11 @@ func _physics_process(delta: float) -> void:
 		_brain.tick(delta * TimeWarp.enemy_scale(), player)
 	emitter.active = active and can_see_player()
 	_move_smooth(_steer(player) if active else Vector2.ZERO, delta)
+
+
+## Brass cogs it drops.
+func cogs() -> int:
+	return data.cogs
 
 
 ## Who it fights: the Master's Watch copy while that one is after it, else the nearest

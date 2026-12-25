@@ -160,6 +160,13 @@ func flash_message(text: String, seconds: float = 1.5) -> void:
 	_message_tween.tween_callback(_message.hide)
 
 
+## A miniboss takes over the room: its short entrance, then its health bar.
+func announce(mini_boss: MiniBoss) -> void:
+	_message.hide()  # instead of the room's title
+	($MiniBossCard as MiniBossCard).play(mini_boss.data.display_name, mini_boss.wake_time)
+	mini_boss.woke.connect(show_boss.bind(mini_boss))
+
+
 func show_boss(boss: Boss) -> void:
 	_boss_name.text = boss.data.display_name
 	_boss_hp.max_value = boss.health.max_hp

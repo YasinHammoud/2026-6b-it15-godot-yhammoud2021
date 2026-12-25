@@ -146,3 +146,6 @@ texture = ExtResource("d_saw_wall")
 z_index = -4
 position = Vector2(896, 25)
 texture = ExtResource("d_hoist")
+
+[node name="MiniBossSpot" type="Marker2D" parent="."]
+position = Vector2(168, 240)

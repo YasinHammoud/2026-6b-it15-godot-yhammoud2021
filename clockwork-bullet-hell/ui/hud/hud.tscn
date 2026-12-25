@@ -25,9 +25,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_cog.png" id="28_cog"]
 [ext_resource type="Texture2D" path="res://assets/sprites/pickups/brass_shield.png" id="29_shield"]
 [ext_resource type="Texture2D" path="res://assets/sprites/pickups/power_spring.png" id="30_boost"]
+[ext_resource type="PackedScene" path="res://ui/hud/mini_boss_card.tscn" id="39_mini"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
+
+[node name="MiniBossCard" parent="." instance=ExtResource("39_mini")]
+visible = false
 
 [node name="Wristwatch" parent="." instance=ExtResource("35_wrist")]
 offset_left = 2.0

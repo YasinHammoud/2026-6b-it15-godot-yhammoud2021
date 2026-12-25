@@ -43,6 +43,11 @@ var wave: int = 0
 var _enemies_list: Array[Node] = []
 var _rng: RandomNumberGenerator
 var _started: bool = false
+## The waves still to come, rolled in one go when the room starts (see planned()).
+var _plan: Array = []
+## One enemy of this scene appears overwound, in this wave (0 = none).
+var _overwound: PackedScene
+var _overwound_wave: int = 0
 
 @onready var spawn: Marker2D = $PlayerSpawn
 @onready var _enemies: Node2D = $Enemies
@@ -100,6 +105,53 @@ func set_active(active: bool) -> void:
 		TowerClock.restart()  # hazards start on a fresh beat with a calm lead-in
 	if active and not _started:
 		_start()
+
+
+## False until the player came in for the first time.
+func has_started() -> bool:
+	return _started
+
+
+## Where a miniboss may stand, or null: only rooms with enough open floor have this marker.
+func mini_boss_spot() -> Marker2D:
+	return get_node_or_null(^"MiniBossSpot") as Marker2D
+
+
+## A miniboss takes the place of all enemies here. Only before the room starts.
+func take_over(scene: PackedScene) -> void:
+	spawns = null
+	var mini_boss := scene.instantiate() as Node2D
+	mini_boss.position = mini_boss_spot().global_position - _enemies.global_position
+	_enemies.add_child(mini_boss)
+
+
+## The enemy scenes of every wave to come, one per pick.
+func planned() -> Array[PackedScene]:
+	var scenes: Array[PackedScene] = []
+	if spawns == null:
+		return scenes
+	if _plan.is_empty():
+		_plan_waves()
+	for picks: Array[SpawnRule] in _plan:
+		for rule in picks:
+			scenes.append(rule.enemy_scene)
+	return scenes
+
+
+## One of the planned enemies of this scene will be overwound.
+func overwind(scene: PackedScene) -> void:
+	var fitting: Array[int] = []
+	for i in _plan.size():
+		if _plan[i].any(func(rule: SpawnRule) -> bool: return rule.enemy_scene == scene):
+			fitting.append(i + 1)
+	if not fitting.is_empty():
+		_overwound = scene
+		_overwound_wave = fitting[_rng.randi() % fitting.size()]
+
+
+func _plan_waves() -> void:
+	for i in spawns.waves:
+		_plan.append(spawns.roll_wave(_rng, enemy_pool))
 
 
 ## Centre of the room in world space (origin top-left, size set on `Walls`).
@@ -181,7 +233,9 @@ func _open_doors(animate: bool) -> void:
 
 func _spawn_wave() -> void:
 	var taken: Array[Vector2] = []
-	for rule in spawns.roll_wave(_rng, enemy_pool):
+	if _plan.is_empty():
+		_plan_waves()
+	for rule: SpawnRule in _plan.pop_front():
 		var first: Variant = null  # the others of a group appear close to it
 		for i in rule.group_size:
 			var at: Variant = _find_spot(taken, first)
@@ -191,6 +245,9 @@ func _spawn_wave() -> void:
 				first = at
 			taken.append(at)
 			var enemy: Node2D = rule.enemy_scene.instantiate()
+			if wave == _overwound_wave and rule.enemy_scene == _overwound:
+				_overwound_wave = 0  # only one
+				(enemy as Enemy).overwound = true
 			enemy.position = (at as Vector2) - _enemies.global_position
 			_enemies.add_child(enemy)
 			_track(enemy)
