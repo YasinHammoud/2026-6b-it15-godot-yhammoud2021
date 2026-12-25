@@ -9,12 +9,12 @@
 script = ExtResource("1_gun")
 display_name = "Encore"
 bullet_scene = ExtResource("2_bullet")
-fire_interval = 0.2
+fire_interval = 0.25
 bullet_speed = 260.0
 damage = 2
 spread_degrees = 14.0
 hang_distance = 70.0
-magazine_size = 8
-reload_time = 1.4
+magazine_size = 6
+reload_time = 1.6
 sprite = ExtResource("3_sprite")
 unlock_part = ExtResource("4_part")
