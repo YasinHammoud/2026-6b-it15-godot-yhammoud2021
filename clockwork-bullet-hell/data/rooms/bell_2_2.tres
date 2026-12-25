@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/mirror_sentry.tscn" id="3_MS"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/drum_major.tscn" id="3_DM"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rocket_hare.tscn" id="3_RH"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trebuchet.tscn" id="3_TR"]
 
 [sub_resource type="Resource" id="Rule_AS"]
 script = ExtResource("2_rule")
@@ -53,8 +54,15 @@ weight = 2.0
 max_per_wave = 2
 group_size = 2
 
+[sub_resource type="Resource" id="Rule_TR"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_TR")
+weight = 1.0
+max_per_wave = 1
+not_with = Array[PackedScene]([ExtResource("3_OG")])
+
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 4
 max_enemies = 5
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_AS"), SubResource("Rule_OG"), SubResource("Rule_PA"), SubResource("Rule_SC"), SubResource("Rule_MS"), SubResource("Rule_DM"), SubResource("Rule_RH")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_AS"), SubResource("Rule_OG"), SubResource("Rule_PA"), SubResource("Rule_SC"), SubResource("Rule_MS"), SubResource("Rule_DM"), SubResource("Rule_RH"), SubResource("Rule_TR")])

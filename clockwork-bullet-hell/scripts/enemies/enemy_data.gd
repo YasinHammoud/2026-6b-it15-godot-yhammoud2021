@@ -89,3 +89,6 @@ enum SizeClass { SMALL, MEDIUM, BIG }
 ## the one that draws takes.
 @export var swap_time: float = 0.0
 @export var open_damage_multiplier: float = 1.0
+@export_group("Thrown stone")
+## Trebuchet: how long its stone is in the air (`blast_radius` is where it hurts).
+@export var flight_time: float = 0.0

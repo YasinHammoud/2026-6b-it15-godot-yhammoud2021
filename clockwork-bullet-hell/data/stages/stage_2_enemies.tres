@@ -8,8 +8,9 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/mirror_sentry.tscn" id="5_MS"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/drum_major.tscn" id="5_DM"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rocket_hare.tscn" id="5_rocket_hare"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trebuchet.tscn" id="5_trebuchet"]
 
 [resource]
 script = ExtResource("1_pool")
-natives = Array[PackedScene]([ExtResource("5_AS"), ExtResource("5_OG"), ExtResource("5_PA"), ExtResource("5_SC"), ExtResource("5_MS"), ExtResource("5_DM"), ExtResource("5_rocket_hare")])
+natives = Array[PackedScene]([ExtResource("5_AS"), ExtResource("5_OG"), ExtResource("5_PA"), ExtResource("5_SC"), ExtResource("5_MS"), ExtResource("5_DM"), ExtResource("5_rocket_hare"), ExtResource("5_trebuchet")])
 guest_share = 0.25

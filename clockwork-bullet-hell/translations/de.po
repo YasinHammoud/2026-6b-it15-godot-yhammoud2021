@@ -1147,6 +1147,14 @@ msgid "It runs at you, then away from you. It only planned the first part."
 msgstr "Erst rennt er auf dich zu, dann fliegt er davon. Geplant war nur das Rennen."
 
 #. Enemies: name, then the codex line
+msgid "Trebuchet"
+msgstr "Blide"
+
+#. Enemies: name, then the codex line
+msgid "Winched up for a siege that was called off. Nobody told it."
+msgstr "Aufgezogen für eine Belagerung, die dann ausfiel. Ihr hat es nur niemand gesagt."
+
+#. Enemies: name, then the codex line
 msgid "Candle Clock"
 msgstr "Kerzenuhr"
 

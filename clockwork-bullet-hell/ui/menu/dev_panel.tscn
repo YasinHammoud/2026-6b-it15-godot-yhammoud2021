@@ -82,6 +82,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/rocket_hare.tscn" id="e_rocket_hare"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/moving_egg.tscn" id="e_moving_egg"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/pump_pair.tscn" id="e_pump_pair"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/trebuchet.tscn" id="e_trebuchet"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -231,6 +232,11 @@ label_text = "Drum Major"
 layout_mode = 2
 scene = ExtResource("e_rocket_hare")
 label_text = "Rocket Hare"
+
+[node name="Trebuchet" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_trebuchet")
+label_text = "Trebuchet"
 
 [node name="WaterBearer" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2
