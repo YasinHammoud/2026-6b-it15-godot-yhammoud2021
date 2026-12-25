@@ -1,6 +1,6 @@
 # Minibosses and overwound enemies (design, Dec 25, 2026)
 
-Status: waiting for Yasin's approval. Points marked **(Claude)** are proposals Yasin has not confirmed.
+Status: approved by Yasin on Dec 25 ("Build everything"). Points marked **(Claude)** were proposals of Claude's and are part of what was approved.
 
 ## Why
 Fight rooms should not feel solved. Yasin wants the two kinds Enter the Gungeon has: real minibosses, and really strong versions of normal enemies.
