@@ -39,6 +39,8 @@ var _dodge_timer: float = 0.0
 var _dodge_cooldown: float = 0.0
 var _path: PackedVector2Array = PackedVector2Array()
 var _path_timer: float = 0.0
+## Where it wants to walk instead of to the player, or null (set by velocity_to()).
+var goal: Variant = null
 
 
 func _init(enemy: Enemy) -> void:
@@ -60,7 +62,7 @@ func tick(delta: float, player: Node2D) -> void:
 	if _path_timer <= 0.0 and _data.move_speed > 0.0:
 		_path_timer = PATH_TIME
 		var map: RID = _enemy.get_world_2d().navigation_map
-		_path = NavigationServer2D.map_get_path(map, _enemy.global_position, player.global_position, true)
+		_path = NavigationServer2D.map_get_path(map, _enemy.global_position, goal if goal != null else player.global_position, true)
 	_strafe_timer -= delta
 	var since_flip: float = _strafe_switch - _strafe_timer
 	if _strafe_timer <= 0.0 or (since_flip > 0.5 and _hit_wall()):
@@ -106,15 +108,49 @@ func desired_velocity(player: Node2D) -> Vector2:
 	return move + _separation() * speed
 
 
+## Walks to `spot` round cover and water, out of hazards and apart from other enemies.
+func velocity_to(spot: Vector2) -> Vector2:
+	if goal == null:
+		_path = PackedVector2Array()  # the old path led to the player
+		_path_timer = 0.0
+	goal = spot
+	var escape: Vector2 = _hazard_escape()
+	if escape != Vector2.ZERO:
+		return escape * _data.move_speed
+	# Corners it has passed are dropped, so it never turns back to them.
+	while _path.size() > 2 and _enemy.global_position.distance_to(_path[1]) <= CORNER_REACHED:
+		_path.remove_at(0)
+	var way: Vector2 = _detour(1)
+	if way == Vector2.ZERO:
+		way = _enemy.global_position.direction_to(spot)
+	return (way + _separation()).limit_length() * _data.move_speed
+
+
+## False in the first moments of a room, before its floor is ready.
+func has_floor() -> bool:
+	return NavigationServer2D.map_get_iteration_id(_enemy.get_world_2d().navigation_map) > 0
+
+
+## The point of the walkable floor nearest to `point`.
+func nearest_floor(point: Vector2) -> Vector2:
+	return NavigationServer2D.map_get_closest_point(_enemy.get_world_2d().navigation_map, point)
+
+
+## True when it can stand at `point`.
+func is_walkable(point: Vector2) -> bool:
+	return nearest_floor(point).distance_to(point) < 2.0
+
+
 ## Direction to the next corner of the navigation path when the way to the player
 ## bends around cover, or zero when the straight line is free (or there is no path).
-func _detour() -> Vector2:
+## Looks from path point `first` on (0 is where the path began).
+func _detour(first: int = 0) -> Vector2:
 	if _path.size() < 2:
 		return Vector2.ZERO
 	var from: Vector2 = _enemy.global_position
 	var straight: Vector2 = (_path[_path.size() - 1] - from).normalized()
-	for point in _path:
-		var to_point: Vector2 = point - from
+	for i in range(first, _path.size()):
+		var to_point: Vector2 = _path[i] - from
 		if to_point.length() > CORNER_REACHED:
 			var dir: Vector2 = to_point.normalized()
 			return Vector2.ZERO if dir.dot(straight) > STRAIGHT_DOT else dir
@@ -130,7 +166,12 @@ func _is_clear(direction: Vector2) -> bool:
 
 ## True when nothing on the world layer blocks the line to `target`.
 func _check_line_of_sight(target: Node2D) -> bool:
-	var query := PhysicsRayQueryParameters2D.create(_enemy.global_position, target.global_position, WORLD_LAYER)
+	return is_clear_line(_enemy.global_position, target.global_position)
+
+
+## True when nothing on the world layer is between the two points.
+func is_clear_line(from: Vector2, to: Vector2) -> bool:
+	var query := PhysicsRayQueryParameters2D.create(from, to, WORLD_LAYER)
 	return _enemy.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 

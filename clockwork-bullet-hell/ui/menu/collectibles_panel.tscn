@@ -100,6 +100,7 @@
 [ext_resource type="Resource" path="res://data/codex/folio_orrery.tres" id="codex_folio_orrery"]
 [ext_resource type="Resource" path="res://data/enemies/rocket_hare.tres" id="enemies_rocket_hare"]
 [ext_resource type="Resource" path="res://data/enemies/moving_egg.tres" id="enemies_moving_egg"]
+[ext_resource type="Resource" path="res://data/enemies/pump_pair.tres" id="enemies_pump_pair"]
 
 [ext_resource type="Resource" path="res://data/codex/pages/page_01.tres" id="codex_page_01"]
 [ext_resource type="Resource" path="res://data/codex/pages/page_02.tres" id="codex_page_02"]
@@ -328,6 +329,10 @@ subject = ExtResource("enemies_peacock_fountain")
 [node name="MovingEgg" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("enemies_moving_egg")
+
+[node name="PumpPair" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_pump_pair")
 
 [node name="Bosses" type="ScrollContainer" parent="Tabs"]
 visible = false

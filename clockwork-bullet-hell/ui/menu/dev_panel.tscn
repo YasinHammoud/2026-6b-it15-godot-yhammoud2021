@@ -81,6 +81,7 @@
 [ext_resource type="Resource" path="res://data/fittings/orbit_cam.tres" id="f_orbit_cam"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/rocket_hare.tscn" id="e_rocket_hare"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/moving_egg.tscn" id="e_moving_egg"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pump_pair.tscn" id="e_pump_pair"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -265,6 +266,12 @@ label_text = "Peacock Fountain"
 layout_mode = 2
 scene = ExtResource("e_moving_egg")
 label_text = "Moving Egg"
+
+[node name="PumpPair" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_pump_pair")
+label_text = "Pump Pair"
+group_size = 2
 
 [node name="BossList" type="ScrollContainer" parent="."]
 layout_mode = 0

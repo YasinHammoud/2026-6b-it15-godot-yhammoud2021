@@ -85,3 +85,7 @@ enum SizeClass { SMALL, MEDIUM, BIG }
 @export_group("Trail and pair")
 ## Moving Egg: how long the sparks it leaves behind burn.
 @export var trail_time: float = 0.0
+## Pump Pair: seconds until the two swap pushing and drawing, and how many times the damage
+## the one that draws takes.
+@export var swap_time: float = 0.0
+@export var open_damage_multiplier: float = 1.0

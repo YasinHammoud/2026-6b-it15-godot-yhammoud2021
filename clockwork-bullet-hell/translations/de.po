@@ -1171,6 +1171,14 @@ msgid "Nobody knows who laid it. It is in a hurry to hatch."
 msgstr "Keiner weiß, wer es gelegt hat. Mit dem Schlüpfen hat es das Ei jedenfalls eilig."
 
 #. Enemies: name, then the codex line
+msgid "Pump Pair"
+msgstr "Pumpenpaar"
+
+#. Enemies: name, then the codex line
+msgid "One breathes in, one breathes out. Neither has ever let go of the hose."
+msgstr "Die eine atmet ein, die andere aus. Den Schlauch hat noch keine losgelassen."
+
+#. Enemies: name, then the codex line
 msgid "Organ Gun"
 msgstr "Orgelgeschütz"
 

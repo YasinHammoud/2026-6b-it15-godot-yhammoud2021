@@ -8,8 +8,9 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/candle_clock.tscn" id="5_CC"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/peacock_fountain.tscn" id="5_PF"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/moving_egg.tscn" id="5_moving_egg"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pump_pair.tscn" id="5_pump_pair"]
 
 [resource]
 script = ExtResource("1_pool")
-natives = Array[PackedScene]([ExtResource("5_WB"), ExtResource("5_HF"), ExtResource("5_LK"), ExtResource("5_CS"), ExtResource("5_CC"), ExtResource("5_PF"), ExtResource("5_moving_egg")])
+natives = Array[PackedScene]([ExtResource("5_WB"), ExtResource("5_HF"), ExtResource("5_LK"), ExtResource("5_CS"), ExtResource("5_CC"), ExtResource("5_PF"), ExtResource("5_moving_egg"), ExtResource("5_pump_pair")])
 guest_share = 0.25
