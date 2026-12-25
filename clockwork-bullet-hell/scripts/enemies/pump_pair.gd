@@ -137,7 +137,7 @@ func _update(delta: float, player: Node2D) -> void:
 	if not _leads:
 		return
 	_turn_left -= delta
-	if _turn_left <= 0.0 and phase != Phase.WINDUP and (not has_partner() or partner.phase != Phase.WINDUP):
+	if _turn_left <= 0.0 and phase == Phase.WAIT and (not has_partner() or partner.phase == Phase.WAIT):
 		_draw_water(not _drawing)
 		_turn_left = data.swap_time
 		if has_partner():
