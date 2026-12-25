@@ -69,7 +69,7 @@ Room checker on every changed room, a headless smoke run, and a screenshot of ev
 - [Venice clock tower machinery](https://torreorologio.visitmuve.it/en/layout-and-collections/): iron frame, wheels, loose clock face, grates (gear room)
 - [Clockmaker's workshop, painting](https://commons.wikimedia.org/wiki/File:Uhrmacherwerkstatt_-_Paul_Segisser_-_Augustiner_M_Freiburg.png) and [movements in wall boxes, Bursa](https://commons.wikimedia.org/wiki/File:Bursa_Geyve_Han_Clockmaker_in_2018_9831.jpg) (workbench room)
 - [Al-Jazari's castle clock](https://commons.wikimedia.org/wiki/File:Clock_of_al_Jazari_before_1206.jpg): arches, bands of lamps, musicians (floor 3)
-- Still to find: good references for floor 2, before it is drawn.
+- [Leonardo flying machine model](https://commons.wikimedia.org/wiki/File:Leonardo_flying_machine.JPG) (model workshop) and [an astrolabe](https://commons.wikimedia.org/wiki/File:Islamic_Astrolabe_(28417763470).jpg) (astronomers); no good armoury or timber store pictures turned up, those are from general knowledge
 
 ## Left to the builder
 Exact pieces, sizes and positions within the table and the rules.
