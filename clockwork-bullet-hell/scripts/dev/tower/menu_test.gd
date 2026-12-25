@@ -32,9 +32,9 @@ func _run() -> void:
 	_tower_save = load("res://scripts/unlocks/tower_save.gd")
 	_tower_save.remove()
 	await _open_menu(false)
-	_check("not beaten yet: no button", not _button("Buttons/Tower").visible and not _button("StartOver").visible)
+	_check("not beaten yet: a debug build has the button all the same", _button("Buttons/Tower").visible and not _button("StartOver").visible)
 	await _press([&"ui_down"])
-	_check("not beaten yet: down goes to Tutorial", _focus() == "Tutorial")
+	_check("not beaten yet: down goes to it", _focus() == "Tower")
 	await _check_first_start()
 	await _check_with_save()
 	await _check_dev_unlock()
@@ -46,8 +46,8 @@ func _run() -> void:
 
 
 func _check_first_start() -> void:
-	await _open_menu(true)
-	_check("beaten: the button is there, Start over is not", _button("Buttons/Tower").visible and not _button("StartOver").visible)
+	await _open_menu(false)
+	_check("no tower save yet: the button is there, Start over is not", _button("Buttons/Tower").visible and not _button("StartOver").visible)
 	await _press([&"ui_down"])
 	_check("down from Play reaches it", _focus() == "Tower")
 	await _press([&"ui_right"])

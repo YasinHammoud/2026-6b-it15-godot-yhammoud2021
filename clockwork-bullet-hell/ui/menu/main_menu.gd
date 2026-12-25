@@ -40,9 +40,10 @@ func _ready() -> void:
 	_play.grab_focus()
 
 
-## Debug builds only until the enemies react to what the tower knows.
+## Debug builds only until the enemies react to what the tower knows, and there from the start,
+## so it can be tested. For players it opens with TowerSave.is_unlocked() (the final boss).
 func _set_up_tower() -> void:
-	_tower.visible = OS.is_debug_build() and TowerSave.is_unlocked()
+	_tower.visible = OS.is_debug_build()
 	_start_over.visible = _tower.visible and TowerSave.exists()
 	_tower.pressed.connect(_on_tower)
 	_start_over.pressed.connect($TowerPanel.open.bind(true))
