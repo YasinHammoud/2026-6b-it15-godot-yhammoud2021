@@ -241,6 +241,9 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Moving Egg, floor 3 (Dec 25, art done, tested by script)
 - [x] Pump Pair, floor 3 (Dec 25, art done, tested by script)
 - [x] Trebuchet, floor 2 (Dec 25, art done, tested by script)
+- [x] Table Galleon, floor 1 (Dec 25, art done, tested by script)
+- [ ] Yasin playtests the five new enemies (Test Arena, then a run on floors 2 and 3 for the room mixes)
+- [ ] Yasin picks sounds by ear for the five: hare rocket, egg fizz and burst, pump gush and pressure drop, trebuchet winch, throw and crash, galleon guns (all borrow old sounds now)
 - [ ] Yasin plays the room mixes (do rooms with different looks feel different now?)
 - [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
 - [x] 13 loose pages: in chests and sealed cases, saved, read in the codex Story tab (Dec 18); 1-8 can be found now, 9-13 wait for stage 3 and the top

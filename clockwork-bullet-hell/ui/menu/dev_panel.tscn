@@ -83,6 +83,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/moving_egg.tscn" id="e_moving_egg"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/pump_pair.tscn" id="e_pump_pair"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/trebuchet.tscn" id="e_trebuchet"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/table_galleon.tscn" id="e_table_galleon"]
 
 [node name="DevPanel" type="Control"]
 layout_mode = 3
@@ -197,6 +198,11 @@ label_text = "Wind-up Soldier"
 layout_mode = 2
 scene = ExtResource("e_tin_beetle")
 label_text = "Tin Beetle"
+
+[node name="TableGalleon" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
+layout_mode = 2
+scene = ExtResource("e_table_galleon")
+label_text = "Table Galleon"
 
 [node name="AerialScrew" parent="EnemyList/Enemies" instance=ExtResource("3_row")]
 layout_mode = 2

@@ -169,6 +169,14 @@ func _check_line_of_sight(target: Node2D) -> bool:
 	return is_clear_line(_enemy.global_position, target.global_position)
 
 
+## How far it can walk in the direction `angle` before a wall, cover or water, at most `reach`.
+func free_way(angle: float, reach: float) -> float:
+	var from: Vector2 = _enemy.global_position
+	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2.from_angle(angle) * reach, WALK_LAYERS)
+	var hit: Dictionary = _enemy.get_world_2d().direct_space_state.intersect_ray(query)
+	return reach if hit.is_empty() else from.distance_to(hit["position"])
+
+
 ## True when nothing on the world layer is between the two points.
 func is_clear_line(from: Vector2, to: Vector2) -> bool:
 	var query := PhysicsRayQueryParameters2D.create(from, to, WORLD_LAYER)

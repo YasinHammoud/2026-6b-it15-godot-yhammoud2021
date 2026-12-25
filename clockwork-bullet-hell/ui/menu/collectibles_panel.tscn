@@ -102,6 +102,7 @@
 [ext_resource type="Resource" path="res://data/enemies/moving_egg.tres" id="enemies_moving_egg"]
 [ext_resource type="Resource" path="res://data/enemies/pump_pair.tres" id="enemies_pump_pair"]
 [ext_resource type="Resource" path="res://data/enemies/trebuchet.tres" id="enemies_trebuchet"]
+[ext_resource type="Resource" path="res://data/enemies/table_galleon.tres" id="enemies_table_galleon"]
 
 [ext_resource type="Resource" path="res://data/codex/pages/page_01.tres" id="codex_page_01"]
 [ext_resource type="Resource" path="res://data/codex/pages/page_02.tres" id="codex_page_02"]
@@ -274,6 +275,10 @@ subject = ExtResource("enemies_windup_soldier")
 [node name="TinBeetle" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("enemies_tin_beetle")
+
+[node name="TableGalleon" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("enemies_table_galleon")
 
 [node name="AerialScrew" parent="Tabs/Enemies/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2

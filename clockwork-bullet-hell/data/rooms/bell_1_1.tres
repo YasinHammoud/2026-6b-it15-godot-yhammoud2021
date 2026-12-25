@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/cog_turret.tscn" id="3_T"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/tin_beetle.tscn" id="3_tin_beetle"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/windup_soldier.tscn" id="3_W"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/table_galleon.tscn" id="3_TG"]
 
 [sub_resource type="Resource" id="Rule_T"]
 script = ExtResource("2_rule")
@@ -49,8 +50,13 @@ script = ExtResource("2_rule")
 enemy_scene = ExtResource("3_tin_beetle")
 max_per_wave = 2
 
+[sub_resource type="Resource" id="Rule_TG"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_TG")
+max_per_wave = 1
+
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 3
 max_enemies = 3
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_T"), SubResource("Rule_H"), SubResource("Rule_M"), SubResource("Rule_W"), SubResource("Rule_S"), SubResource("Rule_C"), SubResource("Rule_B"), SubResource("Rule_tin_beetle")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_T"), SubResource("Rule_H"), SubResource("Rule_M"), SubResource("Rule_W"), SubResource("Rule_S"), SubResource("Rule_C"), SubResource("Rule_B"), SubResource("Rule_tin_beetle"), SubResource("Rule_TG")])

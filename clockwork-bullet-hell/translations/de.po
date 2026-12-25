@@ -1243,6 +1243,14 @@ msgid "It used to polish the floors. It still circles them."
 msgstr "Hat früher die Böden poliert. Seine Runden dreht er immer noch."
 
 #. Enemies: name, then the codex line
+msgid "Table Galleon"
+msgstr "Tischgaleone"
+
+#. Enemies: name, then the codex line
+msgid "It fired a salute at every banquet. The guests left; the salutes did not."
+msgstr "Bei jedem Festmahl schoss sie Salut. Die Gäste sind längst fort, sie schießt noch immer."
+
+#. Enemies: name, then the codex line
 msgid "Water Bearer"
 msgstr "Wasserträger"
 
