@@ -36,6 +36,10 @@ material = ExtResource("91_rot")
 position = Vector2(0, 2)
 texture = ExtResource("3_pen")
 
+[node name="SpringSpot" type="Marker2D" parent="."]
+position = Vector2(13, 2)
+rotation = 0.7
+
 [node name="Health" type="Node" parent="."]
 script = ExtResource("4_health")
 

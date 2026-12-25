@@ -16,5 +16,8 @@ extends Resource
 @export_group("Overwound enemies")
 ## Share of all fights of the floor that have one.
 @export_range(0.0, 1.0) var overwound_chance: float = 0.0
+## A floor can end before a chance handed on is used up. It starts with this many fights'
+## worth of chance, so the share above comes out right (measured with thousands of floors).
+@export var overwound_head_start: float = 0.0
 ## Enemies that can be overwound here.
 @export var overwound: Array[PackedScene] = []

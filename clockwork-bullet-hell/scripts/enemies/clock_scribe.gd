@@ -1,36 +1,34 @@
 class_name ClockScribe
 extends TimedEnemy
 ## Clock Scribe: the scribe of al-Jazari's elephant clock. Its pen writes a line of
-## `row_bullets` bullets across the way to the player, one by one, leaving a gap of `GAP`
-## bullets. The line hangs still for a moment, then flies at the player as one wall.
+## `row_bullets` bullets across the way to the player, one by one, leaving a gap. The line
+## hangs still for a moment, then flies at the player as one wall (see ScribeWall).
+## Overwound: a second wall is written behind the player, with its gap somewhere else.
 
 ## The line is written this far in front of the scribe.
 const LINE_DISTANCE: float = 46.0
-## Bullets left out of the line: the way through.
-const GAP: int = 2
-## Pause between the last bullet and the launch.
-const HOLD_TIME: float = 0.35
 const PEN_TURN: float = 9.0
+## The two gaps are at least this many bullets apart.
+const GAPS_APART: float = 3.0
+## Space left between the second wall and the room's wall.
+const MARGIN: float = 10.0
 
 var _aim: float = 0.0
-var _next: int = -1
-var _gap_at: int = 0
 var _side: float = 1.0
-var _write_timer: float = 0.0
-var _line: Array[Bullet] = []
+var _walls: Array[ScribeWall] = []
 
 @onready var _pen: Sprite2D = $Pen
 
 
-## A scribe that falls (or leaves) before the launch takes its unfinished line with it.
+## A scribe that falls (or leaves) before the launch takes its unfinished lines with it.
 func _exit_tree() -> void:
-	for bullet in _written():
-		bullet.queue_free()
-	_line.clear()
+	for wall in _walls:
+		wall.erase()
+	_walls.clear()
 
 
 func _move(player: Node2D) -> Vector2:
-	return _steer(player) if phase == Phase.WAIT else Vector2.ZERO
+	return _steer(player) if phase == Phase.WAIT and _walls.is_empty() else Vector2.ZERO
 
 
 func _on_windup() -> void:
@@ -38,48 +36,56 @@ func _on_windup() -> void:
 
 
 func _on_attack() -> void:
-	_next = 0
-	_write_timer = 0.0
-	_gap_at = randi_range(2, maxi(data.attack.row_bullets - GAP - 2, 2))
+	var gap: int = ScribeWall.roll_gap(data.attack)
+	var at: Vector2 = global_position + Vector2.from_angle(_aim) * LINE_DISTANCE
+	_walls.append(ScribeWall.new(emitter, at, _aim, _side, gap))
+	if overwound:
+		_write_behind(_target(), gap)
 
 
 func _update(delta: float, _player: Node2D) -> void:
 	if phase != Phase.RECOVER and not is_locked():
 		_aim = emitter.aim_angle()
-	var spot: int = clampi(_next, 0, data.attack.row_bullets - 1)
-	var pen_angle: float = global_position.angle_to_point(_point(spot)) if phase != Phase.WAIT else _aim
+	var pen_angle: float = _aim if _walls.is_empty() else global_position.angle_to_point(_walls[0].pen_point())
 	_pen.rotation = rotate_toward(_pen.rotation, pen_angle, PEN_TURN * delta)
-	if _next < 0:
-		return
-	_write_timer -= delta
-	while _write_timer <= 0.0 and _next >= 0:
-		if _next >= data.attack.row_bullets:
-			_launch()
-			return
-		if _next < _gap_at or _next >= _gap_at + GAP:
-			_line.append(emitter.fire(_aim, _point(_next), 0.0))
-		_next += 1
-		_write_timer += data.attack.repeat_interval if _next < data.attack.row_bullets else HOLD_TIME
+	for wall in _walls:
+		wall.tick(delta)
+	_walls = _walls.filter(func(wall: ScribeWall) -> bool: return not wall.is_done)
 
 
-## Where bullet `i` of the line is written.
-func _point(i: int) -> Vector2:
-	var forward: Vector2 = Vector2.RIGHT.rotated(_aim)
-	var offset: float = (i - (data.attack.row_bullets - 1) / 2.0) * data.attack.row_spacing * _side
-	return global_position + forward * LINE_DISTANCE + forward.orthogonal() * offset
+## The second wall: behind the player, or beside them where there is more floor.
+func _write_behind(player: Node2D, first_gap: int) -> void:
+	var rules := OverwindData.shared()
+	var way := Vector2.from_angle(_aim)
+	var room: float = _free_floor(player, way)
+	if room < rules.wall_nearest:
+		var left: float = _free_floor(player, way.orthogonal())
+		var right: float = _free_floor(player, -way.orthogonal())
+		way = way.orthogonal() if left > right else -way.orthogonal()
+		room = maxf(left, right)
+	if room < rules.wall_nearest:
+		return  # a corner: no fair place for it
+	var at: Vector2 = player.global_position + way * minf(room, rules.wall_distance)
+	var wall := ScribeWall.new(emitter, at, way.angle() + PI, _side, _other_gap(first_gap), rules.second_wall_delay)
+	wall.nearest = rules.wall_nearest
+	wall.avoid = player
+	_walls.append(wall)
 
 
-func _launch() -> void:
-	_next = -1
-	for bullet in _written():
-		bullet.setup(bullet.global_position, Vector2.RIGHT.rotated(_aim) * data.attack.bullet_speed, data.attack.bullet_damage)
-	_line.clear()
+## A gap somewhere else. The second wall faces the other way, so its line runs mirrored.
+func _other_gap(first: int) -> int:
+	var mirrored: int = data.attack.row_bullets - ScribeWall.GAP - first
+	var choices: Array[int] = []
+	for i in range(2, data.attack.row_bullets - ScribeWall.GAP - 1):
+		if absi(i - mirrored) >= GAPS_APART:
+			choices.append(i)
+	return choices.pick_random() if not choices.is_empty() else ScribeWall.roll_gap(data.attack)
 
 
-## The line's bullets that still exist (a watch may have cleared some).
-func _written() -> Array[Bullet]:
-	var left: Array[Bullet] = []
-	for bullet: Variant in _line:
-		if is_instance_valid(bullet):
-			left.append(bullet)
-	return left
+## How far the floor goes from the player in direction `way`, up to where the wall would be.
+func _free_floor(player: Node2D, way: Vector2) -> float:
+	var reach: float = OverwindData.shared().wall_distance + MARGIN
+	var from: Vector2 = player.global_position
+	var query := PhysicsRayQueryParameters2D.create(from, from + way * reach, Bullet.WORLD_LAYER)
+	var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(query)
+	return (from.distance_to(hit.position) if not hit.is_empty() else reach) - MARGIN

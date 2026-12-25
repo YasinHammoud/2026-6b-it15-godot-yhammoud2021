@@ -3010,3 +3010,15 @@ msgstr "Zahlenschlosstruhe"
 #. Minibosses: name, then the codex line
 msgid "Four dials keep it shut. Nobody ever asked what they keep it from."
 msgstr "Vier Scheiben halten sie verschlossen. Niemand hat je gefragt, wovon sie sie abhalten."
+
+#. Codex page about overwound enemies
+msgid "Overwound machines"
+msgstr "Überdrehte Maschinen"
+
+#. Codex page about overwound enemies
+msgid "Somebody turned the key once too often. The spring broke, and now nothing holds it back: twice as tough, with one trick more, and full of cogs."
+msgstr "Jemand hat den Schlüssel einmal zu oft gedreht. Die Feder ist gebrochen, und jetzt bremst sie nichts mehr: doppelt so zäh, mit einem Trick mehr und voller Zahnräder."
+
+#. Codex page about overwound enemies
+msgid "Break an overwound machine"
+msgstr "Zerstöre eine überdrehte Maschine"

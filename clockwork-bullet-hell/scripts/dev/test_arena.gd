@@ -48,6 +48,8 @@ func _ready() -> void:
 	_room.enemy_killed.connect(_on_enemy_killed)
 	_player.global_position = _room.spawn.global_position
 	_room.entry = _player.global_position
+	if _setup.overwound:
+		$Room/Enemies.child_entered_tree.connect(_overwind)  # before its _ready
 	_place_bosses()
 	_room.set_active(true)
 	_tracker.noted.connect(_notes.add)
@@ -113,6 +115,11 @@ func _place_bosses() -> void:
 		elif i == 0 and boss is Boss:
 			_hud.show_boss(boss)
 			(boss as Boss).start_music()
+
+
+func _overwind(node: Node) -> void:
+	if node is Enemy and (node as Enemy).can_be_overwound():
+		(node as Enemy).overwound = true
 
 
 func _update_label() -> void:

@@ -31,6 +31,10 @@ texture = ExtResource("3_tex")
 hframes = 4
 vframes = 4
 
+[node name="SpringSpot" type="Marker2D" parent="."]
+position = Vector2(-9, 5)
+rotation = -0.8
+
 [node name="Health" type="Node" parent="."]
 script = ExtResource("4_health")
 

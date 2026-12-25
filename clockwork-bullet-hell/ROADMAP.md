@@ -381,6 +381,8 @@ Yasin draws all art; see `assets/README.md` for sizes and names.
 - [x] Minibosses, step 1 (Dec 25): the surprise in a fight room, entrance, reward and the Ball Tower (floor 1)
 - [x] Minibosses, step 2 (Dec 25): the Siege Tower (floor 2)
 - [x] Minibosses, step 3 (Dec 25): the Combination Chest (floor 3)
+- [x] Minibosses, step 4 (Dec 25): six overwound enemies with one changed rule each
+- [ ] Yasin plays the minibosses and overwound enemies, then picks their sounds by ear (they borrow old ones)
 - [ ] Export a Windows build
 - [ ] Final docs (`PROJECT.md`, `GDD.md` up to date)
 - [ ] Hand in

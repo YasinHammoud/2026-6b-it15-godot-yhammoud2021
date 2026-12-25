@@ -421,6 +421,8 @@ func _on_enemy_killed(enemy: Node) -> void:
 	elif enemy is Enemy:
 		var data: EnemyData = (enemy as Enemy).data
 		GameState.add_score(data.score)
+		if (enemy as Enemy).overwound:
+			Unlocks.mark_seen(&"overwound")
 		_drop_cogs((enemy as Enemy).cogs(), (enemy as Enemy).global_position)
 		if _drop_rng.randf() < data.drop_chance:
 			_drop_pickup((enemy as Enemy).global_position)

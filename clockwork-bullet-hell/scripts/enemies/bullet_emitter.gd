@@ -16,6 +16,10 @@ var _spiral_angle: float = 0.0
 var _spiral_timer: float = 0.0
 var _salvo_left: int = 0
 var _salvo_timer: float = 0.0
+## A ring is followed by a second one this much later that fills its gaps (0 = never).
+var ring_echo: float = 0.0
+var _echo_left: float = 0.0
+var _echo_angle: float = 0.0
 
 
 ## Switch attack. first_delay < 0 keeps the current timer.
@@ -30,6 +34,7 @@ func _process(delta: float) -> void:
 	delta *= TimeWarp.enemy_scale()
 	_update_spiral(delta)
 	_update_salvo(delta)
+	_update_echo(delta)
 	if not active or attack == null or attack.patterns.is_empty():
 		return
 	_fire_timer -= delta
@@ -46,6 +51,8 @@ func _perform(pattern: Pattern) -> void:
 			var offset: float = randf() * TAU
 			for i in attack.ring_count:
 				fire(offset + TAU * i / attack.ring_count)
+			_echo_left = ring_echo
+			_echo_angle = offset + PI / attack.ring_count
 		Pattern.SPIRAL:
 			_spiral_left = attack.spiral_shots
 			_spiral_angle = randf() * TAU
@@ -69,6 +76,16 @@ func perform(pattern: Pattern) -> void:
 ## Fires one fan around `angle` right now (for enemies that lock their aim).
 func fire_fan(angle: float) -> void:
 	_fan(angle)
+
+
+## Its next pattern comes no sooner than this.
+func hold(time: float) -> void:
+	_fire_timer = maxf(_fire_timer, time)
+
+
+## True while something comes within `time` seconds.
+func fires_within(time: float) -> bool:
+	return _echo_left > 0.0 or (active and _fire_timer <= time)
 
 
 ## Angle from this emitter to the player.
@@ -112,6 +129,15 @@ func _update_salvo(delta: float) -> void:
 		_salvo_timer += attack.salvo_interval
 		fire(_aim_angle(), global_position, 1.3)
 		_salvo_left -= 1
+
+
+func _update_echo(delta: float) -> void:
+	if _echo_left <= 0.0:
+		return
+	_echo_left -= delta
+	if _echo_left <= 0.0:
+		for i in attack.ring_count:
+			fire(_echo_angle + TAU * i / attack.ring_count)
 
 
 func _update_spiral(delta: float) -> void:

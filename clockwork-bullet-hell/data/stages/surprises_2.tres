@@ -3,9 +3,14 @@
 [ext_resource type="Script" path="res://scripts/stages/surprise_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/mini_boss_reward.tscn" id="2_reward"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/siege_tower.tscn" id="3_mini"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pavise_automaton.tscn" id="5_pavise_automaton"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/organ_gun.tscn" id="5_organ_gun"]
 
 [resource]
 script = ExtResource("1_data")
 mini_boss = ExtResource("3_mini")
 mini_boss_chance = 0.3333
 reward = ExtResource("2_reward")
+overwound_chance = 0.125
+overwound_head_start = 0.7
+overwound = Array[PackedScene]([ExtResource("5_pavise_automaton"), ExtResource("5_organ_gun")])

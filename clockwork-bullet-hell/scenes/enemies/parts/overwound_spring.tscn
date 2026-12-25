@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/overwound_spring.gd" id="1_spring"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/overwound_spring.png" id="2_tex"]
+
+[node name="OverwoundSpring" type="Sprite2D"]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -8)
+script = ExtResource("1_spring")

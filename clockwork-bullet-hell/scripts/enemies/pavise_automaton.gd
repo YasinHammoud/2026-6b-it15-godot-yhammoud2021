@@ -7,16 +7,26 @@ extends TimedEnemy
 ## over the top. Get round its side while it is planted.
 ## Kept simple on purpose: no melee and no turning guard while attacking (the Mechanical
 ## Knight boss owns those).
+## Overwound: at half health it throws its shield at you, then walks faster and waits less.
 
 var _fans_left: int = 0
 var _fan_timer: float = 0.0
 var _block_flash: float = 0.0
+var _throw_left: float = 0.0
+var _is_bare: bool = false
 
 @onready var _shield: Sprite2D = $Shield
 
 
 func _move(player: Node2D) -> Vector2:
-	return _steer(player) if phase == Phase.WAIT else Vector2.ZERO
+	if phase != Phase.WAIT or _throw_left > 0.0:
+		return Vector2.ZERO
+	return _steer(player) * (OverwindData.shared().bare_speed if _is_bare else 1.0)
+
+
+func _on_wait() -> void:
+	if _is_bare:
+		_timer *= OverwindData.shared().bare_wait
 
 
 func _on_attack() -> void:
@@ -25,6 +35,8 @@ func _on_attack() -> void:
 
 
 func _update(delta: float, player: Node2D) -> void:
+	if overwound and not _is_bare:
+		_prepare_throw(delta, player)
 	if phase == Phase.WAIT:
 		var target: float = global_position.angle_to_point(player.global_position)
 		_shield.rotation = rotate_toward(_shield.rotation, target, data.shield_turn_speed * delta)
@@ -43,7 +55,7 @@ func _update(delta: float, player: Node2D) -> void:
 ## Called by a player bullet before it hits: true (and the bullet is gone) when it
 ## comes in from the shield's side.
 func blocks_bullet(bullet: Bullet) -> bool:
-	if bullet.velocity == Vector2.ZERO:
+	if bullet.velocity == Vector2.ZERO or _is_bare:
 		return false
 	var facing: Vector2 = Vector2.RIGHT.rotated(_shield.rotation)
 	var incoming: Vector2 = -bullet.velocity.normalized()
@@ -52,3 +64,25 @@ func blocks_bullet(bullet: Bullet) -> bool:
 	_block_flash = 0.08
 	AudioManager.play(&"shield_block")
 	return true
+
+
+## At half health, between two volleys: it plants itself, the shield shakes (the warning) and flies.
+func _prepare_throw(delta: float, player: Node2D) -> void:
+	var rules := OverwindData.shared()
+	if _throw_left <= 0.0:
+		if phase == Phase.WAIT and _fans_left <= 0 and can_see_player() and health.hp <= health.max_hp * rules.throw_at:
+			_throw_left = rules.throw_warning
+			AudioManager.play(&"bow_creak")
+		return
+	_throw_left -= delta
+	_timer = maxf(_timer, rules.throw_warning)  # no volley right on top of it
+	_shield.offset.x = 1.0 if int(_throw_left * 24.0) % 2 == 0 else -1.0
+	if _throw_left > 0.0:
+		return
+	_is_bare = true
+	_shield.hide()
+	var thrown: Bullet = rules.thrown_shield.instantiate()
+	thrown.setup(global_position, global_position.direction_to(player.global_position) * rules.throw_speed, 1)
+	thrown.shooter = data
+	get_tree().current_scene.add_child(thrown)
+	AudioManager.play(&"dash")

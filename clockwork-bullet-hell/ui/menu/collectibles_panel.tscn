@@ -93,6 +93,7 @@
 [ext_resource type="Resource" path="res://data/codex/floor_3.tres" id="codex_floor_3"]
 [ext_resource type="Resource" path="res://data/codex/floor_top.tres" id="codex_floor_top"]
 [ext_resource type="Resource" path="res://data/codex/cogs.tres" id="codex_cogs"]
+[ext_resource type="Resource" path="res://data/codex/overwound.tres" id="codex_overwound"]
 [ext_resource type="Resource" path="res://data/codex/folio_gearheart.tres" id="codex_folio_gearheart"]
 [ext_resource type="Resource" path="res://data/codex/folio_mainspring_heart.tres" id="codex_folio_mainspring_heart"]
 [ext_resource type="Resource" path="res://data/codex/folio_vitruvian_gyro.tres" id="codex_folio_vitruvian_gyro"]
@@ -646,6 +647,10 @@ subject = ExtResource("codex_floor_top")
 [node name="Cogs" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2
 subject = ExtResource("codex_cogs")
+
+[node name="Overwound" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
+layout_mode = 2
+subject = ExtResource("codex_overwound")
 
 [node name="FolioGearheart" parent="Tabs/Story/Grid" instance=ExtResource("3_slot")]
 layout_mode = 2

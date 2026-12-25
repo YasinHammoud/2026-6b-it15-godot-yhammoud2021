@@ -20,6 +20,7 @@ func _init(surprises: SurpriseData, rng: RandomNumberGenerator) -> void:
 	_rng.seed = rng.randi()
 	_mini_boss_left = data.mini_boss != null and _rng.randf() < data.mini_boss_chance
 	_waits_for = _rng.randi_range(data.earliest_fight, data.latest_fight)
+	_overwound_due = data.overwound_chance * data.overwound_head_start
 
 
 ## Call once per fight room, before it starts for the first time.

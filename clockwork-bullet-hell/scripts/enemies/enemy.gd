@@ -20,11 +20,14 @@ var _brain: EnemyBrain
 
 
 func _ready() -> void:
-	health.max_hp = data.max_hp
+	health.max_hp = data.max_hp * (OverwindData.shared().health_times if overwound else 1)
 	health.reset()
 	health.died.connect(_on_died)
 	_brain = EnemyBrain.new(self)
 	emitter.set_attack(data.attack, randf_range(0.8, 1.6))  # stagger enemies
+	if overwound:
+		scale = Vector2.ONE * OverwindData.shared().size
+		$SpringSpot.add_child(OverwindData.shared().spring.instantiate())
 
 
 func _physics_process(delta: float) -> void:
@@ -38,7 +41,12 @@ func _physics_process(delta: float) -> void:
 
 ## Brass cogs it drops.
 func cogs() -> int:
-	return data.cogs
+	return data.cogs * (OverwindData.shared().cogs_times if overwound else 1)
+
+
+## Only enemies with a placed `SpringSpot` have a rule for it.
+func can_be_overwound() -> bool:
+	return has_node(^"SpringSpot")
 
 
 ## Who it fights: the Master's Watch copy while that one is after it, else the nearest

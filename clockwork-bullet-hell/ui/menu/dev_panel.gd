@@ -18,6 +18,7 @@ signal closed
 @onready var _gun: OptionButton = $Gun
 @onready var _fitting: OptionButton = $Fitting
 @onready var _god: CheckBox = $GodMode
+@onready var _overwound: CheckBox = $Overwound
 @onready var _unlock_all: CheckBox = $Buttons/UnlockAll
 
 
@@ -38,6 +39,7 @@ func open() -> void:
 		_gun.selected = maxi(guns.find(last.gun), 0)
 		_fitting.selected = last.fitting_choice
 		_god.button_pressed = last.god_mode
+		_overwound.button_pressed = last.overwound
 	_unlock_all.set_pressed_no_signal(Unlocks.dev_unlocked)
 	show()
 	_fight.grab_focus()
@@ -71,6 +73,7 @@ func _on_fight() -> void:
 	elif _fitting.selected > 0:
 		setup.fittings = [fittings[_fitting.selected - 1]]
 	setup.god_mode = _god.button_pressed
+	setup.overwound = _overwound.button_pressed
 	GameState.go_to_arena(setup)
 
 

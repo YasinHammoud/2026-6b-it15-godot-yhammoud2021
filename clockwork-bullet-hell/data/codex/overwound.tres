@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StoryEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/unlocks/story_entry.gd" id="1_entry"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/overwound_spring.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_entry")
+title = "Overwound machines"
+icon = ExtResource("2_icon")
+text = "Somebody turned the key once too often. The spring broke, and now nothing holds it back: twice as tough, with one trick more, and full of cogs."
+hint = "Break an overwound machine"
+story_part = &"overwound"

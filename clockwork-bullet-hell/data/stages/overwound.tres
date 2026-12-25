@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="OverwindData" format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/overwind_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/parts/overwound_spring.tscn" id="2_spring"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/thrown_shield.tscn" id="3_shield"]
+
+[resource]
+script = ExtResource("1_data")
+spring = ExtResource("2_spring")
+thrown_shield = ExtResource("3_shield")

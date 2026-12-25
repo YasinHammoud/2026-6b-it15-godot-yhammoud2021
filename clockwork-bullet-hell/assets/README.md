@@ -201,6 +201,7 @@ An animated thing is **one PNG sheet**: each row is an animation, each column a 
 | `bosses/combination_chest_lid.png` | 64x68 (2 rows of 64x34) | centre | `combination_chest.tscn` (Lid) | Shut; thrown open with velvet inside and the gear works showing. |
 | `bosses/combination_chest_dial.png` | 42x21 (2 frames of 21x21) | centre | `combination_chest.tscn` (Dial1 to Dial4, clean rotate) | Ivory dial, notch pointing **right**: dark, and glowing (the volley comes). |
 | `bosses/combination_chest_portrait.png` | 76x72 | - | codex | The chest put together, shut. Redo it when a part changes. |
+| `enemies/overwound_spring.png` | 16x20 | bottom (offset 0, -8) | `scenes/enemies/parts/overwound_spring.tscn`, codex | Claude, Dec 25: broken spring that sticks out of every overwound enemy, on its `SpringSpot`. |
 | `bosses/loose_gear_big.png` | 912x76 (12 frames of 76x76) | centre | `scenes/bosses/loose_gears.tscn` (Big/Wheel) | Claude, Dec 20: steel gear, 16 teeth, brass band, ivory hub (the eye). The 12 frames are a quarter turn, light stays top left, so teeth and spokes must repeat every quarter. Teeth reach 34 px. |
 | `bosses/loose_gear_mid.png` | 696x58 (12 frames of 58x58) | centre | (Mid/Wheel) | Claude, Dec 20: brass, 12 teeth, 26 px. |
 | `bosses/loose_gear_small.png` | 504x42 (12 frames of 42x42) | centre | (Small/Wheel) | Claude, Dec 20: copper, 8 teeth, 18 px. Also the stand-in for the governor beside the boss bar (`ui/hud/governor_gauge.tscn`) until Yasin draws one. |

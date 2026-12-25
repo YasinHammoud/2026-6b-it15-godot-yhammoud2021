@@ -35,6 +35,16 @@ texture = ExtResource("3_tex")
 position = Vector2(0, 2)
 texture = ExtResource("3_bird")
 
+[node name="SecondBird" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -13)
+texture = ExtResource("3_bird")
+flip_h = true
+
+[node name="SpringSpot" type="Marker2D" parent="."]
+position = Vector2(8, -7)
+rotation = 0.6
+
 [node name="Health" type="Node" parent="."]
 script = ExtResource("4_health")
 
