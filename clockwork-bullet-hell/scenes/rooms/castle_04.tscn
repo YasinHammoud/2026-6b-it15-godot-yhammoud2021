@@ -7,6 +7,12 @@
 [ext_resource type="PackedScene" path="res://scenes/rooms/water_channel.tscn" id="c_water"]
 [ext_resource type="PackedScene" path="res://scenes/pickups/sealed_case.tscn" id="lp_case"]
 [ext_resource type="Resource" path="res://data/codex/pages/pages_floor_3.tres" id="lp_pages"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/water_garden/leaves.png" id="d_leaves"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/water_garden/plant_arch.png" id="d_plant_arch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/water_garden/planter.png" id="d_planter"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/water_garden/star_inlay.png" id="d_star_inlay"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/water_garden/wall_fountain.png" id="d_wall_fountain"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/water_garden/wet_stone.png" id="d_wet_stone"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(768, 448)
@@ -55,3 +61,97 @@ shape = SubResource("Rect_area1")
 position = Vector2(480, 336)
 pages = ExtResource("lp_pages")
 chance = 0.4
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="StarInlay1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(480, 336)
+texture = ExtResource("d_star_inlay")
+
+[node name="WetStone1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(312, 290)
+texture = ExtResource("d_wet_stone")
+
+[node name="WetStone2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(648, 530)
+texture = ExtResource("d_wet_stone")
+flip_h = true
+
+[node name="Leaves1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(120, 110)
+texture = ExtResource("d_leaves")
+
+[node name="Leaves2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(830, 560)
+texture = ExtResource("d_leaves")
+
+[node name="Leaves3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(120, 520)
+texture = ExtResource("d_leaves")
+flip_h = true
+
+[node name="Planter1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(62, 27)
+texture = ExtResource("d_planter")
+
+[node name="PlantArch1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(138, 25)
+texture = ExtResource("d_plant_arch")
+
+[node name="WallFountain1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(206, 25)
+texture = ExtResource("d_wall_fountain")
+
+[node name="PlantArch2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(274, 25)
+texture = ExtResource("d_plant_arch")
+
+[node name="Planter2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(350, 27)
+texture = ExtResource("d_planter")
+
+[node name="WallFountain2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(424, 25)
+texture = ExtResource("d_wall_fountain")
+
+[node name="WallFountain3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(536, 25)
+texture = ExtResource("d_wall_fountain")
+
+[node name="Planter3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(610, 27)
+texture = ExtResource("d_planter")
+
+[node name="PlantArch3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(686, 25)
+texture = ExtResource("d_plant_arch")
+
+[node name="WallFountain4" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(754, 25)
+texture = ExtResource("d_wall_fountain")
+
+[node name="PlantArch4" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(822, 25)
+texture = ExtResource("d_plant_arch")
+
+[node name="Planter4" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(896, 27)
+texture = ExtResource("d_planter")

@@ -6,6 +6,12 @@
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/water_channel.tscn" id="c_water"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="c_pillar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern_hall/big_lamp.png" id="d_big_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern_hall/candle_niche.png" id="d_candle_niche"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern_hall/lamp_mosaic.png" id="d_lamp_mosaic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern_hall/lamp_row.png" id="d_lamp_row"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern_hall/wax.png" id="d_wax"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/lantern_hall/worn_tiles.png" id="d_worn_tiles"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(800, 368)
@@ -55,3 +61,102 @@ script = ExtResource("3_area")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
 shape = SubResource("Rect_area1")
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="LampMosaic1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(384, 272)
+texture = ExtResource("d_lamp_mosaic")
+
+[node name="LampMosaic2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(640, 272)
+texture = ExtResource("d_lamp_mosaic")
+
+[node name="WornTiles1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(100, 400)
+texture = ExtResource("d_worn_tiles")
+
+[node name="WornTiles2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(900, 140)
+texture = ExtResource("d_worn_tiles")
+flip_h = true
+
+[node name="Wax1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(200, 110)
+texture = ExtResource("d_wax")
+
+[node name="Wax2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(830, 440)
+texture = ExtResource("d_wax")
+flip_h = true
+
+[node name="BigLamp1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(40, 25)
+texture = ExtResource("d_big_lamp")
+
+[node name="LampRow1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(120, 27)
+texture = ExtResource("d_lamp_row")
+
+[node name="CandleNiche1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(210, 25)
+texture = ExtResource("d_candle_niche")
+
+[node name="BigLamp2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(258, 25)
+texture = ExtResource("d_big_lamp")
+
+[node name="LampRow2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(338, 27)
+texture = ExtResource("d_lamp_row")
+
+[node name="CandleNiche2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(428, 25)
+texture = ExtResource("d_candle_niche")
+
+[node name="LampRow3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(518, 27)
+texture = ExtResource("d_lamp_row")
+
+[node name="CandleNiche3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(608, 25)
+texture = ExtResource("d_candle_niche")
+
+[node name="BigLamp3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(656, 25)
+texture = ExtResource("d_big_lamp")
+
+[node name="LampRow4" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(736, 27)
+texture = ExtResource("d_lamp_row")
+
+[node name="CandleNiche4" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(826, 25)
+texture = ExtResource("d_candle_niche")
+
+[node name="BigLamp4" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(874, 25)
+texture = ExtResource("d_big_lamp")
+
+[node name="LampRow5" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(946, 27)
+texture = ExtResource("d_lamp_row")

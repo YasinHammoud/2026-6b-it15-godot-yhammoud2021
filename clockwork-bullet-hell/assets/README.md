@@ -404,6 +404,12 @@ under a room's `Decor` node, no collision. Floor pieces are flat, dark and at `z
 | `armoury/rope_coil.png` | 30x24 | `siege_01`, `siege_03` | Rope coil, flat from above. |
 | `armoury/shield_row.png` | 92x38 | `siege_01`, `siege_03` | Four painted shields. |
 | `armoury/straw.png` | 44x20 | `siege_01`, `siege_03` | Loose straw. |
+| `astronomers/astrolabe.png` | 42x46 | `castle_06`, `castle_11` | Large bronze astrolabe on the wall. |
+| `astronomers/chart_sheets.png` | 42x24 | `castle_06`, `castle_11` | Charts on the floor. |
+| `astronomers/instrument_shelf.png` | 84x46 | `castle_06`, `castle_11` | Shelf with small instruments. |
+| `astronomers/quadrant.png` | 44x42 | `castle_06`, `castle_11` | Bronze quadrant. |
+| `astronomers/star_chart.png` | 224x224 | `castle_06`, `castle_11` | Star chart inlay with rings. |
+| `astronomers/star_globe.png` | 46x46 | `castle_06`, `castle_11` | Star globe in a stand. |
 | `casting/bellows.png` | 56x42 | `room_02`, `room_04` | Leather bellows on a stand. |
 | `casting/hearth.png` | 112x47 | `room_02`, `room_04` | Brick hearth with cold embers (muted brick tones, not bullet orange). |
 | `casting/ladle_rack.png` | 64x40 | `room_02`, `room_04` | Iron ladles on a rail. |
@@ -419,6 +425,12 @@ under a room's `Decor` node, no collision. Floor pieces are flat, dark and at `z
 | `gear_room/tower_movement.png` | 144x46 | `room_03`, `room_06`, `room_13`, `room_15` | Tower clock movement in an iron frame: wheels and a rope drum. |
 | `gear_room/wall_wheels.png` | 80x44 | `room_03`, `room_06`, `room_13`, `room_15` | Loose wheels hung on the wall. |
 | `gear_room/weights.png` | 32x46 | `room_03`, `room_06`, `room_13`, `room_15` | Two iron weights on ropes and pulleys. |
+| `lantern_hall/big_lamp.png` | 36x46 | `castle_03`, `castle_09` | One large pierced lamp. |
+| `lantern_hall/candle_niche.png` | 56x46 | `castle_03`, `castle_09` | Niche with candles. |
+| `lantern_hall/lamp_mosaic.png` | 176x176 | `castle_03`, `castle_09` | Tile mosaic with a lamp. |
+| `lantern_hall/lamp_row.png` | 120x40 | `castle_03`, `castle_09` | Row of hanging bronze lamps, dim. |
+| `lantern_hall/wax.png` | 32x16 | `castle_03`, `castle_09` | Wax drops. |
+| `lantern_hall/worn_tiles.png` | 64x48 | `castle_03`, `castle_09` | Patch of worn tiles. |
 | `library/bookshelf.png` | 80x46 | `room_05`, `room_09` | Full bookshelf. |
 | `library/bookshelf_ladder.png` | 80x46 | `room_05`, `room_09` | Bookshelf with a ladder. |
 | `library/long_carpet.png` | 288x96 | `room_05`, `room_09` | Velvet carpet with gear stars. |
@@ -439,6 +451,13 @@ under a room's `Decor` node, no collision. Floor pieces are flat, dark and at `z
 | `models/string.png` | 44x14 | `siege_04`, `siege_11` | Loose string. |
 | `models/wing_frame.png` | 88x40 | `siege_04`, `siege_11` | Bare wooden wing frame. |
 | `models/wing_plan.png` | 288x144 | `siege_04`, `siege_11` | Bat wing plan chalked on the floor. |
+| `music/cushion.png` | 30x22 | `castle_07`, `castle_08` | Cushion seen from above, flat. |
+| `music/drum_niche.png` | 56x46 | `castle_07`, `castle_08` | Drum in an arched niche. |
+| `music/flute_rack.png` | 68x38 | `castle_07`, `castle_08` | Flutes on a rack. |
+| `music/harp.png` | 46x46 | `castle_07`, `castle_08` | Standing harp. |
+| `music/lute_niche.png` | 56x46 | `castle_07`, `castle_08` | Lute in an arched niche. |
+| `music/round_carpet.png` | 192x192 | `castle_07`, `castle_08` | Round carpet. |
+| `music/song_sheets.png` | 38x22 | `castle_07`, `castle_08` | Song sheets on the floor. |
 | `timber/beam_stack.png` | 112x46 | `siege_07`, `siege_09` | Stacked beams, seen from the end. |
 | `timber/hoist.png` | 56x46 | `siege_07`, `siege_09` | Pulley with a hook and a hanging beam. |
 | `timber/offcuts.png` | 42x22 | `siege_07`, `siege_09` | Small offcuts. |
@@ -446,6 +465,12 @@ under a room's `Decor` node, no collision. Floor pieces are flat, dark and at `z
 | `timber/plank_walkway.png` | 256x48 | `siege_07`, `siege_09` | Planks laid flat over the tiles. |
 | `timber/saw_wall.png` | 76x40 | `siege_07`, `siege_09` | Frame saw and hand saws. |
 | `timber/sawdust.png` | 60x26 | `siege_07`, `siege_09` | Flat sawdust. |
+| `water_garden/leaves.png` | 36x20 | `castle_04`, `castle_05` | Fallen leaves. |
+| `water_garden/plant_arch.png` | 56x46 | `castle_04`, `castle_05` | Arch with a potted plant. |
+| `water_garden/planter.png` | 80x42 | `castle_04`, `castle_05` | Long trough with herbs. |
+| `water_garden/star_inlay.png` | 176x176 | `castle_04`, `castle_05` | Eight-pointed stone star. |
+| `water_garden/wall_fountain.png` | 56x46 | `castle_04`, `castle_05` | Bronze spout and basin in a niche. |
+| `water_garden/wet_stone.png` | 52x24 | `castle_04`, `castle_05` | Damp patch. |
 | `workbench/drawer_cabinet.png` | 48x46 | `room_07`, `room_14` | Cabinet of small drawers. |
 | `workbench/long_bench.png` | 128x46 | `room_07`, `room_14` | Bench with vise, movement and lamp. |
 | `workbench/movement_boxes.png` | 72x42 | `room_07`, `room_14` | Wall boxes with small movements. |

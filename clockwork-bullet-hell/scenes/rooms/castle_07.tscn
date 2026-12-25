@@ -6,6 +6,13 @@
 [ext_resource type="Script" path="res://scripts/rooms/spawn_area.gd" id="3_area"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/water_channel.tscn" id="c_water"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/pillar.tscn" id="c_pillar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/music/cushion.png" id="d_cushion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/music/drum_niche.png" id="d_drum_niche"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/music/flute_rack.png" id="d_flute_rack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/music/harp.png" id="d_harp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/music/lute_niche.png" id="d_lute_niche"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/music/round_carpet.png" id="d_round_carpet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/music/song_sheets.png" id="d_song_sheets"]
 
 [sub_resource type="RectangleShape2D" id="Rect_area1"]
 size = Vector2(736, 448)
@@ -47,3 +54,102 @@ script = ExtResource("3_area")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnAreas/Area1"]
 shape = SubResource("Rect_area1")
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="RoundCarpet1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(160, 336)
+texture = ExtResource("d_round_carpet")
+
+[node name="RoundCarpet2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(736, 336)
+texture = ExtResource("d_round_carpet")
+
+[node name="Cushion1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(340, 480)
+texture = ExtResource("d_cushion")
+
+[node name="Cushion2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(560, 200)
+texture = ExtResource("d_cushion")
+
+[node name="Cushion3" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(420, 500)
+texture = ExtResource("d_cushion")
+
+[node name="SongSheets1" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(470, 130)
+texture = ExtResource("d_song_sheets")
+
+[node name="SongSheets2" type="Sprite2D" parent="Decor"]
+z_index = -8
+position = Vector2(250, 560)
+texture = ExtResource("d_song_sheets")
+flip_h = true
+
+[node name="Harp1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(44, 25)
+texture = ExtResource("d_harp")
+
+[node name="DrumNiche1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(100, 25)
+texture = ExtResource("d_drum_niche")
+
+[node name="FluteRack1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(168, 27)
+texture = ExtResource("d_flute_rack")
+
+[node name="LuteNiche1" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(234, 25)
+texture = ExtResource("d_lute_niche")
+
+[node name="Harp2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(290, 25)
+texture = ExtResource("d_harp")
+
+[node name="DrumNiche2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(346, 25)
+texture = ExtResource("d_drum_niche")
+
+[node name="LuteNiche2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(504, 25)
+texture = ExtResource("d_lute_niche")
+
+[node name="FluteRack2" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(570, 27)
+texture = ExtResource("d_flute_rack")
+
+[node name="Harp3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(632, 25)
+texture = ExtResource("d_harp")
+flip_h = true
+
+[node name="DrumNiche3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(688, 25)
+texture = ExtResource("d_drum_niche")
+
+[node name="FluteRack3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(754, 27)
+texture = ExtResource("d_flute_rack")
+
+[node name="LuteNiche3" type="Sprite2D" parent="Decor"]
+z_index = -4
+position = Vector2(820, 25)
+texture = ExtResource("d_lute_niche")
