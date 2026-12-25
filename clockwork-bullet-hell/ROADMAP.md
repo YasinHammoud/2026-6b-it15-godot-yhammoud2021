@@ -236,6 +236,8 @@ Scope targets come from `docs/GDD.md`. Cut order if behind: stage 3, then gun va
 - [x] Yasin playtests the four (Test Arena, then a run): beam speed and damage, drum, candle, peacock gaps
 - [ ] Yasin's art for the four: Mirror Sentry (+ warning line, beam), Drum Major (+ sticks, floor ring), Candle Clock (4 heights), Peacock Fountain (3 tail rows); Claude's 2nd pass matches the other placeholders
 - [x] Yasin picks a sound for the Mirror Sentry's beam by ear (picked Dec 20)
+- [x] Room mixes on floors 2 and 3 (Dec 25, tested by script): every fight room lists 3 or 4 types that fit together, one pick can bring a group; bell rooms keep all types
+- [ ] Yasin plays the room mixes (do rooms with different looks feel different now?)
 - [ ] Compare the bible's enemy/boss lore lines with the codex texts in game, keep the better ones
 - [x] 13 loose pages: in chests and sealed cases, saved, read in the codex Story tab (Dec 18); 1-8 can be found now, 9-13 wait for stage 3 and the top
 - [x] Playtest the loose pages: how often they turn up (chest `page_chance` 0.6, cases `chance` 0.4)

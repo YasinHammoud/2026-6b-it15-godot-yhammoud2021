@@ -14,12 +14,14 @@ extends HBoxContainer
 @export_file("*.tscn") var arena: String = ""
 ## True for bosses (placed at the arena's BossSpawn instead of rolled in its SpawnAreas).
 @export var boss: bool = false
+## Enemies per unit of the count (2 = the Pump Pair: 1 means one pair).
+@export var group_size: int = 1
 
 var count: int:
 	get:
-		return int($Count.value)
+		return int($Count.value) * group_size
 	set(value):
-		$Count.value = value
+		$Count.value = value / float(group_size)
 
 
 func _ready() -> void:

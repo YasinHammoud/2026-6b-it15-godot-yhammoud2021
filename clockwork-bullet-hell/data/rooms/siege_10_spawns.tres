@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" path="res://scripts/rooms/room_spawns.gd" id="1_spawns"]
 [ext_resource type="Script" path="res://scripts/rooms/spawn_rule.gd" id="2_rule"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/aerial_screw.tscn" id="3_AS"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/organ_gun.tscn" id="3_OG"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/pavise_automaton.tscn" id="3_PA"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/scythed_chariot.tscn" id="3_SC"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/mirror_sentry.tscn" id="3_MS"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/aerial_screw.tscn" id="3_AS"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/drum_major.tscn" id="3_DM"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pavise_automaton.tscn" id="3_PA"]
+
+[sub_resource type="Resource" id="Rule_OG"]
+script = ExtResource("2_rule")
+enemy_scene = ExtResource("3_OG")
+weight = 2.0
+max_per_wave = 1
 
 [sub_resource type="Resource" id="Rule_AS"]
 script = ExtResource("2_rule")
@@ -15,10 +19,10 @@ enemy_scene = ExtResource("3_AS")
 weight = 2.0
 max_per_wave = 2
 
-[sub_resource type="Resource" id="Rule_OG"]
+[sub_resource type="Resource" id="Rule_DM"]
 script = ExtResource("2_rule")
-enemy_scene = ExtResource("3_OG")
-weight = 2.0
+enemy_scene = ExtResource("3_DM")
+weight = 1.0
 max_per_wave = 1
 
 [sub_resource type="Resource" id="Rule_PA"]
@@ -27,27 +31,9 @@ enemy_scene = ExtResource("3_PA")
 weight = 2.0
 max_per_wave = 2
 
-[sub_resource type="Resource" id="Rule_SC"]
-script = ExtResource("2_rule")
-enemy_scene = ExtResource("3_SC")
-weight = 2.0
-max_per_wave = 2
-
-[sub_resource type="Resource" id="Rule_MS"]
-script = ExtResource("2_rule")
-enemy_scene = ExtResource("3_MS")
-weight = 2.0
-max_per_wave = 1
-
-[sub_resource type="Resource" id="Rule_DM"]
-script = ExtResource("2_rule")
-enemy_scene = ExtResource("3_DM")
-weight = 1.0
-max_per_wave = 1
-
 [resource]
 script = ExtResource("1_spawns")
 min_enemies = 3
 max_enemies = 4
 waves = 2
-rules = Array[ExtResource("2_rule")]([SubResource("Rule_AS"), SubResource("Rule_OG"), SubResource("Rule_PA"), SubResource("Rule_SC"), SubResource("Rule_MS"), SubResource("Rule_DM")])
+rules = Array[ExtResource("2_rule")]([SubResource("Rule_OG"), SubResource("Rule_AS"), SubResource("Rule_DM"), SubResource("Rule_PA")])

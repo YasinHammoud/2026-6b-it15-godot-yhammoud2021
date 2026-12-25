@@ -204,6 +204,8 @@ func _check_fight() -> void:
 				_add(ERROR, "%s has a SpawnRule without an enemy scene" % spawns.resource_path.get_file())
 		if int(spawns.get(&"min_enemies")) > int(spawns.get(&"max_enemies")):
 			_add(ERROR, "%s: min_enemies is above max_enemies" % spawns.resource_path.get_file())
+		if rules.all(func(r: Resource) -> bool: return r != null) and not _can_fill(rules, int(spawns.get(&"max_enemies"))):
+			_add(WARN, "%s: its rules can never fill the largest wave (max_enemies %d)" % [spawns.resource_path.get_file(), spawns.get(&"max_enemies")])
 	var inner := _walls.inner_rect()
 	if _geo.spawn_areas.is_empty():
 		_add(ERROR, "No SpawnArea under SpawnAreas: nothing can spawn")
@@ -222,6 +224,28 @@ func _check_fight() -> void:
 		if _geo.spawn_samples().all(func(p: Vector2) -> bool: return p.distance_to(entry) < keep_away):
 			_add(WARN, "Coming in by the %s door, every spawn spot is within %d px: nothing spawns"
 				% [RoomWalls.DOOR_NAMES[side], keep_away])
+
+
+## True when `rules` (from number `from` on) can fill `places` of a wave exactly, with their
+## caps, group sizes and `not_with` lists: the same rule as RoomSpawns._can_fill().
+static func _can_fill(rules: Array, places: int, used: Array = [], from: int = 0) -> bool:
+	if places <= 0:
+		return true
+	if from >= rules.size():
+		return false
+	var rule: Resource = rules[from]
+	var size: int = maxi(rule.get(&"group_size"), 1)
+	var cost: int = maxi(rule.get(&"places"), 1)
+	var most: int = places / cost
+	if int(rule.get(&"max_per_wave")) > 0:
+		most = mini(most, int(rule.get(&"max_per_wave")) / size)
+	for other: Resource in used:
+		if other.get(&"not_with").has(rule.get(&"enemy_scene")) or rule.get(&"not_with").has(other.get(&"enemy_scene")):
+			most = 0
+	for n in range(most, -1, -1):
+		if _can_fill(rules, places - n * cost, used + [rule] if n > 0 else used, from + 1):
+			return true
+	return false
 
 
 ## Every door, the spawn and the spawn areas must be joined on the baked nav floor.

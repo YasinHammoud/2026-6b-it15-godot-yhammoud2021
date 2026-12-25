@@ -21,6 +21,8 @@ signal wave_started(number: int, total: int)
 const OBSTACLE_MARGIN: float = 14.0
 ## Keeps spawned enemies this far from each other.
 const ENEMY_SPACING: float = 28.0
+## Enemies of one group appear this close to each other if there is a free spot.
+const GROUP_RADIUS: float = 90.0
 
 @export var spawns: RoomSpawns
 ## Shown as a message when the room is entered (e.g. "WATCHMAKER'S SHOP"). Empty = none.
@@ -179,19 +181,24 @@ func _open_doors(animate: bool) -> void:
 
 func _spawn_wave() -> void:
 	var taken: Array[Vector2] = []
-	for scene in spawns.roll_wave(_rng, enemy_pool):
-		var at: Variant = _find_spot(taken)
-		if at == null:
-			continue  # no free spot; skip rather than spawn inside cover
-		taken.append(at)
-		var enemy: Node2D = scene.instantiate()
-		enemy.position = (at as Vector2) - _enemies.global_position
-		_enemies.add_child(enemy)
-		_track(enemy)
+	for rule in spawns.roll_wave(_rng, enemy_pool):
+		var first: Variant = null  # the others of a group appear close to it
+		for i in rule.group_size:
+			var at: Variant = _find_spot(taken, first)
+			if at == null:
+				continue  # no free spot; skip rather than spawn inside cover
+			if first == null:
+				first = at
+			taken.append(at)
+			var enemy: Node2D = rule.enemy_scene.instantiate()
+			enemy.position = (at as Vector2) - _enemies.global_position
+			_enemies.add_child(enemy)
+			_track(enemy)
 
 
 ## A random free point in the spawn areas (bigger areas more often), or null.
-func _find_spot(taken: Array[Vector2]) -> Variant:
+## With `near`, half of the tries only take a point within GROUP_RADIUS of it.
+func _find_spot(taken: Array[Vector2], near: Variant = null) -> Variant:
 	var areas: Array[SpawnArea] = []
 	var total: float = 0.0
 	for child in _spawn_areas.get_children():
@@ -200,7 +207,7 @@ func _find_spot(taken: Array[Vector2]) -> Variant:
 			total += child.area()
 	if areas.is_empty():
 		return null
-	for attempt in 40:
+	for attempt in (80 if near != null else 40):
 		var roll: float = _rng.randf() * total
 		var area: SpawnArea = areas.back()
 		for a in areas:
@@ -209,6 +216,8 @@ func _find_spot(taken: Array[Vector2]) -> Variant:
 				area = a
 				break
 		var point: Vector2 = area.random_point(_rng)
+		if near != null and attempt < 40 and point.distance_to(near) > GROUP_RADIUS:
+			continue
 		if _is_free(point, taken):
 			return point
 	return null
