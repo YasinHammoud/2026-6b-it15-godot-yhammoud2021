@@ -10,7 +10,7 @@ What is still to do, by milestone up to the June 2027 hand-in, is the checklist 
 - Gameplay numbers live in `.tres` files under `data/`, not in scripts.
 - All art is PNGs in `assets/` (see `assets/README.md`). Nothing is drawn in code.
 - Collision layers: 1 world, 2 player, 3 enemies, 4 player bullets, 5 enemy bullets, 6 water (blocks walking, not bullets), 7 the Master's Watch copy (only enemy bullets hit it).
-- Repo root holds only this game, `.claude/skills/` and the untouched school template (root `project.godot`, `icon.svg`, `README.md`, empty `task-01-basics/`, `squash_the_creeps_3d/`, `build_web/`). Old prototypes and tutorials were deleted 2026-12-17 (still in git history).
+- Repo root holds only this game, `.claude/skills/`, `README.md` and `.gitignore`. The school template and the old prototypes were deleted (still in git history).
 - Input: WASD/arrows move, mouse aims, LMB shoots, R reloads, Space/RMB dashes, Q uses the watch, E (`interact`) picks up and uses things (see "Interaction"), Tab (hold) shows the big map, Esc/P pauses, R restarts and M goes to the menu (both only when paused or after a run). Controller: see "Controller and cursor".
 
 ## Game state
@@ -207,7 +207,7 @@ Only the current room runs. The stage camera (`FollowCamera`, extends `ShakeCame
 | `scripts/components/` | `BulletSense` (which bullets a thinking fighter noticed, how dangerous a way is, where to dash; used by the duel's clone and the Master's Watch copy), `Health` (HP in ticks, i-frames, `shield` hits, and `spend()`, which never takes the last tick) `RngUtil` (seeded shuffle), `ShakeCamera`, `FollowCamera`, `Fx` (shake and effect helpers), and `TimeWarp` (the enemy time scale used by slow-time watches: enemies, bosses, emitters and enemy bullets multiply their delta by `TimeWarp.enemy_scale()`, and the player never does). |
 | `ui/hud/` | HUD: `Minimap` and `MinimapCell` (minimap and big map), `RunEndPanel` (win and death screen; Retry names the restart key), `PauseScreen` (`pause_screen.tscn`, placed hidden in the HUD: menu buttons incl. Restart run, score/cogs/stage text, the watch and `PauseFittings` with 4 placed rows, controls that follow key bindings), wristwatch health (its art follows the equipped watch: `WatchData` "Wristwatch art" points to `assets/ui/wristwatch/<watch>/`), watch icon + spring gauge, Gearheart charge count, buff icons (`Buffs`), ammo, cogs (`Cogs`), boss bar, messages (scenes and scripts together). The play HUD has no words, only icons and numbers (Yasin, Dec 17). |
 | `ROADMAP.md` | Checklist of what is left to do, grouped by month up to the June 2027 hand-in. Tick tasks off when done. |
-| `docs/` | `GDD.md` (design) and `PLAYTEST.md` (playtest notes for task 15.11). |
+| `docs/` | `abgabe/GDD.md` (the German GDD handed in for school task 15.10), `GDD.md` (design) and `PLAYTEST.md` (playtest notes for task 15.11). |
 | `data/` | `.tres` files: `player/`, `guns/`, `enemies/`, `pickups/`, `rooms/` (spawn rules), `bosses/`, `watches/`. |
 | `assets/` | Placeholder PNGs and sounds plus `README.md` (sizes, pivots, sound names). `assets/palette/` holds the game palette (`palette.gpl`, `palette.hex`, `palette_swatch.png`); `assets/sprites/scale_test/` holds art only used by the scale test; `assets/sprites/tiles/` the room tile sheet (`tiles_sheet.png`, placeholder), its template and guides. |
 
